@@ -265,4 +265,19 @@ const shortTraits = (s, cat) => {
   return t.some(Boolean) ? t.map((x, i) => `Slot ${i + 1}: ${x || "None"}`).join(" · ") : "Traits: none";
 };
 
-module.exports = { lockedVariant, nameOf, variantTraits, LEGENDARY_KEYS, refresh, parse, allowed, ownOptions, variantMatches, rollSpecimen, rollLegendary, LEGENDARY_CHANCE, traitName, traitEffect, shortTraits, info: () => ({ source, loaded: !!T }), RATING_WEIGHTS, SLOT_CHANCE };
+// Fusion (B 2026-11-24): may this trait (slot, key) sit on this deviation/variant? Traits stay in their type
+// (territory/combat/crafting) and a deviation's own or a variation's/skin's trait only stays on its own.
+function fits(slot, key, devName, cat = "combat", variant = "", variants = []) {
+  if (!T || !key) return false;
+  const C = catOf(cat), a = allowed(devName, cat);
+  const ownOk = (list) => ownOptions(list, variants).some((o) => o.key === key && (!o.locked || (variant && variantMatches(o.locked, variant))));
+  if (slot === 1) return T.global.some((t) => t.key === key) || ownOk(a.slot1Own);
+  if (slot === 2) {
+    if (!C.slot2.some((t) => t.key === key)) return false;
+    if (specificSlot2Keys().has(key)) return ownOk(a.slot2Own);
+    return !a.slot2Own.some((t) => t.key === key) || ownOk(a.slot2Own);
+  }
+  return C.slot3.some((t) => t.key === key);
+}
+
+module.exports = { fits, lockedVariant, nameOf, variantTraits, LEGENDARY_KEYS, refresh, parse, allowed, ownOptions, variantMatches, rollSpecimen, rollLegendary, LEGENDARY_CHANCE, traitName, traitEffect, shortTraits, info: () => ({ source, loaded: !!T }), RATING_WEIGHTS, SLOT_CHANCE };

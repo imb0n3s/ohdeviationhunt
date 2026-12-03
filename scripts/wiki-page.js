@@ -131,6 +131,17 @@ Trade deviations one-to-one on the website. Sign in with Twitch, open another pl
 * A traded deviation keeps its Skill and Activity Rating, its traits and its Variation or Skin. Every trade is saved in your '''Trade Log'''.
 `));
 
+out.push(box("Fusion", "Fuse two deviations into a new one", `
+Fuse deviations on the website: sign in with Twitch and open '''Fusion''' in the site menu. Website only — not in chat or the panel.
+* Pick one deviation on the '''left''' and one on the '''right''', and up to '''3 in the middle''' (optional). Hit '''Fuse''': it takes '''5 minutes''', with a countdown on the fusion board.
+* The new deviation is one of the two outside ones, '''50/50''' — a copy of one of them in the middle makes it '''100%''' that one (the one with more copies in the middle wins).
+* '''Skill and Activity''': each takes one outside deviation's number, then −1, the same or +1 (1–5). Two 5/5 deviations make a 5/5, except a 1 in 2,000 chance it comes out lower.
+* '''Traits''': a trait only one of them has carries over '''60%''' of the time, '''+10%''' for every other deviation with the same trait in that slot or with no traits at all, '''−10%''' for each with a different trait in that slot. A trait both outside deviations have always carries over. Traits stay in their own type (combat, crafting, territory), and a variation's or skin's own trait stays on that one.
+* Every deviation has '''1 fusion chance'''. The middle ones are '''used up'''; the outside two come back with '''0 fusions left'''; the new one has '''1'''. Your Securement Pods page shows each deviation's fusions left.
+* Chaos can't be fused; variations only from the list on the Fusion page, and only with the same kind of deviation.
+* Each fusion costs '''500 ${SC}''' and needs the '''Unlimited Fusion Package''' ('''$9.99/month''', card through Stripe, sales tax where it applies; cancel anytime, refunds within 24 hours of buying).
+`));
+
 out.push(box("Shop", "Securement Units, Binding Grenades, Capture Soup & Gloves", `
 Buy with ${cmd("!buy")} in chat, in the Securement Pods panel's '''Shop''' tab, or on your own collection page (signed in with Twitch). Buying gloves in the panel or on the website is announced in the chat of the live stream you're playing in.
 ${table(["Item", "Description", "Price"], [

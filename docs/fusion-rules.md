@@ -1,6 +1,6 @@
 # Deviation Fusion — rules (B 2026-11-08)
 
-Status: COMING SOON (not built). Placeholder page: /fusion. Can't be fused: Variations, Chaos (docs/site/fusion.json).
+Status: LIVE since 2026-12-03 (fusion.js + fusionweb.js; page /fusion, board /fusion/<id>, owner reverse /fusion/admin, subscribers /admin/subs). Can't be fused: Variations, Chaos (docs/site/fusion.json).
 
 ## Slots
 - **2 outside** deviations = the parents. Both required.
@@ -42,7 +42,7 @@ All other Variations and Chaos can't be fused. List kept in docs/site/fusion.jso
 - Every deviation (existing and new catches) comes with **1 fusion chance**.
 - Fusing costs **500 Starchrom**. **Website only** (Fusion page) — not chat, not the panel.
 
-## Monthly subscription (B 2026-11-24) — NOT BUILT YET (shown on /fusion as "Coming Soon")
+## Monthly subscription (B 2026-11-24) — LIVE 2026-12-03 (stripe.js; owners fuse without it)
 - **$9.99 USD per month**: Unlimited Fusion Package, through B's Stripe (website only, never in the Twitch panel).
 - **Sales tax** collected on top, based on where the buyer is located (Stripe Tax).
 - **Unlimited fusions** while subscribed, but every fusion **still costs 500 Starchrom**.
@@ -71,3 +71,12 @@ All other Variations and Chaos can't be fused. List kept in docs/site/fusion.jso
 - Same with traits made for a specific **skin or variation**: they can't swap onto one they aren't already on. They only stay
   on the specific ones they're built for.
 - Nothing else about traits decided yet — B is going through this slowly, one rule at a time. Don't assume the rest.
+
+## Filled in at launch (2026-12-03, not decided by B — change on request)
+- Only the two outside deviations' traits can carry over; the middle ones only change the %.
+- Both outside deviations' different traits in one slot both pass: the slot keeps one of them, 50/50.
+- "Cheer Up 2" and "Cheer Up 3" (different levels) count as different traits.
+- The new deviation keeps the variation/skin of the parent it copies. Skins follow the variation rule (allowed list only).
+- Middle deviations don't need a fusion chance left (deviations with 0 fusions can still be used up in the middle).
+- "Each slot has its own %" isn't in yet (no numbers).
+- The new deviation needs one free Securement Pod (after the middle ones are used up).

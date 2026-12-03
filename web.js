@@ -90,6 +90,7 @@ code,kbd{background:#0b1016;padding:2px 7px;border-radius:5px;color:#c9e7ff;font
 .dev img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .dev .n{font-weight:600;font-size:.92rem;margin-top:6px}.dev .t{font-size:.78rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
 .dev .c{position:absolute;top:8px;right:10px;font-size:.8rem;background:#0b1016;border-radius:99px;padding:1px 8px}
+.fz{font-size:.72rem;color:#86efac;text-align:center;margin-bottom:4px}span.fz{font-size:.72rem}.fz.none{color:#fca5a5}
 .sp{margin-top:8px;text-align:left;font-size:.78rem}.pm{display:flex;justify-content:center;gap:10px;font-weight:600;color:#fde68a;margin-bottom:4px}
 .chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
 .chan{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--text)}
@@ -395,15 +396,15 @@ function collectionPage(p, viewer, msg) {
     const sp = feat || best.get(d.id);
     // trait slots 1-3 as a list (used for the main card and every extra specimen)
     const slots = (x) => `<ul class="tr">${[[1, x.t1, x.t1_level], [2, x.t2], [3, x.t3]].map(([slot, key, lvl]) => (key ? `<li title="${esc(traits.traitEffect(slot, key, lvl, x.variant, d.category))}"><b>${slot}</b>${esc(traits.traitName(slot, key, lvl, x.variant, d.category))}</li>` : `<li class="empty"><b>${slot}</b>Empty slot</li>`)).join("")}</ul>`;
-    const spHtml = sp ? `<div class="sp"><div class="pm"><span title="Skill Rating (Deviant Power)">Skill ${sp.power}/5</span><span title="Activity Rating (Mood)">Activity ${sp.mood}/5</span></div>
+    const spHtml = sp ? `<div class="sp"><div class="pm"><span title="Skill Rating (Deviant Power)">Skill ${sp.power}/5</span><span title="Activity Rating (Mood)">Activity ${sp.mood}/5</span></div><div class="fz${(sp.fuse_left ?? 1) ? "" : " none"}">🧬 ${sp.fuse_left ?? 1} fusion${(sp.fuse_left ?? 1) === 1 ? "" : "s"} left</div>
 ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""}</div>` : "";
     // signed-in owner: scrap any extra specimen (you always keep at least one)
     const mine = game.specimenOrder(specsOf.get(d.id) || [], d);
     const note = msg && msg.dev === d.id ? `<div class="snote ${msg.ok ? "ok" : "err"}">${esc(msg.text)}</div>` : "";
     const reward = `${fmt(ECONOMY.destroyValue)} Starchrom + ${ECONOMY.destroyUnits} Securement Unit`;
     // everyone else (B 2026-10-08): when there's more than one, click to see every specimen with its ratings and traits
-    const viewHtml = !owner && h && mine.length > 1 ? `<details class="xtra view"><summary>View all ${mine.length}</summary>${mine.map((x, i) => `<div class="xs${i === 0 ? " best" : ""}"><div class="xr">Skill <b>${x.power}/5</b> · Activity <b>${x.mood}/5</b>${x.power === 5 && x.mood === 5 ? " ⭐" : ""}${i === 0 ? ' <span class="bt">Best</span>' : ""}</div>${x.variant ? `<div class="xv">✨ ${esc(x.variant)}</div>` : ""}<div class="xt">${slots(x)}</div></div>`).join("")}</details>` : "";
-    const scrapHtml = owner && h && h.count > 1 && mine.length ? `<details class="xtra"${note ? " open" : ""}><summary>Scrap extras (${mine.length})</summary><p class="xh">Scrap one for <b>${reward}</b>. You always keep at least one.</p>${mine.map((x, i) => `<div class="xs${i === 0 ? " best" : ""}"><div class="xr">Skill <b>${x.power}/5</b> · Activity <b>${x.mood}/5</b>${x.power === 5 && x.mood === 5 ? " ⭐" : ""}${i === 0 ? ' <span class="bt">Best</span>' : ""}</div>${x.variant ? `<div class="xv">✨ ${esc(x.variant)}</div>` : ""}<div class="xt">${slots(x)}</div><form method="post" action="/u/${esc(p.login)}/scrap" onsubmit="return confirm('Scrap this ${esc(d.name).replace(/'/g, "")} (${x.power}/${x.mood}) for ${reward}?')"><input type="hidden" name="id" value="${x.id}"><button class="xb">Scrap</button></form></div>`).join("")}</details>` : "";
+    const viewHtml = !owner && h && mine.length > 1 ? `<details class="xtra view"><summary>View all ${mine.length}</summary>${mine.map((x, i) => `<div class="xs${i === 0 ? " best" : ""}"><div class="xr">Skill <b>${x.power}/5</b> · Activity <b>${x.mood}/5</b>${x.power === 5 && x.mood === 5 ? " ⭐" : ""}${i === 0 ? ' <span class="bt">Best</span>' : ""} <span class="fz${(x.fuse_left ?? 1) ? "" : " none"}">🧬 ${x.fuse_left ?? 1} left</span></div>${x.variant ? `<div class="xv">✨ ${esc(x.variant)}</div>` : ""}<div class="xt">${slots(x)}</div></div>`).join("")}</details>` : "";
+    const scrapHtml = owner && h && h.count > 1 && mine.length ? `<details class="xtra"${note ? " open" : ""}><summary>Scrap extras (${mine.length})</summary><p class="xh">Scrap one for <b>${reward}</b>. You always keep at least one.</p>${mine.map((x, i) => `<div class="xs${i === 0 ? " best" : ""}"><div class="xr">Skill <b>${x.power}/5</b> · Activity <b>${x.mood}/5</b>${x.power === 5 && x.mood === 5 ? " ⭐" : ""}${i === 0 ? ' <span class="bt">Best</span>' : ""} <span class="fz${(x.fuse_left ?? 1) ? "" : " none"}">🧬 ${x.fuse_left ?? 1} left</span></div>${x.variant ? `<div class="xv">✨ ${esc(x.variant)}</div>` : ""}<div class="xt">${slots(x)}</div><form method="post" action="/u/${esc(p.login)}/scrap" onsubmit="return confirm('Scrap this ${esc(d.name).replace(/'/g, "")} (${x.power}/${x.mood}) for ${reward}?')"><input type="hidden" name="id" value="${x.id}"><button class="xb">Scrap</button></form></div>`).join("")}</details>` : "";
     return `<div class="dev ${h ? "" : "missing"}${shiny}" id="d-${esc(d.id)}">${h ? `<span class="c">×${h.count}</span>` : ""}${gotVars.filter((v) => v.kind === "variation").length ? `<span class="vb" title="Variations secured">✨ ${gotVars.filter((v) => v.kind === "variation").length}</span>` : ""}${gotVars.filter((v) => v.kind === "skin").length ? `<span class="vb sk" title="Skins secured">✨ ${gotVars.filter((v) => v.kind === "skin").length}</span>` : ""}<img loading="lazy" src="${esc((top && top.img) || d.img || "")}" alt="${esc(d.name)}"><div class="n">${h ? esc(d.name) : "???"}</div>${top ? `<div class="vn">✨ ${top.kind === "skin" ? "Skin" : "Variation"}: ${esc(top.name)}</div>` : ""}${tierTag(d.rarity)}${d.variants.length ? `<div class="t" style="color:${TIERS.legendary.color};font-size:.8em">variations &amp; skins: Legendary</div>` : ""}${spHtml}${h ? vars : ""}${note}${scrapHtml}${viewHtml}</div>`;
   };
   const cards = sections(all, cardFor);
@@ -766,10 +767,8 @@ function createApp(pool) {
     const stripe = require("./stripe");
     const ev = stripe.verify(req.body.toString("utf8"), req.get("stripe-signature"));
     if (!ev) return res.status(400).send("bad signature");
-    if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
-      try { const r = stripe.credit(ev.data.object); console.log(`[stripe] ${ev.type} ${ev.data.object.id}:`, JSON.stringify(r)); }
-      catch (e) { console.error("[stripe] credit failed:", e.message); return res.status(500).send("retry"); }
-    }
+    try { const r = stripe.handle(ev); console.log(`[stripe] ${ev.type} ${ev.data?.object?.id}:`, JSON.stringify(r)); }
+    catch (e) { console.error("[stripe] webhook failed:", e.message); return res.status(500).send("retry"); }
     res.json({ received: true });
   });
 
@@ -809,14 +808,7 @@ function createApp(pool) {
     } catch { fusionCache.at = Date.now(); }
     return fusionCache.data;
   }
-  app.get("/fusion", async (req, res) => {
-    const f = await fusionData();
-    const img = f.image || "https://raw.githubusercontent.com/imb0n3s/ohdeviationhunt/main/ext/fusion.png";
-    res.send(page("Fusion", `<style>.fuse{text-align:center;padding:12px 0 24px}.fuse img{width:100%;max-width:720px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 12px 40px rgba(14,165,233,.35))}.fuse .soon{display:inline-block;margin-top:18px;padding:10px 26px;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#a855f7);color:#fff;font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.fuse p{color:var(--muted);font-size:17px;margin-top:14px}</style>
-<div class="fuse"><h1>${esc(f.title)}</h1><img src="${esc(img)}" alt="Deviation fusion machine">${f.badge ? `<div class="soon">${esc(f.badge)}</div>` : ""}${f.blurb ? `<p>${esc(f.blurb)}</p>` : ""}</div>
-${(f.excluded || []).length ? `<div class="card" style="max-width:520px;margin:8px auto 0"><h2 style="margin-top:0">🚫 Can't be fused</h2><ul style="margin:0;padding-left:20px">${f.excluded.map((x) => `<li><b>${esc(x.name)}</b>${x.note ? ` <span class="muted">— ${esc(x.note)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
-${(f.allowedVariants || []).length ? `<div class="card" style="max-width:520px;margin:12px auto 0"><h2 style="margin-top:0">✅ Variations that can be fused</h2><p class="muted" style="margin-top:0">Only with the same kind of deviation they are on.</p><ul style="margin:0;padding-left:20px">${f.allowedVariants.map((x) => `<li><b>${esc(x.deviation)}:</b> ${x.variants.map(esc).join(", ")}</li>`).join("")}</ul></div>` : ""}`));
-  });
+  require("./fusionweb")(app, { page, esc, fmt, viewerOf, isOwner, cfg, fusionData, express });
   app.get("/trade", (req, res) => {
     const v = viewerOf(req);
     if (!v) return res.redirect("/login?next=/trade");
@@ -1018,7 +1010,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
 
   app.get("/login", (req, res) => {
-    const next = /^\/(u\/[a-z0-9_]{1,40}|me|streamers|trade|trade\/log|trade\/admin|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
+    const next = /^\/(u\/[a-z0-9_]{1,40}|me|streamers|trade|trade\/log|trade\/admin|fusion|fusion\/admin|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
     const state = sign({ purpose: "viewer", next, nonce: crypto.randomBytes(8).toString("hex"), ts: Date.now() });
     // after a sign-out, make Twitch ask which account (force_verify shows "Not you?"); otherwise Twitch silently
     // signs you straight back in as whoever is logged in to twitch.tv in that browser (B 2026-10-11, phone)
@@ -1089,7 +1081,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         const hasPlayer = !!db.q.getPlayer.get(user.id);
         // back to where they came from: /me, /streamers, the trades page, or someone else's page (e.g. "Sign in to trade with X")
         const otherPage = /^\/u\/[a-z0-9_]{1,40}$/i.test(state.next || "") && state.next.toLowerCase() !== `/u/${user.login}`;
-        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(trade(\/log|\/admin)?|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}#shop` : (state.next || "/"));
+        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(trade(\/log|\/admin)?|fusion(\/admin)?|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}#shop` : (state.next || "/"));
       }
       if (state.purpose === "bot") {
         const wasSetUp = !!db.getBotAccount();

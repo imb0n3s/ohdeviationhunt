@@ -126,4 +126,89 @@ function useArtisan(row) {
   return out;
 }
 
-module.exports = { enabled, artisanLeft, checkoutUrl, verify, credit, useArtisan, PRODUCTS, ARTISAN_STARCHROM };
+// ---------- Unlimited Fusion Package: $9.99 / month subscription (B 2026-11-24 / 12-03) ----------
+// Stripe price lookup key "fusion_monthly". Checkout (mode subscription) -> webhook keeps fusion_subs up to date
+// (checkout.session.completed + customer.subscription.created/updated/deleted). Cancel / card changes: Stripe's
+// Customer Portal. Refunds within 24 hours: B does them in the Stripe dashboard (refund + cancel the subscription).
+db.raw.exec(`CREATE TABLE IF NOT EXISTS fusion_subs (user_id TEXT PRIMARY KEY, customer TEXT, subscription TEXT, status TEXT NOT NULL,
+  period_end INTEGER, cancel_at_end INTEGER NOT NULL DEFAULT 0, started_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)`);
+const S = {
+  get: db.raw.prepare(`SELECT * FROM fusion_subs WHERE user_id=?`),
+  bySub: db.raw.prepare(`SELECT * FROM fusion_subs WHERE subscription=?`),
+  upsert: db.raw.prepare(`INSERT INTO fusion_subs (user_id, customer, subscription, status, period_end, cancel_at_end, started_at, updated_at)
+    VALUES (@user_id, @customer, @subscription, @status, @period_end, @cancel_at_end, @now, @now)
+    ON CONFLICT(user_id) DO UPDATE SET customer=COALESCE(@customer, customer), subscription=COALESCE(@subscription, subscription), status=@status,
+      period_end=COALESCE(@period_end, period_end), cancel_at_end=@cancel_at_end, updated_at=@now,
+      started_at=CASE WHEN fusion_subs.status NOT IN ('active','trialing') AND @status IN ('active','trialing') THEN @now ELSE fusion_subs.started_at END`),
+  all: db.raw.prepare(`SELECT s.*, p.login, p.display FROM fusion_subs s LEFT JOIN players p ON p.user_id=s.user_id ORDER BY s.updated_at DESC`),
+};
+const ACTIVE = new Set(["active", "trialing"]);
+const subOf = (uid) => S.get.get(uid) || null;
+const isSubscribed = (uid) => { const r = subOf(uid); return !!r && ACTIVE.has(r.status); };
+
+async function subCheckoutUrl(player, baseUrl) {
+  if (!enabled()) throw new Error("not available");
+  const cur = subOf(player.user_id);
+  const form = {
+    mode: "subscription",
+    "line_items[0][price]": await priceId("fusion_monthly"),
+    "line_items[0][quantity]": "1",
+    client_reference_id: player.user_id,
+    "metadata[uid]": player.user_id, "metadata[login]": player.login, "metadata[item]": "fusion_sub",
+    "subscription_data[metadata][uid]": player.user_id, "subscription_data[metadata][login]": player.login,
+    "subscription_data[description]": `Unlimited Fusion Package for ${player.login} (Deviation Hunt)`,
+    success_url: `${baseUrl}/fusion?sub=thanks`,
+    cancel_url: `${baseUrl}/fusion?sub=cancel`,
+  };
+  if (cur?.customer) form.customer = cur.customer;
+  if (AUTO_TAX) form["automatic_tax[enabled]"] = "true";
+  return (await api("POST", "/checkout/sessions", form)).url;
+}
+async function portalUrl(uid, baseUrl) {
+  const cur = subOf(uid);
+  if (!cur?.customer) throw new Error("no customer");
+  return (await api("POST", "/billing_portal/sessions", { customer: cur.customer, return_url: `${baseUrl}/fusion` })).url;
+}
+function saveSub(sub, uidHint) {
+  const known = S.bySub.get(sub.id);
+  const uid = sub.metadata?.uid || uidHint || known?.user_id;
+  if (!uid) return { skipped: "no uid" };
+  const end = sub.current_period_end || sub.items?.data?.[0]?.current_period_end || null;
+  S.upsert.run({ user_id: uid, customer: typeof sub.customer === "string" ? sub.customer : sub.customer?.id || null, subscription: sub.id,
+    status: sub.status, period_end: end, cancel_at_end: sub.cancel_at_period_end ? 1 : 0, now: Date.now() });
+  return { uid, status: sub.status };
+}
+// every webhook event we care about
+function handle(ev) {
+  const o = ev.data?.object || {};
+  if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
+    if (o.mode === "subscription") {
+      const uid = o.metadata?.uid || o.client_reference_id;
+      if (!uid || !db.q.getPlayer.get(uid)) return { skipped: "no player" };
+      S.upsert.run({ user_id: uid, customer: o.customer || null, subscription: o.subscription || null, status: "active", period_end: null, cancel_at_end: 0, now: Date.now() });
+      const row = db.q.getPlayer.get(uid);
+      try { db.logPurchase(uid, row.display, row.last_channel, "the Unlimited Fusion Package (website)"); } catch {}
+      return { subscribed: row.login };
+    }
+    return credit(o);
+  }
+  if (/^customer\.subscription\.(created|updated|deleted)$/.test(ev.type)) return saveSub(o);
+  return { ignored: ev.type };
+}
+// for B's daily update
+function subStats(now = Date.now()) {
+  const rows = S.all.all(), day = 24 * 3600e3;
+  const active = rows.filter((r) => ACTIVE.has(r.status));
+  return {
+    active: active.length,
+    cancelling: active.filter((r) => r.cancel_at_end).length,
+    newLast24h: active.filter((r) => now - r.started_at < day).length,
+    endedLast24h: rows.filter((r) => !ACTIVE.has(r.status) && now - r.updated_at < day).length,
+    monthlyUSD: +(active.length * 9.99).toFixed(2),
+    subscribers: active.map((r) => ({ login: r.login, since: new Date(r.started_at).toISOString().slice(0, 10), renews: r.period_end ? new Date(r.period_end * 1000).toISOString().slice(0, 10) : null, cancelling: !!r.cancel_at_end })),
+  };
+}
+const allSubs = () => S.all.all();
+
+module.exports = { enabled, artisanLeft, checkoutUrl, verify, credit, useArtisan, PRODUCTS, ARTISAN_STARCHROM,
+  isSubscribed, subOf, subCheckoutUrl, portalUrl, handle, subStats, allSubs };

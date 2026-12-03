@@ -161,3 +161,9 @@
   players.artisan_left; "Use one" repairs worn gloves to full or gives 1,250 Starchrom. Hidden until Railway env STRIPE_SECRET_KEY
   (restricted key: Checkout Sessions write + Prices read) and STRIPE_WEBHOOK_SECRET are set. Fusion monthly package
   ($9.99, lookup key fusion_monthly, prod_Vgpgy0y55SLXjo) is set up in Stripe but NOT built yet (docs/fusion-rules.md).
+- FUSION LIVE (B 2026-12-03): fusion.js (rules, odds, start/finish/reverse; specimens.fuse_left, table fusions) + fusionweb.js
+  (/fusion builder: Left · Middle up to 3 · Right -> Fuse -> 5-min board /fusion/<id>; owner /fusion/admin Reverse; /admin/subs;
+  /report/subs.json?key=<token, only in B's daily scheduled task; sha256 in fusionweb.js>). Needs the $9.99/month Unlimited Fusion
+  Package (Stripe subscription, lookup key fusion_monthly; webhook events customer.subscription.* + checkout.session.completed;
+  Customer Portal for cancel) — OWNER_LOGINS fuse without it. 24-hour refunds: B in the Stripe dashboard (refund + cancel).
+  Rules + launch assumptions: docs/fusion-rules.md. Fusion results show on the 24/7 ticker via purchase_log.
