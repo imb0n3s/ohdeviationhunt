@@ -31,17 +31,17 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
 
   app.get("/referrals", (req, res) => {
     const v = viewerOf(req);
-    if (!v) return res.send(page("Referrals", `<h1>🎁 Streamer referrals</h1><p><a class="btn" href="/login?next=/referrals">Sign in with Twitch</a> to get your referral link.</p><div class="card">${rules}</div>`));
+    if (!v) return res.send(page("Referrals", `<h1>🎁 Streamer referrals</h1><p><a class="btn" href="/login?next=/referrals">Sign in with Twitch</a> to get your referral link.</p><div class="card">${rules}</div>${require("./web").referrerBoard(25)}`));
     const ch = db.getChannel(v.uid), isStreamer = !!(ch && ch.enabled);
     const msg = req.query.m ? `<div class="note ${req.query.ok ? "ok" : "err"}">${esc(String(req.query.m).slice(0, 200))}</div>` : "";
-    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page("Referrals", `<h1>🎁 Streamer referrals</h1>${msg}<p>The referral program is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back for your link.</p><div class="card">${rules}</div>`));
+    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page("Referrals", `<h1>🎁 Streamer referrals</h1>${msg}<p>The referral program is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back for your link.</p><div class="card">${rules}</div>${require("./web").referrerBoard(25)}`));
     const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid);
     const rows = list.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}</td><td>${new Date(r.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${r.qualified_at ? `✅ ${ref.GOAL}/${ref.GOAL} — rewarded` : `${Math.min(r.caught, ref.GOAL)}/${ref.GOAL}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");
     res.set("Cache-Control", "no-store").send(page("Referrals", `${CSS}<h1>🎁 Streamer referrals</h1>${msg}
 <div class="card"><h2 style="margin-top:0">Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p></div>
 <div class="card"><h2 style="margin-top:0">✨ Legendary launches: ${left}</h2>${left ? `<form method="post" action="/referrals/launch"><button class="btn">Launch a Legendary in my chat now</button></form><p class="muted">Works while you're live and no deviation is loose. In chat: <code>!legendary</code>.</p>` : `<p class="muted">Earn ${ref.REWARD_LAUNCHES} for every streamer you bring in who reaches ${ref.GOAL} catches.</p>`}</div>
 <div class="card"><h2 style="margin-top:0">Streamers you brought in</h2>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
-<div class="card"><h2 style="margin-top:0">How it works</h2>${rules}</div>`));
+<div class="card"><h2 style="margin-top:0">How it works</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
   });
 
   app.post("/referrals/launch", form, async (req, res) => {

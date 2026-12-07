@@ -26,6 +26,9 @@ const Q = Object.fromEntries(Object.entries({
   takeLaunch: `UPDATE players SET legend_launches = legend_launches - 1 WHERE user_id=? AND legend_launches > 0`,
   giveBack: `UPDATE players SET legend_launches = legend_launches + 1 WHERE user_id=?`,
   launches: `SELECT legend_launches FROM players WHERE user_id=?`,
+  board: `SELECT r.referrer_uid, COALESCE(p.display, r.referrer_login) AS display, r.referrer_login AS login, COUNT(*) AS joined,
+    SUM(CASE WHEN r.qualified_at IS NOT NULL THEN 1 ELSE 0 END) AS qualified, MIN(r.at) AS first_at
+    FROM referrals r LEFT JOIN players p ON p.user_id=r.referrer_uid GROUP BY r.referrer_uid ORDER BY joined DESC, qualified DESC, first_at ASC LIMIT ?`,
 }).map(([k, sql]) => [k, db.raw.prepare(sql)]));
 
 const caughtIn = (bid) => Q.caught.get(bid, bid).n;
@@ -97,4 +100,7 @@ async function launch(uid, spawns) {
 const mine = (uid) => Q.mine.all(uid).map((r) => ({ ...r, caught: caughtIn(r.new_bid) }));
 const all = () => Q.all.all().map((r) => ({ ...r, caught: caughtIn(r.new_bid) }));
 
-module.exports = { GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+// streamers who brought in the most new streamers (B 2026-12-07)
+const leaderboard = (n = 25) => Q.board.all(n);
+
+module.exports = { leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

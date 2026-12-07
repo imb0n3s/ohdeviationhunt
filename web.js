@@ -533,7 +533,8 @@ function topPage() {
 <style>.lbpair{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;grid-template-areas:"h1 h2" "p1 p2" "t1 t2"}.lbpair h2,.lbpair p{margin-bottom:10px}.lbpair .card{padding:10px 12px}.lbpair th,.lbpair td{padding:8px 6px}@media(max-width:900px){.lbpair{grid-template-columns:1fr;grid-template-areas:"h1" "p1" "t1" "h2" "p2" "t2"}}</style>
 <h2>🎥 Top Streams</h2><p>The streams where viewers have secured the most deviations.</p>${streamTable}
 <div class="lbpair"><h2 style="grid-area:h1">🏆 Metas — Top 100</h2><p style="grid-area:p1">Ranked by how many deviations each Meta has caught (duplicates count).</p><div style="grid-area:t1">${table(ranked("viewers"), "Meta")}</div>
-<h2 style="grid-area:h2">⭐ Top Streamers</h2><p style="grid-area:p2">Ranked by how many deviations each Streamer has caught (duplicates count).</p><div style="grid-area:t2">${table(ranked("streamers"), "Streamer")}</div></div>`);
+<h2 style="grid-area:h2">⭐ Top Streamers</h2><p style="grid-area:p2">Ranked by how many deviations each Streamer has caught (duplicates count).</p><div style="grid-area:t2">${table(ranked("streamers"), "Streamer")}</div></div>
+${referrerBoard(25)}`);
 }
 
 
@@ -1141,4 +1142,12 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   return app;
 }
 
-module.exports = { createApp };
+// 🎁 Top referrers (B 2026-12-07): streamers who brought in the most new streamers
+function referrerBoard(n = 25) {
+  const rows = require("./referral").leaderboard(n);
+  return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to Deviation Hunt. <a href="/referrals">Get your referral link</a></p>${rows.length
+    ? `<div class="card"><table><tr><th>#</th><th>Streamer</th><th>Streamers brought in</th><th>Reached 100 catches</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="https://twitch.tv/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.display)}</a></td><td>${r.joined}</td><td>${r.qualified}</td></tr>`).join("")}</table></div>`
+    : `<p class="muted">No referrals yet — be the first!</p>`}`;
+}
+
+module.exports = { createApp, referrerBoard };
