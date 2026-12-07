@@ -173,9 +173,10 @@ async function main() {
     db.setSetting("title:base", "[Trading now Live!] OHDeviation Hunt 24/7 brought to you by OHWIkiGuide.com");
     db.setSetting("title:seed:vetday2026d", "1");
   }
-  if (db.getSetting("title:seed:fusion2026") !== "1") {
-    db.setSetting("title:set", "[Fusing now Live on website!] OHDeviation Hunt 24/7 brought to you by OHWIkiGuide.com");
+  if (db.getSetting("title:seed:fusion2026b") !== "1") {
+    db.setSetting("title:set", "[Fusing now Live on website!] OHDeviation Hunt 24/7 brought to you by OHWikiGuide.com");
     db.setSetting("title:seed:fusion2026", "1");
+    db.setSetting("title:seed:fusion2026b", "1");
   }
   let titleWarned = false;
   const titleTick = async () => {
