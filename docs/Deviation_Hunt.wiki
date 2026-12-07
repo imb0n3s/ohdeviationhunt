@@ -128,6 +128,21 @@ Trade deviations one-to-one on the website. Sign in with Twitch, open another pl
 
 <div class="pn-box" style="background:#0d1319; border:1px solid #1f2a35; border-radius:14px; overflow:hidden; margin-bottom:14px;">
 <div style="display:flex; align-items:center; gap:14px; padding:16px 18px;">
+<span style="color:#0ea5e9; font-weight:800;">Streamer referrals</span>
+<span style="font-weight:700; color:#e6edf3; font-size:16px; flex:1;">Bring in new streamers, earn Legendaries</span>
+</div>
+<div style="padding:14px 20px 18px; border-top:1px solid #1f2a35; color:#cfd6df; line-height:1.7;">
+Streamers who run Deviation Hunt can bring in new streamers and get rewarded. Get your link on the website under '''/referrals''' (signed in with Twitch).
+* A streamer who has never run the game adds it from your link, or types <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!join <your name></nowiki></span> in the bot's chat.
+* When their channel reaches '''100 deviations caught''' in their own chat, you get '''1,500 Starchrom''' and '''5 Legendary launches'''.
+* A Legendary launch sends a random Legendary (✨ Variation or Skin) into your own chat right away, while you're live: <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!legendary</nowiki></span> in your chat or the button on the referrals page.
+* No limit on how many streamers you bring in; you can't refer yourself.
+</div>
+</div>
+
+
+<div class="pn-box" style="background:#0d1319; border:1px solid #1f2a35; border-radius:14px; overflow:hidden; margin-bottom:14px;">
+<div style="display:flex; align-items:center; gap:14px; padding:16px 18px;">
 <span style="color:#0ea5e9; font-weight:800;">Fusion</span>
 <span style="font-weight:700; color:#e6edf3; font-size:16px; flex:1;">Fuse two deviations into a new one</span>
 </div>

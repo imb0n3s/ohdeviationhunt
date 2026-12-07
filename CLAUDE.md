@@ -167,3 +167,8 @@
   Package (Stripe subscription, lookup key fusion_monthly; webhook events customer.subscription.* + checkout.session.completed;
   Customer Portal for cancel) — OWNER_LOGINS fuse without it. 24-hour refunds: B in the Stripe dashboard (refund + cancel).
   Rules + launch assumptions: docs/fusion-rules.md. Fusion results show on the 24/7 ticker via purchase_log.
+- STREAMER REFERRALS (B 2026-12-07): referral.js + referralweb.js. Link <BASE_URL>/r/<login> (cookie dh_ref 30 days -> /streamers ->
+  website Add) or "!join <login>" in the bot's chat. Only channels NEW to the game count (no prior channels row), never yourself;
+  referrer must run the game. When the new channel reaches 100 caught in its own chat (specimens+scrapped with channel=bid; checked
+  every 5 min), referrer gets 1,500 Starchrom + 5 players.legend_launches (told in their chat if live, + 24/7 ticker). A launch =
+  game.rollLegendarySpawn() into the referrer's own live chat: /referrals button or "!legendary" (broadcaster only). Owner: /admin/referrals.

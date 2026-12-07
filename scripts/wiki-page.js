@@ -131,6 +131,14 @@ Trade deviations one-to-one on the website. Sign in with Twitch, open another pl
 * A traded deviation keeps its Skill and Activity Rating, its traits and its Variation or Skin. Every trade is saved in your '''Trade Log'''.
 `));
 
+out.push(box("Streamer referrals", "Bring in new streamers, earn Legendaries", `
+Streamers who run Deviation Hunt can bring in new streamers and get rewarded. Get your link on the website under '''/referrals''' (signed in with Twitch).
+* A streamer who has never run the game adds it from your link, or types ${cmd("!join <your name>")} in the bot's chat.
+* When their channel reaches '''100 deviations caught''' in their own chat, you get '''1,500 ${SC}''' and '''5 Legendary launches'''.
+* A Legendary launch sends a random Legendary (✨ Variation or Skin) into your own chat right away, while you're live: ${cmd("!legendary")} in your chat or the button on the referrals page.
+* No limit on how many streamers you bring in; you can't refer yourself.
+`));
+
 out.push(box("Fusion", "Fuse two deviations into a new one", `
 Fuse deviations on the website: sign in with Twitch and open '''Fusion''' in the site menu. Website only — not in chat or the panel.
 * Pick one deviation on the '''left''' and one on the '''right''', and up to '''3 in the middle''' (optional). Hit '''Fuse''': it takes '''5 minutes''', with a countdown on the fusion board.

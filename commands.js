@@ -47,10 +47,13 @@ function makeHandler(pool, spawns) {
       }
       if (require("./blocklist").isChannelBlocked(uid, login)) return reply(`@${name} sorry, Deviation Hunt isn't available for your channel.`);
       try {
+        const wasNew = !db.getChannel(uid);
         db.addChannel({ broadcaster_id: uid, login, display_name: name, joined_via: "chat" });
         await pool.join(uid);
         pool.refreshLive?.();
-        return reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.`);
+        // "!join <streamer>" = referred by that streamer (B 2026-12-07)
+        const by = require("./referral").record(uid, login, args[0], "chat", wasNew);
+        return reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.${by ? ` Thanks for the referral, @${by}!` : ""}`);
       } catch (e) {
         db.removeChannel(uid, e.message === "NEEDS_PERMISSION" ? "!join failed: bot needs permission" : "!join failed");
         if (e.message === "NEEDS_PERMISSION") return reply(`@${name} I need permission first: type /mod ${botLogin()} in your chat and !join again, or add me in one click at ${cfg.BASE_URL}`);
@@ -84,6 +87,13 @@ function makeHandler(pool, spawns) {
       played();
       if (cmd === "!pool" && !args[0]) { const st = spawns.poolState(bid); return reply(st ? `💰 Legendary pool: ${st.total.toLocaleString("en-US")} / ${st.goal.toLocaleString("en-US")} Starchrom from ${st.donors} donor${st.donors === 1 ? "" : "s"}${st.full ? " — FULL! Donors who !secure catch it for sure." : ` (+${+(st.bonus * 100).toFixed(2)}% catch chance for donors). !donate <amount> to add to it.`}` : null); }
       return reply(spawns.donate(bid, uid, login, name, args[0]));
+    }
+
+    // ---- referral reward (B 2026-12-07): the streamer spends one Legendary launch in their own live chat ----
+    if (cmd === "!legendary" && ev.chatter_user_id === bid) {
+      const r = await require("./referral").launch(bid, spawns);
+      if (!r.ok) return reply(`@${name} ${r.error}`);
+      return reply(`🎁 Legendary launch! ${r.left} left.`);
     }
 
     // ---- imbon3s only: "!spawn legendary" (or "!hunt spawn legendary") releases a random Legendary (B 2026-10-08) ----

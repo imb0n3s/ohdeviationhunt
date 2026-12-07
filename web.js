@@ -243,6 +243,7 @@ function streamersPage(viewer) {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 </div>
+<div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary launches</b> to send into your own chat any time. <a href="/referrals">Get your link</a></div>
 
 <h2 id="setup">Setup in 4 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
@@ -808,6 +809,7 @@ function createApp(pool) {
     } catch { fusionCache.at = Date.now(); }
     return fusionCache.data;
   }
+  require("./referralweb")(app, { page, esc, fmt, viewerOf, isOwner, cfg, pool, express, getCookie });
   require("./fusionweb")(app, { page, esc, fmt, viewerOf, isOwner, cfg, fusionData, express });
   app.get("/trade", (req, res) => {
     const v = viewerOf(req);
@@ -1010,7 +1012,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
 
   app.get("/login", (req, res) => {
-    const next = /^\/(u\/[a-z0-9_]{1,40}|me|streamers|trade|trade\/log|trade\/admin|fusion|fusion\/admin|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
+    const next = /^\/(u\/[a-z0-9_]{1,40}|me|streamers|trade|trade\/log|trade\/admin|fusion|fusion\/admin|referrals|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
     const state = sign({ purpose: "viewer", next, nonce: crypto.randomBytes(8).toString("hex"), ts: Date.now() });
     // after a sign-out, make Twitch ask which account (force_verify shows "Not you?"); otherwise Twitch silently
     // signs you straight back in as whoever is logged in to twitch.tv in that browser (B 2026-10-11, phone)
@@ -1081,7 +1083,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         const hasPlayer = !!db.q.getPlayer.get(user.id);
         // back to where they came from: /me, /streamers, the trades page, or someone else's page (e.g. "Sign in to trade with X")
         const otherPage = /^\/u\/[a-z0-9_]{1,40}$/i.test(state.next || "") && state.next.toLowerCase() !== `/u/${user.login}`;
-        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(trade(\/log|\/admin)?|fusion(\/admin)?|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}#shop` : (state.next || "/"));
+        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(trade(\/log|\/admin)?|fusion(\/admin)?|referrals|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}#shop` : (state.next || "/"));
       }
       if (state.purpose === "bot") {
         const wasSetUp = !!db.getBotAccount();
@@ -1097,6 +1099,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         return res.send(simple("Removed", `Removed from ${user.display_name}'s channel`, "The game has left your chat. Collections are kept, so you can add it back any time."));
       }
       if (require("./blocklist").isChannelBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "Deviation Hunt isn't available for this channel."));
+      const wasNew = !db.getChannel(user.id);
       db.addChannel({ broadcaster_id: user.id, login: user.login, display_name: user.display_name, joined_via: "web" });
       try { await pool.join(user.id); }
       catch (e) {
@@ -1104,6 +1107,8 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         return res.status(500).send(simple("Almost", "Twitch didn't grant the bot permission", `Try <a href="/auth/twitch?action=add">Add</a> again and click <b>Authorize</b>, or type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat first.`));
       }
       pool.refreshLive?.();
+      const refBy = require("./referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
+      if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
         `Deviations will appear about every ${cfg.SPAWN_INTERVAL_MIN} minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.`));
     } catch (e) {
