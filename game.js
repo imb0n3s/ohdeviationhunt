@@ -216,6 +216,18 @@ function rollLegendarySpawn() {
   return weightedPick(opts, (o) => o.w);
 }
 
+// Legendary Hour (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin/Chaos)
+// from 18:00 to 19:00 Central, every day through 2027-01-02. Setting "legendhour" = {from, to, until} overrides.
+const LEGEND_HOUR_DEFAULT = { from: 18, to: 19, until: "2027-01-02" };
+function legendaryHourOn(now = Date.now()) {
+  let c = LEGEND_HOUR_DEFAULT;
+  try { const x = JSON.parse(db.getSetting("legendhour") || "null"); if (x) c = x; } catch {}
+  if (!c || !c.until) return false;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(now)).map((p) => [p.type, p.value]));
+  const day = `${parts.year}-${parts.month}-${parts.day}`, hour = Number(parts.hour);
+  return day <= c.until && hour >= c.from && hour < c.to;
+}
+
 const variantLabel = (v) => (isChaos(v) ? "🌀 Chaos Variation" : `✨ ${v.kind === "skin" ? "Skin" : "Variation"}: ${v.name}`);
 
 // "P4·M2", with a star for a perfect 5/5
@@ -376,7 +388,7 @@ class Spawns {
     if (cfg.PAUSED) return { error: "paused" };
     if (this.active.has(bid)) return { error: "already" };
     // pick: a deviation, or { dev, variant } from !hunt spawn <deviation> <variation/skin>
-    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || rollSpawn());
+    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || (legendaryHourOn() && rollLegendarySpawn()) || rollSpawn());
     if (s) s.legendary = traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
     if (!s) return { error: "nodata" };
     s.attempts = new Map();
@@ -927,4 +939,4 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
-module.exports = { forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { legendaryHourOn, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
