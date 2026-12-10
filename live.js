@@ -84,6 +84,8 @@ function liveData(pool, ch) {
     idleChat,
     recent,
     trades: recentTrades(now - BREAKING_MS),
+    // Legendary Hour (B 2026-12-10): a one-shot BREAKING NEWS pass at the start and every 15 min while it's on
+    legendHour: require("./game").legendaryHourOn(now) ? { key: "lh:" + Math.floor(now / (15 * 60 * 1000)) } : null,
     buys: db.recentPurchases(now - BREAKING_MS).map((r) => ({ id: "b" + r.id, who: r.display, what: r.what, chan: r.chan, login: r.login })),
     breaking: breakingQ.all(now - BREAKING_MS).map((r) => {
       const d = data.get(r.deviation);
@@ -230,6 +232,8 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
   const goLiveHtml=(c)=>'<span class="it bn">🔴 NOW LIVE: <b>'+esc(c.name)+'</b> just went live with Deviation Hunt'+(c.game?' <span class="v">· '+esc(c.game)+'</span>':'')+' — come catch deviations!<span class="m">twitch.tv/'+esc(c.login)+'</span></span>';
   const tradeHtml=(n)=>'<span class="it bn">🤝 TRADE: <b>@'+esc(n.a)+'</b> traded <span class="v">'+esc(n.gave)+'</span> to <b>@'+esc(n.b)+'</b> for <span class="v">'+esc(n.got)+'</span></span>';
   let doneTrades=null;
+  let doneLH=new Set();
+  const lhHtml=()=>'<span class="it bn">🌟 LEGENDARY HOUR: until <b>7 PM Central</b> every deviation that spawns on <b>every</b> Deviation Hunt stream is a <span class="v">✨ LEGENDARY</span> — Variations, Skins and even <span class="v">🌀 Chaos</span>! Type <b>!secure</b> to catch one<span class="m">every day 6–7 PM Central through Jan 2</span></span>';
   const buyHtml=(n)=>'<span class="it bn">🛒 <b>@'+esc(n.who)+'</b> bought <span class="v">'+esc(n.what)+'</span>'+(n.chan?'on <b>'+esc(n.chan)+'</b><span class="m">twitch.tv/'+esc(n.login)+'</span>':'<span class="m">on the website</span>')+'</span>';
   const legendHtml=(n)=>'<span class="it bn">🌟 <b>@'+esc(n.who)+'</b> secured '+(n.variant?'a LEGENDARY <span class="v">✨ '+esc(n.name)+' ('+esc(n.variant)+')</span>':'a PERFECT <span class="v">'+esc(n.name)+'</span>')+'<span class="c">'+esc(n.rating)+(n.rating==="5/5"?' ⭐':'')+'</span>on <b>'+esc(n.chan)+'</b><span class="m">twitch.tv/'+esc(n.login)+'</span></span>';
   function flash(){ const tk=document.getElementById("ticker"); tk.classList.remove("flash"); void tk.offsetWidth; tk.classList.add("flash"); }
@@ -246,6 +250,12 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     if(oneShot) return;                                       // a one-shot item is crossing the bar right now
     const fresh=buys.filter((b)=>!doneBuys.has(b.id)).reverse();   // oldest first
     const newLive=lives.filter((c)=>!doneLive.has(liveKey(c)));
+    if(st.legendHour && !doneLH.has(st.legendHour.key)){
+      oneShot={ids:[],lh:st.legendHour.key}; setLabel(true); flash(); tickHtml="";
+      const run=document.getElementById("run"); run.innerHTML=lhHtml();
+      x=run.parentNode.clientWidth; runW=0; run.style.transform="translateX("+x+"px)";
+      return;
+    }
     if(newLive.length){
       oneShot={ids:[],live:newLive.map(liveKey)}; setLabel(true); flash(); tickHtml="";
       const run=document.getElementById("run"); run.innerHTML=newLive.map(goLiveHtml).join('<span class="sep">🔴</span>');
@@ -290,7 +300,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     const dt=Math.min(100,t-last); last=t; const run=document.getElementById("run");
     if(oneShot){
       x-=dt*0.09; run.style.transform="translateX("+x.toFixed(1)+"px)";
-      if(x < -run.scrollWidth){ oneShot.ids.forEach((id)=>doneBuys.add(id)); (oneShot.live||[]).forEach((k)=>doneLive.add(k)); (oneShot.news||[]).forEach((k)=>doneNews.add(k)); (oneShot.trades||[]).forEach((k)=>doneTrades.add(k)); oneShot=null; if(st) setTicker(); }
+      if(x < -run.scrollWidth){ oneShot.ids.forEach((id)=>doneBuys.add(id)); (oneShot.live||[]).forEach((k)=>doneLive.add(k)); (oneShot.news||[]).forEach((k)=>doneNews.add(k)); (oneShot.trades||[]).forEach((k)=>doneTrades.add(k)); if(oneShot.lh) doneLH.add(oneShot.lh); oneShot=null; if(st) setTicker(); }
     } else if(runW){ x-=dt*0.09; if(-x>=runW)x+=runW; run.style.transform="translateX("+x.toFixed(1)+"px)"; }
     requestAnimationFrame(frame);
   }

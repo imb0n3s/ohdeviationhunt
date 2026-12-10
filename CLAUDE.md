@@ -174,4 +174,4 @@
   game.rollLegendarySpawn() into the referrer's own live chat: /referrals button or "!legendary" (broadcaster only). Owner: /admin/referrals.
 - LEGENDARY HOUR (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin, Chaos included at its natural weight via
   game.rollLegendarySpawn) daily 18:00-19:00 Central through 2027-01-02 (game.legendaryHourOn; setting "legendhour" {from,to,until}
-  overrides the default, e.g. until:"" to stop early). Forced next spawn (/admin/nextspawn) still wins.
+  overrides the default, e.g. until:"" to stop early). Forced next spawn (/admin/nextspawn) still wins. 24/7 ticker: one-shot BREAKING NEWS "LEGENDARY HOUR" pass at the start and every 15 min while on (live.js legendHour).
