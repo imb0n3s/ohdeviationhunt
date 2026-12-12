@@ -50,6 +50,31 @@ A(f"- Lifetime: {life.get('players',0):,} players · {life.get('channels',0):,} 
 A("\n## 4-week trend\n| Week ending | Active players | Catches |\n|---|---|---|")
 for w, p_, c_ in w4: A(f"| {w} | {p_} | {c_:,} |")
 A("\n## Daily active players this week\n" + " · ".join(f"{k.split('|')[1]}: {len(v)}" for k, v in sorted(day.items())))
+LANG = {"en": "English", "es": "Spanish", "pt": "Portuguese", "de": "German", "fr": "French", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
+        "zh": "Chinese", "zh-hk": "Chinese (HK)", "it": "Italian", "pl": "Polish", "tr": "Turkish", "th": "Thai", "vi": "Vietnamese", "id": "Indonesian",
+        "nl": "Dutch", "sv": "Swedish", "uk": "Ukrainian", "ar": "Arabic", "other": "Other", "": "Not set"}
+lang = lambda cid: (C.get(cid, {}).get("lang") if cid in C else None)
+if any(c.get("lang") is not None for c in C.values()):
+    rows = collections.defaultdict(lambda: {"ch": 0, "act": set(), "n": 0, "p": set()})
+    for c in C.values():
+        if c["enabled"] and c["id"] != bot: rows[c.get("lang") or ""]["ch"] += 1
+    for r in tw:
+        if r["c"] and r["c"] != bot and r["c"] in C:
+            x = rows[C[r["c"]].get("lang") or ""]; x["act"].add(r["c"]); x["n"] += 1; x["p"].add(r["u"])
+    A("\n## Markets: streamers by broadcast language")
+    A("Twitch does not share streamers' locations; each channel's broadcast language (set by the streamer) is the closest market signal. The 24/7 stream is left out.\n")
+    A("| Language | Channels running the game | Channels with a catch this week | Catches this week | Players this week |\n|---|---|---|---|---|")
+    for k, v in sorted(rows.items(), key=lambda kv: (-kv[1]["ch"], -kv[1]["n"])):
+        A(f"| {LANG.get(k, k)} | {v['ch']} | {len(v['act'])} | {v['n']:,} | {len(v['p'])} |")
+blocks = collections.Counter(); bp = collections.defaultdict(set)
+for r in tw:
+    hh = dt.datetime.fromtimestamp(r["t"] / 1000, dt.timezone.utc).hour // 3; blocks[hh] += 1; bp[hh].add(r["u"])
+A("\n## When players are active (this week)")
+A("Catches by time of day. Evening in the Americas falls around 00:00–06:00 UTC, Europe around 17:00–23:00 UTC, Asia-Pacific around 09:00–15:00 UTC.\n")
+A("| UTC | US Central | Catches | Players |\n|---|---|---|---|")
+for b in range(8):
+    ct = lambda h: dt.datetime(2026, 1, 1, h, tzinfo=dt.timezone.utc).astimezone(CT).strftime("%-I %p")
+    A(f"| {b*3:02d}:00–{b*3+3:02d}:00 | {ct(b*3)}–{ct((b*3+3)%24)} | {blocks[b]:,} | {len(bp[b])} |")
 A("\n## Top channels this week (catches / players)")
 for k, n in chc.most_common(10): A(f"- {C.get(k, {}).get('display_name', k or 'website/other')}{' (24/7 stream)' if k == bot else ''}: {n:,} / {len(chu[k])}")
 print("\n".join(L))

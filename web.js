@@ -1043,13 +1043,27 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
   // Owner activity data (B 2026-12-12): raw catches of the last 35 days for analysis, behind a token (sha256 below)
   const ACTIVITY_HASH = "9e12e22908ff35ea7eab583b2009fc5716ded29b386ff1c2fd8129935bdb4038";
-  app.get("/report/activity.json", (req, res) => {
+  // each channel's Twitch broadcast language (the streamer's own setting; Twitch shares no location), cached 6h
+  let langCache = { at: 0, map: {} };
+  async function channelLangs(ids) {
+    if (Date.now() - langCache.at < 6 * 3600e3) return langCache.map;
+    const map = {};
+    for (let i = 0; i < ids.length; i += 100) {
+      const q = ids.slice(i, i + 100).map((id) => `broadcaster_id=${encodeURIComponent(id)}`).join("&");
+      try { const r = await twitch.helix("GET", `/channels?${q}`, { as: "app" }); for (const c of r.data || []) map[c.broadcaster_id] = c.broadcaster_language || ""; } catch (e) { console.error("[report] langs", e.message); }
+    }
+    langCache = { at: Date.now(), map };
+    return map;
+  }
+  app.get("/report/activity.json", async (req, res) => {
     const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
     if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
     const R = db.raw, since = Date.now() - 35 * 864e5;
     const catches = R.prepare(`SELECT user_id u, caught_at t, channel c, variant v FROM specimens WHERE caught_at>=? UNION ALL SELECT user_id, caught_at, channel, variant FROM scrapped WHERE caught_at>=?`).all(since, since);
     const players = R.prepare(`SELECT user_id u, login, display, created_at, last_active_at FROM players`).all();
     const channels = R.prepare(`SELECT broadcaster_id id, login, display_name, enabled, joined_at FROM channels`).all();
+    const langs = await channelLangs(channels.map((c) => c.id));
+    for (const c of channels) c.lang = langs[c.id] ?? null;
     const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
     const spawns = R.prepare(`SELECT ts t, broadcaster_id c, variant v, attempts a, caught n FROM spawn_log WHERE ts>=?`).all(since);
     res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns });
