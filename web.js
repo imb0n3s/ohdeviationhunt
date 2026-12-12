@@ -1041,6 +1041,19 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       return { stream: c.display_name, counter: { spawns: c.spawns, caught: c.catches }, spawnLog: log, specimens: spec.n + scr, catchers: spec.players };
     }));
   });
+  // Owner activity data (B 2026-12-12): raw catches of the last 35 days for analysis, behind a token (sha256 below)
+  const ACTIVITY_HASH = "9e12e22908ff35ea7eab583b2009fc5716ded29b386ff1c2fd8129935bdb4038";
+  app.get("/report/activity.json", (req, res) => {
+    const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
+    if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
+    const R = db.raw, since = Date.now() - 35 * 864e5;
+    const catches = R.prepare(`SELECT user_id u, caught_at t, channel c, variant v FROM specimens WHERE caught_at>=? UNION ALL SELECT user_id, caught_at, channel, variant FROM scrapped WHERE caught_at>=?`).all(since, since);
+    const players = R.prepare(`SELECT user_id u, login, display, created_at, last_active_at FROM players`).all();
+    const channels = R.prepare(`SELECT broadcaster_id id, login, display_name, enabled, joined_at FROM channels`).all();
+    const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
+    const spawns = R.prepare(`SELECT ts t, broadcaster_id c, variant v, attempts a, caught n FROM spawn_log WHERE ts>=?`).all(since);
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns });
+  });
   app.get("/api/stats", (req, res) => res.json({ channels: db.countChannels(), players: db.countPlayers(), catches: db.totalCatches(), spawns: db.totalSpawns(), starchromSpent: db.starchromSpent() }));
 
   const cookie = (state) => `dh_state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`;
