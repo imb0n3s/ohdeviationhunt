@@ -178,3 +178,6 @@
 - ACTIVITY REPORT (B 2026-12-12, for investors): GET /report/activity.json?key=<token> (web.js, sha256 ACTIVITY_HASH; 404 without it) = raw
   catches/spawns/dailies of the last 35 days + players/channels (channels[].lang = Twitch broadcast language via Helix, cached 6h — the market signal; Twitch gives no location). scripts/weekly-report.py <key> prints the Markdown report. Weekly scheduled
   task "Deviation Hunt weekly report" (trig_01Kf9v7nPNNiyVQUciAPJARa, Mondays 7:31 CT) runs it. Never put the key in the repo.
+- STREAMER REGION (B 2026-12-12, for marketing/investors; B: "regional", NOT language): region.js, channels.region (na/latam/eu/mea/asia/oce).
+  Set by the streamer: dropdown on the website "Added" page (POST /region, signed 10 min) or "!region <code>" (broadcaster only).
+  A live channel with no region gets ONE chat ask, ever (setting region:asked:<bid>). Weekly report "Markets" = by region (language table removed).

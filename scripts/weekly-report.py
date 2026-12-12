@@ -50,22 +50,19 @@ A(f"- Lifetime: {life.get('players',0):,} players · {life.get('channels',0):,} 
 A("\n## 4-week trend\n| Week ending | Active players | Catches |\n|---|---|---|")
 for w, p_, c_ in w4: A(f"| {w} | {p_} | {c_:,} |")
 A("\n## Daily active players this week\n" + " · ".join(f"{k.split('|')[1]}: {len(v)}" for k, v in sorted(day.items())))
-LANG = {"en": "English", "es": "Spanish", "pt": "Portuguese", "de": "German", "fr": "French", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
-        "zh": "Chinese", "zh-hk": "Chinese (HK)", "it": "Italian", "pl": "Polish", "tr": "Turkish", "th": "Thai", "vi": "Vietnamese", "id": "Indonesian",
-        "nl": "Dutch", "sv": "Swedish", "uk": "Ukrainian", "ar": "Arabic", "other": "Other", "": "Not set"}
-lang = lambda cid: (C.get(cid, {}).get("lang") if cid in C else None)
-if any(c.get("lang") is not None for c in C.values()):
-    rows = collections.defaultdict(lambda: {"ch": 0, "act": set(), "n": 0, "p": set()})
-    for c in C.values():
-        if c["enabled"] and c["id"] != bot: rows[c.get("lang") or ""]["ch"] += 1
-    for r in tw:
-        if r["c"] and r["c"] != bot and r["c"] in C:
-            x = rows[C[r["c"]].get("lang") or ""]; x["act"].add(r["c"]); x["n"] += 1; x["p"].add(r["u"])
-    A("\n## Markets: streamers by broadcast language")
-    A("Twitch does not share streamers' locations; each channel's broadcast language (set by the streamer) is the closest market signal. The 24/7 stream is left out.\n")
-    A("| Language | Channels running the game | Channels with a catch this week | Catches this week | Players this week |\n|---|---|---|---|---|")
-    for k, v in sorted(rows.items(), key=lambda kv: (-kv[1]["ch"], -kv[1]["n"])):
-        A(f"| {LANG.get(k, k)} | {v['ch']} | {len(v['act'])} | {v['n']:,} | {len(v['p'])} |")
+REGION = {"na": "North America", "latam": "Latin America", "eu": "Europe", "mea": "Middle East & Africa", "asia": "Asia", "oce": "Oceania", "": "Not set yet"}
+rows = collections.defaultdict(lambda: {"ch": 0, "act": set(), "n": 0, "p": set()})
+for c in C.values():
+    if c["enabled"] and c["id"] != bot: rows[c.get("region") or ""]["ch"] += 1
+for r in tw:
+    if r["c"] and r["c"] != bot and r["c"] in C:
+        x = rows[C[r["c"]].get("region") or ""]; x["act"].add(r["c"]); x["n"] += 1; x["p"].add(r["u"])
+setn = sum(v["ch"] for k, v in rows.items() if k)
+A("\n## Markets: streamers by region")
+A(f"Region as reported by each streamer (website form or !region in their chat); {setn} of {sum(v['ch'] for v in rows.values())} channels have reported so far. The 24/7 stream is left out.\n")
+A("| Region | Channels running the game | Channels with a catch this week | Catches this week | Players this week |\n|---|---|---|---|---|")
+for k, v in sorted(rows.items(), key=lambda kv: (kv[0] == "", -kv[1]["ch"], -kv[1]["n"])):
+    A(f"| {REGION.get(k, k)} | {v['ch']} | {len(v['act'])} | {v['n']:,} | {len(v['p'])} |")
 blocks = collections.Counter(); bp = collections.defaultdict(set)
 for r in tw:
     hh = dt.datetime.fromtimestamp(r["t"] / 1000, dt.timezone.utc).hour // 3; blocks[hh] += 1; bp[hh].add(r["u"])

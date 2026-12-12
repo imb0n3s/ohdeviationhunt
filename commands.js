@@ -26,6 +26,13 @@ function makeHandler(pool, spawns) {
         && db.getChannel(ev.source_broadcaster_user_id)?.enabled) return;
     const bid = ev.broadcaster_user_id;
     spawns.noteChat(bid);
+    // streamer region (B 2026-12-12): ask a live channel with no region ONCE, ever
+    try {
+      if (bid !== botId() && spawns.live?.has(bid)) {
+        const region = require("./region"), ch = db.getChannel(bid);
+        if (ch?.enabled && region.shouldAsk(bid)) pool.send(bid, region.ASK(ch.display_name));
+      }
+    } catch (e) { console.error("[region] ask", e.message); }
 
     const text = (ev.message?.text || "").trim();
     if (!text.startsWith("!")) return;
@@ -87,6 +94,16 @@ function makeHandler(pool, spawns) {
       played();
       if (cmd === "!pool" && !args[0]) { const st = spawns.poolState(bid); return reply(st ? `💰 Legendary pool: ${st.total.toLocaleString("en-US")} / ${st.goal.toLocaleString("en-US")} Starchrom from ${st.donors} donor${st.donors === 1 ? "" : "s"}${st.full ? " — FULL! Donors who !secure catch it for sure." : ` (+${+(st.bonus * 100).toFixed(2)}% catch chance for donors). !donate <amount> to add to it.`}` : null); }
       return reply(spawns.donate(bid, uid, login, name, args[0]));
+    }
+
+    // ---- streamer region (B 2026-12-12): "!region <NA|LATAM|EU|MEA|ASIA|OCE>", broadcaster only ----
+    if (cmd === "!region" && ev.chatter_user_id === bid) {
+      const region = require("./region");
+      if (!args[0]) { const cur = region.nameOf(region.get(bid)); return reply(`@${name} ${cur ? `your region is ${cur}. Change it with` : "set your region with"} !region ${region.CODES.split(", ").join(" / ")}`); }
+      const r = region.find(args.join(""));
+      if (!r) return reply(`@${name} pick one: !region ${region.CODES.split(", ").join(" / ")}`);
+      region.set(bid, r.key);
+      return reply(`@${name} thanks! Region set to ${r.name}.`);
     }
 
     // ---- referral reward (B 2026-12-07): the streamer spends one Legendary launch in their own live chat ----

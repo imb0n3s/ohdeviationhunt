@@ -7,6 +7,7 @@ const crypto = require("crypto");
 const cfg = require("./config");
 const db = require("./db");
 const twitch = require("./twitch");
+require("./region"); // adds channels.region (streamer region, B 2026-12-12)
 const data = require("./data");
 const game = require("./game");
 const traits = require("./traits");
@@ -1061,7 +1062,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     const R = db.raw, since = Date.now() - 35 * 864e5;
     const catches = R.prepare(`SELECT user_id u, caught_at t, channel c, variant v FROM specimens WHERE caught_at>=? UNION ALL SELECT user_id, caught_at, channel, variant FROM scrapped WHERE caught_at>=?`).all(since, since);
     const players = R.prepare(`SELECT user_id u, login, display, created_at, last_active_at FROM players`).all();
-    const channels = R.prepare(`SELECT broadcaster_id id, login, display_name, enabled, joined_at FROM channels`).all();
+    const channels = R.prepare(`SELECT broadcaster_id id, login, display_name, enabled, joined_at, region FROM channels`).all();
     const langs = await channelLangs(channels.map((c) => c.id));
     for (const c of channels) c.lang = langs[c.id] ?? null;
     const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
@@ -1137,14 +1138,23 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       pool.refreshLive?.();
       const refBy = require("./referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
       if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
+      const regions = require("./region");
+      const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
-        `Deviations will appear about every ${cfg.SPAWN_INTERVAL_MIN} minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.`));
+        `Deviations will appear about every ${cfg.SPAWN_INTERVAL_MIN} minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.${regionForm}`));
     } catch (e) {
       console.error("[auth] callback error:", e);
       res.status(500).send(simple("Error", "Something went wrong", esc(e.message)));
     }
   });
 
+  // streamer region from the form on the "Added" page (signed for that channel, 10 minutes) — B 2026-12-12
+  app.post("/region", express.urlencoded({ extended: false, limit: "2kb" }), (req, res) => {
+    const d = verify(req.body.t);
+    if (!d || !d.id) return res.status(400).send(simple("Expired", "That form expired", "Type <code>!region</code> in your own chat to set it instead."));
+    const ok = require("./region").set(d.id, String(req.body.region || ""));
+    res.send(simple("Saved", ok ? "Thanks — region saved!" : "Pick a region", ok ? "You can change it any time with <code>!region</code> in your chat." : "Go back and choose one from the list."));
+  });
   app.get("/admin", (req, res) => {
     if (req.query.key !== cfg.ADMIN_KEY) return res.status(403).send("forbidden");
     const rows = db.listEnabledChannels().map((c) => `<tr><td><a href="https://twitch.tv/${esc(c.login)}">${esc(c.display_name)}</a></td><td>${new Date(c.joined_at).toISOString().slice(0, 10)}</td><td>${pool.spawns.live.has(c.broadcaster_id) ? "LIVE" : "offline"}</td><td>${c.spawns_on ? `every ${c.interval_min || cfg.SPAWN_INTERVAL_MIN}m` : "off"}</td><td>${c.spawns}</td><td>${c.catches}</td><td>${pool.isJoined(c.broadcaster_id) ? "ok" : "<b>not subscribed</b>"}</td></tr>`).join("");
