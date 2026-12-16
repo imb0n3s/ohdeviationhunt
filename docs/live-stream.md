@@ -20,3 +20,10 @@ unpacked automatically; new songs picked up within the hour (or at once after `d
 Use DMCA-free music (StreamBeats etc.). Spotify was tried (go-librespot): Spotify refuses audio keys to unofficial
 players ("refused the audio key (code 1)") and rate-limits (429) — removed. Update the box: rerun install.sh (keeps
 the stream key from the running container). Stream title idea: "Deviation Hunt 24/7 — play in chat with !secure".
+
+## Outage 2026-12-15 (fixed)
+Xvfb died inside the container, so ffmpeg looped on "Cannot open display :99.0" for hours (the script only started Xvfb once).
+stream.sh now restarts Xvfb when it's gone or after 3 quick ffmpeg failures. Hot-patched into the running container with
+`docker cp /tmp/stream.sh dh-stream:/stream.sh && docker restart dh-stream` (keeps STREAM_KEY); a future `docker build` includes it.
+If the stream is down and SSH isn't possible: IONOS Cloud Panel -> VPS Linux M+ ("My VPS", 67.217.241.137) -> Actions -> Restart
+(the container has --restart=always).
