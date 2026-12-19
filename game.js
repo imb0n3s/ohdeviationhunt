@@ -218,6 +218,9 @@ function rollLegendarySpawn() {
 
 // Legendary Hour (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin/Chaos)
 // from 18:00 to 19:00 Central, every day through 2027-01-02. Setting "legendhour" = {from, to, until} overrides.
+// Legendary Takeover (B 2026-12-19): one channel gets ONLY Legendary spawns until a time (setting "takeover:<bid>" = epoch ms).
+function takeoverUntil(bid) { return Number(db.getSetting(`takeover:${bid}`) || 0); }
+function startTakeover(bid, hours = 3) { const until = Date.now() + hours * 3600e3; db.setSetting(`takeover:${bid}`, String(until)); return until; }
 const LEGEND_HOUR_DEFAULT = { from: 18, to: 19, until: "2027-01-02" };
 function legendaryHourOn(now = Date.now()) {
   let c = LEGEND_HOUR_DEFAULT;
@@ -388,7 +391,7 @@ class Spawns {
     if (cfg.PAUSED) return { error: "paused" };
     if (this.active.has(bid)) return { error: "already" };
     // pick: a deviation, or { dev, variant } from !hunt spawn <deviation> <variation/skin>
-    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || (legendaryHourOn() && rollLegendarySpawn()) || rollSpawn());
+    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || ((legendaryHourOn() || takeoverUntil(bid) > Date.now()) && rollLegendarySpawn()) || rollSpawn());
     if (s) s.legendary = traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
     if (!s) return { error: "nodata" };
     s.attempts = new Map();
@@ -939,4 +942,4 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
-module.exports = { legendaryHourOn, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { legendaryHourOn, takeoverUntil, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };

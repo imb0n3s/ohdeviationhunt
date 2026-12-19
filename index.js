@@ -18,6 +18,8 @@ async function main() {
 
   await data.start();
   // one-time (B 2026-10-24 19:15): every channel's next spawn = Extradimensional Cat — Luminous Night Cat
+  // B 2026-12-19: "Next 3 hours drop legendaries only in jpretty_streaming stream" — once, 3h from this deploy
+  try { if (!db.getSetting("takeover:seed:jpretty-1219")) { const ch = db.listEnabledChannels().find((c) => c.login.toLowerCase() === "jpretty_streaming"); if (ch) { require("./game").startTakeover(ch.broadcaster_id, 3); console.log("[takeover] jpretty_streaming 3h"); } db.setSetting("takeover:seed:jpretty-1219", "1"); } } catch (e) { console.error("[takeover] seed", e.message); }
   try { if (db.getSetting("nextspawn:seed") !== "lnc-2026-10-24") { require("./game").setForcedNext("extradimensionalcat", "Luminous Night Cat"); db.setSetting("nextspawn:seed", "lnc-2026-10-24"); } } catch (e) { console.error("[nextspawn] seed", e.message); }
   const traits = require("./traits");
   await traits.refresh();

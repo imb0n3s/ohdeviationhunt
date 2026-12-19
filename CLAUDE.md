@@ -181,3 +181,6 @@
 - STREAMER REGION (B 2026-12-12, for marketing/investors; B: "regional", NOT language): region.js, channels.region (na/latam/eu/mea/asia/oce).
   Set by the streamer: dropdown on the website "Added" page (POST /region, signed 10 min) or "!region <code>" (broadcaster only).
   A live channel with no region gets ONE chat ask, ever (setting region:asked:<bid>). Weekly report "Markets" = by region (language table removed).
+- LEGENDARY TAKEOVER (B 2026-12-19): one channel gets ONLY Legendary spawns until setting "takeover:<bid>" (epoch ms); game.takeoverUntil/startTakeover.
+  Owner button "🌟 3h Legendary Takeover" per live channel on /admin/spawn (POST /admin/takeover). Seeded once: jpretty_streaming 3h on the 12-19 deploy.
+  Reward for the Dec 19 Discord offer: NEW streamers (no prior channels row) who add the game that day get one 3h takeover when they ask.
