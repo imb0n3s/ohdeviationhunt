@@ -1039,7 +1039,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     res.setHeader("Set-Cookie", [sessionCookie("", 0), `dh_switch=1; Path=/; SameSite=Lax; Max-Age=86400${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`]);
     res.redirect(next);
   });
-  app.get("/health", (req, res) => res.json({ ok: true, channels: pool.channelCount, botSetUp: !!db.getBotAccount(), data: data.info() }));
+  app.get("/health", (req, res) => res.json({ ok: true, channels: pool.channelCount, botSetUp: !!db.getBotAccount(), data: data.info(), livePoll: pool.liveStatus || null }));
   // every player login (public anyway via /u/<login>) — used to keep the Twitch panel tester allowlist in sync
   app.get("/api/players", (req, res) => res.json(db.q.playerLogins.all().map((r) => r.login)));
   // Top Streams audit (B 2026-10-11): counters vs. the spawn log vs. the specimens actually caught there

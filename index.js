@@ -99,7 +99,8 @@ async function main() {
       spawns.streamIds = streams;
       spawns.streamInfo = info;
       for (const id of [...spawns.live]) if (!ids.includes(id)) spawns.setLive(id, false);
-    } catch (e) { console.error("[live] poll failed:", e.message); }
+      pool.liveStatus = { at: Date.now(), ok: true, live: live.size };
+    } catch (e) { console.error("[live] poll failed:", e.message); pool.liveStatus = { at: Date.now(), ok: false, error: String(e.message).slice(0, 200) }; }
     finally { polling = null; }
     })();
     return polling;
