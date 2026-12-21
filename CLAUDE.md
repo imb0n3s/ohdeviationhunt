@@ -170,8 +170,9 @@
 - STREAMER REFERRALS (B 2026-12-07): referral.js + referralweb.js. Link <BASE_URL>/r/<login> (cookie dh_ref 30 days -> /streamers ->
   website Add) or "!join <login>" in the bot's chat. Only channels NEW to the game count (no prior channels row), never yourself;
   referrer must run the game. When the new channel reaches 100 caught in its own chat (specimens+scrapped with channel=bid; checked
-  every 5 min), referrer gets 1,500 Starchrom + 5 players.legend_launches (told in their chat if live, + 24/7 ticker). A launch =
-  game.rollLegendarySpawn() into the referrer's own live chat: /referrals button or "!legendary" (broadcaster only). Owner: /admin/referrals.
+  every 5 min), referrer gets 1,500 Starchrom + 5 Legendary Takeover HOURS (players.legend_launches now counts hours; B 2026-12-21,
+  was 5 single launches — old balances carried over 1:1). Spend 1..all at once on their own live channel (takeover:<bid>, extends a running one):
+  /referrals hours picker or "!legendary <hours>" (broadcaster only, default 1). Owner: /admin/referrals.
 - LEGENDARY HOUR (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin, Chaos included at its natural weight via
   game.rollLegendarySpawn) daily 18:00-19:00 Central through 2027-01-02 (game.legendaryHourOn; setting "legendhour" {from,to,until}
   overrides the default, e.g. until:"" to stop early). Forced next spawn (/admin/nextspawn) still wins. 24/7 ticker: one-shot BREAKING NEWS "LEGENDARY HOUR" pass at the start and every 15 min while on (live.js legendHour).

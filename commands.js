@@ -106,11 +106,11 @@ function makeHandler(pool, spawns) {
       return reply(`@${name} thanks! Region set to ${r.name}.`);
     }
 
-    // ---- referral reward (B 2026-12-07): the streamer spends one Legendary launch in their own live chat ----
+    // ---- referral reward (B 2026-12-21): "!legendary <hours>" spends Legendary Takeover hours in the streamer's own live chat ----
     if (cmd === "!legendary" && ev.chatter_user_id === bid) {
-      const r = await require("./referral").launch(bid, spawns);
+      const r = require("./referral").launch(bid, spawns, args[0] ? args[0] : 1);
       if (!r.ok) return reply(`@${name} ${r.error}`);
-      return reply(`🎁 Legendary launch! ${r.left} left.`);
+      return reply(`🌟 LEGENDARY TAKEOVER! Every deviation in this chat is a Legendary until ${r.endsAt}! (${r.left} hour${r.left === 1 ? "" : "s"} left)`);
     }
 
     // ---- imbon3s only: "!spawn legendary" (or "!hunt spawn legendary") releases a random Legendary (B 2026-10-08) ----

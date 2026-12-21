@@ -134,8 +134,8 @@ Trade deviations one-to-one on the website. Sign in with Twitch, open another pl
 <div style="padding:14px 20px 18px; border-top:1px solid #1f2a35; color:#cfd6df; line-height:1.7;">
 Streamers who run Deviation Hunt can bring in new streamers and get rewarded. Get your link on the website under '''/referrals''' (signed in with Twitch).
 * A streamer who has never run the game adds it from your link, or types <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!join <your name></nowiki></span> in the bot's chat.
-* When their channel reaches '''100 deviations caught''' in their own chat, you get '''1,500 Starchrom''' and '''5 Legendary launches'''.
-* A Legendary launch sends a random Legendary (✨ Variation or Skin) into your own chat right away, while you're live: <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!legendary</nowiki></span> in your chat or the button on the referrals page.
+* When their channel reaches '''100 deviations caught''' in their own chat, you get '''1,500 Starchrom''' and '''5 Legendary Takeover hours'''.
+* During a Legendary Takeover every deviation that spawns in your chat is a Legendary (✨ Variations, Skins, even Chaos). Use all 5 hours at once or one hour at a time while you're live: <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!legendary 1</nowiki></span> (up to <span style="background:#131c27; color:#7dd3fc; border:1px solid #1f2a35; border-radius:6px; padding:1px 6px; font-family:monospace; font-size:13px;"><nowiki>!legendary 5</nowiki></span>) in your chat or the button on the referrals page.
 * No limit on how many streamers you bring in; you can't refer yourself.
 </div>
 </div>

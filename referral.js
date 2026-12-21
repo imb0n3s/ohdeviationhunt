@@ -1,16 +1,15 @@
 // referral.js — streamer referral program (B 2026-12-07).
 // A streamer who already runs Deviation Hunt shares their link (<BASE_URL>/r/<login>) or tells a new streamer to type
 // "!join <login>" in the bot's chat. When that NEW channel (never had the game before) reaches 100 deviations caught in
-// its own chat, the referrer gets 1,500 Starchrom and 5 Legendary launches: each one sends a random Legendary (✨ Variation
-// or Skin, rarely Chaos — same odds as imbon3s's !spawn legendary) into the referrer's own live chat, whenever they want (website /referrals or !legendary in chat).
+// its own chat, the referrer gets 1,500 Starchrom and 5 Legendary Takeover HOURS (B 2026-12-21; were 5 single launches): while a
+// takeover runs, every deviation in the referrer's own chat is a Legendary. Spend them all at once or 1 hour at a time
+// (website /referrals or "!legendary <hours>" in chat). Stored in players.legend_launches (now = hours).
 const db = require("./db");
-const data = require("./data");
 const game = require("./game");
-const { isChaos } = require("./rarity");
 
 const GOAL = 100;           // deviations caught in the new channel
 const REWARD_STARCHROM = 1500;
-const REWARD_LAUNCHES = 5;
+const REWARD_LAUNCHES = 5; // Legendary Takeover hours
 
 db.raw.exec(`CREATE TABLE IF NOT EXISTS referrals (new_bid TEXT PRIMARY KEY, new_login TEXT NOT NULL, referrer_uid TEXT NOT NULL,
   referrer_login TEXT NOT NULL, via TEXT NOT NULL, at INTEGER NOT NULL, qualified_at INTEGER)`);
@@ -23,9 +22,8 @@ const Q = Object.fromEntries(Object.entries({
   all: `SELECT r.*, c.enabled, c.display_name FROM referrals r LEFT JOIN channels c ON c.broadcaster_id=r.new_bid ORDER BY r.at DESC`,
   caught: `SELECT (SELECT COUNT(*) FROM specimens WHERE channel=?) + (SELECT COUNT(*) FROM scrapped WHERE channel=?) AS n`,
   addLaunches: `UPDATE players SET legend_launches = legend_launches + ? WHERE user_id=?`,
-  takeLaunch: `UPDATE players SET legend_launches = legend_launches - 1 WHERE user_id=? AND legend_launches > 0`,
-  giveBack: `UPDATE players SET legend_launches = legend_launches + 1 WHERE user_id=?`,
-  launches: `SELECT legend_launches FROM players WHERE user_id=?`,
+  takeHours: `UPDATE players SET legend_launches = legend_launches - ? WHERE user_id=? AND legend_launches >= ?`,
+    launches: `SELECT legend_launches FROM players WHERE user_id=?`,
   board: `SELECT r.referrer_uid, COALESCE(p.display, r.referrer_login) AS display, r.referrer_login AS login, COUNT(*) AS joined,
     SUM(CASE WHEN r.qualified_at IS NOT NULL THEN 1 ELSE 0 END) AS qualified, MIN(r.at) AS first_at
     FROM referrals r LEFT JOIN players p ON p.user_id=r.referrer_uid GROUP BY r.referrer_uid ORDER BY joined DESC, qualified DESC, first_at ASC LIMIT ?`,
@@ -65,7 +63,7 @@ function checkAll(notify) {
       p.starchrom += REWARD_STARCHROM;
       game.savePlayer(p);
       Q.addLaunches.run(REWARD_LAUNCHES, row.user_id);
-      try { db.logPurchase(row.user_id, row.display, row.last_channel, `🎁 earned a referral reward (${r.new_login} hit ${GOAL} catches): ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary launches`); } catch {}
+      try { db.logPurchase(row.user_id, row.display, row.last_channel, `🎁 earned a referral reward (${r.new_login} hit ${GOAL} catches): ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary Takeover hours`); } catch {}
       paid.push({ referrer: row.login, referrerUid: row.user_id, newLogin: r.new_login });
     })();
   }
@@ -83,18 +81,21 @@ function randomLegendary() {
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 
-// spend one launch: a Legendary appears in the referrer's own live chat right away
-async function launch(uid, spawns) {
+// spend Legendary Takeover hours (1..what's left) on your own live channel: every spawn there is a Legendary until it ends.
+// A takeover already running is extended.
+function launch(uid, spawns, hours = 1) {
   const ch = db.getChannel(uid);
   if (!ch || !ch.enabled) return { ok: false, error: "Your channel doesn't run Deviation Hunt." };
-  if (!spawns.live.has(uid) && !spawns.alwaysOn?.(uid)) return { ok: false, error: "Go live first — Legendary launches only work while your stream is live." };
-  if (spawns.active.has(uid)) return { ok: false, error: "A deviation is already loose in your chat — wait until it's caught or gone." };
-  if (Q.takeLaunch.run(uid).changes !== 1) return { ok: false, error: "You don't have any Legendary launches left." };
-  const pick = game.rollLegendarySpawn?.() || randomLegendary();
-  const r = pick ? await spawns.spawn(uid, true, pick).catch((e) => ({ error: e.message })) : { error: "nodata" };
-  if (!r || r.error) { Q.giveBack.run(uid); return { ok: false, error: r?.error === "already" ? "A deviation is already loose in your chat." : "Couldn't launch it right now — your launch was kept. Try again in a minute." }; }
-  console.log(`[referral] ${ch.login} launched a Legendary: ${pick.dev.name} — ${pick.variant.name}`);
-  return { ok: true, name: `${pick.dev.name} — ${pick.variant.name}`, left: launchesLeft(uid) };
+  if (!spawns.live.has(uid) && !spawns.alwaysOn?.(uid)) return { ok: false, error: "Go live first — Legendary Takeover hours only start while your stream is live." };
+  const h = Math.floor(Number(hours));
+  const left = launchesLeft(uid);
+  if (!left) return { ok: false, error: "You don't have any Legendary Takeover hours left." };
+  if (!(h >= 1 && h <= left)) return { ok: false, error: `Pick 1 to ${left} hour${left === 1 ? "" : "s"}.` };
+  if (Q.takeHours.run(h, uid, h).changes !== 1) return { ok: false, error: "You don't have that many hours left." };
+  const until = Math.max(Date.now(), game.takeoverUntil(uid)) + h * 3600e3;
+  db.setSetting(`takeover:${uid}`, String(until));
+  console.log(`[referral] ${ch.login} started a ${h}h Legendary Takeover`);
+  return { ok: true, hours: h, until, left: launchesLeft(uid), endsAt: new Date(until).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }) + " CT" };
 }
 
 const mine = (uid) => Q.mine.all(uid).map((r) => ({ ...r, caught: caughtIn(r.new_bid) }));
