@@ -47,6 +47,9 @@ A(f"- New accounts this week: {len(new_tw)}, of whom {new_tw_play} caught a devi
 A(f"- !daily claims this week: {len(dl_tw)} by {len(ppl(dl_tw))} players")
 A(f"- Channels running the game: **{running}** ({new_ch} added this week)")
 A(f"- Lifetime: {life.get('players',0):,} players · {life.get('channels',0):,} channels · {life.get('catches',0):,} catches · {life.get('spawns',0):,} spawns · {life.get('starchromSpent',0):,} Starchrom spent")
+if "bits" in d:
+    b = next((x for x in d["bits"] if x["c"] == bot), {"total": 0, "week": 0})
+    A(f"- Bits used in the 24/7 channel (owner tests left out): **{b['total']:,}** all time · {b['week']:,} this week")
 A("\n## 4-week trend\n| Week ending | Active players | Catches |\n|---|---|---|")
 for w, p_, c_ in w4: A(f"| {w} | {p_} | {c_:,} |")
 A("\n## Daily active players this week\n" + " · ".join(f"{k.split('|')[1]}: {len(v)}" for k, v in sorted(day.items())))
