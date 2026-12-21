@@ -184,3 +184,5 @@
 - LEGENDARY TAKEOVER (B 2026-12-19): one channel gets ONLY Legendary spawns until setting "takeover:<bid>" (epoch ms); game.takeoverUntil/startTakeover.
   Owner control per live channel on /admin/spawn: pick 1–10 hours, defaults to 1 (B 2026-12-19) + "🌟 Legendary Takeover"; running ones show the end time + Stop (POST /admin/takeover hours=0). Seeded once: jpretty_streaming 3h on the 12-19 deploy.
   Reward for the Dec 19 Discord offer: NEW streamers (no prior channels row) who add the game that day get one 3h takeover when they ask.
+- CHRISTMAS 2026 (B 2026-12-21): all of Dec 25 Central the 24/7 channel spawns ONLY Legendaries (game.christmasDay inside takeoverUntil);
+  index.js posts a 1-2 sentence "CHRISTMAS LEGENDARY TAKEOVER" message in the 24/7 chat every 2 hours while live until Dec 26 00:00 CT.

@@ -162,6 +162,18 @@ async function main() {
       if (ch && msg && spawns.live.has(ch)) pool.send(ch, msg);
     } catch (e) { console.error("[timer]", e.message); }
   }, 15 * 60 * 1000).unref();
+  // Christmas Legendary Takeover announcement (B 2026-12-21): every 2 hours in the 24/7 chat while live, until Christmas ends (Central)
+  const XMAS_END = Date.parse("2026-12-26T06:00:00Z");
+  const xmasPost = () => {
+    try {
+      const ch = db.getBotAccount()?.user_id;
+      if (!ch || !spawns.live.has(ch) || Date.now() >= XMAS_END) return;
+      pool.send(ch, require("./game").christmasDay()
+        ? "🎄🌟 CHRISTMAS LEGENDARY TAKEOVER IS LIVE! 🌟🎄 All day today, EVERY deviation on this 24/7 stream is a Legendary (even Chaos), so !secure as many as you can before Christmas ends! 🎁"
+        : "🎄🌟 CHRISTMAS LEGENDARY TAKEOVER! 🌟🎄 All day on Christmas (Dec 25), EVERY deviation on this 24/7 stream will be a Legendary (even Chaos), so stock up on grenades and don't miss it! 🎁");
+    } catch (e) { console.error("[xmas]", e.message); }
+  };
+  if (Date.now() < XMAS_END) { setTimeout(xmasPost, 3 * 60 * 1000).unref(); setInterval(xmasPost, 2 * 3600 * 1000).unref(); }
   // Timed title banner on the 24/7 stream (B 2026-11-11): setting "title:banner" = {text, until}. While active the bot's
   // own Twitch title becomes "<text> | <normal title>"; afterwards the normal title (setting "title:base") comes back.
   // Needs the bot token to have channel:manage:broadcast (redo /setup as the bot once); until then it just logs and waits.
