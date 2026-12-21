@@ -50,7 +50,8 @@ class Conduit {
       cursor = r.pagination?.cursor;
     } while (cursor);
 
-    await this.connect();
+    // never let a socket that won't attach block startup (B 2026-12-21: the live check never started, so no channel showed live)
+    await Promise.race([this.connect(), new Promise((r) => setTimeout(r, 45000))]);
   }
 
   connect(url = WS_URL, isReconnect = false) {
@@ -93,10 +94,11 @@ class Conduit {
             const r = await twitch.helix("PATCH", "/eventsub/conduits/shards", { as: "app", body: { conduit_id: this.conduitId, shards: [{ id: "0", transport: { method: "websocket", session_id: this.sessionId } }] } });
             const err = (r && r.errors && r.errors[0]) || null;
             if (err) throw new Error(`${err.code || ""} ${err.message || JSON.stringify(err)}`.trim());
-            attached = true;
+            attached = true; this.attachedAt = Date.now();
             console.log(`[eventsub] shard attached, ${this.subs.size} channels live`);
           } catch (e) {
             console.error(`[eventsub] shard update failed (try ${tries}/6):`, e.message);
+            this.lastError = { at: Date.now(), where: "shard", msg: String(e.message).slice(0, 300) };
             await new Promise((res) => setTimeout(res, 3000 * tries));
           }
         }
