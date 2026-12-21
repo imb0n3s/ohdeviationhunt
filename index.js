@@ -81,9 +81,10 @@ async function main() {
 
   // Which joined channels are live right now? Helix /streams takes up to 100 ids per call.
   // returns the in-flight check if one is already running, so callers can wait for fresh status
-  let polling = null;
+  let polling = null, pollingSince = 0;
   pool.refreshLive = () => {
-    if (polling) return polling;
+    if (polling && Date.now() - pollingSince < 60000) return polling; // a check stuck >60s is abandoned
+    pollingSince = Date.now();
     if (!db.getBotAccount()) return Promise.resolve();
     polling = (async () => {
     try {

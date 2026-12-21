@@ -1,6 +1,8 @@
 // twitch.js — OAuth helpers, token refresh for the bot account, Helix calls
 const cfg = require("./config");
 const db = require("./db");
+// every Twitch call gives up after 20s (B 2026-12-21: a hung /streams call stopped the live check, so no channel showed live)
+const fetch = (u, o = {}) => globalThis.fetch(u, { signal: AbortSignal.timeout(20000), ...o });
 
 const OAUTH = "https://id.twitch.tv/oauth2";
 const HELIX = "https://api.twitch.tv/helix";
