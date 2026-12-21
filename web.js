@@ -1079,7 +1079,11 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     for (const c of channels) c.lang = langs[c.id] ?? null;
     const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
     const spawns = R.prepare(`SELECT ts t, broadcaster_id c, variant v, attempts a, caught n FROM spawn_log WHERE ts>=?`).all(since);
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns });
+    // Bits per channel, all time, no names: only since Bits were switched on, owner test unlocks left out (B 2026-12-21)
+    const own = cfg.OWNER_LOGINS.map((l) => String(l).toLowerCase()), week = Date.now() - 7 * 864e5;
+    const bits = R.prepare(`SELECT t.channel c, SUM(t.bits) total, SUM(CASE WHEN t.at>=? THEN t.bits ELSE 0 END) week, COUNT(*) n FROM bits_tx t LEFT JOIN players p ON p.user_id=t.user_id
+      WHERE t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.channel`).all(week, +(db.getSetting("bits:enabledAt") || 0), ...own);
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits });
   });
   app.get("/api/stats", (req, res) => res.json({ channels: db.countChannels(), players: db.countPlayers(), catches: db.totalCatches(), spawns: db.totalSpawns(), starchromSpent: db.starchromSpent() }));
 
