@@ -154,7 +154,7 @@ async function main() {
   } catch (e) { console.error("[grant]", e.message); }
   // Timed chat message on the 24/7 stream (B 2026-10-10): every 15 min while the bot's own channel is live.
   // Change the text without a code change: setting "timer:msg" (empty = off).
-  const TIMER_DEFAULT = "💣 NEW: Binding Grenades! Every !secure throw now needs 1 Binding Grenade + an empty Securement Pod. Everyone starts with 15 Lv.1 and gets +1 Lv.1 every hour. Shop (packs of 5): Lv.1 (+0%) 200 Starchrom · Lv.3 (+2.5%) 750 · Lv.5 (+5%) 1,500. Buy with !buy grenade / !buy grenade3 / !buy grenade5 or at deviationhunt.ohwikiguide.com/me. !secure throws your lowest-level grenade first; !secure 3 or !secure 5 throws a stronger one.";
+  const TIMER_DEFAULT = "💣 Every !secure uses a Binding Grenade, and you get 1 free every hour. Need more? Type !buy grenade, !buy grenade3 or !buy grenade5 (stronger ones catch better).";
   setInterval(() => {
     try {
       const ch = db.getBotAccount()?.user_id;
