@@ -186,3 +186,6 @@
   Reward for the Dec 19 Discord offer: NEW streamers (no prior channels row) who add the game that day get one 3h takeover when they ask.
 - CHRISTMAS 2026 (B 2026-12-21): all of Dec 25 Central the 24/7 channel spawns ONLY Legendaries (game.christmasDay inside takeoverUntil);
   index.js posts a 1-2 sentence "CHRISTMAS LEGENDARY TAKEOVER" message in the 24/7 chat every 2 hours while live until Dec 26 00:00 CT.
+- OUTAGE 2026-12-21 09:57–10:23 CT: no channel showed live and chat commands got no answer. A Twitch call hung (no timeout) and main()
+  waited forever on the EventSub socket, so the live poll never started. Fixed: twitch.js fetch times out after 20s, refreshLive
+  abandons a check stuck >60s, Conduit.init waits max 45s for the socket. /health now shows livePoll + eventsub {session, attachedAt, lastError}.
