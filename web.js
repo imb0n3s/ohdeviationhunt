@@ -251,7 +251,7 @@ function streamersPage(viewer) {
 <li><b>Add the bot</b> with the button above (or <kbd>!join</kbd> in the bot's chat).</li>
 <li><b>Make it a mod:</b> type <kbd>/mod ${esc(botName)}</kbd> in your chat so its messages aren't rate-limited.</li>
 <li><b>Add the OBS Source</b> (optional, recommended): type <kbd>!hunt obs</kbd> in your chat, add a <b>Browser</b> source in OBS with that link at <b>600 × 600</b>, and tick <b>Control audio via OBS</b> so your viewers hear the spawn alert (you won't, unless you turn on monitoring). Details <a href="#obs">below</a>.</li>
-<li><b>Go live.</b> Deviations appear about every ${cfg.SPAWN_INTERVAL_MIN} minutes while you're live and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
+<li><b>Go live.</b> Deviations appear every 7 minutes while you're live and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
 </ol>
 <p style="margin-bottom:0">Tell your viewers to type <kbd>!hourly</kbd> (free Securement Unit + Starchrom every hour in your stream), <kbd>!daily</kbd> once a day, and <kbd>!secure</kbd> when a deviation shows up. Their Securement Pods follow them to every channel. Full viewer list: <a href="/commands">Commands</a>.</p>
 </div>
@@ -300,7 +300,6 @@ ${obsLinksHtml(viewer)}
 <tr><td><kbd>!hourlycheck</kbd></td><td>Lists everyone whose hourly timer is running in this channel right now, with minutes until their next free Securement Unit.</td></tr>
 <tr><td><kbd>!streamtop</kbd></td><td>Top 5 catchers in your channel this month and of all time. <kbd>!streamtop month</kbd> or <kbd>!streamtop all</kbd> for just one.</td></tr>
 <tr><td><kbd>!todaysleader</kbd></td><td>Who has secured the most deviations in this stream so far (top 5).</td></tr>
-<tr><td><kbd>!hunt interval 10</kbd></td><td>Minutes between spawns (default ${cfg.SPAWN_INTERVAL_MIN}).</td></tr>
 <tr><td><kbd>!hunt off</kbd> / <kbd>!hunt on</kbd></td><td>Pause or resume spawns (commands keep working).</td></tr>
 <tr><td><kbd>!hunt status</kbd></td><td>Live status, spawn timer and what's loose right now.</td></tr>
 <tr><td><kbd>!hunt obs</kbd></td><td>Get your OBS Source link (see <a href="#obs">OBS Source</a>).</td></tr>
@@ -1157,7 +1156,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       const regions = require("./region");
       const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
-        `Deviations will appear about every ${cfg.SPAWN_INTERVAL_MIN} minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.${regionForm}`));
+        `Deviations will appear every 7 minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.${regionForm}`));
     } catch (e) {
       console.error("[auth] callback error:", e);
       res.status(500).send(simple("Error", "Something went wrong", esc(e.message)));
@@ -1173,7 +1172,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
   app.get("/admin", (req, res) => {
     if (req.query.key !== cfg.ADMIN_KEY) return res.status(403).send("forbidden");
-    const rows = db.listEnabledChannels().map((c) => `<tr><td><a href="https://twitch.tv/${esc(c.login)}">${esc(c.display_name)}</a></td><td>${new Date(c.joined_at).toISOString().slice(0, 10)}</td><td>${pool.spawns.live.has(c.broadcaster_id) ? "LIVE" : "offline"}</td><td>${c.spawns_on ? `every ${c.interval_min || cfg.SPAWN_INTERVAL_MIN}m` : "off"}</td><td>${c.spawns}</td><td>${c.catches}</td><td>${pool.isJoined(c.broadcaster_id) ? "ok" : "<b>not subscribed</b>"}</td></tr>`).join("");
+    const rows = db.listEnabledChannels().map((c) => `<tr><td><a href="https://twitch.tv/${esc(c.login)}">${esc(c.display_name)}</a></td><td>${new Date(c.joined_at).toISOString().slice(0, 10)}</td><td>${pool.spawns.live.has(c.broadcaster_id) ? "LIVE" : "offline"}</td><td>${c.spawns_on ? `every ${require("./game").spawnMinutes(c.broadcaster_id)}m` : "off"}</td><td>${c.spawns}</td><td>${c.catches}</td><td>${pool.isJoined(c.broadcaster_id) ? "ok" : "<b>not subscribed</b>"}</td></tr>`).join("");
     const d = data.info();
     res.send(page("Admin", `<h1>Admin</h1><div class="card"><table><tr><th>Channel</th><th>Joined</th><th>Stream</th><th>Spawns</th><th>#</th><th>Caught</th><th>Chat</th></tr>${rows}</table></div>
 <p>Conduit ${esc(pool.conduitId || "none")} · ${pool.channelCount} subscriptions · data: ${d.count} deviations from ${esc(d.source)} (${d.loadedAt ? new Date(d.loadedAt).toISOString() : "never"}) · <a href="/admin/reload?key=${esc(req.query.key)}">reload wiki data</a></p>`));

@@ -191,3 +191,5 @@
 - OUTAGE 2026-12-21 09:57–10:23 CT: no channel showed live and chat commands got no answer. A Twitch call hung (no timeout) and main()
   waited forever on the EventSub socket, so the live poll never started. Fixed: twitch.js fetch times out after 20s, refreshLive
   abandons a check stuck >60s, Conduit.init waits max 45s for the socket. /health now shows livePoll + eventsub {session, attachedAt, lastError}.
+- FIXED SPAWN TIMER (B 2026-12-22): every 7 minutes on every channel, every 5 minutes on the 24/7 channel (game.spawnMinutes), spawn to spawn,
+  no random ±20%. "!hunt interval" no longer changes anything (replies with the fixed time); channels.interval_min is ignored. Don't add it back.

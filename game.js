@@ -219,6 +219,7 @@ function rollLegendarySpawn() {
 // Legendary Hour (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin/Chaos)
 // from 18:00 to 19:00 Central, every day through 2027-01-02. Setting "legendhour" = {from, to, until} overrides.
 // Legendary Takeover (B 2026-12-19): one channel gets ONLY Legendary spawns until a time (setting "takeover:<bid>" = epoch ms).
+const spawnMinutes = (bid) => (String(bid) === String(db.getBotAccount()?.user_id || "") ? 5 : 7);
 function takeoverUntil(bid) {
   // Christmas (B 2026-12-21): the whole of Dec 25 (Central) the 24/7 channel spawns ONLY Legendaries
   if (String(bid) === String(db.getBotAccount()?.user_id || "") && christmasDay()) return Date.now() + 60000;
@@ -361,11 +362,8 @@ class Spawns {
     }
   }
 
-  intervalMs(bid) {
-    const ch = db.getChannel(bid);
-    const min = ch?.interval_min || cfg.SPAWN_INTERVAL_MIN;
-    return min * 60 * 1000 * (0.8 + Math.random() * 0.4); // ±20% so it doesn't feel mechanical
-  }
+  // Fixed spawn timer (B 2026-12-22): every 7 minutes on every channel, every 5 minutes on the 24/7 channel. Nobody can change it.
+  intervalMs(bid) { return spawnMinutes(bid) * 60 * 1000; }
 
   scheduleNext(bid, fromNow) { this.nextFrom.set(bid, Date.now()); this.nextAt.set(bid, Date.now() + (fromNow ?? this.intervalMs(bid))); }
 
@@ -412,7 +410,7 @@ class Spawns {
     s.timer = setTimeout(() => this.resolve(bid).catch((e) => console.error("[resolve]", e)), s.windowMs);
     this.active.set(bid, s);
     this.persist(bid);
-    this.scheduleNext(bid, this.intervalMs(bid) + s.windowMs);
+    this.scheduleNext(bid, Math.max(this.intervalMs(bid), s.windowMs + 5000)); // spawn to spawn = the fixed timer (B 2026-12-22)
     console.log(`[spawn] ${bid}: ${logName(s)} (${s.dev.rarity})${forced ? " [forced]" : ""}${delay ? ` [chat in ${delay / 1000}s]` : ""}`);
     // "!hunt spawnchat off": with the OBS Source on stream, the spawn is only shown on screen (results still post in chat)
     if (this.spawnChatOff(bid) && this.overlayOn(bid)) { /* quiet spawn: OBS only */ }
@@ -947,4 +945,4 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
-module.exports = { legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };

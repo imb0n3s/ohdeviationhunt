@@ -21,7 +21,7 @@ const cfg = {
   DEVIATION_PAGE: process.env.DEVIATION_PAGE || "Deviation",
 
   // Spawns
-  SPAWN_INTERVAL_MIN: Number(process.env.SPAWN_INTERVAL_MIN || 7),  // default per channel; mods can change it
+  SPAWN_INTERVAL_MIN: 7,  // FIXED (B 2026-12-22): 7 min everywhere, 5 min on the 24/7 channel (game.spawnMinutes); nobody can change it
   SPAWN_WINDOW_SECONDS: Number(process.env.SPAWN_WINDOW_SECONDS || 90),
   // when a channel uses the OBS Source, hold the "SECURED!/got away" chat message this long so it
   // lands after viewers see the result on stream (stream delay + overlay poll); mods: !hunt chatdelay

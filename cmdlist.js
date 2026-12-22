@@ -31,7 +31,6 @@ function commandSections() {
       ["!hourlycheck", "Lists everyone whose hourly timer is running in this channel right now, with minutes until their next free Securement Unit."],
       ["!todaysleader", "Who has secured the most deviations in this stream so far (top 5)."],
       ["!streamtop [month|all]", "Top 5 catchers in your channel this month and of all time. `!streamtop month` or `!streamtop all` for just one. Also `!topcatchers`."],
-      ["!hunt interval <minutes>", `How often deviations appear while you're live (2–120 minutes; default about every ${cfg.SPAWN_INTERVAL_MIN}).`],
       ["!hunt off / !hunt on", "Pause or resume spawns. Other commands keep working."],
       ["!hunt status", "Live status, spawn settings, what's loose right now, and spawn/catch totals for your channel."],
       ["!hunt obs", "Your OBS Source link — a Browser Source that shows the deviation and its countdown on stream while it can be caught, with a spawn alert sound (\"A Deviation has been located\"). Add `?volume=40` or `?sound=0` to the link to change it."],
