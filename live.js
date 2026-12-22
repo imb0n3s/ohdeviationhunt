@@ -85,6 +85,8 @@ function liveData(pool, ch) {
     recent,
     trades: recentTrades(now - BREAKING_MS),
     // Legendary Hour (B 2026-12-10): a one-shot BREAKING NEWS pass at the start and every 15 min while it's on
+    // Christmas Legendary Takeover on the 24/7 stream (B 2026-12-21): shown in the LIVE NOW ticker until Christmas ends (Central)
+    xmas: now < Date.parse("2026-12-26T06:00:00Z") ? { today: require("./game").christmasDay(now) } : null,
     legendHour: require("./game").legendaryHourOn(now) ? { key: "lh:" + Math.floor(now / (15 * 60 * 1000)) } : null,
     buys: db.recentPurchases(now - BREAKING_MS).map((r) => ({ id: "b" + r.id, who: r.display, what: r.what, chan: r.chan, login: r.login })),
     breaking: breakingQ.all(now - BREAKING_MS).map((r) => {
@@ -287,6 +289,9 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     const it=(st.liveNow||[]).map((c)=>'<span class="it">🔴 <b>'+esc(c.name)+'</b><span class="c">'+c.total.toLocaleString()+' deviation'+(c.total===1?'':'s')+' caught</span><span class="m">twitch.tv/'+esc(c.login)+'</span></span>');
     // only the channels live with the game right now (B 2026-10-08)
     const parts=it.length?it:['<span class="it"><span class="m">No other channels are live with the game right now</span></span>'];
+    if(st.xmas) parts.unshift(st.xmas.today
+      ? '<span class="it">🎄 <b>CHRISTMAS LEGENDARY TAKEOVER IS ON!</b><span class="c">Every deviation on this 24/7 stream is a ✨ Legendary all day today, even 🌀 Chaos</span></span>'
+      : '<span class="it">🎄 <b>CHRISTMAS LEGENDARY TAKEOVER</b><span class="c">All day Dec 25, every deviation on this 24/7 stream will be a ✨ Legendary, even 🌀 Chaos</span><span class="m">midnight to midnight Central</span></span>');
     runTicker(parts.join('<span class="sep">◆</span>')+'<span class="sep">◆</span>');
   }
   function runTicker(once){
