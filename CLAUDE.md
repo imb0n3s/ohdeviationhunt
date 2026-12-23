@@ -196,3 +196,5 @@
 - DAILY CHANNEL CHECK (B 2026-12-22): scheduled task "Deviation Hunt daily channel check" (06:00 Central) runs
   scripts/channel-changes.py <activity key> -> who ADDED the game (joined_at), CAME BACK (channels.readded_at, new column set when a
   removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.
+- Where to Play (B 2026-12-22): channels with spawns switched off (!hunt off, channels.spawns_on=0) are hidden from /channels and the
+  homepage Where to Play list (web.js channelList); they come back by themselves after !hunt on. The homepage "Channels" stat still counts every channel running the game.

@@ -193,6 +193,7 @@ function channelList(pool, { limit } = {}) {
   const bot = db.getBotAccount();
   const live = pool?.spawns?.live || new Set(), info = pool?.spawns?.streamInfo || new Map();
   const list = db.listEnabledChannels()
+    .filter((c) => c.spawns_on) // spawns switched off (!hunt off) = not a place to play right now (B 2026-12-22)
     .map((c) => ({ ...c, isBot: c.broadcaster_id === bot?.user_id, isLive: live.has(c.broadcaster_id), info: info.get(c.broadcaster_id) }))
     // the 24/7 OHDeviationHunt channel is always first (B 2026-10-07), then the home channel (FEATURED_CHANNEL, default imbon3s) while it's live
     .sort((a, b) => (b.isBot - a.isBot) || ((b.isLive && b.login === FEATURED) - (a.isLive && a.login === FEATURED)) || (b.isLive - a.isLive) || ((b.info?.viewers || 0) - (a.info?.viewers || 0)) || b.catches - a.catches || a.display_name.localeCompare(b.display_name));
@@ -331,7 +332,7 @@ function landing(pool, home = {}) {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>
 </div>
-<div class="stats"><div class="stat"><b>${fmt(channelList(pool).total)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.all().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
+<div class="stats"><div class="stat"><b>${fmt(db.listEnabledChannels().length)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.all().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
 ${home.youtube && /^[\w-]{11}$/.test(home.youtube) ? `<div class="homevid" style="margin:22px 0 6px">${home.title ? `<h2 style="margin-top:0">${esc(home.title)}</h2>` : ""}<div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${home.youtube}?rel=0" title="${esc(home.title || "Deviation Hunt video")}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>` : ""}
 
 ${(() => { const c = channelList(pool, { limit: 12 }); return `<h2>Where to Play <span class="sub">${c.live} live · ${c.total} channel${c.total === 1 ? "" : "s"}</span></h2>
