@@ -100,6 +100,7 @@ const ECONOMY = {
   destroyValue: 300,      // B 2026-10-08 (was 500). Starchrom for scrapping one extra specimen in the panel (you always keep at least one)
   destroyUnits: 1,        // ...plus this many Securement Units back
   maxCatchChance: 0.95,
+  streamerBonus: 0.25, // B 2026-12-23: the broadcaster throwing in their OWN chat gets +25% on every throw, no gloves needed (stacks; still capped)
   // Legendary pool (B 2026-10-08): while a Legendary (variation/skin/Chaos) is loose and shown, viewers can !donate
   // Starchrom. If the pool reaches the goal, everyone who donated AND throws !secure catches it 100%.
   // Pool doesn't fill before time runs out -> donations are still spent (no refunds).

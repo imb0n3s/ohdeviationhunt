@@ -511,11 +511,12 @@ class Spawns {
     savePlayer(p);
     const glove = bestGlove(p);
     const soupMin = soupLeftMin(p);
-    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus, sure });
+    const streamerB = String(userId) === String(bid) ? ECONOMY.streamerBonus || 0 : 0; // broadcaster in their own chat (B 2026-12-23)
+    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure });
     this.persist(bid);
     const left = p.units[unit];
     // short on purpose (B 2026-10-21): what was thrown, grenades + Securement Pods left, active perks
-    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}`;
+    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}${streamerB ? ` · 🎙️ +${Math.round(streamerB * 100)}% streamer bonus` : ""}`;
     // first throw ever (B 2026-12-22): one clear next step instead of the item list
     if (firstThrow || p.isNew) {
       const link = allDayLink(bid);

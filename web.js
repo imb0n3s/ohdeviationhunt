@@ -243,9 +243,10 @@ function streamersPage(viewer) {
 <p>Everything you need to run ${esc(cfg.BOT_NAME)} on your channel: setup, the OBS Source, and every streamer &amp; mod command. Commands work for the broadcaster and moderators (including Lead Moderators) in your own chat.</p>
 <div class="card">
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
-  <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
+<p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 </div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/referrals">Get your link</a></div>
+<div class="card"><b>🎙️ Streamer perk: +25% catch chance.</b> When you throw <kbd>!secure</kbd> in your own chat, you get <b>+25%</b> on every throw, built in, no gloves needed. It stacks with gloves, Capture Soup and grenades.</div>
 
 <h2 id="setup">Setup in 4 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">

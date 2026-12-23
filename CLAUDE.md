@@ -198,3 +198,5 @@
   removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.
 - Where to Play (B 2026-12-22): channels with spawns switched off (!hunt off, channels.spawns_on=0) stay listed and counted on /channels and
   the homepage, but are NEVER shown as LIVE there (no badge, not in the live count) — web.js channelList isLive requires spawns_on.- Wording (B 2026-12-23): spawns are "spotted in chat" — never "in the wild" (chat, site, OBS card, wiki). The Twitch panel zip still says it; leave it (no re-upload).
+- STREAMER BONUS (B 2026-12-23): the broadcaster throwing !secure in their OWN chat gets +25% catch chance on every throw (ECONOMY.streamerBonus,
+  added like gloves, stacks with gloves/soup/grenades, still capped at maxCatchChance 95%). Throw reply shows "🎙️ +25% streamer bonus". On For Streamers + wiki.
