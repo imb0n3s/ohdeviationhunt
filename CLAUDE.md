@@ -209,3 +209,4 @@
 - 24/7 box headers (B 2026-12-23): Collection Champions shows "N champions" (players with every deviation, same as the ⭐), Top Streams shows "N streams total" (listEnabledChannels, same as homepage Channels), Most Collected shows "N players" (countPlayers = homepage Metas).
 - 24/7 Shop · Bits slide (B 2026-12-23): Artisan's Touch + the 7 biggest Starchrom packs, two columns of 4 (live.js shopSlides cols:2). The card's height = tallest slide, measured once on load.
 - FUSION REMINDER (B 2026-12-23): every 5 hours in the 24/7 chat while live, "🧬 Fusion is now live on the website!… <BASE_URL>/fusion" (index.js; setting fusionremind:last survives restarts, fusionremind:msg overrides, empty = off).
+- CHAMPION STAR (B 2026-12-23): players who have every deviation (Collection Champions) get " ⭐" after their @name in their !secure throw reply and in the "secured it" result list, on every channel (game.js champStar).

@@ -2,6 +2,9 @@
 const cfg = require("./config");
 const db = require("./db");
 const data = require("./data");
+// Collection Champions (every deviation caught) get a ⭐ after their name in chat (B 2026-12-23)
+let champQ = null;
+const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=?`); const all = data.all().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
 const traits = require("./traits");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
 // Binding Grenades helpers
@@ -527,7 +530,7 @@ class Spawns {
       const link = allDayLink(bid);
       return `@${display} welcome, Meta! ${sure ? "Your first catch is guaranteed. " : ""}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
     }
-    return `@${display} ${throwTxt}`;
+    return `@${display}${champStar(userId)} ${throwTxt}`;
   }
 
   async resolve(bid) {
@@ -577,7 +580,7 @@ class Spawns {
           p.starchrom += got + (had ? 0 : ECONOMY.newSpeciesBonus);
           if (!had) firsts.push(a.display);
           if (v) { legendWins.push(a.display); legendReward = got; }
-          caught.push(`@${a.display}`); // no rating in chat (B 2026-10-24): !stats / !traits shows it, the OBS card too
+          caught.push(`@${a.display}${champStar(userId)}`); // no rating in chat (B 2026-10-24): !stats / !traits shows it, the OBS card too
           winners.push({ name: a.display, rating: ratingTag(sp) });
           // gloves wear out: a successful catch made wearing them uses one up
           if (a.glove && p.gloves.includes(a.glove) && p.glove_left > 0 && --p.glove_left === 0) {
