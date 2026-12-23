@@ -253,7 +253,7 @@ function streamersPage(viewer) {
 <li><b>Add the bot</b> with the button above (or <kbd>!join</kbd> in the bot's chat).</li>
 <li><b>Make it a mod:</b> type <kbd>/mod ${esc(botName)}</kbd> in your chat so its messages aren't rate-limited.</li>
 <li><b>Add the OBS Source</b> (optional, recommended): type <kbd>!hunt obs</kbd> in your chat, add a <b>Browser</b> source in OBS with that link at <b>600 × 600</b>, and tick <b>Control audio via OBS</b> so your viewers hear the spawn alert (you won't, unless you turn on monitoring). Details <a href="#obs">below</a>.</li>
-<li><b>Add the Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> on Twitch and activate it as a panel under your stream. Viewers see their collection, scrap deviations and unlock items with Bits right there.</li>
+<li><b>Add the Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> on Twitch and activate it as a panel under your stream. Viewers see their collection, scrap deviations and unlock items with Bits right there, and you earn a share of every Bit used in your channel (Affiliates and Partners).</li>
 <li><b>Go live.</b> Deviations appear every 7 minutes while you're live and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
 </ol>
 <p style="margin-bottom:0">Tell your viewers to type <kbd>!hourly</kbd> (free Securement Unit + Starchrom every hour in your stream), <kbd>!daily</kbd> once a day, and <kbd>!secure</kbd> when a deviation shows up. Their Securement Pods follow them to every channel. Full viewer list: <a href="/commands">Commands</a>.</p>
@@ -1164,7 +1164,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
 <ol style="line-height:1.7;padding-left:22px;margin:0">
 <li><b>Mod the bot:</b> type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat so its messages aren't rate-limited.</li>
 <li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("./overlay").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
-<li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits.</li>
+<li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits. You earn a share of every Bit used in your channel (Affiliates and Partners).</li>
 </ol>${regionForm}`));
     } catch (e) {
       console.error("[auth] callback error:", e);

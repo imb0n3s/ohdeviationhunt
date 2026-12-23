@@ -15,8 +15,8 @@ const HELP = () => `🎯 ${cfg.BOT_NAME}: deviations appear in chat while the st
 // The 3 setup steps a new streamer sees after !join (B 2026-12-23): mod the bot, OBS overlay, Securement Pods panel.
 function setupSteps(name, bot) {
   return `@${name} Setup in 3 steps: 1) Mod me: type /mod ${bot} in your chat. ` +
-    `2) OBS overlay: type !hunt obs in your chat for your link (Browser source, 600x600). ` +
-    `3) Add the Securement Pods panel under your stream so viewers can see their collection, scrap deviations and unlock items with Bits: ${cfg.PANEL_URL} ` +
+    `2) OBS overlay: type !hunt obs for your link (Browser source, 600x600). ` +
+    `3) Add the Securement Pods panel so viewers can see their collection, scrap deviations and unlock items with Bits (you earn a share of every Bit used in your channel): ${cfg.PANEL_URL} ` +
     `Guide: ${cfg.BASE_URL}/streamers#setup`;
 }
 
