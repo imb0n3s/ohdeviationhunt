@@ -24,9 +24,11 @@ const shopSlides = () => {
     { title: "Securement", sub: "units + Capture Soup", items: I.filter((i) => !i.kind || i.kind === "soup").map(row) },
     { title: "Binding Grenades", sub: "1 per throw", items: I.filter((i) => i.kind === "grenades").map(row) },
     { title: "Gloves", sub: "catch bonus, wear out", items: I.filter((i) => i.kind === "gloves").map(row) },
-    // Bits slide (B 2026-11-12): Artisan's Touch only for now; unlocked from the Bits tab of the Twitch panel
-    { title: "Bits", sub: "Twitch panel · Bits tab", noSpent: true, items: require("./rarity").BITS_PACKS.filter((p) => p.repair)
-      .map((p) => ({ name: p.name, priceText: `${p.bits.toLocaleString("en-US")} Bits`, icon: "/panel/" + p.icon, note: "repairs your worn gloves to full catches" })) },
+    // Bits slide (B 2026-12-23): Artisan's Touch + the 7 biggest Starchrom packs, two columns of 4; unlocked from the Bits tab of the Twitch panel
+    { title: "Bits", sub: "Twitch panel · Bits tab", noSpent: true, cols: 2, items: (() => { const B = require("./rarity").BITS_PACKS;
+      return B.filter((p) => p.repair).map((p) => ({ name: p.name, priceText: `${p.bits.toLocaleString("en-US")} Bits`, icon: "/panel/" + p.icon }))
+        .concat(B.filter((p) => p.starchrom).sort((a, b) => b.bits - a.bits).slice(0, 7)
+          .map((p) => ({ name: `${p.starchrom.toLocaleString("en-US")} Starchrom`, priceText: `${p.bits.toLocaleString("en-US")} Bits`, emoji: "💠" }))); })() },
   ];
 };
 const db = require("./db");
@@ -173,6 +175,8 @@ header .s{font-size:24px;color:#cbd5e1;font-weight:600;margin-top:6px}
 .si{display:flex;align-items:center;gap:10px;min-width:0}.si img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#0b1519}
 .si div{min-width:0;line-height:1.2}.si .nm{font-size:19px;font-weight:800;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .si .pr{font-size:17px;color:#fde68a;font-weight:700}.si .nt{font-size:15px;color:var(--muted)}
+.sgrid.two{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:10px}.sgrid.two .si img,.sgrid.two .si .em{width:40px;height:40px}.sgrid.two .si .nm{font-size:17px}.sgrid.two .si .pr{font-size:15px}
+.si .em{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:9px;flex:none;background:#0b1519;font-size:24px}
 .lbw.flash .shopv{animation:shopflash 1.4s ease-out}
 @keyframes shopflash{0%,40%{filter:brightness(1.8) drop-shadow(0 0 18px rgba(242,192,52,.8))}100%{filter:none}}
 .lb ol{margin:0;padding-left:30px;font-size:22px;line-height:1.55}.lb ol b{color:var(--cyan)}.lb li span{color:var(--muted);font-size:18px}
@@ -326,10 +330,12 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     document.getElementById("shopv").classList.toggle("off",shopI<0||!SL[shopI]);
     document.getElementById("spent").textContent=Number(st.spent||0).toLocaleString();
     // when the Shop isn't showing, keep the tallest slide laid out (hidden) so the card never changes size
-    const sgEl=document.getElementById("sgrid"), big=SL.reduce((m,x,k)=>x.items.length>SL[m].items.length?k:m,0), slI=shopI>=0&&SL[shopI]?shopI:(sgEl.dataset.h?-1:big);
-    if(slI>=0&&SL[slI]){ const sl=SL[slI];
+    const sgEl=document.getElementById("sgrid"), sgHtml=(sl)=>sl.items.map((i)=>'<div class="si">'+(i.icon?'<img src="'+esc(i.icon)+'" alt="">':'<span class="em">'+esc(i.emoji||"")+'</span>')+'<div><div class="nm">'+esc(i.name)+'</div><div class="pr">'+(i.priceText?esc(i.priceText):Number(i.price).toLocaleString()+' Starchrom')+'</div>'+(i.note?'<div class="nt">'+esc(i.note)+'</div>':'')+'</div></div>').join("");
+    // lay every slide out once and keep the tallest height, so the card never changes size between slides
+    if(!sgEl.dataset.mh&&SL.length){ let mh=0; SL.forEach((sl)=>{ sgEl.classList.toggle("two",sl.cols===2); sgEl.innerHTML=sgHtml(sl); mh=Math.max(mh,sgEl.offsetHeight); }); sgEl.dataset.h=""; sgEl.dataset.mh=mh; sgEl.style.minHeight=mh+"px"; }
+    if(shopI>=0&&SL[shopI]){ const sl=SL[shopI];
       document.getElementById("shopt").textContent="🛒 Shop · "+sl.title; document.getElementById("shops").textContent=sl.sub;
-      const sg=sl.items.map((i)=>'<div class="si"><img src="'+esc(i.icon)+'" alt=""><div><div class="nm">'+esc(i.name)+'</div><div class="pr">'+(i.priceText?esc(i.priceText):Number(i.price).toLocaleString()+' Starchrom')+'</div><div class="nt">'+esc(i.note)+'</div></div></div>').join(""); if(sgEl.dataset.h!==sg){sgEl.dataset.h=sg;sgEl.innerHTML=sg;} if(slI===big&&shopI<0&&!sgEl.dataset.mh){ sgEl.dataset.mh=sgEl.offsetHeight; sgEl.style.minHeight=sgEl.offsetHeight+"px"; } }
+      const sg=sgHtml(sl); sgEl.classList.toggle("two",sl.cols===2); if(sgEl.dataset.h!==sg){sgEl.dataset.h=sg;sgEl.innerHTML=sg;} }
     // the Bits slide has no "Starchrom spent" bar (B 2026-11-12); the grid takes its space so the card keeps its size
     const sb=document.getElementById("spentbar"), noSp=shopI>=0&&SL[shopI]&&SL[shopI].noSpent;
     if(sgEl.dataset.mh){ if(noSp&&sb.style.display!=="none"){ const h=sb.offsetHeight+parseFloat(getComputedStyle(sb).marginTop)+parseFloat(getComputedStyle(sb).marginBottom); sb.style.display="none"; sgEl.style.minHeight=(+sgEl.dataset.mh+h)+"px"; } else if(!noSp&&sb.style.display==="none"){ sb.style.display=""; sgEl.style.minHeight=sgEl.dataset.mh+"px"; } }
