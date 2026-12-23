@@ -87,6 +87,11 @@ const ECONOMY = {
   // bonus prizes, each rolled on its own (B 2026-11-07): 5% a bowl of Capture Soup (1 hour), 10% a Lv.3 Binding Grenade
   daily: { starchrom: 100, units: { standard: 1 }, soupChance: 0.05, grenade3Chance: 0.10 },
   dailyResetTz: "America/Chicago", // !daily resets at midnight in this time zone
+  // New players (B 2026-12-22, growth report: only 11 of 98 new players caught on a second day):
+  firstCatchSure: true,   // a player's FIRST throw ever at a normal (non-Legendary) deviation always secures it
+  // !daily streak: +perDay Starchrom for every day in a row after the first (day 2 +50 … day 7 and on +300),
+  // and every 7th day in a row +1 Lv.3 Binding Grenade. Miss a day (midnight Central) = back to day 1.
+  streak: { perDay: 50, max: 300, every7Grenade3: 1 },
   newSpeciesBonus: 100,   // first time you secure a deviation (or a new variant of it)
   unitCap: 250,           // most Securement Pods a player can fill (+ players.extra_cap from Bits) — B 2026-10-10 (was 100)
   freeUnitCap: 75,        // free Securement Units (hourly, !daily) only while you use fewer than this many Pods; past it, buy units with Starchrom

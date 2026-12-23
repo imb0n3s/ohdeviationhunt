@@ -41,6 +41,12 @@ const pctTxt = (x) => `${+(x * 100).toFixed(2)}%`;
 // index.js tells us each live channel's current Twitch stream id.
 let streamOf = () => null;
 const dayKey = (ms) => new Date(ms).toLocaleDateString("en-CA", { timeZone: ECONOMY.dailyResetTz });
+const hasCaught = (userId) => !!db.q.hasCaught.get(userId);
+// the calendar day before a dayKey ("2026-12-22" -> "2026-12-21")
+const dayBefore = (key) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+const streakBonus = (n) => Math.min(ECONOMY.streak.max, ECONOMY.streak.perDay * Math.max(0, n - 1));
+// where to play when your streamer is offline: the always-on 24/7 channel
+const allDayLink = (bid) => { const b = db.getBotAccount(); return b && String(b.user_id) !== String(bid) ? `twitch.tv/${b.login}` : ""; };
 function dailyToday(userId) { const last = db.q.lastDaily.get(userId)?.at; return !!last && dayKey(last) === dayKey(Date.now()); }
 function setStreamLookup(fn) { streamOf = fn; }
 // Hourly perks belong to ONE live stream: the one where !hourly, the first !secure or !daily switched them on
@@ -133,7 +139,7 @@ function nextUnitIn(p) {
 }
 
 function savePlayer(p) {
-  db.q.savePlayer.run({ user_id: p.user_id, starchrom: p.starchrom, units: JSON.stringify(p.units), last_daily: p.last_daily, attempts: p.attempts, last_unit_at: p.last_unit_at || Date.now(), gloves: JSON.stringify(p.gloves || []), extra_cap: p.extra_cap || 0, soup_until: p.soup_until || 0, glove_left: p.glove_left ?? -1, grenades: JSON.stringify(p.grenades || {}) });
+  db.q.savePlayer.run({ user_id: p.user_id, starchrom: p.starchrom, units: JSON.stringify(p.units), last_daily: p.last_daily, attempts: p.attempts, last_unit_at: p.last_unit_at || Date.now(), gloves: JSON.stringify(p.gloves || []), extra_cap: p.extra_cap || 0, soup_until: p.soup_until || 0, glove_left: p.glove_left ?? -1, grenades: JSON.stringify(p.grenades || {}), daily_streak: p.daily_streak || 0 });
 }
 
 // "303 Starchrom | 21 deviations (12/61 unique)" — used where the full unit list is too noisy
@@ -494,6 +500,9 @@ class Spawns {
     if (!(p.units.standard > 0)) {
       return warn(`@${display} you have no empty Securement Unit to house a deviation. ${hourlyOn(p) ? `Your next free one arrives in ${nextUnitIn(p)}` : dailyReady(userId) ? "Claim !daily for 1 now (plus 1 free every hour in this stream)" : `Your !daily resets at midnight Central (in ${untilReset()})`}, or !buy <amount> for ${fmt(UNITS.standard.price)} ${SC} each (you have ${fmt(p.starchrom)}).`);
     }
+    const firstThrow = !(p.attempts > 0);
+    // first catch is guaranteed (B 2026-12-22): only at a normal deviation, only until you've secured anything at all
+    const sure = !!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId);
     p.starchrom -= ECONOMY.throwCost;
     db.addSpent(ECONOMY.throwCost);
     p.units[unit] -= 1; // held for this spawn: kept if you catch it (the deviation lives in it), returned if it breaks free
@@ -502,12 +511,16 @@ class Spawns {
     savePlayer(p);
     const glove = bestGlove(p);
     const soupMin = soupLeftMin(p);
-    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus });
+    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus, sure });
     this.persist(bid);
     const left = p.units[unit];
     // short on purpose (B 2026-10-21): what was thrown, grenades + Securement Pods left, active perks
     const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}`;
-    if (p.isNew) return `@${display} welcome, Meta! You started with ${ECONOMY.starterUnits.standard} Securement Units, ${ECONOMY.starterGrenades} Binding Grenades and ${ECONOMY.starterStarchrom} ${SC}. ${throwTxt} Type !daily for more, plus 1 free unit every hour this stream.`;
+    // first throw ever (B 2026-12-22): one clear next step instead of the item list
+    if (firstThrow || p.isNew) {
+      const link = allDayLink(bid);
+      return `@${display} welcome, Meta! ${sure ? "Your first catch is guaranteed. " : ""}Claim !daily every day for a growing streak bonus${link ? `, and play any time at ${link}` : ""}. ${throwTxt}`;
+    }
     return `@${display} ${throwTxt}`;
   }
 
@@ -544,7 +557,7 @@ class Spawns {
       for (const [userId, a] of s.attempts) {
         const p = loadPlayer(userId, a.login, a.display);
         const donor = s.pool && s.pool.has(userId);
-        if ((poolFull && donor) || Math.random() < catchChance(s, a.unit, (a.bonus || 0) + (donor ? this.poolBonus(s) : 0))) {
+        if ((poolFull && donor) || a.sure || Math.random() < catchChance(s, a.unit, (a.bonus || 0) + (donor ? this.poolBonus(s) : 0))) {
           const v = s.variant; // secret until now: the spawn looked like the normal deviation
           const variant = v?.name || "";
           const vr = variantRule(v);
@@ -625,14 +638,19 @@ const dailyReady = (userId) => !dailyToday(userId);
 
 function daily(userId, login, display, bid) {
   const stream = bid ? streamOf(bid) : null;
-  if (!stream) return `@${display} !daily only works while the stream is live. If the stream just started, Twitch can take a minute or two to show it as live — try !daily again shortly.`;
+  if (!stream) { const link = allDayLink(bid); return `@${display} !daily only works while the stream is live. If the stream just started, Twitch can take a minute or two to show it as live — try !daily again shortly.${link ? ` The 24/7 stream at ${link} is always live.` : ""}`; }
   const p = loadPlayer(userId, login, display);
   if (!dailyReady(userId)) {
     const n = db.q.countDaily.get(userId).n;
     return `@${display} you already claimed today's !daily (#${fmt(n)}) — next one in ${untilReset()}.`;
   }
+  // streak (B 2026-12-22): yesterday's claim (Central) continues it, anything older starts over at day 1
+  const prev = db.q.lastDaily.get(userId)?.at;
+  const streak = prev && dayKey(prev) === dayBefore(dayKey(Date.now())) ? Math.max(1, p.daily_streak || 0) + 1 : 1;
+  const sBonus = streakBonus(streak);
+  p.daily_streak = streak;
   p.last_daily = Date.now();
-  p.starchrom += ECONOMY.daily.starchrom;
+  p.starchrom += ECONOMY.daily.starchrom + sBonus;
   const got = [];
   for (const [k, n0] of Object.entries(ECONOMY.daily.units)) { const n = Math.min(n0, freeRoom(p)); if (!n) { got.push(`no unit (over ${ECONOMY.freeUnitCap} Pods)`); continue; } p.units[k] = (p.units[k] || 0) + n; got.push(`${n} ${UNITS[k].label}${n === 1 ? "" : "s"}`); }
   // bonus prizes (B 2026-11-07), each its own roll
@@ -646,15 +664,24 @@ function daily(userId, login, display, bid) {
     p.grenades["3"] = (p.grenades["3"] || 0) + 1;
     bonus.push("💣 a Lv.3 Binding Grenade");
   }
+  if (streak % 7 === 0 && ECONOMY.streak.every7Grenade3) {
+    p.grenades = p.grenades || {};
+    p.grenades["3"] = (p.grenades["3"] || 0) + ECONOMY.streak.every7Grenade3;
+    bonus.push(`💣 ${ECONOMY.streak.every7Grenade3} Lv.3 Binding Grenade for ${streak} days in a row`);
+  }
   db.tx(() => {
     savePlayer(p);
-    db.q.addDaily.run(userId, stream, bid, Date.now());
+    // one row per Central day, not per stream (B 2026-12-22): a stream that runs past midnight (the 24/7 one) used to hit the
+    // (user_id, stream_id) key, so the new day's claim wasn't recorded and !daily stayed claimable all that day
+    db.q.addDaily.run(userId, `${stream}#${dayKey(Date.now())}`, bid, Date.now());
     db.q.setDailyStream.run(bid, stream, userId);
   })();
   startHourly(userId, login, display, bid); // !daily also turns hourly perks on for this stream (keeps a clock already running here)
   const checkins = db.q.countDaily.get(userId).n;
   // kept to one line (B 2026-10-24: "1 or 2 sentences max")
-  return `@${display} ✅ Check-in #${fmt(checkins)}: +${ECONOMY.daily.starchrom} ${SC} and ${got.join(", ")}${bonus.length ? ` · 🎉 BONUS: ${bonus.join(" + ")}` : ""} · ⏰ Hourly perks on here · 💰 ${fmt(p.starchrom)} ${SC}`;
+  const streakTxt = streak > 1 ? ` · 🔥 Day ${streak} streak: +${fmt(sBonus)} ${SC}` : "";
+  const next = streakBonus(streak + 1);
+  return `@${display} ✅ Check-in #${fmt(checkins)}: +${ECONOMY.daily.starchrom} ${SC} and ${got.join(", ")}${streakTxt}${bonus.length ? ` · 🎉 BONUS: ${bonus.join(" + ")}` : ""} · ⏰ Hourly perks on here · 💰 ${fmt(p.starchrom)} ${SC} · Come back tomorrow for +${fmt(next)} streak bonus`;
 }
 
 function shop() {
