@@ -193,3 +193,6 @@
   abandons a check stuck >60s, Conduit.init waits max 45s for the socket. /health now shows livePoll + eventsub {session, attachedAt, lastError}.
 - FIXED SPAWN TIMER (B 2026-12-22): every 7 minutes on every channel, every 5 minutes on the 24/7 channel (game.spawnMinutes), spawn to spawn,
   no random ±20%. "!hunt interval" no longer changes anything (replies with the fixed time); channels.interval_min is ignored. Don't add it back.
+- DAILY CHANNEL CHECK (B 2026-12-22): scheduled task "Deviation Hunt daily channel check" (06:00 Central) runs
+  scripts/channel-changes.py <activity key> -> who ADDED the game (joined_at), CAME BACK (channels.readded_at, new column set when a
+  removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.

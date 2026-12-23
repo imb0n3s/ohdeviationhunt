@@ -94,6 +94,7 @@ CREATE TABLE IF NOT EXISTS spawn_log (
 // migrations for columns added after launch
 try { db.exec(`ALTER TABLE channels ADD COLUMN removed_at INTEGER`); } catch {}
 try { db.exec(`ALTER TABLE channels ADD COLUMN removed_how TEXT`); } catch {}
+try { db.exec(`ALTER TABLE channels ADD COLUMN readded_at INTEGER`); } catch {} // when a removed channel added the game back (B 2026-12-22, daily channel check)
 try { db.exec(`ALTER TABLE players ADD COLUMN last_unit_at INTEGER NOT NULL DEFAULT 0`); } catch {}
 // existing players start their hourly-unit clock now (no back-pay for the past)
 db.prepare(`UPDATE players SET last_unit_at=? WHERE last_unit_at=0`).run(Date.now());
@@ -145,7 +146,8 @@ const q = {
   addBitsTx: db.prepare(`INSERT OR IGNORE INTO bits_tx (transaction_id, user_id, sku, bits, starchrom, channel, at) VALUES (?, ?, ?, ?, ?, ?, ?)`),
   upsertChannel: db.prepare(`INSERT INTO channels (broadcaster_id, login, display_name, joined_at, joined_via, enabled)
     VALUES (@broadcaster_id, @login, @display_name, @joined_at, @joined_via, 1)
-    ON CONFLICT(broadcaster_id) DO UPDATE SET login=excluded.login, display_name=excluded.display_name, enabled=1`),
+    ON CONFLICT(broadcaster_id) DO UPDATE SET login=excluded.login, display_name=excluded.display_name,
+      readded_at=CASE WHEN channels.enabled=0 THEN excluded.joined_at ELSE channels.readded_at END, enabled=1`),
   disableChannel: db.prepare(`UPDATE channels SET enabled=0, removed_at=?, removed_how=? WHERE broadcaster_id=? AND enabled=1`),
   listRemoved: db.prepare(`SELECT * FROM channels WHERE enabled=0 ORDER BY COALESCE(removed_at, 0) DESC, joined_at DESC`),
   getChannel: db.prepare(`SELECT * FROM channels WHERE broadcaster_id=?`),
