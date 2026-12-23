@@ -104,4 +104,24 @@ const all = () => Q.all.all().map((r) => ({ ...r, caught: caughtIn(r.new_bid) })
 // streamers who brought in the most new streamers (B 2026-12-07)
 const leaderboard = (n = 25) => Q.board.all(n);
 
-module.exports = { leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+// Referral reminder in the streamer's own chat (B 2026-12-23): right after the first spawn of a stream, once every 5 streams
+// (streams 1, 6, 11, … counted from this feature's launch). Setting refremind:<bid> = {last: stream startedAt, n: streams counted}.
+const REMIND_EVERY = 5;
+function streamReminder(bid, startedAt) {
+  const bot = db.getBotAccount();
+  if (!startedAt || (bot && String(bot.user_id) === String(bid))) return null;
+  const ch = db.getChannel(bid);
+  if (!ch?.enabled) return null;
+  const k = `refremind:${bid}`;
+  let st = {};
+  try { st = JSON.parse(db.getSetting(k) || "{}") || {}; } catch {}
+  if (st.last === startedAt) return null; // this stream was already counted
+  const n = (Number(st.n) || 0) + 1;
+  db.setSetting(k, JSON.stringify({ last: startedAt, n }));
+  if ((n - 1) % REMIND_EVERY !== 0) return null;
+  const base = require("./config").BASE_URL;
+  return `@${ch.display_name} Bring another streamer to Deviation Hunt and earn ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary Takeover hours when their channel reaches ${GOAL} catches. ` +
+    `Your link: ${base}/r/${ch.login} (they open it and click Add on the website, or type !join ${ch.login} in ${bot?.login || "the bot"}'s chat)`;
+}
+
+module.exports = { streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

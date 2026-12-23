@@ -422,6 +422,11 @@ class Spawns {
     if (this.spawnChatOff(bid) && this.overlayOn(bid)) { /* quiet spawn: OBS only */ }
     else if (!delay) await this.send(bid, spawnAnnouncement(s, bid));
     else setTimeout(() => { if (this.active.get(bid) === s && !(this.spawnChatOff(bid) && this.overlayOn(bid))) Promise.resolve(this.send(bid, spawnAnnouncement(s, bid))).catch((e) => console.error("[spawn] delayed send", e.message)); }, delay);
+    // referral reminder after the first spawn of a stream, every 5 streams (B 2026-12-23)
+    try {
+      const msg = this.live.has(bid) ? require("./referral").streamReminder(bid, this.streamInfo?.get(bid)?.startedAt) : null;
+      if (msg) setTimeout(() => Promise.resolve(this.send(bid, msg)).catch((e) => console.error("[referral] reminder", e.message)), delay + 8000);
+    } catch (e) { console.error("[referral] reminder", e.message); }
     return { spawn: s };
   }
 
