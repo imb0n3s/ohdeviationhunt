@@ -204,3 +204,5 @@
 - REFERRAL REMINDER (B 2026-12-23): ~8s after the FIRST spawn of a stream the bot posts the streamer's referral link + reward in their own chat, once every 5 streams (streams 1, 6, 11… from launch; referral.js streamReminder, setting refremind:<bid> {last startedAt, n}). Not on the 24/7 channel; only live streams.
 - !daily nudge (B 2026-12-23: 107/178 recent players never used !daily): every "⏱️ Time's up!" post ends with "🎁 Don't forget your free !daily…" (game.js dailyNudge).
 - AUTO !daily (B 2026-12-23: "secure and daily merged"): a player's FIRST !secure of the day at a live spawn claims !daily for them (commands.js, before the throw so its Starchrom/unit count; game.daily(..., auto=true) returns a short line appended to the throw reply, or posted separately if the reply would pass 480 chars). Typing !daily still works. Same streak rules. Welcome text + cmdlist + wiki say so.
+- 24/7 box "💎 Most Bits Used — on this channel" (B 2026-12-23): top 5 viewers by Bits used in the 24/7 channel (bits_tx channel=bot,
+  since bits:enabledAt, owner test unlocks left out; live.js bitsTop). Joins the rotation after Top Streams only once someone has used Bits there.

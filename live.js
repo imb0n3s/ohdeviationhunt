@@ -98,6 +98,11 @@ function liveData(pool, ch) {
     metas: db.leaderboard(5, "all").map((r) => ({ name: r.display, species: r.species, total: r.total })),
     // most deviations collected in total (every catch, duplicates and scrapped ones too)
     most: db.mostCaught(5).map((r) => ({ name: r.display, total: r.total })),
+    // Most Bits used in the 24/7 channel (B 2026-12-23): top 5 viewers, since Bits went live, owner test unlocks left out
+    bitsTop: (() => { try { const own = cfg.OWNER_LOGINS.map((l) => String(l).toLowerCase()); const bot = db.getBotAccount()?.user_id;
+      return db.raw.prepare(`SELECT COALESCE(p.display, p.login, t.user_id) name, SUM(t.bits) bits FROM bits_tx t LEFT JOIN players p ON p.user_id=t.user_id
+        WHERE t.channel=? AND t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.user_id ORDER BY bits DESC LIMIT 5`).all(bot || "", +(db.getSetting("bits:enabledAt") || 0), ...own);
+    } catch (e) { return []; } })(),
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
     totalDevs: data.all().length,
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
@@ -212,6 +217,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small>⭐ = all ${data.all().length}</small></h2><div id="metas"></div></div>
     <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small>deviations caught in total</small></h2><div id="most"></div></div>
     <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small>deviations secured</small></h2><div id="streams"></div></div>
+    <div class="rk off" id="bitsv"><h2 class="stencil">💎 Most Bits Used <small>on this channel</small></h2><div id="bitstop"></div></div>
     <div class="shopv off" id="shopv"><h2 class="stencil"><span id="shopt">🛒 Shop</span> <small id="shops">!buy in chat</small></h2><div class="spent" id="spentbar">🔥 <b id="spent">0</b> Starchrom spent so far</div><div class="sgrid" id="sgrid"></div></div></div></div>
 </div>
 <div id="ticker"><div class="lab"><i></i><span id="tlab">LIVE NOW</span></div><div class="win"><div class="run" id="run"></div></div></div>
@@ -312,9 +318,11 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
   requestAnimationFrame(frame);
   // the box rotates every 7.5s: Collection Champions (58/61, ⭐ at 61) -> Most Collected (total caught) -> Top Streams -> Shop: Securement -> Grenades -> Gloves -> Bits (B 2026-10-10, Bits 2026-11-12)
   let metaMode=0;
+  // the Most Bits Used view only joins the rotation once someone has used Bits here (B 2026-12-23)
+  const rkViews=()=>["metav","mostv","streamv"].concat(st&&st.bitsTop&&st.bitsTop.length?["bitsv"]:[]);
   function renderMetas(){
-    const SL=st.shopSlides||[], shopI=metaMode-3;
-    ["metav","mostv","streamv"].forEach((id,i)=>document.getElementById(id).classList.toggle("off",i!==metaMode));
+    const SL=st.shopSlides||[], RK=rkViews(), shopI=metaMode-RK.length;
+    ["metav","mostv","streamv","bitsv"].forEach((id)=>document.getElementById(id).classList.toggle("off",RK.indexOf(id)!==metaMode));
     document.getElementById("shopv").classList.toggle("off",shopI<0||!SL[shopI]);
     document.getElementById("spent").textContent=Number(st.spent||0).toLocaleString();
     // when the Shop isn't showing, keep the tallest slide laid out (hidden) so the card never changes size
@@ -328,9 +336,10 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     // Collection Champions: how many of the deviations they have (x/61); a ⭐ once they have them all (B 2026-10-09)
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.species>=st.totalDevs?'⭐ ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
+    document.getElementById("bitstop").innerHTML=(st.bitsTop||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">💎 '+Number(m.bits).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
     document.getElementById("streams").innerHTML=st.streams.map((s,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(s.name)+'</b><span class="a">'+s.catches.toLocaleString()+'</span></div>').join("")||'<div class="rr"><span class="n"></span><b>—</b></div>';
   }
-  setInterval(()=>{ if(!st)return; metaMode=(metaMode+1)%(3+((st.shopSlides||[]).length||1)); renderMetas(); if(metaMode===3){const w=document.getElementById("lbw");w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash");} },7500);
+  setInterval(()=>{ if(!st)return; metaMode=(metaMode+1)%(rkViews().length+((st.shopSlides||[]).length||1)); renderMetas(); if(metaMode===rkViews().length){const w=document.getElementById("lbw");w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash");} },7500);
   function render(){
     setTicker();
     document.getElementById("rec").innerHTML=st.recent.map((r)=>'<div class="r"><img src="'+esc(r.img)+'" alt=""><div><div><span class="n">'+esc(r.name)+'</span>'+(r.variant?' <span class="v">✨ '+esc(r.variant)+'</span>':'')+'</div><div class="w">secured by '+esc(r.who)+(r.chan?' · '+esc(r.chan):'')+'</div></div><div class="rt">'+esc(r.rating)+'</div></div>').join("")||'<div class="w">Nothing secured yet — be the first!</div>';
