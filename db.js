@@ -118,6 +118,8 @@ try { db.exec(`ALTER TABLE players ADD COLUMN hourly_on_at INTEGER NOT NULL DEFA
 // B 2026-10-07: hourly perks belong to ONE stream — the one where !hourly / !secure / !daily switched them on.
 // Another channel (or the next broadcast) needs !hourly again.
 try { db.exec(`ALTER TABLE players ADD COLUMN hourly_stream TEXT`); } catch {}
+// !daily streak (B 2026-12-22): days in a row with a !daily claim, Central calendar days
+try { db.exec(`ALTER TABLE players ADD COLUMN daily_streak INTEGER NOT NULL DEFAULT 0`); } catch {}
 // B 2026-10-05: surprise mode is OFF by default for every channel (OBS shows variations/skins as they appear);
 // reset any channel that had it on once, then streamers/mods can turn it back on with !hunt surprise on
 if (!db.prepare(`SELECT 1 FROM settings WHERE key='migr:surprise_off'`).get()) {
@@ -184,7 +186,8 @@ const q = {
   setHourlyOn: db.prepare(`UPDATE players SET hourly_on_at=?, last_unit_at=?, hourly_stream=? WHERE user_id=?`),
   playersInChannel: db.prepare(`SELECT * FROM players WHERE last_channel=? AND active_stream IS NOT NULL`),
   dueHourly: db.prepare(`SELECT * FROM players WHERE active_stream IS NOT NULL AND last_unit_at<=?`),
-  savePlayer: db.prepare(`UPDATE players SET starchrom=@starchrom, units=@units, last_daily=@last_daily, attempts=@attempts, last_unit_at=@last_unit_at, gloves=@gloves, extra_cap=@extra_cap, soup_until=@soup_until, glove_left=@glove_left, grenades=@grenades WHERE user_id=@user_id`),
+  savePlayer: db.prepare(`UPDATE players SET starchrom=@starchrom, units=@units, last_daily=@last_daily, attempts=@attempts, last_unit_at=@last_unit_at, gloves=@gloves, extra_cap=@extra_cap, soup_until=@soup_until, glove_left=@glove_left, grenades=@grenades, daily_streak=@daily_streak WHERE user_id=@user_id`),
+  hasCaught: db.prepare(`SELECT 1 AS y FROM catches WHERE user_id=? LIMIT 1`),
   countPlayers: db.prepare(`SELECT COUNT(*) AS n FROM players`),
 
   addCatch: db.prepare(`INSERT INTO catches (user_id, deviation, variant, kind, count, first_at, first_channel) VALUES (?, ?, ?, ?, 1, ?, ?)
