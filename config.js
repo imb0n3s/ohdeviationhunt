@@ -17,6 +17,8 @@ const cfg = {
   SESSION_SECRET: process.env.SESSION_SECRET || req("ADMIN_KEY"),
   DATA_DIR: process.env.DATA_DIR || "./data",
   BOT_NAME: process.env.BOT_NAME || "Deviation Hunt",
+  // Twitch install page of the Securement Pods panel extension (shown in the !join / website Add setup steps; B 2026-12-23)
+  PANEL_URL: process.env.PANEL_URL || "https://dashboard.twitch.tv/extensions/73v1sq51zyzp7r1fjn5y6wg8ccpjtc-0.0.2",
   WIKI_BASE: process.env.WIKI_BASE || "https://ohwikiguide.com",
   DEVIATION_PAGE: process.env.DEVIATION_PAGE || "Deviation",
 

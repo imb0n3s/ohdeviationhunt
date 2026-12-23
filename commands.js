@@ -12,6 +12,14 @@ function isModOrOwner(ev) {
 
 const HELP = () => `🎯 ${cfg.BOT_NAME}: deviations appear in chat while the stream is live — type !secure to catch them (Legendary? !donate to the pool). !daily · !hourly · !timercheck · !starchrom · !units · !shop · !buy <n> · !pods · !traits <name> · !dev <name> · !hunttop · !todaysleader. Full guide: ${cfg.BASE_URL}`;
 
+// The 3 setup steps a new streamer sees after !join (B 2026-12-23): mod the bot, OBS overlay, Securement Pods panel.
+function setupSteps(name, bot) {
+  return `@${name} Setup in 3 steps: 1) Mod me: type /mod ${bot} in your chat. ` +
+    `2) OBS overlay: type !hunt obs in your chat for your link (Browser source, 600x600). ` +
+    `3) Add the Securement Pods panel under your stream so viewers can see their collection, scrap deviations and unlock items with Bits: ${cfg.PANEL_URL} ` +
+    `Guide: ${cfg.BASE_URL}/streamers#setup`;
+}
+
 function makeHandler(pool, spawns) {
   const botId = () => db.getBotAccount()?.user_id;
   const botLogin = () => db.getBotAccount()?.login;
@@ -60,7 +68,10 @@ function makeHandler(pool, spawns) {
         pool.refreshLive?.();
         // "!join <streamer>" = referred by that streamer (B 2026-12-07)
         const by = require("./referral").record(uid, login, args[0], "chat", wasNew);
-        return reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.${by ? ` Thanks for the referral, @${by}!` : ""}`);
+        // not awaited: a chat send failure must not land in the catch below (that would disable the channel); sends are queued in order
+        Promise.resolve(reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.${by ? ` Thanks for the referral, @${by}!` : ""}`)).catch((e) => console.error("[join] reply:", e.message));
+        // setup checklist right after joining: mod, OBS overlay, panel (B 2026-12-23)
+        return Promise.resolve(pool.send(bid, setupSteps(name, botLogin()))).catch((e) => console.error("[join] setup steps:", e.message));
       } catch (e) {
         db.removeChannel(uid, e.message === "NEEDS_PERMISSION" ? "!join failed: bot needs permission" : "!join failed");
         if (e.message === "NEEDS_PERMISSION") return reply(`@${name} I need permission first: type /mod ${botLogin()} in your chat and !join again, or add me in one click at ${cfg.BASE_URL}`);

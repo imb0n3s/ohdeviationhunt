@@ -248,11 +248,12 @@ function streamersPage(viewer) {
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/referrals">Get your link</a></div>
 <div class="card"><b>🎙️ Streamer perk: +25% catch chance.</b> When you throw <kbd>!secure</kbd> in your own chat, you get <b>+25%</b> on every throw, built in, no gloves needed. It stacks with gloves, Capture Soup and grenades.</div>
 
-<h2 id="setup">Setup in 4 Steps</h2>
+<h2 id="setup">Setup in 5 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
 <li><b>Add the bot</b> with the button above (or <kbd>!join</kbd> in the bot's chat).</li>
 <li><b>Make it a mod:</b> type <kbd>/mod ${esc(botName)}</kbd> in your chat so its messages aren't rate-limited.</li>
 <li><b>Add the OBS Source</b> (optional, recommended): type <kbd>!hunt obs</kbd> in your chat, add a <b>Browser</b> source in OBS with that link at <b>600 × 600</b>, and tick <b>Control audio via OBS</b> so your viewers hear the spawn alert (you won't, unless you turn on monitoring). Details <a href="#obs">below</a>.</li>
+<li><b>Add the Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> on Twitch and activate it as a panel under your stream. Viewers see their collection, scrap deviations and unlock items with Bits right there.</li>
 <li><b>Go live.</b> Deviations appear every 7 minutes while you're live and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
 </ol>
 <p style="margin-bottom:0">Tell your viewers to type <kbd>!hourly</kbd> (free Securement Unit + Starchrom every hour in your stream), <kbd>!daily</kbd> once a day, and <kbd>!secure</kbd> when a deviation shows up. Their Securement Pods follow them to every channel. Full viewer list: <a href="/commands">Commands</a>.</p>
@@ -1158,7 +1159,13 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       const regions = require("./region");
       const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
-        `Deviations will appear every 7 minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat. Please <code>/mod ${esc(db.getBotAccount().login)}</code> so it isn't rate-limited.${regionForm}`));
+        `Deviations will appear every 7 minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat.
+<h3 style="margin:18px 0 6px">3 quick setup steps</h3>
+<ol style="line-height:1.7;padding-left:22px;margin:0">
+<li><b>Mod the bot:</b> type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat so its messages aren't rate-limited.</li>
+<li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("./overlay").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
+<li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits.</li>
+</ol>${regionForm}`));
     } catch (e) {
       console.error("[auth] callback error:", e);
       res.status(500).send(simple("Error", "Something went wrong", esc(e.message)));
