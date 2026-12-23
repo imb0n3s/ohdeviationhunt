@@ -206,5 +206,6 @@
 - AUTO !daily (B 2026-12-23: "secure and daily merged"): a player's FIRST !secure of the day at a live spawn claims !daily for them (commands.js, before the throw so its Starchrom/unit count; game.daily(..., auto=true) returns a short line appended to the throw reply, or posted separately if the reply would pass 480 chars). Typing !daily still works. Same streak rules. Welcome text + cmdlist + wiki say so.
 - 24/7 box "💎 Most Bits Used — on this channel" (B 2026-12-23): top 5 viewers by Bits used in the 24/7 channel (bits_tx channel=bot,
   since bits:enabledAt, owner test unlocks left out; live.js bitsTop). Shown right after the Shop · Bits slide (end of the rotation; B 2026-12-23), only once someone has used Bits there.
+- 24/7 box headers (B 2026-12-23): Top Streams shows "N streams total" (listEnabledChannels, same as homepage Channels), Most Collected shows "N players" (countPlayers = homepage Metas).
 - 24/7 Shop · Bits slide (B 2026-12-23): Artisan's Touch + the 7 biggest Starchrom packs, two columns of 4 (live.js shopSlides cols:2). The card's height = tallest slide, measured once on load.
 - FUSION REMINDER (B 2026-12-23): every 5 hours in the 24/7 chat while live, "🧬 Fusion is now live on the website!… <BASE_URL>/fusion" (index.js; setting fusionremind:last survives restarts, fusionremind:msg overrides, empty = off).

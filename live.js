@@ -107,6 +107,7 @@ function liveData(pool, ch) {
     } catch (e) { return []; } })(),
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
     totalDevs: data.all().length,
+    channelCount: db.listEnabledChannels().length, playerCount: db.countPlayers(), // header totals (B 2026-12-23)
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
     shopSlides: shopSlides(),
     spent: db.starchromSpent(),
@@ -171,6 +172,7 @@ header .s{font-size:24px;color:#cbd5e1;font-weight:600;margin-top:6px}
 .shopv h2{display:flex;justify-content:space-between;align-items:baseline}.shopv h2 small{font-family:"Segoe UI",system-ui,sans-serif;font-size:18px;color:var(--muted);letter-spacing:0}
 .spent{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:8px 14px;border-radius:12px;background:rgba(242,192,52,.12);border:1px solid rgba(242,192,52,.45);font-size:21px;font-weight:700}
 .spent b{color:var(--gold);font-size:30px;font-weight:900}
+.tot{color:#fde68a;font-weight:800}
 .sgrid{display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
 .si{display:flex;align-items:center;gap:10px;min-width:0}.si img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#0b1519}
 .si div{min-width:0;line-height:1.2}.si .nm{font-size:19px;font-weight:800;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -219,8 +221,8 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
   <div class="card" style="flex:1;overflow:hidden"><h2 class="stencil">Recent Catches</h2><div class="rec" id="rec"></div></div>
   <div class="card"><div class="lbw" id="lbw">
     <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small>⭐ = all ${data.all().length}</small></h2><div id="metas"></div></div>
-    <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small>deviations caught in total</small></h2><div id="most"></div></div>
-    <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small>deviations secured</small></h2><div id="streams"></div></div>
+    <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small><b id="pcount" class="tot"></b>deviations caught in total</small></h2><div id="most"></div></div>
+    <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small><b id="ccount" class="tot"></b>deviations secured</small></h2><div id="streams"></div></div>
     <div class="rk off" id="bitsv"><h2 class="stencil">💎 Most Bits Used <small>on this channel</small></h2><div id="bitstop"></div></div>
     <div class="shopv off" id="shopv"><h2 class="stencil"><span id="shopt">🛒 Shop</span> <small id="shops">!buy in chat</small></h2><div class="spent" id="spentbar">🔥 <b id="spent">0</b> Starchrom spent so far</div><div class="sgrid" id="sgrid"></div></div></div></div>
 </div>
@@ -343,6 +345,8 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     // Collection Champions: how many of the deviations they have (x/61); a ⭐ once they have them all (B 2026-10-09)
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.species>=st.totalDevs?'⭐ ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
+    document.getElementById("pcount").textContent=st.playerCount?Number(st.playerCount).toLocaleString()+" players · ":"";
+    document.getElementById("ccount").textContent=st.channelCount?Number(st.channelCount).toLocaleString()+" streams total · ":"";
     document.getElementById("bitstop").innerHTML=(st.bitsTop||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">💎 '+Number(m.bits).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
     document.getElementById("streams").innerHTML=st.streams.map((s,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(s.name)+'</b><span class="a">'+s.catches.toLocaleString()+'</span></div>').join("")||'<div class="rr"><span class="n"></span><b>—</b></div>';
   }
