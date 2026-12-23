@@ -323,9 +323,10 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
   // the box rotates every 7.5s: Collection Champions (58/61, ⭐ at 61) -> Most Collected (total caught) -> Top Streams -> Shop: Securement -> Grenades -> Gloves -> Bits (B 2026-10-10, Bits 2026-11-12)
   let metaMode=0;
   // the Most Bits Used view only joins the rotation once someone has used Bits here (B 2026-12-23)
-  const rkViews=()=>["metav","mostv","streamv"].concat(st&&st.bitsTop&&st.bitsTop.length?["bitsv"]:[]);
+  // order: Champions, Most Collected, Top Streams, the Shop slides (Bits last), then Most Bits Used right after the Bits slide (B 2026-12-23)
+  const rkViews=()=>["metav","mostv","streamv"], hasBitsTop=()=>!!(st&&st.bitsTop&&st.bitsTop.length);
   function renderMetas(){
-    const SL=st.shopSlides||[], RK=rkViews(), shopI=metaMode-RK.length;
+    const SL=st.shopSlides||[], RK=hasBitsTop()?rkViews().concat(new Array(Math.max(SL.length,1)).fill(""),["bitsv"]):rkViews(), shopI=metaMode-3<Math.max(SL.length,1)?metaMode-3:-1;
     ["metav","mostv","streamv","bitsv"].forEach((id)=>document.getElementById(id).classList.toggle("off",RK.indexOf(id)!==metaMode));
     document.getElementById("shopv").classList.toggle("off",shopI<0||!SL[shopI]);
     document.getElementById("spent").textContent=Number(st.spent||0).toLocaleString();
@@ -345,7 +346,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     document.getElementById("bitstop").innerHTML=(st.bitsTop||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">💎 '+Number(m.bits).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
     document.getElementById("streams").innerHTML=st.streams.map((s,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(s.name)+'</b><span class="a">'+s.catches.toLocaleString()+'</span></div>').join("")||'<div class="rr"><span class="n"></span><b>—</b></div>';
   }
-  setInterval(()=>{ if(!st)return; metaMode=(metaMode+1)%(rkViews().length+((st.shopSlides||[]).length||1)); renderMetas(); if(metaMode===rkViews().length){const w=document.getElementById("lbw");w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash");} },7500);
+  setInterval(()=>{ if(!st)return; metaMode=(metaMode+1)%(rkViews().length+((st.shopSlides||[]).length||1)+(hasBitsTop()?1:0)); renderMetas(); if(metaMode===rkViews().length){const w=document.getElementById("lbw");w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash");} },7500);
   function render(){
     setTicker();
     document.getElementById("rec").innerHTML=st.recent.map((r)=>'<div class="r"><img src="'+esc(r.img)+'" alt=""><div><div><span class="n">'+esc(r.name)+'</span>'+(r.variant?' <span class="v">✨ '+esc(r.variant)+'</span>':'')+'</div><div class="w">secured by '+esc(r.who)+(r.chan?' · '+esc(r.chan):'')+'</div></div><div class="rt">'+esc(r.rating)+'</div></div>').join("")||'<div class="w">Nothing secured yet — be the first!</div>';
