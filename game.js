@@ -540,8 +540,10 @@ class Spawns {
     // the window is over: say so in chat right away (90s after chat saw the spawn), then the result follows
     this.closed.set(bid, { at: Date.now(), name, told: new Set() });
     const timeUp = `⏱️ Time's up! The ${name} can no longer be captured.`;
-    if (this.chatDelayMs(bid)) Promise.resolve(this.send(bid, `${timeUp} Results coming up...`)).catch((e) => console.error("[resolve] time's up", e.message));
-    const prefix = this.chatDelayMs(bid) ? "" : `${timeUp} `;
+    // B 2026-12-23: 107 of 178 recent players never typed !daily — remind on every time's-up post
+    const dailyNudge = `🎁 Don't forget your free !daily: +${ECONOMY.daily.starchrom} Starchrom and a Securement Unit every day, plus a streak bonus!`;
+    if (this.chatDelayMs(bid)) Promise.resolve(this.send(bid, `${timeUp} Results coming up... ${dailyNudge}`)).catch((e) => console.error("[resolve] time's up", e.message));
+    const prefix = this.chatDelayMs(bid) ? "" : `${timeUp} ${dailyNudge} `;
     // Legendary pool: filled -> it's spent (donors who threw catch for sure, below); not filled -> still spent (no refunds, B 2026-10-08)
     let poolNote = "";
     if (s.pool && s.pool.size) {
