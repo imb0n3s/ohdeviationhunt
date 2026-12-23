@@ -176,6 +176,16 @@ async function main() {
     } catch (e) { console.error("[xmas]", e.message); }
   };
   if (Date.now() < XMAS_END) { setTimeout(xmasPost, 3 * 60 * 1000).unref(); setInterval(xmasPost, 2 * 3600 * 1000).unref(); }
+  // Fusion reminder (B 2026-12-23): every 5 hours in the 24/7 chat while live. Last post kept in setting "fusionremind:last"
+  // so a restart doesn't reset the 5 hours; setting "fusionremind:msg" overrides the text (empty = off).
+  const FUSION_MSG = `🧬 Fusion is now live on the website! Fuse your deviations into something new: ${cfg.BASE_URL}/fusion`;
+  setInterval(() => {
+    try {
+      const ch = db.getBotAccount()?.user_id, msg = db.getSetting("fusionremind:msg") ?? FUSION_MSG;
+      if (!ch || !msg || !spawns.live.has(ch) || Date.now() - +(db.getSetting("fusionremind:last") || 0) < 5 * 3600 * 1000) return;
+      db.setSetting("fusionremind:last", String(Date.now())); pool.send(ch, msg);
+    } catch (e) { console.error("[fusionremind]", e.message); }
+  }, 10 * 60 * 1000).unref();
   // Timed title banner on the 24/7 stream (B 2026-11-11): setting "title:banner" = {text, until}. While active the bot's
   // own Twitch title becomes "<text> | <normal title>"; afterwards the normal title (setting "title:base") comes back.
   // Needs the bot token to have channel:manage:broadcast (redo /setup as the bot once); until then it just logs and waits.

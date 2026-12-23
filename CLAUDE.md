@@ -207,3 +207,4 @@
 - 24/7 box "💎 Most Bits Used — on this channel" (B 2026-12-23): top 5 viewers by Bits used in the 24/7 channel (bits_tx channel=bot,
   since bits:enabledAt, owner test unlocks left out; live.js bitsTop). Shown right after the Shop · Bits slide (end of the rotation; B 2026-12-23), only once someone has used Bits there.
 - 24/7 Shop · Bits slide (B 2026-12-23): Artisan's Touch + the 7 biggest Starchrom packs, two columns of 4 (live.js shopSlides cols:2). The card's height = tallest slide, measured once on load.
+- FUSION REMINDER (B 2026-12-23): every 5 hours in the 24/7 chat while live, "🧬 Fusion is now live on the website!… <BASE_URL>/fusion" (index.js; setting fusionremind:last survives restarts, fusionremind:msg overrides, empty = off).
