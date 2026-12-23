@@ -196,7 +196,7 @@ function channelList(pool, { limit } = {}) {
     // spawns switched off (!hunt off) = listed, but never shown as LIVE (B 2026-12-22)
     .map((c) => ({ ...c, isBot: c.broadcaster_id === bot?.user_id, isLive: !!c.spawns_on && live.has(c.broadcaster_id), info: info.get(c.broadcaster_id) }))
     // the 24/7 OHDeviationHunt channel is always first (B 2026-10-07), then the home channel (FEATURED_CHANNEL, default imbon3s) while it's live
-    .sort((a, b) => (b.isBot - a.isBot) || ((b.isLive && b.login === FEATURED) - (a.isLive && a.login === FEATURED)) || (b.isLive - a.isLive) || ((b.info?.viewers || 0) - (a.info?.viewers || 0)) || b.catches - a.catches || a.display_name.localeCompare(b.display_name));
+    .sort((a, b) => (b.isBot - a.isBot) || ((b.isLive && b.login === FEATURED) - (a.isLive && a.login === FEATURED)) || (b.isLive - a.isLive) || ((b.isLive ? b.info?.viewers || 0 : 0) - (a.isLive ? a.info?.viewers || 0 : 0)) || b.catches - a.catches || a.display_name.localeCompare(b.display_name));
   const shown = limit ? list.slice(0, limit) : list;
   if (!list.length) return { html: `<p>No channels yet — be the first to add it!</p>`, total: 0, live: 0 };
   const html = `<div class="chans">${shown.map((c) => `<a class="chan${c.isLive ? " live" : ""}" href="https://twitch.tv/${esc(c.login)}" target="_blank" rel="noopener">
