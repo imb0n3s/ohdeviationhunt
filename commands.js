@@ -92,7 +92,12 @@ function makeHandler(pool, spawns) {
     const played = () => db.q.touchActive.run(bid, Date.now(), spawns.streamIds?.get(bid) && spawns.live.has(bid) ? spawns.streamIds.get(bid) : null, uid); // remembers where they play (free-unit notices)
     if (cmd === "!secure" || cmd === "!catch") {
       played();
-      const r = spawns.attempt(bid, uid, login, name, args[0]);
+      // first !secure of the day at a live spawn = today's !daily (B 2026-12-23: "playing means they're active"); claimed BEFORE
+      // the throw so its Starchrom and Securement Unit are there for it
+      const auto = spawns.active.has(bid) && spawns.live.has(bid) && game.dailyReady(uid) ? game.daily(uid, login, name, bid, true) : null;
+      const r0 = spawns.attempt(bid, uid, login, name, args[0]);
+      let r = auto ? (r0 ? `${r0} · ${auto}` : `@${name} ${auto}`) : r0;
+      if (auto && r0 && r.length > 480) { Promise.resolve(pool.send(bid, `@${name} ${auto}`)).catch(() => {}); r = r0; } // Twitch's 500-char limit: post the check-in separately
       played();
       // any !secure in a live stream also switches on today's hourly perks (B 2026-10-07)
       const started = game.startHourly(uid, login, name, bid);

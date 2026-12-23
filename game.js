@@ -525,7 +525,7 @@ class Spawns {
     // first throw ever (B 2026-12-22): one clear next step instead of the item list
     if (firstThrow || p.isNew) {
       const link = allDayLink(bid);
-      return `@${display} welcome, Meta! ${sure ? "Your first catch is guaranteed. " : ""}Claim !daily every day for a growing streak bonus${link ? `, and play any time at ${link}` : ""}. ${throwTxt}`;
+      return `@${display} welcome, Meta! ${sure ? "Your first catch is guaranteed. " : ""}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
     }
     return `@${display} ${throwTxt}`;
   }
@@ -644,11 +644,14 @@ function untilReset(now = Date.now()) {
 }
 const dailyReady = (userId) => !dailyToday(userId);
 
-function daily(userId, login, display, bid) {
+// auto (B 2026-12-23): a player's first !secure of the day claims !daily for them; returns a short line (or null)
+function daily(userId, login, display, bid, auto = false) {
   const stream = bid ? streamOf(bid) : null;
+  if (!stream && auto) return null;
   if (!stream) { const link = allDayLink(bid); return `@${display} !daily only works while the stream is live. If the stream just started, Twitch can take a minute or two to show it as live — try !daily again shortly.${link ? ` The 24/7 stream at ${link} is always live.` : ""}`; }
   const p = loadPlayer(userId, login, display);
   if (!dailyReady(userId)) {
+    if (auto) return null;
     const n = db.q.countDaily.get(userId).n;
     return `@${display} you already claimed today's !daily (#${fmt(n)}) — next one in ${untilReset()}.`;
   }
@@ -689,6 +692,7 @@ function daily(userId, login, display, bid) {
   // kept to one line (B 2026-10-24: "1 or 2 sentences max")
   const streakTxt = streak > 1 ? ` · 🔥 Day ${streak} streak: +${fmt(sBonus)} ${SC}` : "";
   const next = streakBonus(streak + 1);
+  if (auto) return `✅ Today's !daily check-in: +${ECONOMY.daily.starchrom} ${SC}, ${got.join(", ")}${streak > 1 ? ` · 🔥 Day ${streak} streak +${fmt(sBonus)}` : ""}${bonus.length ? ` · 🎉 ${bonus.join(" + ")}` : ""} · ⏰ Hourly perks on · play tomorrow for +${fmt(next)} streak bonus`;
   return `@${display} ✅ Check-in #${fmt(checkins)}: +${ECONOMY.daily.starchrom} ${SC} and ${got.join(", ")}${streakTxt}${bonus.length ? ` · 🎉 BONUS: ${bonus.join(" + ")}` : ""} · ⏰ Hourly perks on here · 💰 ${fmt(p.starchrom)} ${SC} · Come back tomorrow for +${fmt(next)} streak bonus`;
 }
 
@@ -980,4 +984,4 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
-module.exports = { spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
