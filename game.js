@@ -287,8 +287,8 @@ function rewardFor(s) {
 
 function spawnAnnouncement(s, bid) {
   // surprise mode on: never says if it's a variation/skin (the result reveals it); off: says so right away
-  if (isRevealed(bid, s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} (${variantLabel(s.variant)}) has been spotted in the wild! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
-  return `👀 A ${s.dev.name} has been spotted in the wild! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
+  if (isRevealed(bid, s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} (${variantLabel(s.variant)}) has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
+  return `👀 A ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
 }
 
 const RESTORE_GRACE_S = 60; // after a restart, a loose deviation gets at least this long again
@@ -310,7 +310,7 @@ class Spawns {
   // Twitch video runs a few seconds behind chat, so on channels showing the OBS Source the result
   // message waits until the "who caught it" card is on stream. No overlay = no delay.
   overlayOn(bid) { return Date.now() - (this.overlaySeen.get(bid) || 0) < 60000; }
-  // mods can turn off the "spotted in the wild" chat message (OBS Source only); results always post
+  // mods can turn off the "spotted in chat" chat message (OBS Source only); results always post
   spawnChatOff(bid) { return db.getSetting(`spawnchat:${bid}`) === "off"; }
   chatDelayMs(bid) {
     if (!(Date.now() - (this.overlaySeen.get(bid) || 0) < 60000)) return 0;

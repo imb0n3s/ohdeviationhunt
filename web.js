@@ -138,7 +138,7 @@ function chatExamples(botName) {
   const line = (who, text) => `<div class="cl"><b style="color:${who === botName ? "#a970ff" : colors[who] || "#dfe8f0"}">${esc(who)}</b>: ${esc(text)}</div>`;
   const bot = (t) => line(botName, t);
   const thr = (who, dev, left, pods, glove) => bot(`@${who} 🎯 Threw at the ${dev} (−${T} Starchrom, Left: ${fmt(left)}). You'll have ${pods} Securement Pod${pods === 1 ? "" : "s"} left if you capture it.${glove ? ` 🧤 ${glove.name} +${Math.round(glove.bonus * 100)}%` : ""}`);
-  const spawn = (dev, v) => bot(`👀 A ${dev} has been spotted in the wild!${v ? ` ✨ LEGENDARY ${v.toUpperCase()}!` : ""} Type !secure within ${W}s to catch it.`);
+  const spawn = (dev, v) => bot(`👀 A ${dev} has been spotted in chat!${v ? ` ✨ LEGENDARY ${v.toUpperCase()}!` : ""} Type !secure within ${W}s to catch it.`);
   const rew = (r) => TIERS[r].reward;
   const glove = GLOVES.find((g) => g.id === "bbq");
   const ex = (title, note, lines) => `<div class="card"><h3 style="margin:0 0 .3em">${title}</h3><p class="muted" style="margin:0 0 .6em">${note}</p><div class="chat">${lines.join("")}</div></div>`;
@@ -157,7 +157,7 @@ function chatExamples(botName) {
       bot(`💥 Lonewolf Whisper got away from viewer42, nightowl! Better luck next time. | !pods to see your collection`),
     ]),
     ex("A Variation or Skin Appears", `Chat (and the streamer's OBS Source) names a Variation or Skin as soon as it appears. They're always Legendary — harder to catch, worth ${rew("legendary")} Starchrom.`, [
-      bot(`👀 A 🌟 LEGENDARY Grumpy Bulb (✨ Variation: Violet Robe) has been spotted in the wild! Type !secure within ${W}s to catch it.`),
+      bot(`👀 A 🌟 LEGENDARY Grumpy Bulb (✨ Variation: Violet Robe) has been spotted in chat! Type !secure within ${W}s to catch it.`),
       line("viewer42", "!secure"), thr("viewer42", "Grumpy Bulb (✨ Variation: Violet Robe)", 470, 6),
       bot(`🌟🌟🌟🌟🌟 LEGENDARY SECURED! 🌟🌟🌟🌟🌟 Grumpy Bulb (✨ Variation: Violet Robe) — @viewer42! 🔒 +${rew("legendary")} Starchrom each. 📖 New entry for viewer42 (+${ECONOMY.newSpeciesBonus}). | !stats to see what you got`),
     ]),
@@ -327,7 +327,7 @@ function landing(pool, home = {}) {
   const botName = bot?.login || "the bot";
   return page(cfg.BOT_NAME, `
 <h1>${esc(cfg.BOT_NAME)} — catch Once Human deviations in Twitch chat</h1>
-<p>While you're live, deviations show up in the wild in your chat. Viewers throw with <kbd>!secure</kbd> (10 Starchrom a throw) and house what they catch in Securement Units, earn Starchrom, and fill Securement Pods that follow them to every channel running the game. Every deviation, variation and skin comes straight from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">the OHWikiGuide Deviation page</a>, so new ones join the game as soon as they're on the wiki.</p>
+<p>While you're live, deviations show up in your chat. Viewers throw with <kbd>!secure</kbd> (10 Starchrom a throw) and house what they catch in Securement Units, earn Starchrom, and fill Securement Pods that follow them to every channel running the game. Every deviation, variation and skin comes straight from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">the OHWikiGuide Deviation page</a>, so new ones join the game as soon as they're on the wiki.</p>
 <div class="card">
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>
@@ -513,7 +513,7 @@ ${secs.map((s) => `<h2>${esc(s.title)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : 
 function dexPage() {
   const all = data.all();
   const cards = sections(all, (d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars">${d.variants.length ? `<span>${[["variation", "variation"], ["skin", "skin"]].map(([k, l]) => { const n = d.variants.filter((v) => v.kind === k).length; return n ? `${n} ${l}${n > 1 ? "s" : ""}` : ""; }).filter(Boolean).join(" · ")} · <b style="color:${TIERS.legendary.color}">Legendary</b></span>` : ""}</div></div>`);
-  return page("All Deviations", `<h1>All Deviations</h1><p>All ${all.length} deviations can appear in the wild, pulled from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}`);
+  return page("All Deviations", `<h1>All Deviations</h1><p>All ${all.length} deviations can appear in chat, pulled from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}`);
 }
 
 function topPage() {

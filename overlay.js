@@ -154,7 +154,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
 <style>/* ?lite=1 (the 24/7 stream box has no GPU): no continuous blur/shadow/spin animations */
 .lite .glow:before,.lite .glow img,.lite #cd .ring,.lite #cd .ring>div{animation:none!important}.lite .glow:before{filter:none}</style></head><body>
 <div id="cd"><div class="ring"><div><div class="lbl" id="cdl">Next deviation</div><div class="big" id="cdt">—</div></div></div><div class="cdm" id="cdm">Type <b>!secure</b> when it shows up</div></div>
-<div id="card"><div class="tag">Spotted in the wild</div>
+<div id="card"><div class="tag">Spotted in chat</div>
 <div class="glow"><img id="img" alt=""></div>
 <div class="name" id="name"></div><div class="variant" id="variant"></div>
 <div class="cta">Type <b>!secure</b> to catch it</div>

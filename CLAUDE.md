@@ -197,4 +197,4 @@
   scripts/channel-changes.py <activity key> -> who ADDED the game (joined_at), CAME BACK (channels.readded_at, new column set when a
   removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.
 - Where to Play (B 2026-12-22): channels with spawns switched off (!hunt off, channels.spawns_on=0) stay listed and counted on /channels and
-  the homepage, but are NEVER shown as LIVE there (no badge, not in the live count) — web.js channelList isLive requires spawns_on.
+  the homepage, but are NEVER shown as LIVE there (no badge, not in the live count) — web.js channelList isLive requires spawns_on.- Wording (B 2026-12-23): spawns are "spotted in chat" — never "in the wild" (chat, site, OBS card, wiki). The Twitch panel zip still says it; leave it (no re-upload).
