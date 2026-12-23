@@ -120,8 +120,9 @@ function streamReminder(bid, startedAt) {
   db.setSetting(k, JSON.stringify({ last: startedAt, n }));
   if ((n - 1) % REMIND_EVERY !== 0) return null;
   const base = require("./config").BASE_URL;
-  return `@${ch.display_name} Bring another streamer to Deviation Hunt and earn ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary Takeover hours when their channel reaches ${GOAL} catches. ` +
-    `Your link: ${base}/r/${ch.login} (they open it and click Add on the website, or type !join ${ch.login} in ${bot?.login || "the bot"}'s chat)`;
+  return `@${ch.display_name} Know a streamer who'd like Deviation Hunt? Send them your link: ${base}/r/${ch.login}. ` +
+    `When they add the game and reach ${GOAL} catches, you get ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary Takeover hours. ` +
+    `They can also type !join ${ch.login} in twitch.tv/${bot?.login || "ohdeviationhunt"}'s chat.`;
 }
 
 module.exports = { streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
