@@ -107,6 +107,8 @@ function liveData(pool, ch) {
     } catch (e) { return []; } })(),
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
     totalDevs: data.all().length,
+    // how many players have every deviation (B 2026-12-23)
+    champCount: (() => { try { return db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(data.all().length).n; } catch { return 0; } })(),
     channelCount: db.listEnabledChannels().length, playerCount: db.countPlayers(), // header totals (B 2026-12-23)
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
     shopSlides: shopSlides(),
@@ -220,7 +222,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     <kbd>!shop</kbd><div>units, grenades, soup &amp; gloves</div></div></div>
   <div class="card" style="flex:1;overflow:hidden"><h2 class="stencil">Recent Catches</h2><div class="rec" id="rec"></div></div>
   <div class="card"><div class="lbw" id="lbw">
-    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small>⭐ = all ${data.all().length}</small></h2><div id="metas"></div></div>
+    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small><b id="chcount" class="tot"></b>⭐ = all ${data.all().length}</small></h2><div id="metas"></div></div>
     <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small><b id="pcount" class="tot"></b>deviations caught in total</small></h2><div id="most"></div></div>
     <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small><b id="ccount" class="tot"></b>deviations secured</small></h2><div id="streams"></div></div>
     <div class="rk off" id="bitsv"><h2 class="stencil">💎 Most Bits Used <small>on this channel</small></h2><div id="bitstop"></div></div>
@@ -345,6 +347,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     // Collection Champions: how many of the deviations they have (x/61); a ⭐ once they have them all (B 2026-10-09)
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.species>=st.totalDevs?'⭐ ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
+    document.getElementById("chcount").textContent=Number(st.champCount||0).toLocaleString()+(st.champCount===1?" champion":" champions")+" · ";
     document.getElementById("pcount").textContent=st.playerCount?Number(st.playerCount).toLocaleString()+" players · ":"";
     document.getElementById("ccount").textContent=st.channelCount?Number(st.channelCount).toLocaleString()+" streams total · ":"";
     document.getElementById("bitstop").innerHTML=(st.bitsTop||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">💎 '+Number(m.bits).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
