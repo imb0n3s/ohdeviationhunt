@@ -13,6 +13,11 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
         if (pool.spawns?.live?.has(x.referrerUid)) pool.send(x.referrerUid, `🎁 @${x.referrer} your referral ${x.newLogin} just hit ${ref.GOAL} deviations caught! You earned ${fmt(ref.REWARD_STARCHROM)} Starchrom + ${ref.REWARD_LAUNCHES} Legendary Takeover hours — type !legendary 1 (up to !legendary ${ref.REWARD_LAUNCHES}) to start one.`);
       });
     } catch (e) { console.warn("[referral] check failed:", e.message); }
+    try {
+      ref.milestoneCheck((x) => {
+        if (pool.spawns?.live?.has(x.bid)) pool.send(x.bid, `🌟 ${fmt(x.total)} deviations caught in this chat! @${x.display} earned ${x.add === 1 ? "1 Legendary Takeover hour" : x.add + " Legendary Takeover hours"} (${x.left} saved) — type !legendary to make every deviation a Legendary for an hour.`);
+      });
+    } catch (e) { console.warn("[milestone] check failed:", e.message); }
   }, 5 * 60e3).unref();
 
   // the referral link

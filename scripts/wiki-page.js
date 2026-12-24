@@ -203,7 +203,7 @@ ${table(["Rarity", "Spawn chance", "Capture rate", `${SC} reward`, "Deviations"]
 * '''Variations''' are about ${pct(VARIANT.variation.chance)} of spawns (on deviations that have them), with a flat '''${pct(VARIANT.variation.catch)}''' capture rate and ${TIERS[VARIANT.variation.rarity].reward * VARIANT.variation.rewardMult} ${SC}.
 * '''Skins''' are about ${pct(VARIANT.skin.chance)} of spawns (on deviations that have them), with a flat '''${pct(VARIANT.skin.catch)}''' capture rate and ${skinReward} ${SC}.
 * '''Chaos variation''' — the rarest in the game. ${devs.filter((d) => d.variants.some(isChaos)).map((d) => d.name).join(", ")} can secretly be their ''Chaos'' variation in '''1 in ${Math.round(1 / VARIANT.chaos.chance)}''' of all spawns, with a flat '''${+(VARIANT.chaos.catch * 100).toFixed(1)}%''' capture rate (Legendary, ${TIERS[VARIANT.chaos.rarity].reward * VARIANT.chaos.rewardMult} ${SC}).
-* '''Streamer bonus:''' the streamer throwing in their own chat gets '''+${pct(ECONOMY.streamerBonus)}''' on every throw, no gloves needed. It stacks with gloves, soup and grenades.
+* '''Streamer perks:''' the streamer throwing in their own chat '''always catches''' (100%, Legendaries and Chaos included). Every '''100 deviations caught''' in a streamer's chat earns them '''1 Legendary Takeover hour''' (<code>!legendary</code> while live: every deviation in that chat is a Legendary for an hour).
 * Capture rates never go above ${pct(ECONOMY.maxCatchChance)}.
 `));
 

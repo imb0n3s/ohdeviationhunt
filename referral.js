@@ -125,4 +125,31 @@ function streamReminder(bid, startedAt) {
     `They can also type !join ${ch.login} in twitch.tv/${bot?.login || "ohdeviationhunt"}'s chat.`;
 }
 
-module.exports = { streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+
+// STREAMER MILESTONES (B 2026-12-24): every 100 deviations caught in a streamer's own chat (counted from 2026-12-24, or from when
+// the channel joined) = +1 Legendary Takeover hour for that streamer (same hours as the referral reward; !legendary spends them).
+// Setting "milestone:<bid>" = {base, paid}: base = catches when counting started, paid = hours already given.
+const MILESTONE = 100;
+function milestoneCheck(notify) {
+  const botId = db.getBotAccount?.()?.user_id;
+  const out = [];
+  for (const ch of db.listEnabledChannels()) {
+    const bid = ch.broadcaster_id;
+    if (!bid || String(bid) === String(botId)) continue;
+    const n = caughtIn(bid);
+    let st = null; try { st = JSON.parse(db.getSetting(`milestone:${bid}`) || "null"); } catch {}
+    if (!st || typeof st.base !== "number") { db.setSetting(`milestone:${bid}`, JSON.stringify({ base: n, paid: 0 })); continue; }
+    const earned = Math.floor((n - st.base) / MILESTONE), add = earned - (st.paid || 0);
+    if (add <= 0) continue;
+    db.tx(() => {
+      game.savePlayer(game.loadPlayer(bid, ch.login, ch.display_name || ch.login)); // make sure the streamer has a player row
+      Q.addLaunches.run(add, bid);
+      db.setSetting(`milestone:${bid}`, JSON.stringify({ base: st.base, paid: earned }));
+    })();
+    out.push({ bid, login: ch.login, display: ch.display_name || ch.login, add, total: st.base + earned * MILESTONE, left: launchesLeft(bid) });
+  }
+  for (const x of out) { console.log(`[milestone] ${x.login} +${x.add}h (${x.total} caught)`); try { notify?.(x); } catch {} }
+  return out;
+}
+
+module.exports = { milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

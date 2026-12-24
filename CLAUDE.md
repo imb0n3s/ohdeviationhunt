@@ -198,8 +198,11 @@
   removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.
 - Where to Play (B 2026-12-22): channels with spawns switched off (!hunt off, channels.spawns_on=0) stay listed and counted on /channels and
   the homepage, but are NEVER shown as LIVE there (no badge, not in the live count) — web.js channelList isLive requires spawns_on.- Wording (B 2026-12-23): spawns are "spotted in chat" — never "in the wild" (chat, site, OBS card, wiki). The Twitch panel zip still says it; leave it (no re-upload).
-- STREAMER BONUS (B 2026-12-23): the broadcaster throwing !secure in their OWN chat gets +25% catch chance on every throw (ECONOMY.streamerBonus,
-  added like gloves, stacks with gloves/soup/grenades, still capped at maxCatchChance 95%). Throw reply shows "🎙️ +25% streamer bonus". On For Streamers + wiki.
+- STREAMER 100% CATCH (B 2026-12-24, replaced the +25% streamer bonus of 12-23): the broadcaster throwing !secure in their OWN chat always catches
+  (game.js streamerSure -> attempt.sure), Legendaries + Chaos included. Throw reply shows "🎙️ streamer: 100% catch". ECONOMY.streamerBonus is unused now.
+- STREAMER MILESTONES (B 2026-12-24): every 100 deviations caught in a streamer's own chat (counted from 12-24 or from joining; specimens+scrapped
+  with channel=bid) = +1 Legendary Takeover hour (players.legend_launches, spent with !legendary / /referrals). referral.js milestoneCheck every 5 min
+  (referralweb.js interval), setting milestone:<bid> {base, paid}; tells the streamer in chat if live. Not the 24/7 channel. On For Streamers + wiki.
 - SETUP STEPS (B 2026-12-23): after a successful !join the bot posts a 2nd message: 1) /mod the bot 2) !hunt obs for the OBS overlay 3) install the Securement Pods panel (config PANEL_URL, env override; Twitch extension page) + "you earn a share of every Bit used in your channel" (Twitch splits extension Bits 80% streamer / 20% developer; B 2026-12-23). Same 3 steps on the website "Added" page (with the streamer's own OBS link), For Streamers "Setup in 5 Steps" and the wiki. Keep the chat message under Twitch's 500 chars.
 - REFERRAL REMINDER (B 2026-12-23): ~8s after the FIRST spawn of a stream the bot posts the streamer's referral link + reward in their own chat, once every 5 streams (streams 1, 6, 11… from launch; referral.js streamReminder, setting refremind:<bid> {last startedAt, n}). Not on the 24/7 channel; only live streams.
 - !daily nudge (B 2026-12-23: 107/178 recent players never used !daily): every "⏱️ Time's up!" post ends with "🎁 Don't forget your free !daily…" (game.js dailyNudge).

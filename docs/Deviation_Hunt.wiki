@@ -267,7 +267,7 @@ Each spawn first rolls a rarity, then a deviation of that rarity. Everyone who t
 * '''Variations''' are about 3.3% of spawns (on deviations that have them), with a flat '''12%''' capture rate and 200 Starchrom.
 * '''Skins''' are about 1.3% of spawns (on deviations that have them), with a flat '''9%''' capture rate and 200 Starchrom.
 * '''Chaos variation''' — the rarest in the game. Mini Wonder, Mr. Wish, Rebecca, Snowsprite, Zeno-Purifier can secretly be their ''Chaos'' variation in '''1 in 750''' of all spawns, with a flat '''2.5%''' capture rate (Legendary, 200 Starchrom).
-* '''Streamer bonus:''' the streamer throwing in their own chat gets '''+25%''' on every throw, no gloves needed. It stacks with gloves, soup and grenades.
+* '''Streamer perks:''' the streamer throwing in their own chat '''always catches''' (100%, Legendaries and Chaos included). Every '''100 deviations caught''' in a streamer's chat earns them '''1 Legendary Takeover hour''' (<code>!legendary</code> while live: every deviation in that chat is a Legendary for an hour).
 * Capture rates never go above 95%.
 </div>
 </div>

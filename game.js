@@ -510,7 +510,8 @@ class Spawns {
     }
     const firstThrow = !(p.attempts > 0);
     // first catch is guaranteed (B 2026-12-22): only at a normal deviation, only until you've secured anything at all
-    const sure = !!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId);
+    const streamerSure = String(userId) === String(bid); // B 2026-12-24: the broadcaster catches 100% in their OWN chat, Legendaries + Chaos included
+    const sure = streamerSure || (!!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId));
     p.starchrom -= ECONOMY.throwCost;
     db.addSpent(ECONOMY.throwCost);
     p.units[unit] -= 1; // held for this spawn: kept if you catch it (the deviation lives in it), returned if it breaks free
@@ -519,16 +520,16 @@ class Spawns {
     savePlayer(p);
     const glove = bestGlove(p);
     const soupMin = soupLeftMin(p);
-    const streamerB = String(userId) === String(bid) ? ECONOMY.streamerBonus || 0 : 0; // broadcaster in their own chat (B 2026-12-23)
+    const streamerB = 0; // replaced by the 100% streamer catch (B 2026-12-24)
     s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure });
     this.persist(bid);
     const left = p.units[unit];
     // short on purpose (B 2026-10-21): what was thrown, grenades + Securement Pods left, active perks
-    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}${streamerB ? ` · 🎙️ +${Math.round(streamerB * 100)}% streamer bonus` : ""}`;
+    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}${streamerSure ? " · 🎙️ streamer: 100% catch" : ""}`;
     // first throw ever (B 2026-12-22): one clear next step instead of the item list
     if (firstThrow || p.isNew) {
       const link = allDayLink(bid);
-      return `@${display} welcome, Meta! ${sure ? "Your first catch is guaranteed. " : ""}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
+      return `@${display} welcome, Meta! ${sure && !streamerSure ? "Your first catch is guaranteed. " : ""}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
     }
     return `@${display}${champStar(userId)} ${throwTxt}`;
   }
