@@ -121,7 +121,7 @@ form.find button{padding:0 18px;border-radius:9px;border:0;background:var(--acce
 footer{margin-top:48px;color:var(--muted);font-size:.9em}footer a{color:var(--muted)}a{color:var(--accent)}
 nav{display:flex;gap:18px;margin-bottom:24px;flex-wrap:wrap}nav a.me{color:var(--accent);font-weight:700}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
 .tradebar{margin:.2em 0 1em}.tbtn{display:inline-block;padding:9px 16px;border-radius:10px;background:#0ea5e9;color:#04121c;font-weight:800;text-decoration:none}.tbtn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-</style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/streamers">For Streamers</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/channels">Where to Play</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
+</style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/channels">Where to Play</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
 <footer>Deviation data from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">ohwikiguide.com</a> · <a href="${esc(cfg.TERMS_URL)}">Terms</a> · <a href="${esc(cfg.PRIVACY_URL)}">Privacy</a>${cfg.DISCORD_URL ? ` · <a href="${esc(cfg.DISCORD_URL)}">Discord</a>` : ""} · Fan-made, not affiliated with Starry Studio / NetEase.</footer></main></body></html>`;
 }
 const simple = (title, heading, text, extra = "") => page(title, `<h1>${esc(heading)}</h1><p>${text}</p>${extra}<p><a href="/">&larr; Back</a></p>`);
@@ -245,7 +245,7 @@ function streamersPage(viewer) {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
 <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 </div>
-<div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/referrals">Get your link</a></div>
+<div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
 <div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour.</div>
 
 <h2 id="setup">Setup in 5 Steps</h2>
@@ -1207,7 +1207,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
 // 🎁 Top referrers (B 2026-12-07): streamers who brought in the most new streamers
 function referrerBoard(n = 25) {
   const rows = require("./referral").leaderboard(n);
-  return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to Deviation Hunt. <a href="/referrals">Get your referral link</a></p>${rows.length
+  return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to Deviation Hunt. <a href="/hub">Get your referral link</a></p>${rows.length
     ? `<div class="card"><table><tr><th>#</th><th>Streamer</th><th>Streamers brought in</th><th>Reached 100 catches</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="https://twitch.tv/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.display)}</a></td><td>${r.joined}</td><td>${r.qualified}</td></tr>`).join("")}</table></div>`
     : `<p class="muted">No referrals yet — be the first!</p>`}`;
 }

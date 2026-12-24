@@ -152,4 +152,10 @@ function milestoneCheck(notify) {
   return out;
 }
 
-module.exports = { milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+// progress toward the next milestone hour: { done, goal }
+function milestoneProgress(bid) {
+  let st = null; try { st = JSON.parse(db.getSetting(`milestone:${bid}`) || "null"); } catch {}
+  if (!st || typeof st.base !== "number") return { done: 0, goal: MILESTONE };
+  return { done: Math.max(0, caughtIn(bid) - st.base - (st.paid || 0) * MILESTONE), goal: MILESTONE };
+}
+module.exports = { milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

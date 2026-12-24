@@ -34,28 +34,37 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
 <li>During a Legendary Takeover, <b>every deviation that spawns in your chat is a Legendary</b> (✨ Variations, Skins, even Chaos). Use all your hours at once or one hour at a time, whenever you like — from this page or by typing <code>!legendary 1</code> (or 2, 3…) in your chat while you're live.</li>
 <li>Only channels that are new to Deviation Hunt count, and you can't refer yourself. No limit on how many streamers you bring in.</li></ul>`;
 
-  app.get("/referrals", (req, res) => {
+  // STREAMER HUB (B 2026-12-24): one signed-in page for streamers — Legendary Takeover hours + launch, 100-catch milestone progress,
+  // referrals, OBS link. Future streamer tools go here too. /referrals redirects here.
+  app.get("/referrals", (req, res) => res.redirect(301, "/hub" + (req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "")));
+  app.get("/hub", (req, res) => {
     const v = viewerOf(req);
-    if (!v) return res.send(page("Referrals", `<h1>🎁 Streamer referrals</h1><p><a class="btn" href="/login?next=/referrals">Sign in with Twitch</a> to get your referral link.</p><div class="card">${rules}</div>${require("./web").referrerBoard(25)}`));
+    const T = "Streamer Hub", H = `<h1>🎙️ Streamer Hub</h1>`;
+    if (!v) return res.send(page(T, `${H}<p>Your streamer tools in one place: Legendary Takeover hours, your referrals and more.</p><p><a class="btn" href="/login?next=/hub">Sign in with Twitch</a></p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
     const ch = db.getChannel(v.uid), isStreamer = !!(ch && ch.enabled);
     const msg = req.query.m ? `<div class="note ${req.query.ok ? "ok" : "err"}">${esc(String(req.query.m).slice(0, 200))}</div>` : "";
-    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page("Referrals", `<h1>🎁 Streamer referrals</h1>${msg}<p>The referral program is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back for your link.</p><div class="card">${rules}</div>${require("./web").referrerBoard(25)}`));
-    const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid);
+    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page(T, `${H}${msg}<p>The Streamer Hub is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
+    const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid), mp = ref.milestoneProgress(v.uid);
+    let obs = ""; try { obs = require("./overlay").linkFor(v.uid); } catch {}
     const rows = list.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}</td><td>${new Date(r.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${r.qualified_at ? `✅ ${ref.GOAL}/${ref.GOAL} — rewarded` : `${Math.min(r.caught, ref.GOAL)}/${ref.GOAL}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");
-    res.set("Cache-Control", "no-store").send(page("Referrals", `${CSS}<h1>🎁 Streamer referrals</h1>${msg}
-<div class="card"><h2 style="margin-top:0">Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p></div>
-<div class="card"><h2 style="margin-top:0">🌟 Legendary Takeover hours: ${left}</h2>${(() => { const u = require("./game").takeoverUntil(v.uid); return u > Date.now() ? `<p><b>A takeover is running in your chat until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT.</b> Starting more hours adds to it.</p>` : ""; })()}${left ? `<form method="post" action="/referrals/launch"><select name="hours" aria-label="Hours" style="margin-right:8px;padding:6px">${Array.from({ length: left }, (_, i) => `<option value="${i + 1}">${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="btn">Start my Legendary Takeover</button></form><p class="muted">Every deviation in your chat is a Legendary until it ends. Works while you're live. In chat: <code>!legendary 1</code> (or 2, 3…).</p>` : `<p class="muted">Earn ${ref.REWARD_LAUNCHES} hours for every streamer you bring in who reaches ${ref.GOAL} catches.</p>`}</div>
-<div class="card"><h2 style="margin-top:0">Streamers you brought in</h2>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
-<div class="card"><h2 style="margin-top:0">How it works</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
+    res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}<p class="muted">Signed in as ${esc(v.login)}.</p>${msg}
+<div class="card"><h2 style="margin-top:0">🌟 Legendary Takeover hours: ${left}</h2>${(() => { const u = require("./game").takeoverUntil(v.uid); return u > Date.now() ? `<p><b>A takeover is running in your chat until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT.</b> Starting more hours adds to it.</p>` : ""; })()}${left ? `<form method="post" action="/referrals/launch"><select name="hours" aria-label="Hours" style="margin-right:8px;padding:6px">${Array.from({ length: left }, (_, i) => `<option value="${i + 1}">${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="btn">Start my Legendary Takeover</button></form><p class="muted">Every deviation in your chat is a Legendary until it ends. Works while you're live. In chat: <code>!legendary 1</code> (or 2, 3…).</p>` : `<p class="muted">You don't have any hours yet. Earn them below.</p>`}
+<p style="margin-bottom:4px"><b>Next free hour:</b> ${mp.done}/${mp.goal} deviations caught in your chat</p><div style="background:#1b2530;border-radius:6px;height:10px;max-width:520px;overflow:hidden"><div style="background:#fbbf24;height:100%;width:${Math.min(100, Math.round(mp.done / mp.goal * 100))}%"></div></div>
+<p class="muted">Every ${mp.goal} deviations caught in your chat = 1 Legendary Takeover hour. Every streamer you refer who reaches ${ref.GOAL} catches = ${ref.REWARD_LAUNCHES} hours + ${fmt(ref.REWARD_STARCHROM)} Starchrom.</p></div>
+<div class="card"><h2 style="margin-top:0">🎙️ Your streamer perks</h2><p style="margin:0">When you throw <code>!secure</code> in your own chat you <b>always catch it</b>, Legendaries and Chaos included.</p></div>
+<div class="card"><h2 style="margin-top:0">🎁 Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p>
+<h3>Streamers you brought in</h3>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
+${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p>Add a <b>Browser</b> source in OBS (600 × 600) with this link:</p><p><input readonly value="${esc(obs)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Keep it private. More options on <a href="/streamers#obs">For Streamers</a>.</p></div>` : ""}
+<div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
   });
 
   app.post("/referrals/launch", form, async (req, res) => {
     const o = req.get("origin") || req.get("referer") || "";
     if (o && !o.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
     const v = viewerOf(req);
-    if (!v) return res.redirect(303, "/login?next=/referrals");
+    if (!v) return res.redirect(303, "/login?next=/hub");
     const r = ref.launch(v.uid, pool.spawns, req.body.hours);
-    res.redirect(303, `/referrals?${r.ok ? "ok=1&" : ""}m=${encodeURIComponent(r.ok ? `Legendary Takeover started! Every deviation in your chat is a Legendary until ${r.endsAt}. ${r.left} hour${r.left === 1 ? "" : "s"} left.` : r.error)}`);
+    res.redirect(303, `/hub?${r.ok ? "ok=1&" : ""}m=${encodeURIComponent(r.ok ? `Legendary Takeover started! Every deviation in your chat is a Legendary until ${r.endsAt}. ${r.left} hour${r.left === 1 ? "" : "s"} left.` : r.error)}`);
   });
 
   app.get("/admin/referrals", (req, res) => {
