@@ -158,4 +158,23 @@ function milestoneProgress(bid) {
   if (!st || typeof st.base !== "number") return { done: 0, goal: MILESTONE };
   return { done: Math.max(0, caughtIn(bid) - st.base - (st.paid || 0) * MILESTONE), goal: MILESTONE };
 }
-module.exports = { milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+// GO-LIVE MESSAGE (B 2026-12-24): when a streamer's broadcast starts, the bot tells them in their own chat how many more
+// deviations until their next free Legendary Takeover hour + a link to their Streamer Hub. Once per broadcast (setting
+// golive:<bid> = startedAt); only for streams that started in the last 30 min, so a deploy/restart mid-stream doesn't post it.
+// Not on the 24/7 channel, not when spawns are off.
+function goLiveMessage(bid, startedAt) {
+  const bot = db.getBotAccount();
+  if (!startedAt || (bot && String(bot.user_id) === String(bid))) return null;
+  const ch = db.getChannel(bid);
+  if (!ch?.enabled || !ch.spawns_on) return null;
+  const k = `golive:${bid}`;
+  if (String(db.getSetting(k) || "") === String(startedAt)) return null;
+  db.setSetting(k, String(startedAt));
+  if (Date.now() - startedAt > 30 * 60 * 1000) return null;
+  const { done, goal } = milestoneProgress(bid), more = Math.max(1, goal - done), have = launchesLeft(bid);
+  return `🌟 @${ch.display_name || ch.login} ${more} more deviation${more === 1 ? "" : "s"} caught in this chat until your next FREE Legendary Takeover hour!` +
+    (have ? ` You have ${have} hour${have === 1 ? "" : "s"} ready (type !legendary to start).` : "") +
+    ` Your Streamer Hub: ${require("./config").BASE_URL}/hub`;
+}
+
+module.exports = { goLiveMessage, milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

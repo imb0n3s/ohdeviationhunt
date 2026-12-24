@@ -217,3 +217,6 @@
 - For Streamers "Setup in 5 Steps" step 4 shows ext/panel-bits.png (B 2026-12-24): the panel Bits tab, rendered from ext/panel.html with a mocked Twitch helper (no player data). Re-render it if the Bits tab changes.
 - STREAMER HUB (B 2026-12-24): /hub (nav "Streamer Hub", right of For Streamers), referralweb.js. Twitch sign-in; Legendary Takeover hours + Start, progress to the next 100-catch hour (referral.milestoneProgress), streamer perks, referral link + list, OBS link. /referrals 301-redirects to /hub. Put future streamer tools here.
 - NEW STREAMER WELCOME (B 2026-12-24): a channel NEW to the game (no prior channels row; !join or website Add sets setting welcome3h:<bid>=pending) gets a 3h Legendary Takeover starting at its first spawn while live (game.js spawn, before the roll) + a thank-you chat message with the Discord link (cfg.DISCORD_URL); then welcome3h = done:<ts>. On For Streamers + wiki.
+- GO-LIVE MESSAGE (B 2026-12-24): when a streamer's broadcast starts, the bot posts in their chat how many more deviations until their next free
+  Legendary Takeover hour (milestoneProgress), hours ready, and <BASE_URL>/hub. referral.js goLiveMessage, called from the live poll (index.js);
+  once per broadcast (setting golive:<bid> = startedAt), only if the stream started <30 min ago (no post on deploys mid-stream). Not 24/7, not with spawns off.
