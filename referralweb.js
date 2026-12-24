@@ -51,11 +51,24 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
 <div class="card"><h2 style="margin-top:0">🌟 Legendary Takeover hours: ${left}</h2>${(() => { const u = require("./game").takeoverUntil(v.uid); return u > Date.now() ? `<p><b>A takeover is running in your chat until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT.</b> Starting more hours adds to it.</p>` : ""; })()}${left ? `<form method="post" action="/referrals/launch"><select name="hours" aria-label="Hours" style="margin-right:8px;padding:6px">${Array.from({ length: left }, (_, i) => `<option value="${i + 1}">${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="btn">Start my Legendary Takeover</button></form><p class="muted">Every deviation in your chat is a Legendary until it ends. Works while you're live. In chat: <code>!legendary 1</code> (or 2, 3…).</p>` : `<p class="muted">You don't have any hours yet. Earn them below.</p>`}
 <p style="margin-bottom:4px"><b>Next free hour:</b> ${mp.done}/${mp.goal} deviations caught in your chat</p><div style="background:#1b2530;border-radius:6px;height:10px;max-width:520px;overflow:hidden"><div style="background:#fbbf24;height:100%;width:${Math.min(100, Math.round(mp.done / mp.goal * 100))}%"></div></div>
 <p class="muted">Every ${mp.goal} deviations caught in your chat = 1 Legendary Takeover hour. Every streamer you refer who reaches ${ref.GOAL} catches = ${ref.REWARD_LAUNCHES} hours + ${fmt(ref.REWARD_STARCHROM)} Starchrom.</p></div>
+<div class="card"><h2 style="margin-top:0">⏱️ Spawn timer</h2>${(() => { const g = require("./game"), cur = g.spawnMinutes(v.uid); return `<form method="post" action="/hub/timer"><label>A deviation spawns in your chat every <select name="min" aria-label="Minutes" style="padding:6px">${Array.from({ length: g.SPAWN_MAX - g.SPAWN_MIN + 1 }, (_, i) => g.SPAWN_MIN + i).map((m) => `<option value="${m}"${m === cur ? " selected" : ""}>${m} minutes${m === g.SPAWN_DEFAULT ? " (default)" : ""}</option>`).join("")}</select></label> <button class="btn">Save</button></form><p class="muted">Pick anything from ${g.SPAWN_MIN} to ${g.SPAWN_MAX} minutes. A change applies from the next spawn.</p>`; })()}</div>
 <div class="card"><h2 style="margin-top:0">🎙️ Your streamer perks</h2><p style="margin:0">When you throw <code>!secure</code> in your own chat you <b>always catch it</b>, Legendaries and Chaos included.</p></div>
 <div class="card"><h2 style="margin-top:0">🎁 Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p>
 <h3>Streamers you brought in</h3>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
 ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p>Add a <b>Browser</b> source in OBS (600 × 600) with this link:</p><p><input readonly value="${esc(obs)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Keep it private. More options on <a href="/streamers#obs">For Streamers</a>.</p></div>` : ""}
 <div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>`));
+  });
+
+  app.post("/hub/timer", form, (req, res) => {
+    const o = req.get("origin") || req.get("referer") || "";
+    if (o && !o.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
+    const v = viewerOf(req);
+    if (!v) return res.redirect(303, "/login?next=/hub");
+    const ch = db.getChannel(v.uid);
+    if (!ch || !ch.enabled) return res.redirect(303, "/hub");
+    const g = require("./game"), ok = g.setSpawnMinutes(v.uid, req.body.min);
+    if (ok) console.log(`[hub] ${ch.login} set spawn timer to ${g.spawnMinutes(v.uid)} min`);
+    res.redirect(303, `/hub?${ok ? "ok=1&" : ""}m=${encodeURIComponent(ok ? `Spawn timer saved: every ${g.spawnMinutes(v.uid)} minutes, starting from the next spawn.` : `Pick ${g.SPAWN_MIN} to ${g.SPAWN_MAX} minutes.`)}`);
   });
 
   app.post("/referrals/launch", form, async (req, res) => {

@@ -272,7 +272,7 @@ out.push(box("Streamers", "Add Deviation Hunt to Your Channel", `
 # '''Mod the bot''' either way: type ${cmd(`/mod ${BOT}`)} in your chat so its messages aren't rate-limited.
 # '''OBS overlay''': type ${cmd("!hunt obs")} in your chat for your link (details below).
 # '''Securement Pods panel''': [${cfg.PANEL_URL} install the panel extension] on Twitch and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits. Streamers earn a share of every Bit used in their channel (Affiliates and Partners).
-# That's it. Deviations appear every '''7 minutes''' while you're '''live''' (every 5 minutes on the 24/7 stream) and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes.
+# That's it. Deviations appear every '''7 minutes''' while you're '''live''' (the streamer can pick 5–15 minutes in the Streamer Hub; every 5 minutes on the 24/7 stream) and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes.
 
 '''OBS Source (optional):''' type ${cmd("!hunt obs")} in your chat to get your channel's link, then in OBS add a '''Browser''' source with it (600 × 600). It shows the deviation with a countdown while it can be caught, then for 12 seconds who secured it (with their Skill/Activity ratings, gold for Legendary catches). If nobody catches it, it just disappears. While a deviation can be caught it shows its picture, name and a countdown; it disappears when the deviation is secured or gets away. Add ${code("?demo=1")} to the link while positioning it.
 

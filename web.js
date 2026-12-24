@@ -255,7 +255,7 @@ function streamersPage(viewer) {
 <li><b>Add the OBS Source</b> (optional, recommended): type <kbd>!hunt obs</kbd> in your chat, add a <b>Browser</b> source in OBS with that link at <b>600 × 600</b>, and tick <b>Control audio via OBS</b> so your viewers hear the spawn alert (you won't, unless you turn on monitoring). Details <a href="#obs">below</a>.</li>
 <li><b>Add the Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> on Twitch and activate it as a panel under your stream. Viewers see their collection, scrap deviations and unlock items with Bits right there, and you earn a share of every Bit used in your channel (Affiliates and Partners).
 <div style="margin:10px 0 4px"><img src="/panel/panel-bits.png" alt="The Securement Pods panel's Bits tab: Artisan's Touch and Starchrom packs" width="318" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #233;display:block"><small style="color:var(--muted,#9aa)">What your viewers see in the panel's <b>Bits</b> tab.</small></div></li>
-<li><b>Go live.</b> Deviations appear every 7 minutes while you're live and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
+<li><b>Go live.</b> Deviations appear every 7 minutes while you're live (change it to anything from 5 to 15 minutes in the <a href="/hub">Streamer Hub</a>) and someone has chatted in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. Test it any time with <kbd>!hunt spawn</kbd>.</li>
 </ol>
 <p style="margin-bottom:0">Tell your viewers to type <kbd>!hourly</kbd> (free Securement Unit + Starchrom every hour in your stream), <kbd>!daily</kbd> once a day, and <kbd>!secure</kbd> when a deviation shows up. Their Securement Pods follow them to every channel. Full viewer list: <a href="/commands">Commands</a>.</p>
 </div>
@@ -1161,7 +1161,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       const regions = require("./region");
       const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
-        `Deviations will appear every 7 minutes while you're live. Want one now? Type <code>!hunt spawn</code> in your chat.
+        `Deviations will appear every 7 minutes while you're live (change it in the <a href="/hub">Streamer Hub</a>). Want one now? Type <code>!hunt spawn</code> in your chat.
 <h3 style="margin:18px 0 6px">3 quick setup steps</h3>
 <ol style="line-height:1.7;padding-left:22px;margin:0">
 <li><b>Mod the bot:</b> type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat so its messages aren't rate-limited.</li>

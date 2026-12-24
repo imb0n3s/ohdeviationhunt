@@ -153,7 +153,7 @@ function makeHandler(pool, spawns) {
       }
       if (mod && sub === "interval") {
         // spawn timing is fixed (B 2026-12-22)
-        return reply(`Spawn timing is fixed: a deviation appears every ${require("./game").spawnMinutes(bid)} minutes while you're live.`);
+        return reply(`A deviation appears every ${require("./game").spawnMinutes(bid)} minutes while you're live. The streamer can change it (5–15 minutes) in the Streamer Hub: ${cfg.BASE_URL}/hub`);
       }
       if (mod && (sub === "chatdelay" || sub === "delay")) {
         if (args[1] === undefined) {

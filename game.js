@@ -228,7 +228,15 @@ function rollLegendarySpawn() {
 // Legendary Hour (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin/Chaos)
 // from 18:00 to 19:00 Central, every day through 2027-01-02. Setting "legendhour" = {from, to, until} overrides.
 // Legendary Takeover (B 2026-12-19): one channel gets ONLY Legendary spawns until a time (setting "takeover:<bid>" = epoch ms).
-const spawnMinutes = (bid) => (String(bid) === String(db.getBotAccount()?.user_id || "") ? 5 : 7);
+// Spawn timer (B 2026-12-24): 24/7 channel fixed at 5 minutes; every other channel 7 by default, and the streamer can pick 5–15
+// (1-minute steps) in the Streamer Hub (setting "spawnmin:<bid>"). Applies from the next spawn.
+const SPAWN_MIN = 5, SPAWN_MAX = 15, SPAWN_DEFAULT = 7;
+const spawnMinutes = (bid) => {
+  if (String(bid) === String(db.getBotAccount()?.user_id || "")) return 5;
+  const m = parseInt(db.getSetting(`spawnmin:${bid}`) || "", 10);
+  return m >= SPAWN_MIN && m <= SPAWN_MAX ? m : SPAWN_DEFAULT;
+};
+const setSpawnMinutes = (bid, m) => { m = parseInt(m, 10); if (!(m >= SPAWN_MIN && m <= SPAWN_MAX)) return false; db.setSetting(`spawnmin:${bid}`, String(m)); return true; };
 function takeoverUntil(bid) {
   // Christmas (B 2026-12-21): the whole of Dec 25 (Central) the 24/7 channel spawns ONLY Legendaries
   if (String(bid) === String(db.getBotAccount()?.user_id || "") && christmasDay()) return Date.now() + 60000;
@@ -1002,4 +1010,4 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
-module.exports = { dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { SPAWN_MIN, SPAWN_MAX, SPAWN_DEFAULT, setSpawnMinutes, dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
