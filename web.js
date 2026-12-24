@@ -530,7 +530,7 @@ function topPage() {
   const nDev = data.all().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
   const ranked = (who) => db.leaderboard(100000, who).sort((a, b) => b.total - a.total || b.species - a.species || b.variants - a.variants).slice(0, 100);
   const table = (rows, label) => rows.length
-    ? `<div class="card"><table><tr><th>#</th><th>${label}</th><th>Caught</th><th>Deviations</th><th>Variants</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="/u/${esc(r.login)}">${esc(r.display)}</a></td><td><b>${fmt(r.total)}</b></td><td>${r.species}/${nDev}</td><td>${r.variants}/${nVar}</td></tr>`).join("")}</table></div>`
+    ? `<div class="card"><table><tr><th>#</th><th>${label}</th><th>Caught</th><th>Deviations</th><th>Variants</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="/u/${esc(r.login)}">${esc(r.display)}</a>${nDev && r.species >= nDev ? ' <span title="Collection Champion: every deviation">⭐</span>' : ""}</td><td><b>${fmt(r.total)}</b></td><td>${r.species}/${nDev}</td><td>${r.variants}/${nVar}</td></tr>`).join("")}</table></div>`
     : `<p>No one here yet.</p>`;
   // Top 100 (viewers only) with Top Streamers right next to it (B 2026-10-12)
   return page("Leaderboard", `<h1>Leaderboard</h1>

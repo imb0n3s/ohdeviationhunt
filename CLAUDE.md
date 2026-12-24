@@ -221,4 +221,4 @@
   Legendary Takeover hour (milestoneProgress), hours ready, and <BASE_URL>/hub. referral.js goLiveMessage, called from the live poll (index.js);
   once per broadcast (setting golive:<bid> = startedAt), only if the stream started <30 min ago (no post on deploys mid-stream). Not 24/7, not with spawns off.
 - /admin/spawn shows "Your last: <time> (Nh)" next to each 🌟 Legendary Takeover button (B 2026-12-24; owner starts logged in setting takeover:last:<bid> from 12-24; older = end time of the channel's latest takeover from takeover:<bid>).
-- /top (B 2026-12-24): "N streams run Deviation Hunt" under Top Streams (listEnabledChannels) and "N Metas in total" under Metas — Top 100 (countPlayers) — same numbers as the homepage.
+- /top (B 2026-12-24): "N streams run Deviation Hunt" under Top Streams (listEnabledChannels) and "N Metas in total" under Metas — Top 100 (countPlayers) — same numbers as the homepage. Collection Champions (species = all) get ⭐ after their name in both lists.
