@@ -1077,7 +1077,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     const R = db.raw, since = Date.now() - 35 * 864e5;
     const catches = R.prepare(`SELECT user_id u, caught_at t, channel c, variant v FROM specimens WHERE caught_at>=? UNION ALL SELECT user_id, caught_at, channel, variant FROM scrapped WHERE caught_at>=?`).all(since, since);
     const players = R.prepare(`SELECT user_id u, login, display, created_at, last_active_at FROM players`).all();
-    const channels = R.prepare(`SELECT broadcaster_id id, login, display_name, enabled, joined_at, readded_at, removed_at, removed_how, region FROM channels`).all();
+    const channels = R.prepare(`SELECT c.broadcaster_id id, c.login, c.display_name, c.enabled, c.joined_at, c.joined_via, c.readded_at, c.removed_at, c.removed_how, c.region, r.referrer_login ref_by FROM channels c LEFT JOIN referrals r ON r.new_bid=c.broadcaster_id`).all();
     const langs = await channelLangs(channels.map((c) => c.id));
     for (const c of channels) c.lang = langs[c.id] ?? null;
     const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
