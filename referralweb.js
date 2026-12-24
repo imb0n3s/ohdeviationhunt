@@ -40,10 +40,10 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
   app.get("/hub", (req, res) => {
     const v = viewerOf(req);
     const T = "Streamer Hub", H = `<h1>🎙️ Streamer Hub</h1>`;
-    if (!v) return res.send(page(T, `${H}<p>Your streamer tools in one place: Legendary Takeover hours, your referrals and more.</p><p><a class="btn" href="/login?next=/hub">Sign in with Twitch</a></p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
+    if (!v) return res.send(page(T, `${H}<p>Your streamer tools in one place: Legendary Takeover hours, your referrals and more.</p><p><a class="btn" href="/login?next=/hub">Sign in with Twitch</a></p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
     const ch = db.getChannel(v.uid), isStreamer = !!(ch && ch.enabled);
     const msg = req.query.m ? `<div class="note ${req.query.ok ? "ok" : "err"}">${esc(String(req.query.m).slice(0, 200))}</div>` : "";
-    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page(T, `${H}${msg}<p>The Streamer Hub is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
+    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page(T, `${H}${msg}<p>The Streamer Hub is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
     const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid), mp = ref.milestoneProgress(v.uid);
     let obs = ""; try { obs = require("./overlay").linkFor(v.uid); } catch {}
     const rows = list.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}</td><td>${new Date(r.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${r.qualified_at ? `✅ ${ref.GOAL}/${ref.GOAL} — rewarded` : `${Math.min(r.caught, ref.GOAL)}/${ref.GOAL}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");
@@ -55,7 +55,7 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
 <div class="card"><h2 style="margin-top:0">🎁 Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p>
 <h3>Streamers you brought in</h3>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
 ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p>Add a <b>Browser</b> source in OBS (600 × 600) with this link:</p><p><input readonly value="${esc(obs)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Keep it private. More options on <a href="/streamers#obs">For Streamers</a>.</p></div>` : ""}
-<div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>${require("./web").referrerBoard(25)}`));
+<div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>`));
   });
 
   app.post("/referrals/launch", form, async (req, res) => {
