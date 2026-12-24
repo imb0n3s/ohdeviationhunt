@@ -403,9 +403,22 @@ class Spawns {
     if (cfg.PAUSED) return { error: "paused" };
     if (this.active.has(bid)) return { error: "already" };
     // pick: a deviation, or { dev, variant } from !hunt spawn <deviation> <variation/skin>
+    // NEW STREAMER WELCOME (B 2026-12-24): a channel new to the game gets its first 3 hours live as a Legendary Takeover,
+    // starting with its first spawn while live. Setting "welcome3h:<bid>" = "pending" (set on !join / website Add) -> "done".
+    let welcomeMsg = null;
+    try {
+      if (!pick && this.live.has(bid) && db.getSetting(`welcome3h:${bid}`) === "pending") {
+        db.setSetting(`welcome3h:${bid}`, "done:" + Date.now());
+        const until = Math.max(Date.now(), takeoverUntil(bid)) + 3 * 3600e3;
+        db.setSetting(`takeover:${bid}`, String(until));
+        const ch = db.getChannel(bid), cfg = require("./config");
+        welcomeMsg = `🎉 Thank you for having Deviation Hunt in your stream, @${ch?.display_name || ch?.login || "streamer"}! As a welcome gift, the next 3 hours are a 🌟 LEGENDARY TAKEOVER: every deviation spotted in this chat is a Legendary! Join our Discord for updates or questions: ${cfg.DISCORD_URL}`;
+        console.log(`[welcome] ${ch?.login} 3h Legendary Takeover started`);
+      }
+    } catch (e) { console.error("[welcome]", e.message); }
     const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || ((legendaryHourOn() || takeoverUntil(bid) > Date.now()) && rollLegendarySpawn()) || rollSpawn());
     if (s) s.legendary = traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
-    if (!s) return { error: "nodata" };
+    if (!s) { if (welcomeMsg) db.setSetting(`welcome3h:${bid}`, "pending"); return { error: "nodata" }; }
     s.attempts = new Map();
     s.warned = new Set();
     s.pool = new Map(); // Legendary pool: userId -> { display, amount }
@@ -425,6 +438,7 @@ class Spawns {
     if (this.spawnChatOff(bid) && this.overlayOn(bid)) { /* quiet spawn: OBS only */ }
     else if (!delay) await this.send(bid, spawnAnnouncement(s, bid));
     else setTimeout(() => { if (this.active.get(bid) === s && !(this.spawnChatOff(bid) && this.overlayOn(bid))) Promise.resolve(this.send(bid, spawnAnnouncement(s, bid))).catch((e) => console.error("[spawn] delayed send", e.message)); }, delay);
+    if (welcomeMsg) Promise.resolve(this.send(bid, welcomeMsg)).catch((e) => console.error("[welcome] send", e.message));
     // referral reminder after the first spawn of a stream, every 5 streams (B 2026-12-23)
     try {
       const msg = this.live.has(bid) ? require("./referral").streamReminder(bid, this.streamInfo?.get(bid)?.startedAt) : null;

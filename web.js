@@ -246,7 +246,7 @@ function streamersPage(viewer) {
 <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 </div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
-<div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour.</div>
+<div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to Deviation Hunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
 
 <h2 id="setup">Setup in 5 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
@@ -1155,6 +1155,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         return res.status(500).send(simple("Almost", "Twitch didn't grant the bot permission", `Try <a href="/auth/twitch?action=add">Add</a> again and click <b>Authorize</b>, or type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat first.`));
       }
       pool.refreshLive?.();
+      if (wasNew) db.setSetting(`welcome3h:${user.id}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
       const refBy = require("./referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
       if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
       const regions = require("./region");

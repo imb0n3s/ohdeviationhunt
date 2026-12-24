@@ -67,6 +67,7 @@ function makeHandler(pool, spawns) {
         await pool.join(uid);
         pool.refreshLive?.();
         // "!join <streamer>" = referred by that streamer (B 2026-12-07)
+      if (wasNew) db.setSetting(`welcome3h:${uid}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
         const by = require("./referral").record(uid, login, args[0], "chat", wasNew);
         // not awaited: a chat send failure must not land in the catch below (that would disable the channel); sends are queued in order
         Promise.resolve(reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.${by ? ` Thanks for the referral, @${by}!` : ""}`)).catch((e) => console.error("[join] reply:", e.message));
