@@ -9,7 +9,8 @@ const HELIX = "https://api.twitch.tv/helix";
 
 // Scopes the BOT ACCOUNT grants once (during /setup)
 // channel:manage:broadcast = the bot can set its own 24/7 stream title (timed title banners, B 2026-11-11)
-const BOT_SCOPES = ["user:read:chat", "user:write:chat", "user:bot", "channel:manage:broadcast"];
+// user:read:moderated_channels = nightly check of which channels have done /mod (modcheck.js, B 2026-12-24)
+const BOT_SCOPES = ["user:read:chat", "user:write:chat", "user:bot", "channel:manage:broadcast", "user:read:moderated_channels"];
 // Scope a STREAMER grants when adding the bot (lets the bot act as a bot in their channel)
 const STREAMER_SCOPES = ["channel:bot"];
 

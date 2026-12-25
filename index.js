@@ -132,6 +132,8 @@ async function main() {
     db.setSetting("audit:day", centralDay());
     try { const r = await pool.audit(); if (r) db.setSetting("audit:last", JSON.stringify(r)); } catch (e) { console.error("[audit] failed:", e.message); }
   }, 60 * 1000).unref();
+  // Every night at 00:00 Pacific: which channels have the bot as a mod? (B 2026-12-24; read by the 06:00 Central report)
+  setInterval(() => require("./modcheck").tick().catch((e) => console.error("[modcheck]", e.message)), 60 * 1000).unref();
   // hourly free Securement Units (+ chat notice) for people who did !daily in a live stream
   const { unitNotices, setStreamLookup, refundAllMisses, setAnnouncer } = require("./game");
   setAnnouncer((ch, text) => pool.send(ch, text));

@@ -222,3 +222,7 @@
   once per broadcast (setting golive:<bid> = startedAt), only if the stream started <30 min ago (no post on deploys mid-stream). Not 24/7, not with spawns off.
 - /admin/spawn shows "Your last: <time> (Nh)" next to each 🌟 Legendary Takeover button (B 2026-12-24; owner starts logged in setting takeover:last:<bid> from 12-24; older = end time of the channel's latest takeover from takeover:<bid>).
 - /top (B 2026-12-24): "N streams run Deviation Hunt" under Top Streams (listEnabledChannels) and "N Metas in total" under Metas — Top 100 (countPlayers) — same numbers as the homepage. Collection Champions (species = all) get ⭐ after their name in both lists.
+- NIGHTLY MOD CHECK (B 2026-12-24): modcheck.js, 00:00 Pacific (index.js minute tick; retries every 30 min on failure): Helix /moderation/channels
+  = channels where the bot is a mod; enabled channels missing from it go in setting modcheck:last. Needs bot scope user:read:moderated_channels
+  (B must redo /setup as the bot once). GET /report/mods.json?key=<activity key>; scripts/mod-check.py <key> prints it; the scheduled task
+  "Deviation Hunt mod check" sends it to B at 06:00 Central so he can contact those streamers. The bot never messages them itself.

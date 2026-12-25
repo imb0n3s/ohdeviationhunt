@@ -1098,6 +1098,12 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       WHERE t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.channel`).all(week, +(db.getSetting("bits:enabledAt") || 0), ...own);
     res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits });
   });
+  // Last nightly mod check (B 2026-12-24), same key as the activity report
+  app.get("/report/mods.json", (req, res) => {
+    const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
+    if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json(require("./modcheck").report());
+  });
   app.get("/api/stats", (req, res) => res.json({ channels: db.countChannels(), players: db.countPlayers(), catches: db.totalCatches(), spawns: db.totalSpawns(), starchromSpent: db.starchromSpent() }));
 
   const cookie = (state) => `dh_state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`;
@@ -1149,6 +1155,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         db.addChannel({ broadcaster_id: user.id, login: user.login, display_name: user.display_name, joined_via: "web" });
         await pool.join(user.id).catch((e) => console.error("[setup] join own channel failed:", e.message));
         await pool.joinAllFromDb().catch((e) => console.error("[setup] rejoin failed:", e.message)); // always reconnect every channel (B 2026-10-29)
+        require("./modcheck").run(); // new permission may have just been granted: refresh the mod check now
         return res.send(simple("Setup complete", `Bot is running as ${user.display_name}`, `Streamers can now add it from <a href="/">the home page</a> or with <code>!join</code> in <a href="https://twitch.tv/${esc(user.login)}">twitch.tv/${esc(user.login)}</a>.`));
       }
       if (state.action === "remove") {
