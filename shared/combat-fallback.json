@@ -40,7 +40,7 @@
    {
     "name": "Gravity Abyss",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/Special:FilePath/Gravity_Abyss_Atomic_Lighter.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Gravity_Abyss_Atomic_Lighter.png?width=620"
    }
   ]
  },
@@ -139,7 +139,7 @@
    {
     "name": "Before the Frost",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/Special:FilePath/Before_the_Frost_Butterfly_Emissary.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Before_the_Frost_Butterfly_Emissary.png?width=620"
    }
   ]
  },
@@ -204,7 +204,7 @@
    {
     "name": "Infrasonic Illusion",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/images/2/2b/Deviation_By-the-Wind_-_Infrasonic_Illusion.png"
+    "img": "https://ohwikiguide.com/images/2/2b/Deviation_By-the-Wind_-_Infrasonic_Illusion.png?v=2"
    },
    {
     "name": "Lunar Oracle",
@@ -264,7 +264,7 @@
    {
     "name": "Vacation",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/2/2c/Deviation_Director_Fox_-_Vacation.png"
+    "img": "https://ohwikiguide.com/images/2/2c/Deviation_Director_Fox_-_Vacation.png?v=2"
    }
   ]
  },
@@ -361,7 +361,7 @@
   "name": "Duet",
   "category": "territory",
   "rarity": "uncommon",
-  "img": "https://ohwikiguide.com/Special:FilePath/Deviation_Duet.png?width=600",
+  "img": "https://ohwikiguide.com/Special:FilePath/Deviation_Duet.png?width=620",
   "fn": "TBD",
   "drops": [
    "Manibus: TBD",
@@ -467,6 +467,11 @@
     "name": "Sweet Snowy Velvet",
     "kind": "skin",
     "img": "https://ohwikiguide.com/images/7/78/Deviation_Extradimensional_Cat_-_Sweet_Snowy_Velvet.png"
+   },
+   {
+    "name": "Luminous Night Cat",
+    "kind": "skin",
+    "img": "https://ohwikiguide.com/images/4/45/Deviation_Extradimensional_Cat_-_Luminous_Night_Cat.png?v=2"
    }
   ]
  },
@@ -625,7 +630,7 @@
    {
     "name": "Oceanic Cottage",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/5/53/Deviation_Gingerbread_House_-_Oceanic_Cottage.png"
+    "img": "https://ohwikiguide.com/images/5/53/Deviation_Gingerbread_House_-_Oceanic_Cottage.png?v=2"
    }
   ]
  },
@@ -688,6 +693,11 @@
     "img": "https://ohwikiguide.com/images/1/18/Deviation_Grumpy_Bulb_-_Violet_Robe.png"
    },
    {
+    "name": "Deviated Strain",
+    "kind": "skin",
+    "img": "https://ohwikiguide.com/images/e/ef/Deviation_Grumpy_Bulb_-_Deviated_Strain.png?v=2"
+   },
+   {
     "name": "Garlic Bird Dough",
     "kind": "skin",
     "img": "https://ohwikiguide.com/images/7/7a/Deviation_Grumpy_Bulb_-_Garlic_Bird_Dough.png"
@@ -725,7 +735,7 @@
    {
     "name": "Submarine Attitude",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/a/a8/Deviation_H37_-_Submarine_Attitude.png"
+    "img": "https://ohwikiguide.com/images/a/a8/Deviation_H37_-_Submarine_Attitude.png?v=2"
    }
   ]
  },
@@ -874,6 +884,11 @@
     "name": "Christmas Spirit",
     "kind": "variation",
     "img": "https://ohwikiguide.com/images/d/d5/Deviation_Logging_Beaver_-_Christmas_Spirit.png"
+   },
+   {
+    "name": "Rogue Raccoon",
+    "kind": "skin",
+    "img": "https://ohwikiguide.com/images/4/43/Deviation_Logging_Beaver_-_Rogue_Raccoon.png?v=2"
    }
   ]
  },
@@ -1002,7 +1017,12 @@
    {
     "name": "Collapse Meowster",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/Special:FilePath/Collapse_Meowster.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Collapse_Meowster.png?width=620"
+   },
+   {
+    "name": "Dreaming Galaxy",
+    "kind": "skin",
+    "img": "https://ohwikiguide.com/images/7/72/Deviation_Mini_Wonder_-_Dreaming_Galaxy.png?v=2"
    }
   ]
  },
@@ -1033,6 +1053,11 @@
     "name": "Wish Chefosaurus Rex",
     "kind": "variation",
     "img": "https://ohwikiguide.com/images/3/3d/Deviation_Mr_Wish_-_Wish_Chefosaurus_Rex.png"
+   },
+   {
+    "name": "Mr Wishmonmon",
+    "kind": "variation",
+    "img": "https://ohwikiguide.com/images/7/7c/Deviation_Mr_Wish_-_Mr_Wishmonmon.png?v=2"
    }
   ]
  },
@@ -1273,6 +1298,11 @@
     "name": "Infrasonic Illusion",
     "kind": "variation",
     "img": "https://ohwikiguide.com/images/c/ce/Deviation_Pup_Buddy_-_Infrasonic_Illusion.png"
+   },
+   {
+    "name": "Paradise Gift",
+    "kind": "skin",
+    "img": "https://ohwikiguide.com/images/6/64/Deviation_Pup_Buddy_-_Paradise_Gift.png?v=2"
    }
   ]
  },
@@ -1289,6 +1319,11 @@
    "Monolith: N/A"
   ],
   "variants": [
+   {
+    "name": "Christmas Spirit",
+    "kind": "variation",
+    "img": "https://ohwikiguide.com/images/6/6d/Deviation_Pyro_Dino_-_Christmas_Spirit.png"
+   },
    {
     "name": "Lunar Oracle",
     "kind": "variation",
@@ -1362,7 +1397,7 @@
    {
     "name": "Chaos",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/Special:FilePath/Deviation_Rebecca_-_Chaos.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Deviation_Rebecca_-_Chaos.png?width=620"
    }
   ]
  },
@@ -1387,7 +1422,7 @@
    {
     "name": "Sailor Suit",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/c/ce/Deviation_Shattered_Maiden_-_Sailor_Suit.png"
+    "img": "https://ohwikiguide.com/images/c/ce/Deviation_Shattered_Maiden_-_Sailor_Suit.png?v=2"
    }
   ]
  },
@@ -1417,7 +1452,7 @@
    {
     "name": "Shipwreck Treasure",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/6/6b/Deviation_Snow_Globe_-_Shipwreck_Treasure.png"
+    "img": "https://ohwikiguide.com/images/6/6b/Deviation_Snow_Globe_-_Shipwreck_Treasure.png?v=2"
    }
   ]
  },
@@ -1491,7 +1526,7 @@
    {
     "name": "Water Cube",
     "kind": "skin",
-    "img": "https://ohwikiguide.com/images/e/ee/Deviation_Space_Turner_-_Water_Cube.png"
+    "img": "https://ohwikiguide.com/images/e/ee/Deviation_Space_Turner_-_Water_Cube.png?v=2"
    }
   ]
  },
@@ -1570,7 +1605,7 @@
    {
     "name": "Gravity Abyss",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/images/3/3d/Deviation_The_Digby_Boy_-_Gravity_Abyss.png"
+    "img": "https://ohwikiguide.com/images/3/3d/Deviation_The_Digby_Boy_-_Gravity_Abyss.png?v=2"
    },
    {
     "name": "Prism",
@@ -1711,12 +1746,12 @@
    {
     "name": "Gravity Abyss",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/Special:FilePath/Gravity_Abyss_Zapamander.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Gravity_Abyss_Zapamander.png?width=620"
    },
    {
     "name": "Pink Block",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/Special:FilePath/Pink_Block_Zapamander.png?width=600"
+    "img": "https://ohwikiguide.com/Special:FilePath/Pink_Block_Zapamander.png?width=620"
    }
   ]
  },

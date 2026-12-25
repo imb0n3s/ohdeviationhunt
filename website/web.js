@@ -1102,7 +1102,9 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     const own = cfg.OWNER_LOGINS.map((l) => String(l).toLowerCase()), week = Date.now() - 7 * 864e5;
     const bits = R.prepare(`SELECT t.channel c, SUM(t.bits) total, SUM(CASE WHEN t.at>=? THEN t.bits ELSE 0 END) week, COUNT(*) n FROM bits_tx t LEFT JOIN players p ON p.user_id=t.user_id
       WHERE t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.channel`).all(week, +(db.getSetting("bits:enabledAt") || 0), ...own);
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits });
+    let panels = []; // channels where the Twitch panel has been opened, since 2026-12-25 (website/extension.js notePanel)
+    try { panels = R.prepare(`SELECT channel c, first_seen first, last_seen last FROM panel_channels`).all(); } catch {}
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits, panels });
   });
   // Last nightly mod check (B 2026-12-24), same key as the activity report
   app.get("/report/mods.json", (req, res) => {

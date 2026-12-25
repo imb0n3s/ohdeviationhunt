@@ -175,7 +175,7 @@
     },
     {
      "key": "by_the_wind",
-     "name": "By-The-Wind",
+     "name": "By-the-Wind - Bursting Magma / Frigid Touch",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -186,7 +186,7 @@
     },
     {
      "key": "dr_teddy",
-     "name": "Dr Teddy",
+     "name": "Dr. Teddy - Infrasonic Illusion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -196,7 +196,7 @@
     },
     {
      "key": "festering_gel",
-     "name": "Festering Gel",
+     "name": "Festering Gel - Milk Sugar / Spring Rose / Marine Star",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -208,7 +208,7 @@
     },
     {
      "key": "grumpy_bulb",
-     "name": "Grumpy Bulb",
+     "name": "Grumpy Bulb - Violet Robe",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -218,7 +218,7 @@
     },
     {
      "key": "invincible_sun",
-     "name": "Invincible Sun",
+     "name": "Invincible Sun - Malevolent Sun",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -240,7 +240,7 @@
     },
     {
      "key": "mini_wonder",
-     "name": "Mini Wonder",
+     "name": "Mini Wonder - Bursting Magma",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -260,7 +260,7 @@
     },
     {
      "key": "shattered_maiden",
-     "name": "Shattered Maiden",
+     "name": "Shattered Maiden - Wandering Witch (Twitch Drop)",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -270,7 +270,7 @@
     },
     {
      "key": "snowsprite",
-     "name": "Snowsprite",
+     "name": "Snowsprite - Spring's Return (Green Variant)",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -280,7 +280,7 @@
     },
     {
      "key": "voodoo_doll",
-     "name": "Voodoo Doll",
+     "name": "Voodoo Doll - Fluffy Curse",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -290,7 +290,7 @@
     },
     {
      "key": "whalepup",
-     "name": "Whalepup",
+     "name": "Whalepup - Don't Get Wet",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -300,7 +300,7 @@
     },
     {
      "key": "zapcam",
-     "name": "Zapcam",
+     "name": "ZapCam - Fools Memory",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -352,7 +352,7 @@
     },
     {
      "key": "enchanting_void",
-     "name": "Enchanting Void",
+     "name": "Enchanting Void - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -372,7 +372,7 @@
     },
     {
      "key": "invincible_sun",
-     "name": "Invincible Sun",
+     "name": "Invincible Sun - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -412,7 +412,7 @@
     },
     {
      "key": "mini_feaster",
-     "name": "Mini Feaster",
+     "name": "Mini Feaster - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -422,7 +422,7 @@
     },
     {
      "key": "mini_wonder",
-     "name": "Mini Wonder",
+     "name": "Mini Wonder - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -432,7 +432,7 @@
     },
     {
      "key": "polar_jelly",
-     "name": "Polar Jelly",
+     "name": "Polar Jelly - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -532,7 +532,7 @@
     },
     {
      "key": "voodoo_doll",
-     "name": "Voodoo Doll",
+     "name": "Voodoo Doll - Starfall Inversion",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -747,6 +747,26 @@
   "crafting": {
    "slot1": [
     {
+     "key": "water_cube",
+     "name": "Space Turner - Water Cube",
+     "minLevel": null,
+     "maxLevel": null,
+     "effects": [
+      "When Producing, it has a 5% chance to obtain a Pearl"
+     ],
+     "fuse": null
+    },
+    {
+     "key": "sunken_treasure",
+     "name": "Sunken Treasure",
+     "minLevel": null,
+     "maxLevel": null,
+     "effects": [
+      "When producing, it has a 5% chance to obtain a Shipwreck Treasure"
+     ],
+     "fuse": null
+    },
+    {
      "key": "infrasonic",
      "name": "Infrasonic Illusion",
      "minLevel": null,
@@ -758,7 +778,7 @@
     },
     {
      "key": "atomic_snail",
-     "name": "Atomic Snail",
+     "name": "Atomic Snail - Gold Lightning",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -768,7 +788,7 @@
     },
     {
      "key": "space_turner",
-     "name": "Space Turner",
+     "name": "Space Turner - White Cliff Remnants",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -780,7 +800,7 @@
    "slot2": [
     {
      "key": "atomic_snail",
-     "name": "Atomic Snail",
+     "name": "Atomic Snail - Lunar Oracle",
      "minLevel": null,
      "maxLevel": null,
      "effects": [
@@ -1589,6 +1609,16 @@
    ],
    "slot3": [
     {
+     "key": "submarine_attitude",
+     "name": "H37 - Submarine Attitude",
+     "minLevel": null,
+     "maxLevel": null,
+     "effects": [
+      "When producing, it has a 5% chance to obtain 1 Oxygen Tank"
+     ],
+     "fuse": null
+    },
+    {
      "key": "brute_force_rules",
      "name": "Brute Force Rules",
      "minLevel": null,
@@ -1838,6 +1868,7 @@
   ],
   "Space Turner": [
    "space_turner",
+   "water_cube",
    "infrasonic"
   ],
   "Growshroom": [
@@ -1863,7 +1894,8 @@
    "infrasonic"
   ],
   "Snow Globe": [
-   "infrasonic"
+   "infrasonic",
+   "sunken_treasure"
   ],
   "Chefosaurus Rex": [
    "infrasonic"

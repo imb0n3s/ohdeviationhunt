@@ -40,7 +40,22 @@ function verifyExtJwt(token) {
   }
   const payload = JSON.parse(b64urlDecode(p).toString());
   if (payload.exp && payload.exp * 1000 < Date.now()) throw Object.assign(new Error("expired"), { status: 401 });
+  notePanel(payload);
   return payload; // { user_id?, opaque_user_id, channel_id, role, ... }
+}
+
+// Which channels have the panel (B 2026-12-25, for the attach rate in the reports): every verified panel token
+// names the channel it was opened on. Saved at most once per 10 minutes per channel; reported in activity.json "panels".
+try { db.raw.exec(`CREATE TABLE IF NOT EXISTS panel_channels (channel TEXT PRIMARY KEY, first_seen INTEGER NOT NULL, last_seen INTEGER NOT NULL)`); } catch (e) { console.error("[ext] panel_channels table:", e.message); }
+const panelSeen = new Map();
+function notePanel(payload) {
+  const c = payload && payload.role && payload.channel_id ? String(payload.channel_id) : "";
+  if (!/^\d{1,20}$/.test(c)) return;
+  const now = Date.now();
+  if (now - (panelSeen.get(c) || 0) < 10 * 60e3) return;
+  panelSeen.set(c, now);
+  try { db.raw.prepare(`INSERT INTO panel_channels (channel, first_seen, last_seen) VALUES (?, ?, ?) ON CONFLICT(channel) DO UPDATE SET last_seen=excluded.last_seen`).run(c, now, now); }
+  catch (e) { console.error("[ext] panel_channels:", e.message); }
 }
 
 // balances the panel shows

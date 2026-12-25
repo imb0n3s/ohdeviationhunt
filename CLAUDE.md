@@ -249,3 +249,7 @@
   /moderation/channels, cached 5 min; unknown = no message), the bot posts a 2nd message ~4s later: how to add it (/mod <bot>) and why
   (Twitch slows/drops non-mod bot messages). Every stream until they mod it (index.js live poll, modcheck.MOD_REMINDER).
 - !stats / !traits with nothing caught yet (B 2026-12-25): the reply ends with "Your Securement Pods: <BASE_URL>/u/<login>" to promote the website (game.js specimenText).
+- PANEL ATTACH RATE (B 2026-12-25): website/extension.js notePanel saves every channel whose Twitch panel sends a verified token
+  (table panel_channels: channel, first_seen, last_seen; at most one write per channel per 10 min) — counting started 2026-12-25.
+  activity.json "panels" = [{c, first, last}]. Attach rate = streamer channels with the game (enabled, not the 24/7) that appear in it.
+  Shown as a growth lever in the internal growth diagnosis and as an opportunity in the investor deck/monthly report.
