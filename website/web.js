@@ -1,4 +1,5 @@
 // web.js — public site: landing + "Add to my channel", collection pages, leaderboard,
+// This file is part of the website program only: changing it never restarts the Twitch bot (see launcher.js).
 // OAuth callback, /setup for the bot account, /admin, /health
 const express = require("express");
 const shop = require("../shared/shop");
