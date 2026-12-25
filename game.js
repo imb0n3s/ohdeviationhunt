@@ -940,7 +940,7 @@ function specimenText(userId, login, display, query, baseUrl) {
     if (!sp) return `@${display} you haven't secured a ${dev.name} yet.`;
   } else {
     sp = db.q.latestSpecimen.get(userId);
-    if (!sp) return `@${display} you haven't secured anything yet — type !secure when a deviation shows up!`;
+    if (!sp) return `@${display} you haven't secured anything yet — type !secure when a deviation shows up! Your Securement Pods: ${baseUrl || require("./config").BASE_URL}/u/${String(login).toLowerCase()}`; // site link (B 2026-12-25)
     dev = data.get(sp.deviation);
   }
   const count = db.q.specimensOf.all(userId, sp.deviation).length;

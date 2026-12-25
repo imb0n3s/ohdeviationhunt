@@ -232,3 +232,4 @@
 - GO-LIVE MOD REMINDER (B 2026-12-24): right after the go-live message, if Twitch says the bot is NOT a mod there (modcheck.isBotMod, fresh Helix
   /moderation/channels, cached 5 min; unknown = no message), the bot posts a 2nd message ~4s later: how to add it (/mod <bot>) and why
   (Twitch slows/drops non-mod bot messages). Every stream until they mod it (index.js live poll, modcheck.MOD_REMINDER).
+- !stats / !traits with nothing caught yet (B 2026-12-25): the reply ends with "Your Securement Pods: <BASE_URL>/u/<login>" to promote the website (game.js specimenText).
