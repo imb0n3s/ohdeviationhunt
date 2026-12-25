@@ -162,19 +162,35 @@ function milestoneProgress(bid) {
 // deviations until their next free Legendary Takeover hour + a link to their Streamer Hub. Once per broadcast (setting
 // golive:<bid> = startedAt); only for streams that started in the last 30 min, so a deploy/restart mid-stream doesn't post it.
 // Not on the 24/7 channel, not when spawns are off.
+// deviations caught in a channel's previous broadcast (B 2026-12-24). prevStart = the last broadcast's start if we saw it;
+// otherwise the last "session" before this one = catches before `before`, going back until a gap of more than 2 hours.
+function lastStreamCaught(bid, before, prevStart) {
+  const times = db.raw.prepare(`SELECT caught_at t FROM specimens WHERE channel=? AND caught_at<? UNION ALL
+    SELECT caught_at t FROM scrapped WHERE channel=? AND caught_at<? ORDER BY t DESC LIMIT 5000`).all(bid, before, bid, before).map((r) => r.t);
+  if (prevStart && prevStart < before) return times.filter((t) => t >= prevStart).length;
+  let n = 0, last = null;
+  for (const t of times) { if (last !== null && last - t > 2 * 3600e3) break; n++; last = t; }
+  return n;
+}
+
+// GO-LIVE MESSAGE (B 2026-12-24, shortened + last-stream count): posted in the streamer's chat when their broadcast starts.
 function goLiveMessage(bid, startedAt) {
   const bot = db.getBotAccount();
   if (!startedAt || (bot && String(bot.user_id) === String(bid))) return null;
   const ch = db.getChannel(bid);
   if (!ch?.enabled || !ch.spawns_on) return null;
-  const k = `golive:${bid}`;
-  if (String(db.getSetting(k) || "") === String(startedAt)) return null;
+  const k = `golive:${bid}`, prev = Number(db.getSetting(k) || 0);
+  if (String(prev) === String(startedAt)) return null;
   db.setSetting(k, String(startedAt));
   if (Date.now() - startedAt > 30 * 60 * 1000) return null;
   const { done, goal } = milestoneProgress(bid), more = Math.max(1, goal - done), have = launchesLeft(bid);
-  return `🌟 @${ch.display_name || ch.login} ${more} more deviation${more === 1 ? "" : "s"} caught in this chat until your next FREE Legendary Takeover hour!` +
-    (have ? ` You have ${have} hour${have === 1 ? "" : "s"} ready (type !legendary to start).` : "") +
-    ` Your Streamer Hub: ${require("./config").BASE_URL}/hub`;
+  let last = 0; try { last = lastStreamCaught(bid, startedAt, prev); } catch {}
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  return `🌟 Welcome back, @${ch.display_name || ch.login}! ` +
+    (last ? `Your chat caught ${fmt(last)} deviation${last === 1 ? "" : "s"} last stream. Can you beat it today? ${more} more for a free Legendary hour.`
+          : `Let's see how many your chat can catch today!`) +
+    (have ? ` · ${have} hour${have === 1 ? "" : "s"} ready: !legendary` : "") +
+    ` ${require("./config").BASE_URL}/hub`;
 }
 
-module.exports = { goLiveMessage, milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
+module.exports = { lastStreamCaught, goLiveMessage, milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };
