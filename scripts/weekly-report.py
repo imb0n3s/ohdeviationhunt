@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weekly Deviation Hunt activity report (B 2026-12-12, for investors).
 Usage: python3 scripts/weekly-report.py <activity-key>  -> prints a Markdown report.
-Data: <BASE>/report/activity.json?key=... (last 35 days, token-protected) + public /api/stats."""
+Data: <BASE>/report/activity.json?key=... (last 70 days, token-protected) + public /api/stats."""
 import json, sys, urllib.request, collections, datetime as dt
 from zoneinfo import ZoneInfo
 BASE = "https://deviationhunt.ohwikiguide.com"; CT = ZoneInfo("America/Chicago")

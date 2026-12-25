@@ -58,5 +58,5 @@ print(f"\nBOT NOT A MOD ({len(notmod)} of {len(on)} streamer channels with the g
 print(f"(source: {source})")
 for c in notmod:
     ls = last_spawn.get(c["id"])
-    print(f"- {link(c)}, added {when(c['joined_at'])}, " + (f"last spawn {when(ls)}" if ls else "no spawns in the last 35 days"))
+    print(f"- {link(c)}, added {when(c['joined_at'])}, " + (f"last spawn {when(ls)}" if ls else "no spawns in the last 70 days"))
 if unknown: print("COULD NOT CHECK: " + ", ".join(link(c) for c in unknown))

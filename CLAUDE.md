@@ -177,8 +177,8 @@
   game.rollLegendarySpawn) daily 18:00-19:00 Central through 2027-01-02 (game.legendaryHourOn; setting "legendhour" {from,to,until}
   overrides the default, e.g. until:"" to stop early). Forced next spawn (/admin/nextspawn) still wins. 24/7 ticker: one-shot BREAKING NEWS "LEGENDARY HOUR" pass at the start and every 15 min while on (live.js legendHour).
 - ACTIVITY REPORT (B 2026-12-12, for investors): GET /report/activity.json?key=<token> (web.js, sha256 ACTIVITY_HASH; 404 without it) = raw
-  catches/spawns/dailies of the last 35 days + players/channels (channels[].lang = Twitch broadcast language via Helix, cached 6h — the market signal; Twitch gives no location). scripts/weekly-report.py <key> prints the Markdown report. Weekly scheduled
-  task "Deviation Hunt weekly report" (trig_01Kf9v7nPNNiyVQUciAPJARa, Mondays 7:31 CT) runs it. Never put the key in the repo.
+  catches/spawns/dailies of the last 70 days (was 35 until 2026-12-24; 70 so the monthly report can compare with the month before) + players/channels (channels[].lang = Twitch broadcast language via Helix, cached 6h — the market signal; Twitch gives no location). scripts/weekly-report.py <key> prints the Markdown report. Scheduled
+  task "Deviation Hunt Monthly Report (investors)" (trig_01Kf9v7nPNNiyVQUciAPJARa, 1st of each month 7:31 CT; weekly until 2026-12-24) builds the investor report from it. Never put the key in the repo.
 - STREAMER REGION (B 2026-12-12, for marketing/investors; B: "regional", NOT language): region.js, channels.region (na/latam/eu/mea/asia/oce).
   Set by the streamer: dropdown on the website "Added" page (POST /region, signed 10 min) or "!region <code>" (broadcaster only).
   A live channel with no region gets ONE chat ask, ever (setting region:asked:<bid>). Weekly report "Markets" = by region (language table removed).

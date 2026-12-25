@@ -1084,7 +1084,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   app.get("/report/activity.json", async (req, res) => {
     const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
     if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
-    const R = db.raw, since = Date.now() - 35 * 864e5;
+    const R = db.raw, since = Date.now() - 70 * 864e5;
     const catches = R.prepare(`SELECT user_id u, caught_at t, channel c, variant v FROM specimens WHERE caught_at>=? UNION ALL SELECT user_id, caught_at, channel, variant FROM scrapped WHERE caught_at>=?`).all(since, since);
     const players = R.prepare(`SELECT user_id u, login, display, created_at, last_active_at FROM players`).all();
     const channels = R.prepare(`SELECT c.broadcaster_id id, c.login, c.display_name, c.enabled, c.joined_at, c.joined_via, c.readded_at, c.removed_at, c.removed_how, c.region, r.referrer_login ref_by FROM channels c LEFT JOIN referrals r ON r.new_bid=c.broadcaster_id`).all();
