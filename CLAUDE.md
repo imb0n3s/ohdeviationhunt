@@ -197,6 +197,8 @@
 - DAILY CHANNEL CHECK (B 2026-12-22): scheduled task "Deviation Hunt daily channel check" (06:00 Central) runs
   scripts/channel-changes.py <activity key> -> who ADDED the game (joined_at), CAME BACK (channels.readded_at, new column set when a
   removed channel re-adds) or REMOVED it (removed_at + removed_how) in the last 24h. activity.json channels carry those fields.
+  Also (B 2026-12-24) how each new channel joined (joined_via + referrer) and BOT NOT A MOD: every streamer channel with the game where the bot
+  isn't a mod — from /report/mods.json when last night's server check ran, else Twitch's public mod lists via api.ivr.fi (works without the bot scope).
 - Where to Play (B 2026-12-22): channels with spawns switched off (!hunt off, channels.spawns_on=0) stay listed and counted on /channels and
   the homepage, but are NEVER shown as LIVE there (no badge, not in the live count) — web.js channelList isLive requires spawns_on.- Wording (B 2026-12-23): spawns are "spotted in chat" — never "in the wild" (chat, site, OBS card, wiki). The Twitch panel zip still says it; leave it (no re-upload).
 - STREAMER 100% CATCH (B 2026-12-24, replaced the +25% streamer bonus of 12-23): the broadcaster throwing !secure in their OWN chat always catches
