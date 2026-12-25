@@ -209,6 +209,7 @@ function channelList(pool, { limit } = {}) {
 function channelsPage(pool) {
   const c = channelList(pool);
   return page("Channels", `<h1>Where to Play</h1>
+<p>Streamer? <a href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to your channel</a>.</p>
 <p>Every Twitch channel running ${esc(cfg.BOT_NAME)} — ${c.total} channel${c.total === 1 ? "" : "s"}, ${c.live} live right now. Deviations only show up while a channel is live. Your Securement Pods are the same on all of them.</p>
 ${c.html}
 <p style="margin-top:24px">Streamer? <a href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to your channel</a>.</p>`);
