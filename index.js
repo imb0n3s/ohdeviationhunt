@@ -101,7 +101,20 @@ async function main() {
       spawns.streamInfo = info;
       for (const id of [...spawns.live]) if (!ids.includes(id)) spawns.setLive(id, false);
       // go-live message: free Legendary Takeover hour progress + Streamer Hub link (B 2026-12-24)
-      for (const id of live) { try { const m = require("./referral").goLiveMessage(id, info.get(id)?.startedAt); if (m) pool.send(id, m); } catch (e) { console.error("[golive]", e.message); } }
+      for (const id of live) {
+        try {
+          const m = require("./referral").goLiveMessage(id, info.get(id)?.startedAt);
+          if (!m) continue;
+          pool.send(id, m);
+          // mod reminder (B 2026-12-24): a 2nd message, every stream, only while the bot isn't a mod in that channel
+          const mc = require("./modcheck");
+          mc.isBotMod(id).then((isMod) => {
+            if (isMod !== false) return;
+            const ch = db.getChannel(id), bot = db.getBotAccount();
+            setTimeout(() => { try { pool.send(id, mc.MOD_REMINDER(ch?.display_name || ch?.login || "streamer", bot?.login || "OHDeviationHunt")); } catch {} }, 4000);
+          }).catch(() => {});
+        } catch (e) { console.error("[golive]", e.message); }
+      }
       pool.liveStatus = { at: Date.now(), ok: true, live: live.size };
     } catch (e) { console.error("[live] poll failed:", e.message); pool.liveStatus = { at: Date.now(), ok: false, error: String(e.message).slice(0, 200) }; }
     finally { polling = null; }

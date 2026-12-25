@@ -229,3 +229,6 @@
   = channels where the bot is a mod; enabled channels missing from it go in setting modcheck:last. Needs bot scope user:read:moderated_channels
   (B must redo /setup as the bot once). GET /report/mods.json?key=<activity key>; scripts/mod-check.py <key> prints it; the daily channel check
   (06:00 Central) includes it so B can contact those streamers (the separate "Deviation Hunt mod check" task was turned off by B 12-24). The bot never messages them itself.
+- GO-LIVE MOD REMINDER (B 2026-12-24): right after the go-live message, if Twitch says the bot is NOT a mod there (modcheck.isBotMod, fresh Helix
+  /moderation/channels, cached 5 min; unknown = no message), the bot posts a 2nd message ~4s later: how to add it (/mod <bot>) and why
+  (Twitch slows/drops non-mod bot messages). Every stream until they mod it (index.js live poll, modcheck.MOD_REMINDER).
