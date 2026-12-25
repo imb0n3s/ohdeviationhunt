@@ -152,8 +152,9 @@
   /trade/admin (Twitch logins in env OWNER_LOGINS, default imbon3s) that can Reverse an accepted trade while every
   specimen is still with whoever received it.
 - Homepage video (B 2026-11-12): YouTube embed between the stats and Where to Play = docs/site/home.json {youtube: <11-char id>, title}
-  (read from GitHub raw, 2-min cache; empty youtube = hidden). Change it with a docs-only push, no deploy. Current: Bits showcase
-  https://youtu.be/Z9S4FLG1Pak (27s, source docs/media/Deviation_Hunt_Bits_Showcase.mp4), pinned comment -> twitch.tv/imbon3s.
+  (read from GitHub raw, 2-min cache; empty youtube = hidden). Change it with a docs-only push, no deploy. Current (B 2026-12-25): "Deviation Hunt: A Free Once Human
+  Game for Your Twitch Chat" https://youtu.be/xIsV9vW65hs. Before: Bits showcase https://youtu.be/Z9S4FLG1Pak (still the built-in
+  fallback in web.js homeCache if GitHub can't be read; swap it with the next server change).
 - Stripe (B 2026-11-25), WEBSITE ONLY — never in the Twitch panel (the panel only takes Bits): stripe.js. "Artisan's Touch ×3" for $2.99
   (Stripe live product prod_Vh9fcgCZvQp27c, price lookup key artisan3_web) on the owner's Securement Pods shop (/u/<login>): Buy ->
   Stripe Checkout (automatic sales tax on top; STRIPE_AUTOMATIC_TAX=0 turns it off) -> webhook POST /stripe/webhook
