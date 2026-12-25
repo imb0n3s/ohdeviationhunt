@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-dupes", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-dupes");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"); await data.refresh(); const traits = require("../traits"); await traits.refresh();
-  const db = require("../db"), game = require("../game");
+  const data = require("../shared/data"); await data.refresh(); const traits = require("../shared/traits"); await traits.refresh();
+  const db = require("../shared/db"), game = require("../shared/game");
   let rolls = 0;
   for (const d of data.all()) for (let i = 0; i < 400; i++) {
     const sp = traits.rollSpecimen(d.name, "", d.variants.map((v) => v.name), d.category);

@@ -3,7 +3,7 @@ const secret = Buffer.from("testsecret-testsecret-testsecret").toString("base64"
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "x", DATA_DIR: "/tmp/dhtest-bits", EXT_SECRET: secret, BITS_ENABLED: "1" });
 require("fs").rmSync("/tmp/dhtest-bits", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-bits", { recursive: true });
 const crypto = require("crypto"), express = require("express"), assert = require("assert");
-const ext = require("../extension"), game = require("../game");
+const ext = require("../website/extension"), game = require("../shared/game");
 const b64u = (b) => Buffer.from(b).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 const sign = (payload, key = secret) => { const h = b64u(JSON.stringify({ alg: "HS256", typ: "JWT" })), p = b64u(JSON.stringify({ exp: Date.now() / 1000 + 300, ...payload })); return `${h}.${p}.${b64u(crypto.createHmac("sha256", Buffer.from(key, "base64")).update(`${h}.${p}`).digest())}`; };
 const receipt = (tx, userId, sku, amount) => sign({ topic: "bits_transaction_receipt", data: { transactionId: tx, time: new Date().toISOString(), userId, product: { domainId: "x", sku, displayName: sku, cost: { amount, type: "bits" } } } });
@@ -47,7 +47,7 @@ const receipt = (tx, userId, sku, amount) => sign({ topic: "bits_transaction_rec
   const cmds = JSON.stringify(await (await fetch(base + "/ext/commands")).json());
   assert.ok(!/ohwikiguide|https?:|collection page|leaderboard link/i.test(cmds), cmds.match(/.{60}(ohwikiguide|https?:|collection page|leaderboard link).{20}/i)?.[0]); console.log("panel commands have no website links");
   // a viewer who never played: buying with Bits signs them up (name looked up on Twitch)
-  require("../twitch").helix = async () => ({ data: [{ id: "Z", login: "newbie", display_name: "Newbie" }] });
+  require("../shared/twitch").helix = async () => ({ data: [{ id: "Z", login: "newbie", display_name: "Newbie" }] });
   const tZ = sign({ user_id: "Z", channel_id: "1", role: "viewer" });
   [s, j] = await post(tZ, { receipt: receipt("tx10", "Z", "starchrom25", 5) });
   assert.equal(j.credited, true); assert.equal(j.player.login, "newbie"); console.log("first-time buyer signed up and credited");

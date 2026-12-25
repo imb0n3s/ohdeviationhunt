@@ -1,8 +1,8 @@
 // cmdlist.js — the one list of chat commands, shown on the website's Commands page and in the
 // Twitch panel's Commands tab. Text is plain; `backticks` mark a command (rendered as <kbd>).
-const cfg = require("./config");
-const shop = require("./shop");
-const { ECONOMY: E, UNITS, GLOVES } = require("./rarity");
+const cfg = require("../shared/config");
+const shop = require("../shared/shop");
+const { ECONOMY: E, UNITS, GLOVES } = require("../shared/rarity");
 
 const fmt = (n) => Number(n).toLocaleString("en-US");
 

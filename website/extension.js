@@ -8,14 +8,14 @@
 // Viewers must share their identity with the extension once (Twitch's rule) before we
 // get their real user id; until then the panel shows a "Share" button.
 const crypto = require("crypto");
-const { BITS_PACKS } = require("./rarity");
-const bits = require("./bits");
-const cfg = require("./config");
-const db = require("./db");
-const data = require("./data");
-const traits = require("./traits");
-const game = require("./game");
-const shop = require("./shop");
+const { BITS_PACKS } = require("../shared/rarity");
+const bits = require("../shared/bits");
+const cfg = require("../shared/config");
+const db = require("../shared/db");
+const data = require("../shared/data");
+const traits = require("../shared/traits");
+const game = require("../shared/game");
+const shop = require("../shared/shop");
 const express = require("express");
 
 function b64urlDecode(s) { return Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/"), "base64"); }
@@ -88,8 +88,8 @@ function bagFor(userId) {
     player: p ? playerInfo(game.loadPlayer(p.user_id, p.login, p.display)) : null,
     shop: shop.catalog(),
     bitsPacks: bits.allowedFor(p?.login) ? BITS_PACKS.map((x) => (x.icon ? { ...x, icon: shop.iconUrl(x.icon) } : x)) : [],
-    destroyValue: require("./rarity").ECONOMY.destroyValue,
-    destroyUnits: require("./rarity").ECONOMY.destroyUnits,
+    destroyValue: require("../shared/rarity").ECONOMY.destroyValue,
+    destroyUnits: require("../shared/rarity").ECONOMY.destroyUnits,
     stats: { unique: summary.species, total: summary.total, variants: summary.variants, all: all.length, allVariants: all.reduce((s, d) => s + d.variants.length, 0),
       variations: summary.variations, skins: summary.skins,
       allVariations: all.reduce((s, d) => s + d.variants.filter((v) => v.kind === "variation").length, 0),
@@ -102,7 +102,7 @@ function bagFor(userId) {
 function auth(req) {
   const jwt = verifyExtJwt((req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
   if (!jwt.user_id) throw Object.assign(new Error("share your Twitch identity with the panel first"), { status: 403, needsIdentity: true });
-  if (require("./blocklist").isBlocked(jwt.user_id)) throw Object.assign(new Error("blocked"), { status: 403 });
+  if (require("../shared/blocklist").isBlocked(jwt.user_id)) throw Object.assign(new Error("blocked"), { status: 403 });
   return jwt;
 }
 
@@ -196,14 +196,14 @@ function mount(app) {
       const d = receipt.data || {};
       if (receipt.topic !== "bits_transaction_receipt" || !d.transactionId || !d.userId) return res.status(400).json({ error: "bad_receipt" });
       if (ptok.user_id && String(d.userId) !== String(ptok.user_id)) return res.status(403).json({ error: "wrong_user" });
-      if (require("./blocklist").isBlocked(d.userId)) return res.status(403).json({ error: "blocked" });
+      if (require("../shared/blocklist").isBlocked(d.userId)) return res.status(403).json({ error: "blocked" });
       const jwt = { user_id: String(d.userId), channel_id: ptok.channel_id };
       const pack = BITS_PACKS.find((x) => x.sku === d.product?.sku);
       if (!pack || Number(d.product?.cost?.amount) !== pack.bits) return res.status(400).json({ error: "unknown_product" });
       let row = db.q.getPlayer.get(jwt.user_id);
       if (!row) { // first time: buying with Bits signs you up (B 2026-10-20 — reviewers had never played)
         try {
-          const u = (await require("./twitch").helix("GET", "/users", { as: "app", query: { id: jwt.user_id } })).data?.[0];
+          const u = (await require("../shared/twitch").helix("GET", "/users", { as: "app", query: { id: jwt.user_id } })).data?.[0];
           if (u) { game.loadPlayer(u.id, u.login, u.display_name); row = db.q.getPlayer.get(jwt.user_id); }
         } catch (e) { console.warn("[ext] bits signup lookup failed:", e.message); }
       }

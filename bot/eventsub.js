@@ -5,8 +5,8 @@
 // restarts, there is no per-socket channel cap, and Twitch lists the account
 // under "Chat Bots" in the viewer list. We attach one WebSocket shard to it.
 const WebSocket = require("ws");
-const twitch = require("./twitch");
-const db = require("./db");
+const twitch = require("../shared/twitch");
+const db = require("../shared/db");
 
 const WS_URL = "wss://eventsub.wss.twitch.tv/ws?keepalive_timeout_seconds=30";
 

@@ -87,7 +87,7 @@ async function refresh() {
     deviations = parse(text);
     source = "wiki";
     loadedAt = Date.now();
-    try { fs.writeFileSync(FALLBACK, JSON.stringify(deviations, null, 1)); } catch {}
+    try { const tmp = `${FALLBACK}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify(deviations, null, 1)); fs.renameSync(tmp, FALLBACK); } catch {}
     console.log(`[data] ${deviations.length} deviations from the wiki`);
   } catch (e) {
     console.error("[data] wiki load failed:", e.message);

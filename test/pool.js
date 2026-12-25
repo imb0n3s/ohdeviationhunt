@@ -4,8 +4,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-pool", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-pool");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"); await data.refresh(); await require("../traits").refresh();
-  const db = require("../db"), game = require("../game"), { ECONOMY } = require("../rarity");
+  const data = require("../shared/data"); await data.refresh(); await require("../shared/traits").refresh();
+  const db = require("../shared/db"), game = require("../shared/game"), { ECONOMY } = require("../shared/rarity");
   db.addChannel({ broadcaster_id: "CH", login: "ch", display_name: "CH", joined_via: "test" });
   const sent = [];
   const sp = new game.Spawns(async (bid, t) => { sent.push(t); });
@@ -43,7 +43,7 @@ const assert = require("assert");
   sp.attempt("CH", "50", "u50", "U50");
   await sp.resolve("CH");
   const got = sc("50") - 390;                                              // 1000 - 600 donated - 10 throw, never refunded
-  const rw = require("../game").rewardFor({ dev, variant });
+  const rw = require("../shared/game").rewardFor({ dev, variant });
   assert.ok(got === 0 || got === rw || got === rw + ECONOMY.newSpeciesBonus, "balance " + sc("50"));   // a catch pays the reward (+ first-time bonus)
   assert.ok(sent.some((t) => /pool didn't fill \(600 \/ 10,000\)\./.test(t)));
   console.log("pool not filled: no refund ✓");

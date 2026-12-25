@@ -1,14 +1,30 @@
 # Deviation Hunt — working notes
 
+- BOT AND WEBSITE ARE TWO SEPARATE PROGRAMS (B 2026-12-25: "separate the bot and the website from one another so i can make
+  changes to either one"). launcher.js runs both on the one Railway service (the SQLite volume can only belong to one service),
+  checks GitHub main every 30s and updates only what changed:
+  - `website/` `ext/` `scripts/` -> ONLY the website updates, no downtime (new one starts beside the old one). The bot isn't touched.
+  - `bot/` -> ONLY the bot restarts (a few seconds). The website stays up.
+  - `shared/` -> both (game.js, rarity.js, db.js, shop.js, config.js…). For a website-only request, make the change in website/, NOT
+    here; if it truly needs shared/ or bot/, tell B first that the bot will restart.
+  - root files (launcher.js, package*.json, Dockerfile, railway.json) -> Railway redeploys everything. `docs/ test/ *.md` -> nothing.
+  - Never put program code back in the repo root: root *.js / *.json trigger a full Railway redeploy (Watch Paths).
+  A version that doesn't start is dropped and the working one stays (Railway log: "[launcher] … did not start"). Railway env AUTO_UPDATE=0
+  stops updates from GitHub. /health shows website.release / bot.release (commit) + startedAt of each: use it to confirm an update.
+  How they talk: website/botlink.js <-> bot/link.js on 127.0.0.1 (live state copied twice a second + calls: join, leave, send, spawn…);
+  pages still use `pool`. The website never posts in chat or refreshes the bot token itself.
+  DATABASE RULE: both write the same database, so every read-change-save (loadPlayer … savePlayer, JSON settings) must run inside
+  db.tx()/db.atomic() with the load INSIDE it; otherwise a chat throw and a website purchase can overwrite each other.
+  Where the notes below name a file (web.js, game.js, …) look in website/, bot/ (was index.js -> bot/bot.js) or shared/.
+
 - After ANY change to gameplay, commands, balance (rarity.js), economy, traits, spawn timing,
   the collection page or the Twitch panel: update scripts/wiki-page.js if wording changed,
-  run `npm run wiki`, commit and push. The WIKI REPUBLISHES ITSELF: on every deploy wikisync.js runs
+  run `npm run wiki`, commit and push. The WIKI REPUBLISHES ITSELF: every time the website updates, website/wikisync.js runs
   scripts/wiki-page.js and edits https://ohwikiguide.com/Deviation_Hunt via api.php with a bot password
   (Railway env WIKI_BOT_USER / WIKI_BOT_PASS; only edits when the text changed; check the deploy log for
-  "[wiki] sync"). A push that ONLY touches scripts/ does not redeploy (watch paths) — bundle it with a
-  root-file change or the wiki won't update. Fallback if the env vars are missing: api.php action=edit from
+  "[wiki] sync"). A push to scripts/ is enough (updates the website only). Fallback if the env vars are missing: api.php action=edit from
   B's logged-in browser, text from raw.githubusercontent.com/imb0n3s/ohdeviationhunt/<commit>/docs/Deviation_Hunt.wiki.
-- Pushing to main auto-deploys on Railway.
+- Pushing to main goes live by itself within about a minute (see the top note).
 - Railway security incident 2026-10-21/22: all secrets rotated by B on 10-22 (TWITCH_CLIENT_SECRET, WIKI_BOT_PASS, EXT_SECRET,
   ADMIN_KEY, SESSION_SECRET). EXT_SECRET accepts several secrets comma-separated (config.js EXT_SECRETS): when rotating the
   extension secret, put NEW,OLD in it — Twitch keeps signing viewer tokens with the old one for up to ~1h, or the panel 401s.
@@ -20,10 +36,9 @@
   deviationhunt -> wlw9g11p.up.railway.app, DNS only). BASE_URL env is set to it. The old
   *.up.railway.app address 301-redirects pages; /ext, /auth, /health still answer there.
   Twitch app redirect URLs and the extension allowlists include both addresses.
-- Every deploy restarts the server (a few seconds offline; the volume prevents overlap). Railway Watch
-  Paths = /*.js, /*.json, /Dockerfile (what the Dockerfile copies), so docs/, scripts/, test/, ext/
-  and *.md pushes don't redeploy. A NEW server file outside the repo root would need a new pattern.
-  (Negation patterns like !/docs/** broke detection — don't use them.) Batch server changes.
+- A Railway redeploy (root files only) takes both offline for a short while (the volume prevents overlap). Railway Watch
+  Paths = /*.js, /*.json, /Dockerfile: leave them like that, bot/ website/ shared/ are updated by launcher.js instead.
+  (Negation patterns like !/docs/** broke detection — don't use them.)
 - Twitch panel testers: 0.0.1 is RELEASED, so everyone sees the panel without being on any list. The Testing Account
   Allowlist only decides who sees a version under test (now 0.0.2). Twitch caps it at 100 accounts: docs/tester-allowlist.txt
   = streamers + the most active players (2026-10-14). The old hourly tester task (trig_01LiwN3w1y6fy7RZGGNND3XB) is disabled —
@@ -153,8 +168,8 @@
   specimen is still with whoever received it.
 - Homepage video (B 2026-11-12): YouTube embed between the stats and Where to Play = docs/site/home.json {youtube: <11-char id>, title}
   (read from GitHub raw, 2-min cache; empty youtube = hidden). Change it with a docs-only push, no deploy. Current (B 2026-12-25): "Deviation Hunt: A Free Once Human
-  Game for Your Twitch Chat" https://youtu.be/xIsV9vW65hs. Before: Bits showcase https://youtu.be/Z9S4FLG1Pak (still the built-in
-  fallback in web.js homeCache if GitHub can't be read; swap it with the next server change).
+  Game for Your Twitch Chat" https://youtu.be/xIsV9vW65hs. Before: Bits showcase https://youtu.be/Z9S4FLG1Pak.
+  (website/web.js homeCache holds the same id as a fallback if GitHub can't be read.)
 - Stripe (B 2026-11-25), WEBSITE ONLY — never in the Twitch panel (the panel only takes Bits): stripe.js. "Artisan's Touch ×3" for $2.99
   (Stripe live product prod_Vh9fcgCZvQp27c, price lookup key artisan3_web) on the owner's Securement Pods shop (/u/<login>): Buy ->
   Stripe Checkout (automatic sales tax on top; STRIPE_AUTOMATIC_TAX=0 turns it off) -> webhook POST /stripe/webhook

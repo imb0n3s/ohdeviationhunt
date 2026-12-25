@@ -4,20 +4,20 @@ process.env.DATA_DIR = require("path").join(__dirname, "..", "data-test-np");
 require("fs").rmSync(process.env.DATA_DIR, { recursive: true, force: true });
 process.env.SPAWN_WINDOW_SECONDS = "1";
 const assert = require("assert");
-const data = require("../data");
-const db = require("../db");
-const game = require("../game");
-const { ECONOMY } = require("../rarity");
+const data = require("../shared/data");
+const db = require("../shared/db");
+const game = require("../shared/game");
+const { ECONOMY } = require("../shared/rarity");
 (async () => {
   await data.refresh().catch(() => {});
-  await require("../traits").refresh().catch(() => {});
+  await require("../shared/traits").refresh().catch(() => {});
   assert(data.all().length > 0, "no deviation data");
   db.saveBotAccount({ user_id: "999", login: "ohdeviationhunt", access_token: "a", refresh_token: "r", expires_at: 0 });
   db.addChannel({ broadcaster_id: "100", login: "streamer", display_name: "streamer", joined_via: "web" });
   game.setStreamLookup((bid) => (bid ? `stream-${bid}` : null));
   const out = [];
   const spawns = new game.Spawns(async (b, t) => { out.push(t); });
-  const hard = data.all().slice().sort((a, b) => require("../rarity").TIERS[a.rarity].catch - require("../rarity").TIERS[b.rarity].catch)[0];
+  const hard = data.all().slice().sort((a, b) => require("../shared/rarity").TIERS[a.rarity].catch - require("../shared/rarity").TIERS[b.rarity].catch)[0];
   // 1) 20 brand-new players throw at the hardest normal deviation: all 20 must secure it
   await spawns.spawn("100", true, hard);
   const welcome = spawns.attempt("100", "u1", "newbie1", "Newbie1");

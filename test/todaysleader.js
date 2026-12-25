@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-tl", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-tl");
 const assert = require("assert");
 (async () => {
-  await require("../data").refresh();
-  const db = require("../db"), game = require("../game");
+  await require("../shared/data").refresh();
+  const db = require("../shared/db"), game = require("../shared/game");
   for (const [id, n] of [["A", "Alice"], ["B", "Bob"], ["C", "Cara"]]) game.loadPlayer(id, n.toLowerCase(), n);
   const start = Date.now() - 3600e3;
   const add = (uid, chan, at) => db.q.addSpecimen.run({ user_id: uid, deviation: "grumpybulb", variant: "", power: 3, mood: 3, t1: null, t1_level: null, t2: null, t3: null, caught_at: at, channel: chan });

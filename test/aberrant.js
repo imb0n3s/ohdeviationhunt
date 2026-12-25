@@ -3,9 +3,9 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-aberrant", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-aberrant");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"), traits = require("../traits");
+  const data = require("../shared/data"), traits = require("../shared/traits");
   await data.refresh(); await traits.refresh();
-  const db = require("../db"), game = require("../game");
+  const db = require("../shared/db"), game = require("../shared/game");
   const dev = data.all().find((d) => d.name === "Rebecca");
   const names = dev.variants.map((v) => v.name);
   // rolls: Aberrant Progeny always gets Aberrant; a normal Rebecca never does

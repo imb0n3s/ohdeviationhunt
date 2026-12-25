@@ -4,17 +4,17 @@ process.env.DATA_DIR = require("path").join(__dirname, "..", "data-test");
 require("fs").rmSync(process.env.DATA_DIR, { recursive: true, force: true });
 process.env.SPAWN_WINDOW_SECONDS = "1";
 const fs = require("fs");
-const data = require("../data");
-const db = require("../db");
-const { Spawns } = require("../game");
-const { makeHandler } = require("../commands");
+const data = require("../shared/data");
+const db = require("../shared/db");
+const { Spawns } = require("../shared/game");
+const { makeHandler } = require("../bot/commands");
 
 (async () => {
   const raw = fs.readFileSync(process.argv[2] || require("path").join(__dirname, "..", "..", "dev_raw.txt"), "utf8");
   const devs = data.parse(raw);
-  fs.writeFileSync(require("path").join(__dirname, "..", "combat-fallback.json"), JSON.stringify(devs, null, 1));
+  fs.writeFileSync(require("path").join(__dirname, "..", "shared", "combat-fallback.json"), JSON.stringify(devs, null, 1));
   await data.refresh().catch(() => {}); // wiki or snapshot
-  await require("../traits").refresh();
+  await require("../shared/traits").refresh();
   console.log("deviations:", data.all().length, data.info().source);
   const out = [];
   const pool = { send: async (b, t) => { out.push(t); console.log("BOT>", t); }, join: async () => {}, leave: async () => {} };
@@ -50,7 +50,7 @@ const { makeHandler } = require("../commands");
   const long = out.filter((m) => m.length > 500);
   console.log("\nmessages:", out.length, "over 500 chars:", long.length);
   // spawn distribution
-  const { rollSpawn } = require("../game"); const c = {}; let v = 0;
+  const { rollSpawn } = require("../shared/game"); const c = {}; let v = 0;
   for (let i = 0; i < 20000; i++) { const s = rollSpawn(); c[s.dev.rarity] = (c[s.dev.rarity] || 0) + 1; if (s.variant) v++; }
   console.log("rarity dist", c, "variant rate", (v / 20000).toFixed(3));
   process.exit(long.length ? 1 : 0);

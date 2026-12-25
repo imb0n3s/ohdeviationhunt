@@ -7,11 +7,11 @@
 for (const k of ["TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET", "ADMIN_KEY", "SESSION_SECRET"]) process.env[k] ||= "wiki"; // config.js needs them; unused here
 process.env.BASE_URL ||= "https://deviationhunt.ohwikiguide.com";
 const path = require("path");
-const cfg = require("../config");
-const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, rarityOf, isChaos, setBitsLive, BITS_PACKS } = require("../rarity");
+const cfg = require("../shared/config");
+const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, rarityOf, isChaos, setBitsLive, BITS_PACKS } = require("../shared/rarity");
 if (process.env.BITS_LIVE === "1") setBitsLive(true); // wikisync.js passes this once Bits are on (glove prices rise)
-const { RATING_WEIGHTS, SLOT_CHANCE } = require("../traits");
-const devs = require(path.join(__dirname, "..", "combat-fallback.json"));
+const { RATING_WEIGHTS, SLOT_CHANCE } = require("../shared/traits");
+const devs = require(path.join(__dirname, "..", "shared", "combat-fallback.json"));
 
 const URL = cfg.BASE_URL;
 const BOT = "ohdeviationhunt";

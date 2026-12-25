@@ -2,9 +2,9 @@
   "name": "oh-deviation-hunt",
   "version": "1.0.0",
   "description": "Twitch chat game for Once Human: catch combat deviations (data from ohwikiguide.com), like Pokemon Community Game",
-  "main": "index.js",
+  "main": "launcher.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node launcher.js",
     "test": "node test/sim.js",
     "test:traits": "node test/traits.js",
     "zip:ext": "cd ext && rm -f ../deviation-bag-panel.zip && zip -q ../deviation-bag-panel.zip panel.html panel.js panel.css unit.png rustic.png bbq.png savior.png soup.png artisan.png grenade1.png grenade3.png grenade5.png",

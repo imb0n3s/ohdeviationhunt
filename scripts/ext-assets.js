@@ -8,8 +8,8 @@ for (const k of ["TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET", "ADMIN_KEY"]) proce
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const traits = require("../traits");
-const devs = require("../combat-fallback.json");
+const traits = require("../shared/traits");
+const devs = require("../shared/combat-fallback.json");
 
 const [imgDir, outDir] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });

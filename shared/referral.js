@@ -193,4 +193,5 @@ function goLiveMessage(bid, startedAt) {
     ` ${require("./config").BASE_URL}/hub`;
 }
 
+{ const f = launch; launch = (...a) => db.atomic(() => f(...a)); } // check + spend hours in one step
 module.exports = { lastStreamCaught, goLiveMessage, milestoneProgress, milestoneCheck, MILESTONE, streamReminder, leaderboard, GOAL, REWARD_STARCHROM, REWARD_LAUNCHES, record, checkAll, launch, launchesLeft, mine, all, referrerByLogin };

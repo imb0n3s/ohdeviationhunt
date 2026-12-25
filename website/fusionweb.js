@@ -3,7 +3,7 @@
 // Unlimited Fusion Package (Stripe), owner pages /fusion/admin (reverse a flawed fusion) and /admin/subs, and
 // /report/subs.json for B's daily subscriber update.
 const crypto = require("crypto");
-const db = require("./db");
+const db = require("../shared/db");
 const fusion = require("./fusion");
 const stripe = require("./stripe");
 

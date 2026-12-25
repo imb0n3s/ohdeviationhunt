@@ -80,7 +80,7 @@ async function refresh() {
     if (!res.ok) throw new Error(`wiki ${res.status}`);
     T = parse(await res.text());
     source = "wiki";
-    try { fs.writeFileSync(FALLBACK, JSON.stringify(T, null, 1)); } catch {}
+    try { const tmp = `${FALLBACK}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify(T, null, 1)); fs.renameSync(tmp, FALLBACK); } catch {}
     console.log(`[traits] ${T.global.length} global + ${Object.entries(T.cats).map(([c, v]) => `${c} ${v.slot1.length}/${v.slot2.length}/${v.slot3.length}`).join(", ")} slot traits from the wiki`);
   } catch (e) {
     console.error("[traits] wiki load failed:", e.message);

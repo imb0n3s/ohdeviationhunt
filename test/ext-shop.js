@@ -2,7 +2,7 @@ const secret = Buffer.from("testsecret-testsecret-testsecret").toString("base64"
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "x", DATA_DIR: "/tmp/dhtest2", EXT_SECRET: secret });
 
 const crypto = require("crypto"), express = require("express");
-const ext = require("../extension"), db = require("../db"), game = require("../game"), data = require("../data");
+const ext = require("../website/extension"), db = require("../shared/db"), game = require("../shared/game"), data = require("../shared/data");
 const b64u = (b) => Buffer.from(b).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 const jwt = (payload) => { const h = b64u(JSON.stringify({ alg: "HS256", typ: "JWT" })), p = b64u(JSON.stringify({ exp: Date.now() / 1000 + 300, ...payload })); return `${h}.${p}.${b64u(crypto.createHmac("sha256", Buffer.from(secret, "base64")).update(`${h}.${p}`).digest())}`; };
 (async () => {

@@ -1,7 +1,7 @@
 // node test/unit-cap.js — players can hold at most ECONOMY.unitCap Securement Units
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "x", DATA_DIR: "/tmp/dhtest-cap" });
 require("fs").rmSync("/tmp/dhtest-cap", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-cap", { recursive: true });
-const assert = require("assert"), game = require("../game"), shop = require("../shop"), db = require("../db"), { ECONOMY } = require("../rarity");
+const assert = require("assert"), game = require("../shared/game"), shop = require("../shared/shop"), db = require("../shared/db"), { ECONOMY } = require("../shared/rarity");
 const set = (units, sc = 1e6) => { const p = game.loadPlayer("A"); p.units.standard = units; p.starchrom = sc; game.savePlayer(p); };
 game.loadPlayer("A", "alice", "Alice");
 assert.equal(ECONOMY.unitCap, 250); assert.equal(ECONOMY.freeUnitCap, 75);

@@ -2,7 +2,7 @@
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "x", DATA_DIR: "/tmp/dhtest-modcheck" });
 require("fs").rmSync("/tmp/dhtest-modcheck", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-modcheck");
 const assert = require("assert");
-const db = require("../db"), twitch = require("../twitch"), mc = require("../modcheck");
+const db = require("../shared/db"), twitch = require("../shared/twitch"), mc = require("../shared/modcheck");
 (async () => {
   db.saveBotAccount({ user_id: "BOT", login: "bot", access_token: "x", refresh_token: "x", expires_at: Date.now() + 1e9 });
   for (const id of ["BOT", "A", "B", "C", "D", "E"]) db.addChannel({ broadcaster_id: id, login: id.toLowerCase(), display_name: id, joined_via: "test" });

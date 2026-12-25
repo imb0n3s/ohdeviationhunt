@@ -5,9 +5,9 @@
 // Nothing is locked while an offer waits — on accept everything is re-checked (both still own
 // every specimen, both have Securement Pod room) and the swap happens in one transaction, so
 // it either fully happens or not at all. A traded specimen keeps its ratings, traits and variant.
-const db = require("./db");
-const data = require("./data");
-const game = require("./game");
+const db = require("../shared/db");
+const data = require("../shared/data");
+const game = require("../shared/game");
 
 const MAX_PER_SIDE = 5;
 const MAX_OPEN_OUT = 5;              // pending offers one player can have sent at once
@@ -186,4 +186,6 @@ const ERR = {
   not_owner: "Only the game owner can do that.",
 };
 
-module.exports = { create, accept, decline, cancel, reverse, listFor, logFor, listAll, pendingCount, ERR, MAX_PER_SIDE, EXPIRE_MS };
+// each step checks and changes in one go, holding the database write lock (the bot uses the same database)
+const locked = (fn) => (...a) => db.atomic(() => fn(...a));
+module.exports = { create: locked(create), accept: locked(accept), decline: locked(decline), cancel: locked(cancel), reverse: locked(reverse), listFor, logFor, listAll, pendingCount, ERR, MAX_PER_SIDE, EXPIRE_MS };

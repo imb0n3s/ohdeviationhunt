@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-gloves", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-gloves");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"); await data.refresh(); await require("../traits").refresh();
-  const db = require("../db"), game = require("../game"), shop = require("../shop"), { GLOVES, ECONOMY } = require("../rarity");
+  const data = require("../shared/data"); await data.refresh(); await require("../shared/traits").refresh();
+  const db = require("../shared/db"), game = require("../shared/game"), shop = require("../shared/shop"), { GLOVES, ECONOMY } = require("../shared/rarity");
   assert.deepEqual(GLOVES.map((g) => g.catches), [9, 22, 30]);
   assert.equal(ECONOMY.destroyValue, 300);
   db.addChannel({ broadcaster_id: "CH", login: "ch", display_name: "CH", joined_via: "test" });

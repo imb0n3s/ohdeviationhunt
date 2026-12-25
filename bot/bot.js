@@ -1,32 +1,32 @@
-// index.js — start the web site, the Twitch listener, live-status polling and the spawn loop
-const cfg = require("./config");
-const db = require("./db");
-require("./bits"); // Bits on/off from env or the owner switch; sets the glove prices before anything reads them
-const twitch = require("./twitch");
-const data = require("./data");
+// bot.js — the Twitch bot program: chat listener, live-status polling, the spawn loop and everything posted in chat.
+// The website is a separate program (website/server.js). It reads the bot's live state and asks it to do chat things
+// through bot/link.js (inside the server only, never reachable from the internet).
+const cfg = require("../shared/config");
+const db = require("../shared/db");
+const bits = require("../shared/bits"); // Bits on/off from env or the owner switch; sets the glove prices before anything reads them
+const twitch = require("../shared/twitch");
+const data = require("../shared/data");
 const { Conduit } = require("./eventsub");
 const { makeHandler } = require("./commands");
-const { Spawns } = require("./game");
-const { createApp } = require("./web");
+const { Spawns } = require("../shared/game");
+const { serveLink } = require("./link");
 
 async function main() {
-  // Start answering web requests right away (restarts on deploy are shorter), then load the
-  // deviation + trait data from the wiki.
   const pool = new Conduit(null);
-  const app = createApp(pool);
-  app.listen(cfg.PORT, () => console.log(`[web] ${cfg.BOT_NAME} on ${cfg.BASE_URL} (port ${cfg.PORT})`));
+  const link = serveLink(pool); // the website connects here
 
   await data.start();
   // one-time (B 2026-10-24 19:15): every channel's next spawn = Extradimensional Cat — Luminous Night Cat
   // B 2026-12-19: "Next 3 hours drop legendaries only in jpretty_streaming stream" — once, 3h from this deploy
-  try { if (!db.getSetting("takeover:seed:jpretty-1219")) { const ch = db.listEnabledChannels().find((c) => c.login.toLowerCase() === "jpretty_streaming"); if (ch) { require("./game").startTakeover(ch.broadcaster_id, 3); console.log("[takeover] jpretty_streaming 3h"); } db.setSetting("takeover:seed:jpretty-1219", "1"); } } catch (e) { console.error("[takeover] seed", e.message); }
-  try { if (db.getSetting("nextspawn:seed") !== "lnc-2026-10-24") { require("./game").setForcedNext("extradimensionalcat", "Luminous Night Cat"); db.setSetting("nextspawn:seed", "lnc-2026-10-24"); } } catch (e) { console.error("[nextspawn] seed", e.message); }
-  const traits = require("./traits");
+  try { if (!db.getSetting("takeover:seed:jpretty-1219")) { const ch = db.listEnabledChannels().find((c) => c.login.toLowerCase() === "jpretty_streaming"); if (ch) { require("../shared/game").startTakeover(ch.broadcaster_id, 3); console.log("[takeover] jpretty_streaming 3h"); } db.setSetting("takeover:seed:jpretty-1219", "1"); } } catch (e) { console.error("[takeover] seed", e.message); }
+  try { if (db.getSetting("nextspawn:seed") !== "lnc-2026-10-24") { require("../shared/game").setForcedNext("extradimensionalcat", "Luminous Night Cat"); db.setSetting("nextspawn:seed", "lnc-2026-10-24"); } } catch (e) { console.error("[nextspawn] seed", e.message); }
+  const traits = require("../shared/traits");
   await traits.refresh();
-  const variantBackfill = () => { try { const n = require("./game").backfillVariantTraits(); if (n) console.log(`[traits] gave ${n} variant specimen(s) their variant trait`); const d = require("./game").fixDuplicateTraits(); if (d) console.log(`[traits] re-rolled slot 3 on ${d} specimen(s) that repeated a trait`); } catch (e) { console.error("[traits] backfill:", e.message); } };
+  const variantBackfill = () => { try { const n = require("../shared/game").backfillVariantTraits(); if (n) console.log(`[traits] gave ${n} variant specimen(s) their variant trait`); const d = require("../shared/game").fixDuplicateTraits(); if (d) console.log(`[traits] re-rolled slot 3 on ${d} specimen(s) that repeated a trait`); } catch (e) { console.error("[traits] backfill:", e.message); } };
   variantBackfill();
   setInterval(async () => { await traits.refresh(); variantBackfill(); }, 6 * 60 * 60 * 1000).unref();
-  require("./wikisync").scheduleWikiSync(); // publish the player guide to ohwikiguide.com if it changed (needs WIKI_BOT_* env)
+  // the owner's Bits switch lives in the database and is flipped on the website: follow it here (glove prices)
+  setInterval(() => { try { bits.sync(); } catch (e) { console.error("[bits] sync:", e.message); } }, 5000).unref();
 
   // Chat sends go out one at a time per channel. Where the bot isn't a mod, Twitch allows ~1 message a second and
   // answers 429 "sending messages too quickly" (B 2026-10-09: a !secure reply got lost in OldManSauce's chat right after
@@ -103,11 +103,11 @@ async function main() {
       // go-live message: free Legendary Takeover hour progress + Streamer Hub link (B 2026-12-24)
       for (const id of live) {
         try {
-          const m = require("./referral").goLiveMessage(id, info.get(id)?.startedAt);
+          const m = require("../shared/referral").goLiveMessage(id, info.get(id)?.startedAt);
           if (!m) continue;
           pool.send(id, m);
           // mod reminder (B 2026-12-24): a 2nd message, every stream, only while the bot isn't a mod in that channel
-          const mc = require("./modcheck");
+          const mc = require("../shared/modcheck");
           mc.isBotMod(id).then((isMod) => {
             if (isMod !== false) return;
             const ch = db.getChannel(id), bot = db.getBotAccount();
@@ -123,8 +123,10 @@ async function main() {
   };
 
 
+  link.setReady(); // game loaded: the launcher now knows this version works
+
   // blocked accounts (blocklist.js): wipe them from the game before joining channels, then make sure the bot isn't in their chat
-  const blocklist = require("./blocklist");
+  const blocklist = require("../shared/blocklist");
   try { blocklist.purge(); } catch (e) { console.error("[blocklist] purge failed:", e.message); }
   if (db.getBotAccount()) {
     await pool.joinAllFromDb().catch((e) => console.error("[eventsub] startup failed:", e.message));
@@ -146,9 +148,9 @@ async function main() {
     try { const r = await pool.audit(); if (r) db.setSetting("audit:last", JSON.stringify(r)); } catch (e) { console.error("[audit] failed:", e.message); }
   }, 60 * 1000).unref();
   // Every night at 00:00 Pacific: which channels have the bot as a mod? (B 2026-12-24; read by the 06:00 Central report)
-  setInterval(() => require("./modcheck").tick().catch((e) => console.error("[modcheck]", e.message)), 60 * 1000).unref();
+  setInterval(() => require("../shared/modcheck").tick().catch((e) => console.error("[modcheck]", e.message)), 60 * 1000).unref();
   // hourly free Securement Units (+ chat notice) for people who did !daily in a live stream
-  const { unitNotices, setStreamLookup, refundAllMisses, setAnnouncer } = require("./game");
+  const { unitNotices, setStreamLookup, refundAllMisses, setAnnouncer } = require("../shared/game");
   setAnnouncer((ch, text) => pool.send(ch, text));
   try { const r = refundAllMisses("refund-misses:all-v1", { luna_raventhorn: 7 }); if (r) console.log("[refund] missed-throw units returned:", r.join(" ") || "none"); } catch (e) { console.error("[refund]", e.message); }
   setStreamLookup((ch) => (spawns.live.has(ch) && spawns.streamIds?.get(ch)) || null);
@@ -158,7 +160,7 @@ async function main() {
     const key = "grant:oldmansauce:20261008";
     const row = !db.getSetting(key) && db.q.getPlayerByLogin.get("oldmansauce");
     if (row) {
-      const game = require("./game"), { ECONOMY } = require("./rarity");
+      const game = require("../shared/game"), { ECONOMY } = require("../shared/rarity");
       const p = game.loadPlayer(row.user_id);
       const units = Math.min(2 * ECONOMY.hourlyUnits, game.unitRoom(p)), sc = 2 * ECONOMY.hourlyStarchrom;
       p.units.standard = (p.units.standard || 0) + units; p.starchrom += sc;
@@ -171,6 +173,20 @@ async function main() {
       }, 45000);
     }
   } catch (e) { console.error("[grant]", e.message); }
+  // referral + 100-catch rewards: pay out every 5 minutes; tell the streamer in their own chat if they're live
+  const ref = require("../shared/referral"), fmt = (n) => Number(n).toLocaleString("en-US");
+  setInterval(() => {
+    try {
+      ref.checkAll((x) => {
+        if (spawns.live.has(x.referrerUid)) pool.send(x.referrerUid, `🎁 @${x.referrer} your referral ${x.newLogin} just hit ${ref.GOAL} deviations caught! You earned ${fmt(ref.REWARD_STARCHROM)} Starchrom + ${ref.REWARD_LAUNCHES} Legendary Takeover hours — type !legendary 1 (up to !legendary ${ref.REWARD_LAUNCHES}) to start one.`);
+      });
+    } catch (e) { console.warn("[referral] check failed:", e.message); }
+    try {
+      ref.milestoneCheck((x) => {
+        if (spawns.live.has(x.bid)) pool.send(x.bid, `🌟 ${fmt(x.total)} deviations caught in this chat! @${x.display} earned ${x.add === 1 ? "1 Legendary Takeover hour" : x.add + " Legendary Takeover hours"} (${x.left} saved) — type !legendary to make every deviation a Legendary for an hour.`);
+      });
+    } catch (e) { console.warn("[milestone] check failed:", e.message); }
+  }, 5 * 60e3).unref();
   // Timed chat message on the 24/7 stream (B 2026-10-10): every 15 min while the bot's own channel is live.
   // Change the text without a code change: setting "timer:msg" (empty = off).
   const TIMER_DEFAULT = "💣 Every !secure uses a Binding Grenade, and you get 1 free every hour. Need more? Type !buy grenade, !buy grenade3 or !buy grenade5 (stronger ones catch better).";
@@ -187,7 +203,7 @@ async function main() {
     try {
       const ch = db.getBotAccount()?.user_id;
       if (!ch || !spawns.live.has(ch) || Date.now() >= XMAS_END) return;
-      pool.send(ch, require("./game").christmasDay()
+      pool.send(ch, require("../shared/game").christmasDay()
         ? "🎄🌟 CHRISTMAS LEGENDARY TAKEOVER IS LIVE! 🌟🎄 All day today, EVERY deviation on this 24/7 stream is a Legendary (even Chaos), so !secure as many as you can before Christmas ends! 🎁"
         : "🎄🌟 CHRISTMAS LEGENDARY TAKEOVER! 🌟🎄 All day on Christmas (Dec 25), EVERY deviation on this 24/7 stream will be a Legendary (even Chaos), so stock up on grenades and don't miss it! 🎁");
     } catch (e) { console.error("[xmas]", e.message); }

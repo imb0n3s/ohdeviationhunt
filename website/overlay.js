@@ -10,29 +10,20 @@
 // <code> is a random per-channel code (so the link doesn't carry the channel name, and other
 // people can't casually put your overlay on their stream). Mods get it with !hunt obs.
 const crypto = require("crypto");
-const cfg = require("./config");
-const db = require("./db");
-const data = require("./data");
+const fs = require("fs");
+const path = require("path");
+const cfg = require("../shared/config");
+const db = require("../shared/db");
+const data = require("../shared/data");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// one stable code per channel, created on first use
-function codeFor(bid) {
-  const key = `obs:${bid}`;
-  let code = db.q.getSetting.get(key)?.value;
-  if (!code) {
-    code = crypto.randomBytes(6).toString("base64url").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8).padEnd(8, "x");
-    db.q.setSetting.run(key, code);
-    db.q.setSetting.run(`obs-code:${code}`, bid);
-  }
-  return code;
-}
-const channelForCode = (code) => db.q.getSetting.get(`obs-code:${String(code).toLowerCase()}`)?.value || null;
-const linkFor = (bid) => `${cfg.BASE_URL}/obs-source/${codeFor(bid)}`;
+const { codeFor, channelForCode, linkFor } = require("../shared/obslink");
 
-const RESULT_MS = 12000;
-// changes on every server start: an OBS source still running an older page reloads itself
-const BOOT = Date.now().toString(36); // how long the "who caught it" card stays up
+const RESULT_MS = 12000; // how long the "who caught it" card stays up
+// OBS sources reload themselves when this changes. It follows the overlay / live page code (not the server start), so
+// other website updates never make a streamer's overlay or the 24/7 page reload.
+const BOOT = crypto.createHash("sha1").update(fs.readFileSync(__filename)).update(fs.readFileSync(path.join(__dirname, "live.js"))).digest("hex").slice(0, 10);
 
 function stateFor(pool, code, opts = {}) {
   const bid = channelForCode(code);
@@ -81,7 +72,7 @@ function page(code, demo) {
     const d = all.find((x) => x.id === "snowsprite") || all[0];
     const chaos = demo === "resultlegend" ? d.variants.find((x) => /chaos/i.test(x.name)) : null;
     const tier = chaos ? "legendary" : d.rarity;
-    const T = require("./rarity").TIERS;
+    const T = require("../shared/rarity").TIERS;
     const r = { id: "demo-result", name: d.name, img: (chaos && chaos.img) || d.img, tier, tierLabel: T[tier].label,
       variant: chaos ? "🌀 Chaos Variation" : null, stars: chaos ? 5 : 1, legend: !!chaos,
       winners: demo === "resultmiss" ? [] : [{ name: "imbon3s", rating: "4/2" }, { name: "luna_raventhorn", rating: "5/5 ⭐" }],
@@ -89,7 +80,7 @@ function page(code, demo) {
     return pageHtml(code, "null", JSON.stringify(r));
   }
   const demoState = sample ? JSON.stringify({ ok: true, active: true, id: "demo", name: sample.name, variant: v ? { name: v.name, kind: v.kind } : null, img: (v && v.img) || sample.img, demo: true, windowMs: cfg.SPAWN_WINDOW_SECONDS * 1000,
-    pool: v ? { total: 6250, goal: require("./rarity").ECONOMY.legendaryPoolGoal, donors: 9, full: false } : null }) : "null";
+    pool: v ? { total: 6250, goal: require("../shared/rarity").ECONOMY.legendaryPoolGoal, donors: 9, full: false } : null }) : "null";
   return pageHtml(code, demoState, "null");
 }
 
@@ -158,7 +149,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
 <div class="glow"><img id="img" alt=""></div>
 <div class="name" id="name"></div><div class="variant" id="variant"></div>
 <div class="cta">Type <b>!secure</b> to catch it</div>
-<div class="cta dcta" id="dcta"><b>!donate</b> (up to ${require("./rarity").ECONOMY.legendaryPoolMax})</div>
+<div class="cta dcta" id="dcta"><b>!donate</b> (up to ${require("../shared/rarity").ECONOMY.legendaryPoolMax})</div>
 <div class="bar"><i id="bar"></i></div>
 <div class="count" id="count">0:00<small>left to catch</small></div>
 <div id="pool"><div class="pb"><i id="poolbar"></i></div><div class="pt" id="pooltxt"></div></div></div>

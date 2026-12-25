@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-next", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-next");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"); await data.refresh(); await require("../traits").refresh();
-  const db = require("../db"), game = require("../game");
+  const data = require("../shared/data"); await data.refresh(); await require("../shared/traits").refresh();
+  const db = require("../shared/db"), game = require("../shared/game");
   for (const c of ["A", "B"]) db.addChannel({ broadcaster_id: c, login: c.toLowerCase(), display_name: c, joined_via: "test" });
   const sp = new game.Spawns(async () => {});
   const dev = data.all().find((d) => d.variants.some((v) => v.kind === "skin"));

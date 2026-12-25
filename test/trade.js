@@ -1,6 +1,6 @@
 Object.assign(process.env,{TWITCH_CLIENT_ID:"x",TWITCH_CLIENT_SECRET:"x",ADMIN_KEY:"k",SESSION_SECRET:"s3cret-local",DATA_DIR:"/tmp/dhtest-trade",BASE_URL:"http://localhost:3997"});
 require("fs").rmSync("/tmp/dhtest-trade",{recursive:true,force:true}); process.chdir(require("path").join(__dirname,".."));
-const R=m=>require(require("path").join(__dirname,"..",m)); const crypto=require("crypto"); const assert=require("assert");
+const R=m=>require(["website","shared"].map((d)=>require("path").join(__dirname,"..",d,m.replace("./",""))).find((p)=>require("fs").existsSync(p+".js"))); const crypto=require("crypto"); const assert=require("assert");
 (async()=>{ const data=R("data"); await data.refresh(); await R("traits").refresh();
  const db=R("db"), game=R("game"), traits=R("traits");
  const seed=(uid,login,devs)=>{ const p=game.loadPlayer(uid,login,login); p.starchrom=1000; p.units={standard:5}; game.savePlayer(p);

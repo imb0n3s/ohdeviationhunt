@@ -3,7 +3,7 @@
 The page `https://deviationhunt.ohwikiguide.com/live/<channel login>` (1920×1080) is made to be streamed
 nonstop: the channel's OBS Source (deviation card + countdown) in the middle, how to play, the next-spawn
 timer (or "say hi in chat to wake them up" when chat has been quiet), recent catches and the leaderboards.
-The bot's own channel is a game channel automatically (index.js; BOT_CHANNEL_GAME=0 turns it off), so the
+The bot's own channel is a game channel automatically (bot/bot.js; BOT_CHANNEL_GAME=0 turns it off), so the
 24/7 stream is `/live/ohdeviationhunt` on twitch.tv/ohdeviationhunt.
 
 ## Streaming it (any small Linux VPS with Docker)

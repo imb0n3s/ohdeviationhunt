@@ -2,7 +2,7 @@
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "adminkey", DATA_DIR: "/tmp/dhtest-webshop", BASE_URL: "http://127.0.0.1" });
 require("fs").rmSync("/tmp/dhtest-webshop", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-webshop", { recursive: true });
 const crypto = require("crypto"), assert = require("assert");
-const web = require("../web"), game = require("../game"), data = require("../data");
+const web = require("../website/web"), game = require("../shared/game"), data = require("../shared/data");
 const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64url"); return `${b}.${crypto.createHmac("sha256", "adminkey").update(b).digest("base64url")}`; };
 (async () => {
   await data.refresh?.();
@@ -13,8 +13,8 @@ const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64u
   const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login, exp: Date.now() + 1e6, ts: Date.now() });
   const buy = (cookie, body, login = "alice") => fetch(`${base}/u/${login}/buy`, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/x-www-form-urlencoded", ...(cookie ? { Cookie: cookie } : {}) }, body: new URLSearchParams(body) });
   const said = []; game.setAnnouncer((ch, t) => said.push([ch, t])); game.setStreamLookup((ch) => (ch === "CH" ? "live1" : null));
-  require("../db").addChannel({ broadcaster_id: "CH", login: "ch", display_name: "CH", joined_via: "test" });
-  require("../db").q.touchActive.run("CH", Date.now(), "live1", "A");
+  require("../shared/db").addChannel({ broadcaster_id: "CH", login: "ch", display_name: "CH", joined_via: "test" });
+  require("../shared/db").q.touchActive.run("CH", Date.now(), "live1", "A");
   let r = await buy(null, { item: "unit", qty: "2" }); assert.match(r.headers.get("location"), /shop=signin/); console.log("signed out → sign in first");
   r = await buy(sess("B", "bob"), { item: "unit", qty: "2" }); assert.match(r.headers.get("location"), /shop=signin/); console.log("someone else → refused");
   r = await buy(sess("A", "alice"), { item: "unit", qty: "2" }); assert.match(r.headers.get("location"), /shop=ok%3Aunit%3A2/);
@@ -33,7 +33,7 @@ const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64u
   r = await fetch(`${base}/me`, { redirect: "manual", headers: { Cookie: sess("A", "alice") } }); assert.equal(r.headers.get("location"), "/u/alice");
   r = await fetch(`${base}/me`, { headers: { Cookie: sess("Z", "zed") } }); assert.ok((await r.text()).includes("haven't played yet")); console.log("/me works");
   // scrapping extras from the collection page
-  const db = require("../db");
+  const db = require("../shared/db");
   for (let i = 0; i < 2; i++) { db.q.addCatch.run("A", "grumpybulb", "", "base", Date.now(), "1"); db.q.addSpecimen.run({ user_id: "A", deviation: "grumpybulb", variant: "", power: 2 + i, mood: 2, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "1" }); }
   const specs = db.q.specimensOf.all("A", "grumpybulb");
   const scrap = (cookie, id, extra = {}) => fetch(`${base}/u/alice/scrap`, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/x-www-form-urlencoded", ...(cookie ? { Cookie: cookie } : {}), ...extra }, body: new URLSearchParams({ id: String(id) }) });

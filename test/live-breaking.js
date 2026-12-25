@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-live", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-live");
 const assert = require("assert");
 (async () => {
-  const data = require("../data"); await data.refresh();
-  const db = require("../db"), live = require("../live"), game = require("../game");
+  const data = require("../shared/data"); await data.refresh();
+  const db = require("../shared/db"), live = require("../website/live"), game = require("../shared/game");
   db.addChannel({ broadcaster_id: "BOT", login: "ohdeviationhunt", display_name: "OHDeviationHunt", joined_via: "test" });
   db.addChannel({ broadcaster_id: "OTHER", login: "luna_raventhorn", display_name: "luna_raventhorn", joined_via: "test" });
   game.loadPlayer("P", "metaryder", "MetaRyder");
@@ -20,7 +20,7 @@ const assert = require("assert");
   assert.deepEqual({ ...st.breaking[0], id: 0 }, { id: 0, who: "MetaRyder", name: d.name, variant: "Variation: " + v.name, rating: "5/4", chan: "luna_raventhorn", login: "luna_raventhorn" });
   // a shop purchase shows too (any stream), with the stream the buyer is playing in
   db.q.touchActive.run("OTHER", Date.now(), null, "P");
-  const p = game.loadPlayer("P"); p.starchrom = 20000; assert.ok(require("../shop").purchase(p, "savior", 1).ok); game.savePlayer(p);
+  const p = game.loadPlayer("P"); p.starchrom = 20000; assert.ok(require("../shared/shop").purchase(p, "savior", 1).ok); game.savePlayer(p);
   const st2 = live.liveData({ spawns: null }, ch);
   assert.equal(st2.buys.length, 1); assert.equal(st2.buys[0].what, "Savior Gloves"); assert.equal(st2.buys[0].who, "MetaRyder"); assert.equal(st2.buys[0].login, "luna_raventhorn");
   if (process.argv[2] === "shot") {

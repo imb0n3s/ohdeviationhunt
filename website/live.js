@@ -2,10 +2,10 @@
 // people can play any time: /live/<channel login>. It embeds that channel's OBS Source (the deviation card +
 // countdown), and around it shows how to play, the next-spawn timer, recent catches and the leaderboards.
 // A headless browser + ffmpeg on a small server sends this page to Twitch (see docs/live-stream.md).
-const cfg = require("./config");
-const { GLOVES, GRENADES, GRENADE_PACK } = require("./rarity");
+const cfg = require("../shared/config");
+const { GLOVES, GRENADES, GRENADE_PACK } = require("../shared/rarity");
 const shopRows = (withCmd) => {
-  const rows = require("./shop").ITEMS.filter((i) => i.kind !== "grenades").map((i) => ({ name: i.name, price: i.price, icon: "/panel/" + i.icon,
+  const rows = require("../shared/shop").ITEMS.filter((i) => i.kind !== "grenades").map((i) => ({ name: i.name, price: i.price, icon: "/panel/" + i.icon,
     ...(withCmd ? { cmd: i.kind === "gloves" ? `!buy ${i.glove}` : i.kind === "soup" ? "!buy soup" : "!buy 3" } : {}),
     note: i.kind === "gloves" ? `+${Math.round(i.bonus * 100)}% · ${GLOVES.find((g) => g.id === i.glove).catches} catches` : i.kind === "soup" ? `+${+(i.bonus * 100).toFixed(1)}% for 1 hour` : "holds 1 deviation" }));
   // Binding Grenades (B 2026-10-10): one row for the three packs
@@ -15,7 +15,7 @@ const shopRows = (withCmd) => {
 };
 // the 24/7 Shop turn is three slides (B 2026-10-10): Securement (units + Capture Soup), Binding Grenades, Gloves
 const shopSlides = () => {
-  const I = require("./shop").ITEMS, row = (i) => ({ name: i.kind === "grenades" ? `Binding Grenade Lv.${i.level} (+${+(i.bonus * 100).toFixed(1)}%)` : i.name, price: i.price, icon: "/panel/" + i.icon,
+  const I = require("../shared/shop").ITEMS, row = (i) => ({ name: i.kind === "grenades" ? `Binding Grenade Lv.${i.level} (+${+(i.bonus * 100).toFixed(1)}%)` : i.name, price: i.price, icon: "/panel/" + i.icon,
     note: i.kind === "gloves" ? `+${Math.round(i.bonus * 100)}% · ${GLOVES.find((g) => g.id === i.glove).catches} catches · !buy ${i.glove}`
       : i.kind === "soup" ? `+${+(i.bonus * 100).toFixed(1)}% for 1 hour · !buy soup`
       : i.kind === "grenades" ? `pack of ${GRENADE_PACK} · !buy grenade${i.level === 1 ? "" : i.level}`
@@ -25,14 +25,14 @@ const shopSlides = () => {
     { title: "Binding Grenades", sub: "1 per throw", items: I.filter((i) => i.kind === "grenades").map(row) },
     { title: "Gloves", sub: "catch bonus, wear out", items: I.filter((i) => i.kind === "gloves").map(row) },
     // Bits slide (B 2026-12-23): Artisan's Touch + the 7 biggest Starchrom packs, two columns of 4; unlocked from the Bits tab of the Twitch panel
-    { title: "Bits", sub: "Twitch panel · Bits tab", noSpent: true, cols: 2, items: (() => { const B = require("./rarity").BITS_PACKS;
+    { title: "Bits", sub: "Twitch panel · Bits tab", noSpent: true, cols: 2, items: (() => { const B = require("../shared/rarity").BITS_PACKS;
       return B.filter((p) => p.repair).map((p) => ({ name: p.name, priceText: `${p.bits.toLocaleString("en-US")} Bits`, icon: "/panel/" + p.icon }))
         .concat(B.filter((p) => p.starchrom).sort((a, b) => b.bits - a.bits).slice(0, 7)
           .map((p) => ({ name: `${p.starchrom.toLocaleString("en-US")} Starchrom`, priceText: `${p.bits.toLocaleString("en-US")} Bits`, emoji: "💠" }))); })() },
   ];
 };
-const db = require("./db");
-const data = require("./data");
+const db = require("../shared/db");
+const data = require("../shared/data");
 const overlay = require("./overlay");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -88,8 +88,8 @@ function liveData(pool, ch) {
     trades: recentTrades(now - BREAKING_MS),
     // Legendary Hour (B 2026-12-10): a one-shot BREAKING NEWS pass at the start and every 15 min while it's on
     // Christmas Legendary Takeover on the 24/7 stream (B 2026-12-21): shown in the LIVE NOW ticker until Christmas ends (Central)
-    xmas: now < Date.parse("2026-12-26T06:00:00Z") ? { today: require("./game").christmasDay(now) } : null,
-    legendHour: require("./game").legendaryHourOn(now) ? { key: "lh:" + Math.floor(now / (15 * 60 * 1000)) } : null,
+    xmas: now < Date.parse("2026-12-26T06:00:00Z") ? { today: require("../shared/game").christmasDay(now) } : null,
+    legendHour: require("../shared/game").legendaryHourOn(now) ? { key: "lh:" + Math.floor(now / (15 * 60 * 1000)) } : null,
     buys: db.recentPurchases(now - BREAKING_MS).map((r) => ({ id: "b" + r.id, who: r.display, what: r.what, chan: r.chan, login: r.login })),
     breaking: breakingQ.all(now - BREAKING_MS).map((r) => {
       const d = data.get(r.deviation);

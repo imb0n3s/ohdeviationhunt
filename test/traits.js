@@ -1,8 +1,8 @@
 // Checks every rolled specimen obeys the Deviation Trait Page rules for combat deviations,
 // and that variant-specific traits (e.g. Grumpy Bulb - Violet Robe) only appear on that variant.
 process.env.TWITCH_CLIENT_ID ||= "x"; process.env.TWITCH_CLIENT_SECRET ||= "x"; process.env.ADMIN_KEY ||= "k";
-const traits = require("../traits");
-const data = require("../data");
+const traits = require("../shared/traits");
+const data = require("../shared/data");
 (async () => {
   await Promise.all([traits.refresh(), data.refresh()]);
   let bad = 0, n = 0;

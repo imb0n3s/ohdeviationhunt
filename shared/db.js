@@ -6,7 +6,9 @@ const Database = require("better-sqlite3");
 const cfg = require("./config");
 
 fs.mkdirSync(cfg.DATA_DIR, { recursive: true });
-const db = new Database(path.join(cfg.DATA_DIR, "deviation-hunt.sqlite"));
+// Two programs use this file at once (bot/ and website/). Every read-change-write must therefore run inside tx()/atomic():
+// they take the write lock BEFORE reading, so a chat throw and a website purchase can never overwrite each other.
+const db = new Database(path.join(cfg.DATA_DIR, "deviation-hunt.sqlite"), { timeout: 10000 });
 db.pragma("journal_mode = WAL");
 
 db.exec(`
@@ -168,11 +170,12 @@ const q = {
   getSetting: db.prepare(`SELECT value FROM settings WHERE key=?`),
   setSetting: db.prepare(`INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`),
 
+  addSpent: db.prepare(`INSERT INTO settings (key, value) VALUES ('stat:starchrom_spent', ?) ON CONFLICT(key) DO UPDATE SET value=CAST(CAST(value AS INTEGER)+? AS TEXT)`),
   getPlayer: db.prepare(`SELECT * FROM players WHERE user_id=?`),
   allPlayers: db.prepare(`SELECT user_id FROM players`),
   playerLogins: db.prepare(`SELECT login, created_at FROM players ORDER BY created_at`),
   getPlayerByLogin: db.prepare(`SELECT * FROM players WHERE login=?`),
-  insertPlayer: db.prepare(`INSERT INTO players (user_id, login, display, starchrom, units, created_at, last_unit_at) VALUES (?, ?, ?, ?, ?, ?, ?)`),
+  insertPlayer: db.prepare(`INSERT OR IGNORE INTO players (user_id, login, display, starchrom, units, created_at, last_unit_at) VALUES (?, ?, ?, ?, ?, ?, ?)`),
   touchPlayer: db.prepare(`UPDATE players SET login=?, display=? WHERE user_id=?`),
   // the stream a player is in = where they last used a game command (and that stream's id)
   touchActive: db.prepare(`UPDATE players SET last_channel=?, last_active_at=?, active_stream=? WHERE user_id=?`),
@@ -236,7 +239,8 @@ const q = {
 
 module.exports = {
   raw: db,
-  tx: (fn) => db.transaction(fn),
+  tx: (fn) => { const t = db.transaction(fn); return (...a) => t.immediate(...a); },
+  atomic: (fn) => db.transaction(fn).immediate(), // run fn now, holding the write lock; returns what fn returns
   // channels
   addChannel: (c) => q.upsertChannel.run({ joined_at: Date.now(), ...c }),
   removeChannel: (id, how = null) => q.disableChannel.run(Date.now(), how, id),
@@ -263,7 +267,7 @@ module.exports = {
   starchromSpent: () => Number(q.getSetting.get("stat:starchrom_spent")?.value || 0),
   logPurchase: (userId, display, channel, what) => db.prepare(`INSERT INTO purchase_log (at, user_id, display, channel, what) VALUES (?, ?, ?, ?, ?)`).run(Date.now(), userId, display, channel || null, what),
   recentPurchases: (since, n = 6) => db.prepare(`SELECT l.id, l.at, l.display, l.what, c.display_name AS chan, c.login FROM purchase_log l LEFT JOIN channels c ON c.broadcaster_id=l.channel WHERE l.at>=? ORDER BY l.at DESC LIMIT ?`).all(since, n),
-  addSpent: (n) => { if (n > 0) q.setSetting.run("stat:starchrom_spent", String(Number(q.getSetting.get("stat:starchrom_spent")?.value || 0) + n)); },
+  addSpent: (n) => { if (n > 0) q.addSpent.run(String(n), n); },
   // who: "all" | "streamers" (channels running the game) | "viewers" (everyone else)
   leaderboard: (n = 10, who = "all") => q.leaderboard.all({ n, who }),
   mostCaught: (n = 5) => q.mostCaught.all(n),

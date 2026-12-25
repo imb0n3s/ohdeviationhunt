@@ -3,8 +3,8 @@ Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", A
 require("fs").rmSync("/tmp/dhtest-block", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest-block");
 const assert = require("assert");
 (async () => {
-  await require("../data").refresh();
-  const db = require("../db"), game = require("../game");
+  await require("../shared/data").refresh();
+  const db = require("../shared/db"), game = require("../shared/game");
   db.addChannel({ broadcaster_id: "AUR", login: "badactor", display_name: "BadActor", joined_via: "test" });
   db.addChannel({ broadcaster_id: "OK", login: "goodstreamer", display_name: "GoodStreamer", joined_via: "test" });
   game.loadPlayer("AUR", "badactor", "BadActor"); game.loadPlayer("P2", "someone", "Someone");
@@ -12,7 +12,7 @@ const assert = require("assert");
   db.q.addCatch.run("AUR", "grumpybulb", "", "base", Date.now(), "AUR"); spec("AUR", "AUR");
   db.q.addCatch.run("P2", "grumpybulb", "", "base", Date.now(), "AUR"); spec("P2", "AUR");
   db.logSpawn("AUR", "grumpybulb", "", 2, 2); db.setSetting("surprise:AUR", "on");
-  const bl = require("../blocklist");
+  const bl = require("../shared/blocklist");
   bl.purge();
   const R = db.raw, n = (sql, ...a) => R.prepare(sql).get(...a).n;
   assert.equal(n(`SELECT COUNT(*) n FROM players WHERE user_id='AUR'`), 0);

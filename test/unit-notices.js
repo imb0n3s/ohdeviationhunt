@@ -2,7 +2,7 @@
 // time (where you last played), and the timer carries over when you switch streams
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "x", DATA_DIR: "/tmp/dhtest5" });
 require("fs").rmSync("/tmp/dhtest5", { recursive: true, force: true }); require("fs").mkdirSync("/tmp/dhtest5");
-const assert = require("assert"), db = require("../db"), game = require("../game");
+const assert = require("assert"), db = require("../shared/db"), game = require("../shared/game");
 const raw = new (require("better-sqlite3"))("/tmp/dhtest5/deviation-hunt.sqlite");
 const H = 3600e3;
 for (const ch of ["CH", "CH2"]) db.addChannel({ broadcaster_id: ch, login: ch.toLowerCase(), display_name: ch, joined_via: "test" });

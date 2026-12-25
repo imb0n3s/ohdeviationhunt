@@ -19,7 +19,7 @@ In the bot's own channel: `!join`, `!leave`.
 ## Specimens & traits
 Every secured deviation is its own specimen with a Skill Rating (Deviant Power) 1-5, an Activity
 Rating (Mood) 1-5 and three traits, using the Trait Page slots for its type (combat/crafting/territory). Traits follow https://ohwikiguide.com/Deviation_Trait_Page exactly (read live, snapshot in
-`traits-fallback.json`): Slot 1 = a Global trait or the deviation's own Slot 1 trait; Slot 2 = a
+`shared/traits-fallback.json`): Slot 1 = a Global trait or the deviation's own Slot 1 trait; Slot 2 = a
 generic combat trait or the deviation's own specific ones (never another deviation's); Slot 3 =
 a combat fused trait. A deviation's own trait that belongs to a variation or skin (e.g. Grumpy
 Bulb - Violet Robe) only appears on that variant, and that variant always has it.
@@ -28,11 +28,15 @@ Bulb - Violet Robe) only appears on that variant, and that variant always has it
 
 ## Balance
 All tuning (rarity tiers, which deviation is which tier, catch odds, prices, rewards, daily)
-lives in `rarity.js`.
+lives in `shared/rarity.js`.
 
 ## Web
 `/` add-to-Twitch page + guide · `/u/<login>` a viewer's Deviation Bag · `/top` leaderboard ·
 `/dex` all deviations · `/setup?key=ADMIN_KEY` log in as the bot account · `/admin?key=ADMIN_KEY`.
+
+## Two programs
+`bot/` = the Twitch bot, `website/` = the site, `shared/` = game rules + database used by both. `launcher.js` runs them side by
+side and updates each on its own from GitHub, so a website change never restarts the bot and the other way round (see the top of the file).
 
 ## Deploy (Railway)
 Own Twitch dev app (redirect `<BASE_URL>/auth/callback`), a volume at `/data`, env vars from

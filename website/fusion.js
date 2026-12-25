@@ -2,11 +2,11 @@
 // Rules: docs/fusion-rules.md. Two outside parents (left + right) and up to 3 middle deviations; costs 500 Starchrom;
 // takes 5 minutes. The middle ones are used up, the parents come back with 0 fusion chances, the new one has 1.
 // Owners can reverse a fusion (/fusion/admin) when one is found to be flawed.
-const db = require("./db");
-const data = require("./data");
-const traits = require("./traits");
-const game = require("./game");
-const { isChaos } = require("./rarity");
+const db = require("../shared/db");
+const data = require("../shared/data");
+const traits = require("../shared/traits");
+const game = require("../shared/game");
+const { isChaos } = require("../shared/rarity");
 
 const COST = 500;
 const DURATION = 5 * 60e3;

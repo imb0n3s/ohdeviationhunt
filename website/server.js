@@ -1,0 +1,33 @@
+// server.js — the website program: every page, the Twitch panel's server side, OBS sources, shop, trades and Fusion.
+// Separate from the Twitch bot (bot/bot.js): it can be updated and restarted without the bot noticing.
+const cfg = require("../shared/config");
+const bits = require("../shared/bits"); // Bits on/off + glove prices, before anything reads them
+const data = require("../shared/data");
+const traits = require("../shared/traits");
+const game = require("../shared/game");
+const { connectBot } = require("./botlink");
+const { createApp } = require("./web");
+
+async function main() {
+  const pool = connectBot();
+  game.setAnnouncer((ch, text) => pool.send(ch, text)); // "just bought ..." shout-outs are posted by the bot
+  game.setStreamLookup((ch) => (pool.spawns.live.has(ch) && pool.spawns.streamIds.get(ch)) || null);
+  await Promise.all([data.start(), traits.refresh()]);
+  setInterval(() => traits.refresh(), 6 * 3600e3).unref();
+  setInterval(() => { try { bits.sync(); } catch {} }, 5000).unref();
+  await pool.start();
+
+  // answers /health only now, with everything loaded: the launcher sends visitors here after that
+  const port = Number(process.env.DH_WEB_PORT || cfg.PORT), host = process.env.DH_WEB_PORT ? "127.0.0.1" : undefined;
+  const srv = createApp(pool).listen(port, host, () => console.log(`[web] ${cfg.BOT_NAME} on ${cfg.BASE_URL} (port ${port})`));
+  srv.keepAliveTimeout = 65000;
+  srv.on("error", (e) => { console.error("[web]", e.message); process.exit(1); });
+
+  require("./wikisync").scheduleWikiSync(); // publish the player guide to ohwikiguide.com if it changed (needs WIKI_BOT_* env)
+
+  // a newer version took over: finish the pages being sent, then stop
+  process.on("SIGTERM", () => { srv.close(() => process.exit(0)); srv.closeIdleConnections(); setTimeout(() => process.exit(0), 10000).unref(); });
+}
+
+process.on("unhandledRejection", (e) => console.error("unhandledRejection:", e));
+main().catch((e) => { console.error(e); process.exit(1); });

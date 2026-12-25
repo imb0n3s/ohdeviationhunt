@@ -1010,4 +1010,11 @@ function refundAllMisses(key, alreadyRefunded = {}) {
   return out;
 }
 
+// The bot and the website are two programs sharing one database: everything that reads a player and saves them back
+// holds the write lock for the whole step, so neither can overwrite what the other just did.
+const locked = (fn) => function (...a) { return db.atomic(() => fn.apply(this, a)); };
+startHourly = locked(startHourly); daily = locked(daily); buy = locked(buy); destroySpecimen = locked(destroySpecimen);
+unitNotices = locked(unitNotices); setForcedNext = locked(setForcedNext); takeForcedNext = locked(takeForcedNext);
+for (const m of ["attempt", "donate"]) Spawns.prototype[m] = locked(Spawns.prototype[m]);
+
 module.exports = { SPAWN_MIN, SPAWN_MAX, SPAWN_DEFAULT, setSpawnMinutes, dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };

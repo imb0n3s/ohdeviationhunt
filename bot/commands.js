@@ -1,7 +1,7 @@
 // commands.js — routes chat messages to the game
-const cfg = require("./config");
-const db = require("./db");
-const game = require("./game");
+const cfg = require("../shared/config");
+const db = require("../shared/db");
+const game = require("../shared/game");
 
 const lastReply = new Map(); // `${bid}:${user}:${cmd}` -> ts, stops one viewer spamming the bot
 const USER_CD = 5000;
@@ -37,7 +37,7 @@ function makeHandler(pool, spawns) {
     // streamer region (B 2026-12-12): ask a live channel with no region ONCE, ever
     try {
       if (bid !== botId() && spawns.live?.has(bid)) {
-        const region = require("./region"), ch = db.getChannel(bid);
+        const region = require("../shared/region"), ch = db.getChannel(bid);
         if (ch?.enabled && region.shouldAsk(bid)) pool.send(bid, region.ASK(ch.display_name));
       }
     } catch (e) { console.error("[region] ask", e.message); }
@@ -51,7 +51,7 @@ function makeHandler(pool, spawns) {
     const reply = (m) => m && pool.send(bid, m, echo ? undefined : ev.message_id); // can't reply-thread a partner channel's message
 
     // blocked accounts (blocklist.js) can't play or add the game: ignore them completely
-    if (require("./blocklist").isBlocked(uid, login)) return;
+    if (require("../shared/blocklist").isBlocked(uid, login)) return;
 
     // ---- the bot's own channel: !join / !leave ----
     if (bid === botId() && uid !== botId() && (cmd === "!join" || cmd === "!leave")) {
@@ -60,7 +60,7 @@ function makeHandler(pool, spawns) {
         await pool.leave(uid);
         return reply(`@${name} left your channel. Come back any time with !join.`);
       }
-      if (require("./blocklist").isChannelBlocked(uid, login)) return reply(`@${name} sorry, Deviation Hunt isn't available for your channel.`);
+      if (require("../shared/blocklist").isChannelBlocked(uid, login)) return reply(`@${name} sorry, Deviation Hunt isn't available for your channel.`);
       try {
         const wasNew = !db.getChannel(uid);
         db.addChannel({ broadcaster_id: uid, login, display_name: name, joined_via: "chat" });
@@ -68,7 +68,7 @@ function makeHandler(pool, spawns) {
         pool.refreshLive?.();
         // "!join <streamer>" = referred by that streamer (B 2026-12-07)
       if (wasNew) db.setSetting(`welcome3h:${uid}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
-        const by = require("./referral").record(uid, login, args[0], "chat", wasNew);
+        const by = require("../shared/referral").record(uid, login, args[0], "chat", wasNew);
         // not awaited: a chat send failure must not land in the catch below (that would disable the channel); sends are queued in order
         Promise.resolve(reply(`@${name} joined your channel! Deviations will start appearing while you're live. Mods: !hunt help. Type !leave here to remove me.${by ? ` Thanks for the referral, @${by}!` : ""}`)).catch((e) => console.error("[join] reply:", e.message));
         // setup checklist right after joining: mod, OBS overlay, panel (B 2026-12-23)
@@ -115,7 +115,7 @@ function makeHandler(pool, spawns) {
 
     // ---- streamer region (B 2026-12-12): "!region <NA|LATAM|EU|MEA|ASIA|OCE>", broadcaster only ----
     if (cmd === "!region" && ev.chatter_user_id === bid) {
-      const region = require("./region");
+      const region = require("../shared/region");
       if (!args[0]) { const cur = region.nameOf(region.get(bid)); return reply(`@${name} ${cur ? `your region is ${cur}. Change it with` : "set your region with"} !region ${region.CODES.split(", ").join(" / ")}`); }
       const r = region.find(args.join(""));
       if (!r) return reply(`@${name} pick one: !region ${region.CODES.split(", ").join(" / ")}`);
@@ -125,7 +125,7 @@ function makeHandler(pool, spawns) {
 
     // ---- referral reward (B 2026-12-21): "!legendary <hours>" spends Legendary Takeover hours in the streamer's own live chat ----
     if (cmd === "!legendary" && ev.chatter_user_id === bid) {
-      const r = require("./referral").launch(bid, spawns, args[0] ? args[0] : 1);
+      const r = require("../shared/referral").launch(bid, spawns, args[0] ? args[0] : 1);
       if (!r.ok) return reply(`@${name} ${r.error}`);
       return reply(`🌟 LEGENDARY TAKEOVER! Every deviation in this chat is a Legendary until ${r.endsAt}! (${r.left} hour${r.left === 1 ? "" : "s"} left)`);
     }
@@ -153,7 +153,7 @@ function makeHandler(pool, spawns) {
       }
       if (mod && sub === "interval") {
         // spawn timing is fixed (B 2026-12-22)
-        return reply(`A deviation appears every ${require("./game").spawnMinutes(bid)} minutes while you're live. The streamer can change it (5–15 minutes) in the Streamer Hub: ${cfg.BASE_URL}/hub`);
+        return reply(`A deviation appears every ${require("../shared/game").spawnMinutes(bid)} minutes while you're live. The streamer can change it (5–15 minutes) in the Streamer Hub: ${cfg.BASE_URL}/hub`);
       }
       if (mod && (sub === "chatdelay" || sub === "delay")) {
         if (args[1] === undefined) {
@@ -199,9 +199,9 @@ function makeHandler(pool, spawns) {
       if (mod && sub === "status") {
         const st = spawns.status(bid);
         const ch = db.getChannel(bid);
-        return reply(`Live: ${spawns.live.has(bid) ? "yes" : "no"} · spawns ${ch.spawns_on ? "on" : "off"} every ${require("./game").spawnMinutes(bid)}m · ${st ? `${st.name} loose, ${st.secondsLeft}s left, ${st.attempts} throws` : "nothing loose"} · ${ch.spawns} spawns / ${ch.catches} catches here`);
+        return reply(`Live: ${spawns.live.has(bid) ? "yes" : "no"} · spawns ${ch.spawns_on ? "on" : "off"} every ${require("../shared/game").spawnMinutes(bid)}m · ${st ? `${st.name} loose, ${st.secondsLeft}s left, ${st.attempts} throws` : "nothing loose"} · ${ch.spawns} spawns / ${ch.catches} catches here`);
       }
-      if (mod && (sub === "obs" || sub === "overlay")) return reply(`OBS Source: in OBS add a Browser source (600×600) with ${require("./overlay").linkFor(bid)} — it shows the deviation and a countdown, and plays a spawn alert — tick "Control audio via OBS" so only your viewers hear it, not you (?sound=0 turns it off). Add ?countdown=1 to the link for a countdown to the next spawn between deviations, and ?demo=1 to preview it while you position it. Progress bar that fills until the next deviation: add /bar to the end of the link.`);
+      if (mod && (sub === "obs" || sub === "overlay")) return reply(`OBS Source: in OBS add a Browser source (600×600) with ${require("../shared/obslink").linkFor(bid)} — it shows the deviation and a countdown, and plays a spawn alert — tick "Control audio via OBS" so only your viewers hear it, not you (?sound=0 turns it off). Add ?countdown=1 to the link for a countdown to the next spawn between deviations, and ?demo=1 to preview it while you position it. Progress bar that fills until the next deviation: add /bar to the end of the link.`);
       if (mod && sub === "help") return reply("Mods: !hunt spawn (spawn now) · !hourlycheck · !streamtop [month|all] · !hunt off / on · !hunt status · !hunt obs · !hunt chatdelay <sec> · !hunt spawnchat on/off · !hunt surprise on/off · !hunt leave");
       return reply(HELP());
     }

@@ -1,17 +1,17 @@
 // web.js — public site: landing + "Add to my channel", collection pages, leaderboard,
 // OAuth callback, /setup for the bot account, /admin, /health
 const express = require("express");
-const shop = require("./shop");
+const shop = require("../shared/shop");
 const tradeMod = require("./trade");
 const crypto = require("crypto");
-const cfg = require("./config");
-const db = require("./db");
-const twitch = require("./twitch");
-require("./region"); // adds channels.region (streamer region, B 2026-12-12)
-const data = require("./data");
-const game = require("./game");
-const traits = require("./traits");
-const { TIERS, UNITS, VARIANT, ECONOMY, GLOVES, GRENADES, rarityOf } = require("./rarity");
+const cfg = require("../shared/config");
+const db = require("../shared/db");
+const twitch = require("../shared/twitch");
+require("../shared/region"); // adds channels.region (streamer region, B 2026-12-12)
+const data = require("../shared/data");
+const game = require("../shared/game");
+const traits = require("../shared/traits");
+const { TIERS, UNITS, VARIANT, ECONOMY, GLOVES, GRENADES, rarityOf } = require("../shared/rarity");
 
 // ---------- signed OAuth state ----------
 function sign(d) {
@@ -179,7 +179,7 @@ async function refreshAvatars() {
   if (Date.now() - avatarsAt < 6 * 3600e3 && db.listEnabledChannels().every((c) => avatars.has(c.broadcaster_id))) return;
   avatarsAt = Date.now();
   try {
-    const twitch = require("./twitch");
+    const twitch = require("../shared/twitch");
     const ids = db.listEnabledChannels().map((c) => c.broadcaster_id);
     for (let i = 0; i < ids.length; i += 100) {
       const r = await twitch.helix("GET", `/users?${ids.slice(i, i + 100).map((id) => `id=${id}`).join("&")}`, { as: "app" });
@@ -219,7 +219,7 @@ ${c.html}
 // otherwise the full link with YOURCODE in it (type !hunt obs in your chat to get your code).
 function obsLinksHtml(viewer) {
   const ch = viewer && db.getChannel(viewer.uid);
-  const base = ch && ch.enabled ? require("./overlay").linkFor(ch.broadcaster_id) : `${cfg.BASE_URL}/obs-source/YOURCODE`;
+  const base = ch && ch.enabled ? require("../shared/obslink").linkFor(ch.broadcaster_id) : `${cfg.BASE_URL}/obs-source/YOURCODE`;
   const row = (label, url, note) => `<div class="cpy"><div class="cpl"><b>${label}</b>${note ? `<span>${note}</span>` : ""}</div><div class="cpr"><code>${esc(url)}</code><button type="button" class="cpb" data-url="${esc(url)}">📋 Copy</button></div></div>`;
   const who = ch && ch.enabled
     ? `<p class="cpn ok">✅ These are <b>your</b> links, ${esc(ch.display_name)} — copy and paste them straight into OBS.</p>`
@@ -665,6 +665,7 @@ document.querySelectorAll(".tfilter").forEach(function(i){i.addEventListener("in
 f.addEventListener("submit",function(e){if(!confirm("Send this trade offer?"))e.preventDefault()});})();</script>`);
 }
 
+const STARTED_AT = Date.now();
 function createApp(pool) {
   const app = express();
   app.set("trust proxy", 1);
@@ -682,11 +683,11 @@ function createApp(pool) {
   require("./extension").mount(app);
   // Twitch panel files, served from here so the extension works in Local Test
   // (Asset Hosting → Testing Base URI = <BASE_URL>/panel/)
-  app.use("/panel", express.static(require("path").join(__dirname, "ext"), { maxAge: 0, index: "panel.html" }));
+  app.use("/panel", express.static(require("path").join(__dirname, "..", "ext"), { maxAge: 0, index: "panel.html" }));
   require("./overlay").mount(app, pool);
   require("./live").mount(app, pool);
   // homepage video (B 2026-11-12): docs/site/home.json {youtube, title}, read from GitHub raw (2-min cache) — change it with a docs-only push
-  let homeCache = { at: 0, data: { youtube: "Z9S4FLG1Pak", title: "🎬 Watch: Deviation Hunt in 27 seconds" } };
+  let homeCache = { at: 0, data: { youtube: "xIsV9vW65hs", title: "" } };
   async function homeData() {
     if (Date.now() - homeCache.at < 120000) return homeCache.data;
     try {
@@ -932,7 +933,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     const v = viewerOf(req);
     if (!v) return res.redirect("/login?next=/admin/bits");
     if (!isOwner(v)) return res.status(403).send(page("Not allowed", "<h1>Not allowed</h1>"));
-    const b = require("./bits"), on = b.live();
+    const b = require("../shared/bits"), on = b.live();
     const gl = GLOVES.map((g) => `${esc(g.name)} ${fmt(g.price)} (${g.catches} catches)`).join(" · ");
     res.set("Cache-Control", "no-store").send(page("Bits switch", `<h1>Bits switch</h1><div class="card"><p>Bits are <b>${on ? "ON for everyone" : "OFF (only owners can test them)"}</b>.</p><p>Glove prices now: ${gl}</p>
 <form method="post" action="/admin/bits"><input type="hidden" name="on" value="${on ? "0" : "1"}"><button class="tbtn" type="submit">${on ? "Switch Bits OFF" : "Switch Bits ON (raises glove prices)"}</button></form>${on ? "" : `<hr><p>Review mode is <b>${b.review() ? "ON" : "OFF"}</b>: while ON, anyone using the 0.0.2 panel (Twitch reviewers + accounts on its tester list) sees the Bits Shop and gets what they buy (test Bits are free). Glove prices don't change. Keep 0.0.2's tester list to just you while it's on.</p><form method="post" action="/admin/bits"><input type="hidden" name="review" value="${b.review() ? "0" : "1"}"><button class="tbtn ghost" type="submit">${b.review() ? "Turn review mode OFF" : "Turn review mode ON"}</button></form>`}${cfg.BITS_ENABLED ? "<p class=\"muted\">Railway env BITS_ENABLED=1 keeps it on regardless.</p>" : ""}</div>${bitsReport()}`));
@@ -941,8 +942,8 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     if (!sameSite(req)) return res.status(403).send("forbidden");
     const v = viewerOf(req);
     if (!v || !isOwner(v)) return res.status(403).send("forbidden");
-    if (req.body.review != null) { require("./bits").setReview(req.body.review === "1"); return res.redirect(303, "/admin/bits"); }
-    require("./bits").setLive(req.body.on === "1");
+    if (req.body.review != null) { require("../shared/bits").setReview(req.body.review === "1"); return res.redirect(303, "/admin/bits"); }
+    require("../shared/bits").setLive(req.body.on === "1"); // the bot picks it up within a few seconds (bot.js)
     console.log(`[bits] switch set by ${v.login}`);
     require("./wikisync").scheduleWikiSync(1000); // the guide's glove prices change with it
     res.redirect(303, "/admin/bits");
@@ -966,7 +967,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     const hours = Math.floor(Number(req.body.hours));
     if (hours === 0) { db.setSetting(`takeover:${ch.broadcaster_id}`, "0"); return res.redirect("/admin/spawn?done=" + encodeURIComponent(`${ch.display_name}: Legendary Takeover stopped`)); }
     if (!(hours >= 1 && hours <= 10)) return res.redirect("/admin/spawn?done=" + encodeURIComponent("Pick 1 to 10 hours"));
-    const until = require("./game").startTakeover(ch.broadcaster_id, hours);
+    const until = require("../shared/game").startTakeover(ch.broadcaster_id, hours);
     db.setSetting(`takeover:last:${ch.broadcaster_id}`, JSON.stringify({ at: Date.now(), hours })); // shown next to the button (B 2026-12-24)
     res.redirect("/admin/spawn?done=" + encodeURIComponent(`${ch.display_name}: only Legendaries for ${hours} hour${hours > 1 ? "s" : ""}, until ${new Date(until).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT`));
   });
@@ -988,7 +989,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     // which deviation is loose (B 2026-11-20), refreshed every 5s by the page
     // dropdown after Spawn now (B 2026-11-20): Random, or a specific deviation / variation / skin
     const devOpts = data.all().slice().sort((a, b) => a.name.localeCompare(b.name)).flatMap((d) => [`<option value="${esc(d.id)}|">${esc(d.name)}</option>`, ...d.variants.map((x) => `<option value="${esc(d.id)}|${esc(x.name)}">${esc(d.name)} — ${esc(x.name)} (${x.kind})</option>`)]).join("");
-    const rows = live.map((c) => `<tr><td>${esc(c.display_name)}</td><td class="spst" data-bid="${esc(c.broadcaster_id)}">${esc(looseText(c.broadcaster_id))}</td><td><form method="post" action="/admin/spawn" style="margin:0"><input type="hidden" name="login" value="${esc(c.login)}"><button class="tbtn" type="submit">Spawn now</button> <select name="pick" aria-label="Which deviation" style="margin-left:8px;max-width:340px"><option value="">Random</option>${devOpts}</select></form></td><td>${(() => { const u = require("./game").takeoverUntil(c.broadcaster_id); return u > Date.now() ? `<form method="post" action="/admin/takeover" style="margin:0">🌟 Takeover until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT <input type="hidden" name="login" value="${esc(c.login)}"><input type="hidden" name="hours" value="0"><button class="tbtn ghost" type="submit" style="margin-left:6px">Stop</button></form>` : `<form method="post" action="/admin/takeover" style="margin:0"><input type="hidden" name="login" value="${esc(c.login)}"><select name="hours" aria-label="Hours" style="margin-right:6px">${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}"${i === 0 ? " selected" : ""}>${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="tbtn ghost" type="submit">🌟 Legendary Takeover</button> <small class="muted" style="margin-left:6px">${esc(lastTakeover(c.broadcaster_id))}</small></form>`; })()}</td></tr>`).join("");
+    const rows = live.map((c) => `<tr><td>${esc(c.display_name)}</td><td class="spst" data-bid="${esc(c.broadcaster_id)}">${esc(looseText(c.broadcaster_id))}</td><td><form method="post" action="/admin/spawn" style="margin:0"><input type="hidden" name="login" value="${esc(c.login)}"><button class="tbtn" type="submit">Spawn now</button> <select name="pick" aria-label="Which deviation" style="margin-left:8px;max-width:340px"><option value="">Random</option>${devOpts}</select></form></td><td>${(() => { const u = require("../shared/game").takeoverUntil(c.broadcaster_id); return u > Date.now() ? `<form method="post" action="/admin/takeover" style="margin:0">🌟 Takeover until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT <input type="hidden" name="login" value="${esc(c.login)}"><input type="hidden" name="hours" value="0"><button class="tbtn ghost" type="submit" style="margin-left:6px">Stop</button></form>` : `<form method="post" action="/admin/takeover" style="margin:0"><input type="hidden" name="login" value="${esc(c.login)}"><select name="hours" aria-label="Hours" style="margin-right:6px">${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}"${i === 0 ? " selected" : ""}>${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="tbtn ghost" type="submit">🌟 Legendary Takeover</button> <small class="muted" style="margin-left:6px">${esc(lastTakeover(c.broadcaster_id))}</small></form>`; })()}</td></tr>`).join("");
     res.set("Cache-Control", "no-store").send(page("Spawn now", `<h1>Spawn a deviation now</h1>${msg}<div class="card"><p>Live channels. Sends a deviation right away, from the game bot (wakes a quiet chat too). Leave the list on Random, or pick a deviation, variation or skin first.</p><table>${rows || "<tr><td>No channels live.</td></tr>"}</table><p class="muted" id="spupd" style="font-size:.85em">Updates every 5 seconds.</p></div>
 <script>(function(){const ids=[...document.querySelectorAll(".spst")].map(e=>e.dataset.bid).sort().join(",");setInterval(async()=>{try{const r=await fetch("/admin/spawn/status",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d.live.slice().sort().join(",")!==ids&&!document.activeElement.matches("select")){location.href="/admin/spawn";return;}document.querySelectorAll(".spst").forEach(e=>{e.textContent=d.status[e.dataset.bid]??"(not live)";});}catch(e){}},5000);})();</script>`));
   });
@@ -1053,7 +1054,10 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     res.setHeader("Set-Cookie", [sessionCookie("", 0), `dh_switch=1; Path=/; SameSite=Lax; Max-Age=86400${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`]);
     res.redirect(next);
   });
-  app.get("/health", (req, res) => res.json({ ok: true, channels: pool.channelCount, botSetUp: !!db.getBotAccount(), data: data.info(), livePoll: pool.liveStatus || null, eventsub: { session: !!pool.sessionId, attachedAt: pool.attachedAt || null, lastError: pool.lastError || null } }));
+  app.get("/health", (req, res) => res.set("Cache-Control", "no-store").json({ ok: true, channels: pool.channelCount, botSetUp: !!db.getBotAccount(), data: data.info(), livePoll: pool.liveStatus || null,
+    eventsub: { session: !!pool.sessionId, attachedAt: pool.attachedAt || null, lastError: pool.lastError || null },
+    // two programs since 2026-12-25: what each one runs and since when
+    website: { release: process.env.DH_RELEASE || null, startedAt: STARTED_AT }, bot: { ...pool.botInfo(), connected: pool.connected() } }));
   // every player login (public anyway via /u/<login>) — used to keep the Twitch panel tester allowlist in sync
   app.get("/api/players", (req, res) => res.json(db.q.playerLogins.all().map((r) => r.login)));
   // Top Streams audit (B 2026-10-11): counters vs. the spawn log vs. the specimens actually caught there
@@ -1103,7 +1107,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   app.get("/report/mods.json", (req, res) => {
     const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
     if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json(require("./modcheck").report());
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json(require("../shared/modcheck").report());
   });
   app.get("/api/stats", (req, res) => res.json({ channels: db.countChannels(), players: db.countPlayers(), catches: db.totalCatches(), spawns: db.totalSpawns(), starchromSpent: db.starchromSpent() }));
 
@@ -1140,7 +1144,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       if (!state || getCookie(req, "dh_state") !== req.query.state) return res.status(400).send(simple("Error", "Login expired", "Please start again."));
       const tok = await twitch.exchangeCode(req.query.code);
       const user = await twitch.getUser(tok.access_token);
-      if (require("./blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use Deviation Hunt."));
+      if (require("../shared/blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use Deviation Hunt."));
 
       if (state.purpose === "viewer") {
         const v = sign({ purpose: "session", uid: user.id, login: user.login, exp: Date.now() + SESSION_DAYS * 864e5, ts: Date.now() });
@@ -1156,7 +1160,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         db.addChannel({ broadcaster_id: user.id, login: user.login, display_name: user.display_name, joined_via: "web" });
         await pool.join(user.id).catch((e) => console.error("[setup] join own channel failed:", e.message));
         await pool.joinAllFromDb().catch((e) => console.error("[setup] rejoin failed:", e.message)); // always reconnect every channel (B 2026-10-29)
-        require("./modcheck").run(); // new permission may have just been granted: refresh the mod check now
+        pool.modcheck(); // new permission may have just been granted: refresh the mod check now
         return res.send(simple("Setup complete", `Bot is running as ${user.display_name}`, `Streamers can now add it from <a href="/">the home page</a> or with <code>!join</code> in <a href="https://twitch.tv/${esc(user.login)}">twitch.tv/${esc(user.login)}</a>.`));
       }
       if (state.action === "remove") {
@@ -1164,7 +1168,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         await pool.leave(user.id);
         return res.send(simple("Removed", `Removed from ${user.display_name}'s channel`, "The game has left your chat. Collections are kept, so you can add it back any time."));
       }
-      if (require("./blocklist").isChannelBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "Deviation Hunt isn't available for this channel."));
+      if (require("../shared/blocklist").isChannelBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "Deviation Hunt isn't available for this channel."));
       const wasNew = !db.getChannel(user.id);
       db.addChannel({ broadcaster_id: user.id, login: user.login, display_name: user.display_name, joined_via: "web" });
       try { await pool.join(user.id); }
@@ -1174,16 +1178,16 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       }
       pool.refreshLive?.();
       if (wasNew) db.setSetting(`welcome3h:${user.id}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
-      const refBy = require("./referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
+      const refBy = require("../shared/referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
       if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
-      const regions = require("./region");
+      const regions = require("../shared/region");
       const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
       return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
         `Deviations will appear every 7 minutes while you're live (change it in the <a href="/hub">Streamer Hub</a>). Want one now? Type <code>!hunt spawn</code> in your chat.
 <h3 style="margin:18px 0 6px">3 quick setup steps</h3>
 <ol style="line-height:1.7;padding-left:22px;margin:0">
 <li><b>Mod the bot:</b> type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat so its messages aren't rate-limited.</li>
-<li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("./overlay").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
+<li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("../shared/obslink").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
 <li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits. You earn a share of every Bit used in your channel (Affiliates and Partners).</li>
 </ol>${regionForm}`));
     } catch (e) {
@@ -1196,12 +1200,12 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   app.post("/region", express.urlencoded({ extended: false, limit: "2kb" }), (req, res) => {
     const d = verify(req.body.t);
     if (!d || !d.id) return res.status(400).send(simple("Expired", "That form expired", "Type <code>!region</code> in your own chat to set it instead."));
-    const ok = require("./region").set(d.id, String(req.body.region || ""));
+    const ok = require("../shared/region").set(d.id, String(req.body.region || ""));
     res.send(simple("Saved", ok ? "Thanks — region saved!" : "Pick a region", ok ? "You can change it any time with <code>!region</code> in your chat." : "Go back and choose one from the list."));
   });
   app.get("/admin", (req, res) => {
     if (req.query.key !== cfg.ADMIN_KEY) return res.status(403).send("forbidden");
-    const rows = db.listEnabledChannels().map((c) => `<tr><td><a href="https://twitch.tv/${esc(c.login)}">${esc(c.display_name)}</a></td><td>${new Date(c.joined_at).toISOString().slice(0, 10)}</td><td>${pool.spawns.live.has(c.broadcaster_id) ? "LIVE" : "offline"}</td><td>${c.spawns_on ? `every ${require("./game").spawnMinutes(c.broadcaster_id)}m` : "off"}</td><td>${c.spawns}</td><td>${c.catches}</td><td>${pool.isJoined(c.broadcaster_id) ? "ok" : "<b>not subscribed</b>"}</td></tr>`).join("");
+    const rows = db.listEnabledChannels().map((c) => `<tr><td><a href="https://twitch.tv/${esc(c.login)}">${esc(c.display_name)}</a></td><td>${new Date(c.joined_at).toISOString().slice(0, 10)}</td><td>${pool.spawns.live.has(c.broadcaster_id) ? "LIVE" : "offline"}</td><td>${c.spawns_on ? `every ${require("../shared/game").spawnMinutes(c.broadcaster_id)}m` : "off"}</td><td>${c.spawns}</td><td>${c.catches}</td><td>${pool.isJoined(c.broadcaster_id) ? "ok" : "<b>not subscribed</b>"}</td></tr>`).join("");
     const d = data.info();
     res.send(page("Admin", `<h1>Admin</h1><div class="card"><table><tr><th>Channel</th><th>Joined</th><th>Stream</th><th>Spawns</th><th>#</th><th>Caught</th><th>Chat</th></tr>${rows}</table></div>
 <p>Conduit ${esc(pool.conduitId || "none")} · ${pool.channelCount} subscriptions · data: ${d.count} deviations from ${esc(d.source)} (${d.loadedAt ? new Date(d.loadedAt).toISOString() : "never"}) · <a href="/admin/reload?key=${esc(req.query.key)}">reload wiki data</a></p>`));
@@ -1210,7 +1214,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     // owner signed in on the site (imbon3s) works too, no key needed (B 2026-11-10)
     const v = viewerOf(req);
     if (req.query.key !== cfg.ADMIN_KEY && !(v && isOwner(v))) return v ? res.status(403).send("forbidden") : res.redirect("/login?next=/admin/reload");
-    await data.refresh();
+    await Promise.all([data.refresh(), pool.reloadData().catch((e) => console.error("[admin] bot reload:", e.message))]);
     res.json(data.info());
   });
   app.get("/admin/say", async (req, res) => {
@@ -1225,7 +1229,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
 
 // 🎁 Top referrers (B 2026-12-07): streamers who brought in the most new streamers
 function referrerBoard(n = 25) {
-  const rows = require("./referral").leaderboard(n);
+  const rows = require("../shared/referral").leaderboard(n);
   return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to Deviation Hunt. <a href="/hub">Get your referral link</a></p>${rows.length
     ? `<div class="card"><table><tr><th>#</th><th>Streamer</th><th>Streamers brought in</th><th>Reached 100 catches</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="https://twitch.tv/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.display)}</a></td><td>${r.joined}</td><td>${r.qualified}</td></tr>`).join("")}</table></div>`
     : `<p class="muted">No referrals yet — be the first!</p>`}`;

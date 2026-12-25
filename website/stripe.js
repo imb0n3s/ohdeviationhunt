@@ -11,8 +11,8 @@
 // + checkout.session.async_payment_succeeded). Without the key the website shows nothing of this.
 // Sales tax: Stripe Tax on top of the price (automatic_tax); STRIPE_AUTOMATIC_TAX=0 turns that off.
 const crypto = require("crypto");
-const db = require("./db");
-const game = require("./game");
+const db = require("../shared/db");
+const game = require("../shared/game");
 
 const KEY = process.env.STRIPE_SECRET_KEY || "";
 const WHSEC = process.env.STRIPE_WEBHOOK_SECRET || "";
