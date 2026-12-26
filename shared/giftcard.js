@@ -8,7 +8,7 @@
 //      added it — channels.readded_at if they came back, else joined_at).
 //   Limited to the first N payouts (setting giftcard:cap, default 10; the owner page can only raise it). No self-referrals or alts:
 //   the owner page shows each new player's Twitch account age and can exclude a player or a referred channel.
-// Used by the website (Streamer Hub tab + owner page) and the bot (!giftcard, the "you earned it" chat message).
+// Used by the website (Streamer Hub tab + owner page) and the bot (!ccreferral, the "you earned it" chat message).
 const db = require("./db");
 const ref = require("./referral");
 
@@ -120,7 +120,7 @@ function everyone() {
   return [...ids].map(status);
 }
 
-// one-line chat summary for !giftcard (streamer in their own chat)
+// one-line chat summary for !ccreferral (streamer in their own chat)
 function chatLine(uid, name, baseUrl) {
   const s = status(uid);
   if (s.state === "earned") return `🎉 @${name} you earned the ${RULES.prize}! Message Bones on Discord to pick your card. ${baseUrl}/hub/giftcard`;

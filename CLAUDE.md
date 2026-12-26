@@ -261,6 +261,6 @@
   check (max of the 5 counted streamers' readded_at||joined_at + 30 days, all still enabled). Existing referrals count (new players do NOT: they start over from 12-26). First N payouts
   (setting giftcard:cap, default 10, only raised); slots in table gift_payouts (earned/sent/rejected; rejected frees the slot), assigned by settle()
   on page views + every 10 min in bot.js, which also posts a one-time "you earned it" message in the streamer's chat when live (announced=1).
-  Streamer: Hub tab /hub/giftcard (website/giftcardweb.js; lists each counted new player with first catch + catches + different days as proof of rule 4) + summary card on /hub + "!giftcard" in chat (bot/commands.js; no "payouts left" in chat, B 12-26). Owner tracker:
+  Streamer: Hub tab /hub/giftcard (website/giftcardweb.js; lists each counted new player with first catch + catches + different days as proof of rule 4) + summary card on /hub + "!ccreferral" in chat (bot/commands.js; no "payouts left" in chat, B 12-26). Owner tracker:
   /admin/giftcards (mark sent with card/note, reject, reopen, raise limit) and /admin/giftcards/<login> (referred streamers, new players with
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.

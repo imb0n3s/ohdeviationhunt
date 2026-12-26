@@ -33,7 +33,7 @@ function commandSections() {
       ["!streamtop [month|all]", "Top 5 catchers in your channel this month and of all time. `!streamtop month` or `!streamtop all` for just one. Also `!topcatchers`."],
       ["!hunt off / !hunt on", "Pause or resume spawns. Other commands keep working."],
       ["!hunt status", "Live status, spawn settings, what's loose right now, and spawn/catch totals for your channel."],
-      ["!giftcard", "Broadcaster, in your own chat: your progress toward the $25 gift card (streamers referred, referred streamers at 100 captures, new players from your stream, the 30-day check). Anyone else gets a short explanation. Details: deviationhunt.ohwikiguide.com/hub/giftcard"],
+      ["!ccreferral", "Broadcaster, in your own chat: your progress toward the $25 gift card (streamers referred, referred streamers at 100 captures, new players from your stream, the 30-day check). Anyone else gets a short explanation. Details: deviationhunt.ohwikiguide.com/hub/giftcard"],
       ["!hunt obs", "Your OBS Source link — a Browser Source that shows the deviation and its countdown on stream while it can be caught, with a spawn alert sound (\"A Deviation has been located\"). Add `?volume=40` or `?sound=0` to the link to change it."],
       ["!hunt chatdelay <seconds>", `When the OBS Source is on stream, wait this long before posting a new spawn and the catch result in chat so the overlay shows them first (0–30, default ${cfg.RESULT_CHAT_DELAY_SECONDS}).`],
       ["!hunt spawnchat on / off", "Turn off the \"spotted in chat\" chat message so new deviations only show on your OBS Source. Who caught it / if it got away still posts in chat. Only applies while the OBS Source is open; otherwise chat still announces spawns."],
