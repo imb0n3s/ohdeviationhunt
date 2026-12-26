@@ -46,13 +46,14 @@ module.exports = function mountGiftcards(app, { page, esc, fmt, viewerOf, isOwne
     try { gc.settle(); } catch (e) { console.error("[giftcard] settle", e.message); }
     const s = gc.status(v.uid);
     const refRows = s.referred.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}${r.excluded ? " <small>(not counted)</small>" : ""}</td><td>${day(r.addedAt)}</td><td>${r.caught >= R.streamerGoal ? `<span class="gcok">✅ ${fmt(r.caught)}</span>` : `${fmt(r.caught)}/${R.streamerGoal}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");
-    const np = s.newPlayers.map((p) => esc(nameOf(p.user_id).display)).join(", ");
+    // each counted new player with the proof of rule 4: catches + different days in their first 10 days (B 2026-12-26)
+    const np = s.newPlayers.map((p) => `<li>✅ ${esc(nameOf(p.user_id).display)}: first catch ${day(p.firstAt)} · ${p.catches} catches on ${p.days} different days in the first ${R.windowDays} days</li>`).join("");
     const pend = s.pending.map((p) => `<li>${esc(nameOf(p.user_id).display)}: ${p.catches}/${R.playerCatches} catches, ${p.days}/${R.playerDays} days — until ${day(p.endsAt)}</li>`).join("");
     res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}${tabs(v.uid, "giftcard")}<h2 style="margin-top:0">💵 ${R.prize[0].toUpperCase() + R.prize.slice(1)}</h2>${stateBox(s)}
 <div class="card">
 <div class="gcstep"><h3>1. Streamers referred: ${s.steps.streamers}/${R.streamers} ${s.steps.streamers >= R.streamers ? "✅" : ""}</h3>${bar(s.steps.streamers, R.streamers)}<small class="muted">Your link: <code>${esc(cfg.BASE_URL)}/r/${esc(v.login)}</code> (or they type <code>!join ${esc(v.login)}</code> in the bot's chat)</small></div>
 <div class="gcstep"><h3>2. Referred streamers at ${R.streamerGoal} catches: ${s.steps.at100}/${R.streamers} ${s.steps.at100 >= R.streamers ? "✅" : ""}</h3>${bar(s.steps.at100, R.streamers)}<small class="muted">Only streamers who still have the game count here.</small></div>
-<div class="gcstep"><h3>3. New players from your stream: ${s.steps.players}/${R.players} ${s.steps.players >= R.players ? "✅" : ""}</h3>${bar(s.steps.players, R.players)}${np ? `<small class="muted">Counted: ${np}</small>` : ""}</div>
+<div class="gcstep"><h3>3. New players from your stream: ${s.steps.players}/${R.players} ${s.steps.players >= R.players ? "✅" : ""}</h3>${bar(s.steps.players, R.players)}<small class="muted">Each needs ${R.playerCatches}+ catches on ${R.playerDays}+ different days within ${R.windowDays} days of their first catch.</small>${np ? `<ul style="margin:6px 0 0">${np}</ul>` : ""}</div>
 <div class="gcstep" style="margin:0"><h3>4. ${R.holdDays}-day check: ${s.checkAt ? (Date.now() >= s.checkAt ? "passed ✅" : `on ${day(s.checkAt)}`) : `starts when ${R.streamers} of your streamers reach ${R.streamerGoal} catches`}</h3></div>
 </div>
 ${s.referred.length ? `<div class="card"><h2 style="margin-top:0">Streamers you referred</h2><table class="gc"><tr><th>Streamer</th><th>Added the game</th><th>Captures</th><th>Status</th></tr>${refRows}</table></div>` : ""}

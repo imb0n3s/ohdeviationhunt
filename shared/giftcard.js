@@ -127,7 +127,7 @@ function chatLine(uid, name, baseUrl) {
   if (s.state === "sent") return `✅ @${name} your ${RULES.prize} was sent. Thank you! ${baseUrl}/hub/giftcard`;
   const base = `💵 @${name} $25 gift card progress: ${s.steps.streamers}/${RULES.streamers} streamers referred · ${s.steps.at100}/${RULES.streamers} at ${RULES.streamerGoal} catches · ${s.steps.players}/${RULES.players} new players from your stream`;
   const tail = s.state === "waiting" ? ` · 30-day check on ${new Date(s.checkAt).toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric" })}` : "";
-  return `${base}${tail}. ${slotsLeft()} of ${cap()} payouts left. ${baseUrl}/hub/giftcard`;
+  return `${base}${tail}. ${baseUrl}/hub/giftcard`; // no "payouts left" in chat (B 2026-12-26)
 }
 
 module.exports = { PLAYERS_FROM, RULES, cap, raiseCap, status, settle, everyone, slotsUsed, slotsLeft, setPayout, allPayouts, setExcluded, readEx, chatLine, playersByChannel };
