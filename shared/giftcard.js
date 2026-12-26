@@ -3,7 +3,7 @@
 //   2. 5 of those referred streamers reached 100 total captures in their own channel (captures they already have count)
 //   3. they brought in 10 NEW PLAYERS through their own stream: an account that had never caught anything, made its FIRST catch in
 //      the streamer's channel, then had 5+ catches on 2+ different (Central) days within 10 days of that first catch — catches in any
-//      channel count, the 24/7 stream included. New players brought in before the program count too.
+//      channel count, the 24/7 stream included. Only players whose first catch is on/after PLAYERS_FROM count (B 2026-12-26: "start over from now").
 //   4. a 30-day check: all 5 counted streamers still have the game, 30 days after each added it (existing referrals: from when they
 //      added it — channels.readded_at if they came back, else joined_at).
 //   Limited to the first N payouts (setting giftcard:cap, default 10; the owner page can only raise it). No self-referrals or alts:
@@ -14,6 +14,8 @@ const ref = require("./referral");
 
 const RULES = { streamers: 5, streamerGoal: 100, players: 10, playerCatches: 5, playerDays: 2, windowDays: 10, holdDays: 30, prize: "$25 USD gift card of your choice", cap: 10 };
 const DAY = 864e5;
+// B 2026-12-26 08:57 CT: the 10 new players start over from now — only players whose FIRST catch is on/after this count
+const PLAYERS_FROM = Date.parse("2026-12-26T14:57:00Z");
 
 db.raw.exec(`CREATE TABLE IF NOT EXISTS gift_payouts (referrer_uid TEXT PRIMARY KEY, slot INTEGER NOT NULL, status TEXT NOT NULL,
   earned_at INTEGER NOT NULL, sent_at INTEGER, card TEXT, note TEXT, announced INTEGER NOT NULL DEFAULT 0)`);
@@ -53,6 +55,7 @@ function playersByChannel() {
   for (const [u, ev] of byUser) {
     const first = ev[0], ch = String(first.c);
     if (u === ch || u === bot) continue;                        // the streamer themself / the bot
+    if (first.t < PLAYERS_FROM) continue;                      // played before the new-player count started
     const end = first.t + RULES.windowDays * DAY, inWin = ev.filter((e) => e.t <= end);
     const days = new Set(inWin.map((e) => ctDay(e.t))).size, n = inWin.length;
     const p = { user_id: u, firstAt: first.t, catches: n, days, qualified: n >= RULES.playerCatches && days >= RULES.playerDays, open: Date.now() <= end, endsAt: end, excluded: ex.has(u) };
@@ -127,4 +130,4 @@ function chatLine(uid, name, baseUrl) {
   return `${base}${tail}. ${slotsLeft()} of ${cap()} payouts left. ${baseUrl}/hub/giftcard`;
 }
 
-module.exports = { RULES, cap, raiseCap, status, settle, everyone, slotsUsed, slotsLeft, setPayout, allPayouts, setExcluded, readEx, chatLine, playersByChannel };
+module.exports = { PLAYERS_FROM, RULES, cap, raiseCap, status, settle, everyone, slotsUsed, slotsLeft, setPayout, allPayouts, setExcluded, readEx, chatLine, playersByChannel };

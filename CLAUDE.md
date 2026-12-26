@@ -258,7 +258,7 @@
 - GIFT CARD REWARDS (B 2026-12-26): $25 USD gift card of the streamer's choice. Logic shared/giftcard.js (rules in RULES; status/settle/everyone):
   5 referred streamers (referrals table) + 5 of them at 100 captures in their own channel and still running + 10 NEW PLAYERS (first-ever catch in
   the streamer's channel, then 5+ catches on 2+ Central days within 10 days, any channel incl. 24/7; traded-in specimens don't count) + 30-day
-  check (max of the 5 counted streamers' readded_at||joined_at + 30 days, all still enabled). Existing referrals/players count. First N payouts
+  check (max of the 5 counted streamers' readded_at||joined_at + 30 days, all still enabled). Existing referrals count (new players do NOT: they start over from 12-26). First N payouts
   (setting giftcard:cap, default 10, only raised); slots in table gift_payouts (earned/sent/rejected; rejected frees the slot), assigned by settle()
   on page views + every 10 min in bot.js, which also posts a one-time "you earned it" message in the streamer's chat when live (announced=1).
   Streamer: Hub tab /hub/giftcard (website/giftcardweb.js) + summary card on /hub + "!giftcard" in chat (bot/commands.js). Owner tracker:

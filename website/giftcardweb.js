@@ -22,7 +22,7 @@ module.exports = function mountGiftcards(app, { page, esc, fmt, viewerOf, isOwne
 <li><b>Refer ${R.streamers} new streamers.</b> Referrals you already have count, and each referral counts once.</li>
 <li><b>Each of the ${R.streamers} streamers you refer reaches ${R.streamerGoal} total captures</b> in their own channel. Captures they already have count.</li>
 <li><b>Bring in ${R.players} new players through your own stream.</b> Your referred streamers don't need to bring in any.</li>
-<li>A <b>new player</b> is a real Twitch account that had never played before, made their first catch in your channel, and got ${R.playerCatches}+ catches across ${R.playerDays}+ different days within ${R.windowDays} days. Later catches on the 24/7 stream count. New players you've already brought in count too.</li>
+<li>A <b>new player</b> is a real Twitch account that had never played before, made their first catch in your channel, and got ${R.playerCatches}+ catches across ${R.playerDays}+ different days within ${R.windowDays} days. Later catches on the 24/7 stream count. New players count from <b>Dec 26, 2026</b> on (first catch on or after that day).</li>
 <li>Limited to the <b>first ${gc.cap()} payouts</b> total across all streamers. We may extend the program with more payouts, but we'll never lower the limit.</li>
 <li>Rewards are sent after a <b>${R.holdDays}-day check</b> that all ${R.streamers} referred streamers still have the game active. For existing referrals, the ${R.holdDays} days start when they added the game. No self-referrals or alts.</li></ol>`;
 
