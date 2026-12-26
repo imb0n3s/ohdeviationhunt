@@ -17,11 +17,14 @@ const DAY = 864e5, R = gc.RULES;
   refer("20", "starter", "210", "newbie", 42, 2);
   for (const c of ["10", "30"]) for (let i = 0; i < 10; i++) for (let k = 0; k < 5; k++) catchIt(`p${c}_${i}`, c, gc.PLAYERS_FROM + k * DAY / 2);
   catchIt("pend", "20", Math.max(gc.PLAYERS_FROM, Date.now() - 1000));
+  ch("40", "norefs"); catchIt("n1", "40", Math.max(gc.PLAYERS_FROM, Date.now() - 1000)); // no referrals, one new player on the way
+  ch("50", "nothing"); catchIt("oldie", "50", gc.PLAYERS_FROM - DAY); // only an old player: not listed
   const get = async (c) => { const r = await fetch("http://127.0.0.1:3995/giftcards", { redirect: "manual", headers: c ? { Cookie: c } : {} }); return { s: r.status, l: r.headers.get("location"), t: await r.text() }; };
   assert.match((await get()).l, /login\?next=\/giftcards/); assert.equal((await get(sess("20", "starter"))).l, "/hub/giftcard");
   const { t } = await get(sess("1", "imbon3s"));
   const row = (n) => { const i = t.indexOf(`gtw">${n}`); return t.slice(t.lastIndexOf("<details", i), t.indexOf("</details>", i)); };
   assert.match(row("winner"), /earned[\s\S]*Send card/); assert.match(row("waiter"), /waiting[\s\S]*Check /); assert.match(row("starter&lt;b&gt;"), /42\/100[\s\S]*1\/5 catches, 1\/2 days/);
+  assert.match(row("norefs"), /0\/5[\s\S]*0\/10[\s\S]*\+1 on the way[\s\S]*1\/5 catches/); assert.doesNotMatch(t, /gtw">nothing/);
   assert.match(t, /<b>1\/10<\/b> payouts used/); assert.ok(t.indexOf('gtw">winner') < t.indexOf('gtw">waiter') && t.indexOf('gtw">waiter') < t.indexOf('gtw">starter'));
   console.log("gift card tracker checks passed");
   if (process.env.KEEP) return console.log(sess("1", "imbon3s"));

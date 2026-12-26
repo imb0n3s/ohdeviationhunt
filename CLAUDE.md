@@ -266,3 +266,4 @@
   /admin/giftcards (mark sent with card/note, reject, reopen, raise limit) and /admin/giftcards/<login> (referred streamers, new players with
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.
   COMPACT TRACKER (B 2026-12-26): /giftcards — owner only, one line per streamer, tap for referrals / new players / check date (others are sent to /hub/giftcard).
+  Streamers with NO referrals are listed too as soon as they have a new player, counted or still on the way (website allProgress; B 2026-12-26).
