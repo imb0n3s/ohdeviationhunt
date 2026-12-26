@@ -264,3 +264,4 @@
   Streamer: Hub tab /hub/giftcard (website/giftcardweb.js; lists each counted new player with first catch + catches + different days as proof of rule 4) + summary card on /hub + "!ccreferral" in chat (bot/commands.js; no "payouts left" in chat, B 12-26). Owner tracker:
   /admin/giftcards (mark sent with card/note, reject, reopen, raise limit) and /admin/giftcards/<login> (referred streamers, new players with
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.
+  COMPACT TRACKER (B 2026-12-26): /giftcards — owner only, one line per streamer, tap for referrals / new players / check date (others are sent to /hub/giftcard).
