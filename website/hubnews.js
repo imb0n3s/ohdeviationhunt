@@ -39,7 +39,7 @@ module.exports = function hubNews(app, { page, esc, viewerOf, isOwner, cfg, expr
   // the two tabs, plus the alert on the first one
   const tabs = (uid, on) => {
     const u = unread(uid);
-    return `${CSS}<div class="hubtabs"><a href="/hub"${on === "tools" ? ` class="on" aria-current="page"` : ""}>Tools</a><a href="/hub/news"${on === "news" ? ` class="on" aria-current="page"` : ""}>📰 News${on === "news" ? "" : count(u.length)}</a></div>
+    return `${CSS}<div class="hubtabs"><a href="/hub"${on === "tools" ? ` class="on" aria-current="page"` : ""}>Tools</a><a href="/hub/news"${on === "news" ? ` class="on" aria-current="page"` : ""}>📰 News${on === "news" ? "" : count(u.length)}</a><a href="/hub/giftcard"${on === "giftcard" ? ` class="on" aria-current="page"` : ""}>💵 Gift Card</a></div>
 ${on === "tools" && u.length ? `<a class="hubalert" href="/hub/news">🔔 <b>${u.length === 1 ? "New update" : `${u.length} new updates`}:</b> ${esc(u[0].title)} <u>Read it</u></a>` : ""}`;
   };
 

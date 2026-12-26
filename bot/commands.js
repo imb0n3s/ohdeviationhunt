@@ -130,6 +130,13 @@ function makeHandler(pool, spawns) {
       return reply(`🌟 LEGENDARY TAKEOVER! Every deviation in this chat is a Legendary until ${r.endsAt}! (${r.left} hour${r.left === 1 ? "" : "s"} left)`);
     }
 
+    // ---- streamer gift card program (B 2026-12-26): "!giftcard" — the streamer's progress in their own chat, else what it is ----
+    if (cmd === "!giftcard" || cmd === "!giftcards") {
+      const gc = require("../shared/giftcard");
+      if (ev.chatter_user_id === bid) return reply(gc.chatLine(bid, name, cfg.BASE_URL));
+      return reply(`💵 Streamers can earn a ${gc.RULES.prize}: refer ${gc.RULES.streamers} new streamers who each reach ${gc.RULES.streamerGoal} catches + bring ${gc.RULES.players} new players. First ${gc.cap()} only (${gc.slotsLeft()} left). ${cfg.BASE_URL}/hub/giftcard`);
+    }
+
     // ---- imbon3s only: "!spawn legendary" (or "!hunt spawn legendary") releases a random Legendary (B 2026-10-08) ----
     const legendaryCmd = (cmd === "!spawn" && /^legend/i.test(args[0] || "")) || (cmd === "!hunt" && /^spawn$/i.test(args[0] || "") && /^legend/i.test(args[1] || ""));
     if (legendaryCmd) {

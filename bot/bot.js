@@ -148,6 +148,20 @@ async function main() {
     try { const r = await pool.audit(); if (r) db.setSetting("audit:last", JSON.stringify(r)); } catch (e) { console.error("[audit] failed:", e.message); }
   }, 60 * 1000).unref();
   // Every night at 00:00 Pacific: which channels have the bot as a mod? (B 2026-12-24; read by the 06:00 Central report)
+  // gift card program (B 2026-12-26): every 10 min hand out payout slots to streamers who finished, and tell them in their own chat
+  // (once, the next time they're live; gift_payouts.announced)
+  setInterval(() => {
+    try {
+      const gc = require("../shared/giftcard");
+      gc.settle();
+      for (const p of gc.allPayouts().filter((x) => x.status === "earned" && !x.announced)) {
+        if (!spawns.live.has(p.referrer_uid)) continue;
+        db.raw.prepare(`UPDATE gift_payouts SET announced=1 WHERE referrer_uid=?`).run(p.referrer_uid);
+        const ch = db.getChannel(p.referrer_uid);
+        pool.send(p.referrer_uid, `🎉 @${ch?.display_name || ch?.login || "streamer"} you earned the ${gc.RULES.prize} from Deviation Hunt! Message Bones on Discord to pick your card: ${cfg.DISCORD_URL} · ${cfg.BASE_URL}/hub/giftcard`);
+      }
+    } catch (e) { console.error("[giftcard]", e.message); }
+  }, 10 * 60 * 1000).unref();
   setInterval(() => require("../shared/modcheck").tick().catch((e) => console.error("[modcheck]", e.message)), 60 * 1000).unref();
   // hourly free Securement Units (+ chat notice) for people who did !daily in a live stream
   const { unitNotices, setStreamLookup, refundAllMisses, setAnnouncer } = require("../shared/game");
