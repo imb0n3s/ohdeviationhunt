@@ -235,7 +235,8 @@
 - For Streamers "Setup in 5 Steps" step 4 shows ext/panel-bits.png (B 2026-12-24): the panel Bits tab, rendered from ext/panel.html with a mocked Twitch helper (no player data). Re-render it if the Bits tab changes.
 - STREAMER HUB (B 2026-12-24): /hub (nav "Streamer Hub", right of For Streamers), referralweb.js. Twitch sign-in; Legendary Takeover hours + Start, progress to the next 100-catch hour (referral.milestoneProgress), streamer perks, referral link + list, OBS link. /referrals 301-redirects to /hub. Put future streamer tools here.
   NEWS TAB (B 2026-12-26): /hub/news, website/hubnews.js. B posts / edits / deletes on the page itself (OWNER_LOGINS; tables hub_news, hub_news_seen);
-  streamers get a red "N new" on the tab + a banner on /hub until they open News. The alert is Hub-only: not in the site nav, chat or panel.
+  streamers get a red "N new" on the tab + a banner on /hub until they open News, AND "Streamer Hub" in the site menu is red on every page
+  (hubnews.js navAlert + /hub/unread polled each minute; B 2026-12-26). Website only: not in chat or the panel.
 - NEW STREAMER WELCOME (B 2026-12-24): a channel NEW to the game (no prior channels row; !join or website Add sets setting welcome3h:<bid>=pending) gets a 3h Legendary Takeover starting at its first spawn while live (game.js spawn, before the roll) + a thank-you chat message with the Discord link (cfg.DISCORD_URL); then welcome3h = done:<ts>. On For Streamers + wiki.
 - GO-LIVE MESSAGE (B 2026-12-24; shortened + "Your chat caught N deviations last stream. Can you beat it today?" approved by B 12-24 — referral.lastStreamCaught:
   previous golive:<bid> start, else the last catch session before a >2h gap): when a streamer's broadcast starts, the bot posts in their chat how many more deviations until their next free

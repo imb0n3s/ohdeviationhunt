@@ -1,5 +1,5 @@
 // hubnews.js — the News tab of the Streamer Hub (B 2026-12-26). B (OWNER_LOGINS) writes, edits and deletes posts on the page
-// itself; streamers get a red "N new" on the tab and a banner in the Hub until they open News. Shown in the Hub only.
+// itself; streamers get a red "N new" on the tab, a banner in the Hub, and a red "Streamer Hub" in the menu of every page until they open News.
 const db = require("../shared/db");
 
 db.raw.exec(`
@@ -35,6 +35,8 @@ module.exports = function hubNews(app, { page, esc, viewerOf, isOwner, cfg, expr
     const url = p.replace(/[.,!?;:)]+$/, "");
     return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>${esc(p.slice(url.length))}`;
   }).join("");
+  // open pages ask this once a minute, so the menu lights up (or clears) without a reload
+  app.get("/hub/unread", (req, res) => { const v = viewerOf(req); res.set("Cache-Control", "no-store").json({ n: v && db.getChannel(v.uid)?.enabled ? unread(v.uid).length : 0 }); });
   const count = (n) => (n ? `<span class="newtag">${n} new</span>` : "");
   // the two tabs, plus the alert on the first one
   const tabs = (uid, on) => {
@@ -78,4 +80,29 @@ ${list.map((n) => `<div class="card" id="n${n.id}"><h2 style="margin:0 0 4px;ove
   ownerPost("/hub/news/:id(\\d+)/delete", (req) => { Q.del.run(req.params.id); return "deleted"; });
 
   return { tabs };
+};
+
+// The menu's "Streamer Hub" link is red while a signed-in streamer has news they haven't opened (B 2026-12-26). Everybody
+// else gets the normal menu.
+const LINK = `<a href="/hub">Streamer Hub</a><a href="/commands">`;
+const WATCH = `<script>(function(){var a=document.getElementById("hublink");if(!a)return;function c(){if(document.hidden)return;fetch("/hub/unread").then(function(r){return r.json()}).then(function(d){a.className=d.n?"hubnew":"";a.title=d.n?"New in Streamer Hub News":""}).catch(function(){})}
+setInterval(c,60000);document.addEventListener("visibilitychange",c);window.addEventListener("pageshow",function(e){if(e.persisted)c()})})();</script>`;
+module.exports.navAlert = (viewerOf) => (req, res, next) => {
+  if (req.method !== "GET") return next();
+  const send = res.send;
+  res.send = function (body) {
+    res.send = send;
+    try {
+      if (typeof body === "string" && body.includes(LINK)) {
+        const v = viewerOf(req);
+        if (v && db.getChannel(v.uid)?.enabled) {
+          const on = unread(v.uid).length > 0;
+          body = body.replace(LINK, () => LINK.replace(`<a href="/hub">`, `<a href="/hub" id="hublink"${on ? ` class="hubnew" title="New in Streamer Hub News"` : ""}>`)).replace("</body></html>", () => `${WATCH}</body></html>`);
+          if (!res.get("Cache-Control")) res.set("Cache-Control", "private, no-cache");
+        }
+      }
+    } catch (e) { console.error("[hub] menu alert:", e.message); } // never break a page over it
+    return send.call(this, body);
+  };
+  next();
 };

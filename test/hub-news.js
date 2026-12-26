@@ -20,8 +20,12 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   await post("/hub/news", own, { title: "First <b>", body: "Hi\nsee https://example.com/a?b=1&c=2. <script>x</script>" }); await post("/hub/news", own, { title: "Second", body: "two" });
   assert.doesNotMatch((await get("/hub", own)).t, alert); // not for his own posts
   let h = (await get("/hub", st)).t; assert.match(h, alert); assert.match(h, badge(2)); assert.match(h, /Second/);
-  assert.doesNotMatch((await get("/", st)).t, /hubalert|newtag/); // Hub only
+  const red = /<a href="\/hub" id="hublink" class="hubnew"/, unreadN = async (c) => JSON.parse((await get("/hub/unread", c)).t).n;
+  for (const p of ["/", "/channels", "/top", "/dex", "/commands", "/streamers", "/trade", "/fusion", "/hub", "/hub/giftcard"]) assert.match((await get(p, st)).t, red, p); // the menu is red everywhere
+  for (const c of [null, viewer, own]) assert.doesNotMatch((await get("/", c)).t, red); // not for visitors, viewers or the author
+  assert.equal(await unreadN(st), 2); assert.equal(await unreadN(viewer), 0); assert.equal(await unreadN(null), 0);
   let n = (await get("/hub/news", st)).t; assert.equal((n.match(/newtag">New</g) || []).length, 2); assert.ok(n.includes("First &lt;b&gt;") && !n.includes("<script>x") && n.includes('href="https://example.com/a?b=1&amp;c=2"')); assert.ok(!/<textarea|Delete/.test(n));
+  assert.doesNotMatch(n, red); assert.doesNotMatch((await get("/", st)).t, red); assert.equal(await unreadN(st), 0); // opened = read
   h = (await get("/hub", st)).t; assert.doesNotMatch(h, alert); assert.doesNotMatch(h, badge("\\d+"));
   await post("/hub/news/1", own, { title: "First edited", body: "z" }); assert.doesNotMatch((await get("/hub", st)).t, alert);
   await post("/hub/news", own, { title: "Third", body: "3" }); assert.match((await get("/hub", st)).t, badge(1));

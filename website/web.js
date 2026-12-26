@@ -121,6 +121,7 @@ form.find{display:flex;gap:8px;margin:8px 0}form.find input{flex:1;min-width:0;p
 form.find button{padding:0 18px;border-radius:9px;border:0;background:var(--accent);color:#fff;font-weight:600}
 footer{margin-top:48px;color:var(--muted);font-size:.9em}footer a{color:var(--muted)}a{color:var(--accent)}
 nav{display:flex;gap:18px;margin-bottom:24px;flex-wrap:wrap}nav a.me{color:var(--accent);font-weight:700}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
+nav a.hubnew,nav a.hubnew:hover{background:#dc2626;color:#fff;border-radius:8px;padding:2px 10px;margin:-2px 0;box-shadow:0 0 12px rgba(239,68,68,.75)}
 .tradebar{margin:.2em 0 1em}.tbtn{display:inline-block;padding:9px 16px;border-radius:10px;background:#0ea5e9;color:#04121c;font-weight:800;text-decoration:none}.tbtn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 </style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/channels">Where to Play</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
 <footer>Deviation data from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">ohwikiguide.com</a> · <a href="${esc(cfg.TERMS_URL)}">Terms</a> · <a href="${esc(cfg.PRIVACY_URL)}">Privacy</a>${cfg.DISCORD_URL ? ` · <a href="${esc(cfg.DISCORD_URL)}">Discord</a>` : ""} · Fan-made, not affiliated with Starry Studio / NetEase.</footer></main></body></html>`;
@@ -685,6 +686,7 @@ function createApp(pool) {
   require("./extension").mount(app);
   // Twitch panel files, served from here so the extension works in Local Test
   // (Asset Hosting → Testing Base URI = <BASE_URL>/panel/)
+  app.use(require("./hubnews").navAlert(viewerOf)); // unread Hub news: "Streamer Hub" in the menu turns red on every page
   app.use("/panel", express.static(require("path").join(__dirname, "..", "ext"), { maxAge: 0, index: "panel.html" }));
   require("./overlay").mount(app, pool);
   require("./live").mount(app, pool);
