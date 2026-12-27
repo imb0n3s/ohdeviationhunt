@@ -271,3 +271,6 @@
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.
   COMPACT TRACKER (B 2026-12-26): /giftcards — owner only, one line per streamer, tap for referrals / new players / check date (others are sent to /hub/giftcard).
   Streamers with NO referrals are listed too as soon as they have a new player, counted or still on the way (website allProgress; B 2026-12-26).
+- MAKE THE BOT A MOD (B 2026-12-27): website/modbot.js. Twitch can't prefill a chat command by link, so the "Added" page (step 1), the Streamer Hub (card,
+  only while the bot isn't a mod per modcheck:last) and For Streamers have a button: /mod-bot -> Twitch approval (channel:manage:moderators) -> Helix adds the
+  bot as mod. Token used once, never stored, NEVER revoked (a revocation could remove the game). Fallback: copy "/mod ..." + open their popout chat.

@@ -255,7 +255,7 @@ function streamersPage(viewer) {
 <h2 id="setup">Setup in 5 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
 <li><b>Add the bot</b> with the button above (or <kbd>!join</kbd> in the bot's chat).</li>
-<li><b>Make it a mod:</b> type <kbd>/mod ${esc(botName)}</kbd> in your chat so its messages aren't rate-limited.</li>
+<li><b>Make it a mod:</b> <a href="/mod-bot">click here to mod the bot</a>, or type <kbd>/mod ${esc(botName)}</kbd> in your chat, so its messages aren't rate-limited.</li>
 <li><b>Add the OBS Source</b> (optional, recommended): type <kbd>!hunt obs</kbd> in your chat, add a <b>Browser</b> source in OBS with that link at <b>600 × 600</b>, and tick <b>Control audio via OBS</b> so your viewers hear the spawn alert (you won't, unless you turn on monitoring). Details <a href="#obs">below</a>.</li>
 <li><b>Add the Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> on Twitch and activate it as a panel under your stream. Viewers see their collection, scrap deviations and unlock items with Bits right there, and you earn a share of every Bit used in your channel (Affiliates and Partners).
 <div style="margin:10px 0 4px"><img src="/panel/panel-bits.png" alt="The Securement Pods panel's Bits tab: Artisan's Touch and Starchrom packs" width="318" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #233;display:block"><small style="color:var(--muted,#9aa)">What your viewers see in the panel's <b>Bits</b> tab.</small></div></li>
@@ -1123,6 +1123,15 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
 
   const cookie = (state) => `dh_state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`;
 
+  // "Make the bot a mod" (website/modbot.js): a separate, optional Twitch approval after adding the game
+  const modbot = require("./modbot")({ esc });
+  app.get("/mod-bot", (req, res) => {
+    if (!db.getBotAccount()) return res.status(503).send(simple("Not ready", "Bot not set up yet", "The bot owner hasn't finished setup."));
+    const state = sign({ purpose: "mod", from: req.query.from === "hub" ? "hub" : "", nonce: crypto.randomBytes(8).toString("hex"), ts: Date.now() });
+    res.setHeader("Set-Cookie", cookie(state));
+    res.redirect(twitch.authorizeUrl({ scopes: modbot.SCOPES, state }));
+  });
+
   app.get("/auth/twitch", (req, res) => {
     if (!db.getBotAccount()) return res.status(503).send(simple("Not ready", "Bot not set up yet", "The bot owner hasn't finished setup."));
     const action = req.query.action === "remove" ? "remove" : "add";
@@ -1147,8 +1156,26 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       `<p><a class="btn" href="${esc(twitch.authorizeUrl({ scopes: twitch.BOT_SCOPES, state, forceVerify: true }))}">Log in as the bot account</a></p>`));
   });
 
+  // shown after adding the game, and again after "Make the bot a mod"
+  const addedPage = (user, { modded = false, problem = "" } = {}) => {
+    const regions = require("../shared/region");
+    const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
+    return simple("Added", modded ? "Done! The bot is a mod." : `Added to ${user.display_name}'s channel!`,
+      `Deviations will appear every 7 minutes while you're live (change it in the <a href="/hub">Streamer Hub</a>). Want one now? Type <code>!hunt spawn</code> in your chat.
+<h3 style="margin:18px 0 6px">3 quick setup steps</h3>
+<ol style="line-height:1.7;padding-left:22px;margin:0">
+<li>${modded ? `<b>Mod the bot:</b> ✅ done` : `<b>Mod the bot:</b><div class="card">${problem ? `<p><b>${problem}</b></p>` : ""}${modbot.card(user.login)}</div>`}</li>
+<li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("../shared/obslink").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
+<li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits. You earn a share of every Bit used in your channel (Affiliates and Partners).</li>
+</ol>${regionForm}`);
+  };
+
   app.get("/auth/callback", async (req, res) => {
     try {
+      if (req.query.error && verify(req.query.state)?.purpose === "mod") {
+        const v = viewerOf(req), ch = v && db.getChannel(v.uid);
+        return res.send(simple("Bot not modded", "No problem", modbot.why("cancelled"), ch ? modbot.manual(ch.login) : `<p>Type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat and press Enter.</p>`));
+      }
       if (req.query.error) return res.status(400).send(simple("Cancelled", "Cancelled", `Twitch said: ${esc(req.query.error_description || req.query.error)}. Nothing was changed.`));
       const state = verify(req.query.state);
       if (!state || getCookie(req, "dh_state") !== req.query.state) return res.status(400).send(simple("Error", "Login expired", "Please start again."));
@@ -1156,6 +1183,15 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       const user = await twitch.getUser(tok.access_token);
       if (require("../shared/blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use Deviation Hunt."));
 
+      if (state.purpose === "mod") {
+        const ch = db.getChannel(user.id);
+        if (!ch?.enabled) return res.status(400).send(simple("Not added yet", `${user.display_name} doesn't have the game yet`, `You signed in to Twitch as <b>${esc(user.display_name)}</b>. <a href="/auth/twitch?action=add">Add the game to this channel</a> first, or sign in to Twitch with your streaming account and try again.`));
+        const r = await modbot.makeMod(tok.access_token, user.id); // used once; the login is never stored
+        if (r.ok) { console.log(`[modbot] bot is now a mod in ${user.login}`); pool.modcheck(); }
+        if (state.from === "hub" && r.ok) return res.redirect(303, `/hub?ok=1&m=${encodeURIComponent(`Done! The bot is a mod in ${user.display_name}'s chat.`)}`);
+        if (state.from === "hub") return res.send(page("Bot not modded", `<h1>That didn't work yet</h1><p>${modbot.why(r.why)}</p><div class="card">${modbot.card(user.login, "hub")}</div><p><a href="/hub">&larr; Streamer Hub</a></p>`));
+        return res.send(addedPage(user, r.ok ? { modded: true } : { problem: modbot.why(r.why) }));
+      }
       if (state.purpose === "viewer") {
         const v = sign({ purpose: "session", uid: user.id, login: user.login, exp: Date.now() + SESSION_DAYS * 864e5, ts: Date.now() });
         res.setHeader("Set-Cookie", sessionCookie(v, SESSION_DAYS * 86400));
@@ -1190,16 +1226,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       if (wasNew) db.setSetting(`welcome3h:${user.id}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
       const refBy = require("../shared/referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
       if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
-      const regions = require("../shared/region");
-      const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
-      return res.send(simple("Added", `Added to ${user.display_name}'s channel!`,
-        `Deviations will appear every 7 minutes while you're live (change it in the <a href="/hub">Streamer Hub</a>). Want one now? Type <code>!hunt spawn</code> in your chat.
-<h3 style="margin:18px 0 6px">3 quick setup steps</h3>
-<ol style="line-height:1.7;padding-left:22px;margin:0">
-<li><b>Mod the bot:</b> type <code>/mod ${esc(db.getBotAccount().login)}</code> in your chat so its messages aren't rate-limited.</li>
-<li><b>OBS overlay:</b> add a <b>Browser</b> source in OBS (600 × 600) with your link <code>${esc(require("../shared/obslink").linkFor(user.id))}</code> — viewers see each deviation on stream. More options on <a href="/streamers#obs">For Streamers</a>.</li>
-<li><b>Securement Pods panel:</b> <a href="${esc(cfg.PANEL_URL)}" target="_blank" rel="noopener">install the panel extension</a> and activate it as a panel under your stream, so viewers can see their collection, scrap deviations and unlock items with Bits. You earn a share of every Bit used in your channel (Affiliates and Partners).</li>
-</ol>${regionForm}`));
+      return res.send(addedPage(user));
     } catch (e) {
       console.error("[auth] callback error:", e);
       res.status(500).send(simple("Error", "Something went wrong", esc(e.message)));
