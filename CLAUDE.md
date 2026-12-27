@@ -256,6 +256,10 @@
   (table panel_channels: channel, first_seen, last_seen; at most one write per channel per 10 min) — counting started 2026-12-25.
   activity.json "panels" = [{c, first, last}]. Attach rate = streamer channels with the game (enabled, not the 24/7) that appear in it.
   Shown as a growth lever in the internal growth diagnosis and as an opportunity in the investor deck/monthly report.
+- STRIPE IN THE REPORTS (B 2026-12-26): activity.json "stripeSales" = per item {item, n, qty, cents, first, last} from stripe_tx and
+  "subs" = {fusion: {active, cancelling, monthlyUSD, ever}} (no names). The Stripe account (OHWikiGuide) is shared with OHWikiGuide
+  donations, so the monthly investor report counts only Deviation Hunt products (Artisan prod_Vh9fcgCZvQp27c, Fusion prod_Vgpgy0y55SLXjo,
+  and any future Deviation Hunt subscription) — from this feed, or the Stripe connector when the task has it.
 - GIFT CARD REWARDS (B 2026-12-26): $25 USD gift card of the streamer's choice. Logic shared/giftcard.js (rules in RULES; status/settle/everyone):
   5 referred streamers (referrals table) + 5 of them at 100 captures in their own channel and still running + 10 NEW PLAYERS (first-ever catch in
   the streamer's channel, then 5+ catches on 2+ Central days within 10 days, any channel incl. 24/7; traded-in specimens don't count) + 30-day

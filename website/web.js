@@ -1107,7 +1107,11 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       WHERE t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.channel`).all(week, +(db.getSetting("bits:enabledAt") || 0), ...own);
     let panels = []; // channels where the Twitch panel has been opened, since 2026-12-25 (website/extension.js notePanel)
     try { panels = R.prepare(`SELECT channel c, first_seen first, last_seen last FROM panel_channels`).all(); } catch {}
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits, panels });
+    // Website sales through Stripe (B 2026-12-26, for the investor reports): totals per item, and Fusion subscription counts. No names.
+    let stripeSales = [], subs = null;
+    try { stripeSales = R.prepare(`SELECT item, COUNT(*) n, SUM(qty) qty, SUM(amount_cents) cents, MIN(at) first, MAX(at) last FROM stripe_tx GROUP BY item`).all(); } catch {}
+    try { const st = require("./stripe").subStats(); subs = { fusion: { active: st.active, cancelling: st.cancelling, monthlyUSD: st.monthlyUSD, ever: R.prepare(`SELECT COUNT(*) n FROM fusion_subs`).get().n } }; } catch {}
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits, panels, stripeSales, subs });
   });
   // Last nightly mod check (B 2026-12-24), same key as the activity report
   app.get("/report/mods.json", (req, res) => {
