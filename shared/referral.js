@@ -187,7 +187,7 @@ function goLiveMessage(bid, startedAt) {
   let last = 0; try { last = lastStreamCaught(bid, startedAt, prev); } catch {}
   const fmt = (n) => Number(n).toLocaleString("en-US");
   return `🌟 Welcome back, @${ch.display_name || ch.login}! ` +
-    (last ? `Your chat caught ${fmt(last)} deviation${last === 1 ? "" : "s"} last stream. Can you beat it today? ${more} more for a free Legendary hour.`
+    (last ? `Your chat caught ${fmt(last)} deviation${last === 1 ? "" : "s"} last stream. Can you beat it today? ${more} more caught in total (across all your streams) for a free Legendary hour.`
           : `Let's see how many your chat can catch today!`) +
     (have ? ` · ${have} hour${have === 1 ? "" : "s"} ready: !legendary` : "") +
     ` ${require("./config").BASE_URL}/hub`;

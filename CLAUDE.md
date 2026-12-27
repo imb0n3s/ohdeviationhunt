@@ -238,7 +238,7 @@
   streamers get a red "N new" on the tab + a banner on /hub until they open News, AND "Streamer Hub" in the site menu is red on every page
   (hubnews.js navAlert + /hub/unread polled each minute; B 2026-12-26). Website only: not in chat or the panel.
 - NEW STREAMER WELCOME (B 2026-12-24): a channel NEW to the game (no prior channels row; !join or website Add sets setting welcome3h:<bid>=pending) gets a 3h Legendary Takeover starting at its first spawn while live (game.js spawn, before the roll) + a thank-you chat message with the Discord link (cfg.DISCORD_URL); then welcome3h = done:<ts>. On For Streamers + wiki.
-- GO-LIVE MESSAGE (B 2026-12-24; shortened + "Your chat caught N deviations last stream. Can you beat it today?" approved by B 12-24 — referral.lastStreamCaught:
+- GO-LIVE MESSAGE (B 2026-12-27: "N more caught in total (across all your streams)" so streamers don't think it's 100 per stream; B 2026-12-24; shortened + "Your chat caught N deviations last stream. Can you beat it today?" approved by B 12-24 — referral.lastStreamCaught:
   previous golive:<bid> start, else the last catch session before a >2h gap): when a streamer's broadcast starts, the bot posts in their chat how many more deviations until their next free
   Legendary Takeover hour (milestoneProgress), hours ready, and <BASE_URL>/hub. referral.js goLiveMessage, called from the live poll (index.js);
   once per broadcast (setting golive:<bid> = startedAt), only if the stream started <30 min ago (no post on deploys mid-stream). Not 24/7, not with spawns off.
