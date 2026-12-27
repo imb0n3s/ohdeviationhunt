@@ -26,7 +26,7 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
   // STREAMER HUB (B 2026-12-24): one signed-in page for streamers — Legendary Takeover hours + launch, 100-catch milestone progress,
   // referrals, OBS link. Future streamer tools go here too. /referrals redirects here.
   app.get("/referrals", (req, res) => res.redirect(301, "/hub" + (req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "")));
-  app.get("/hub", (req, res) => {
+  app.get("/hub", async (req, res) => {
     const v = viewerOf(req);
     const T = "Streamer Hub", H = `<h1>🎙️ Streamer Hub</h1>`;
     if (!v) return res.send(page(T, `${H}<p>Your streamer tools in one place: Legendary Takeover hours, your referrals and more.</p><p><a class="btn" href="/login?next=/hub">Sign in with Twitch</a></p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
@@ -36,8 +36,9 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
     const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid), mp = ref.milestoneProgress(v.uid);
     let obs = ""; try { obs = require("../shared/obslink").linkFor(v.uid); } catch {}
     const rows = list.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}</td><td>${new Date(r.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${r.qualified_at ? `✅ ${ref.GOAL}/${ref.GOAL} — rewarded` : `${Math.min(r.caught, ref.GOAL)}/${ref.GOAL}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");
+    const needsMod = await modbot.needsMod(v.uid); // first thing on the page until the bot is a mod (B 2026-12-27)
     res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}${news.tabs(v.uid, "tools")}<p class="muted">Signed in as ${esc(v.login)}.</p>${msg}
-${modbot.needsMod(v.uid) ? `<div class="card" style="border:1px solid #fbbf24"><h2 style="margin-top:0">🛡️ The bot isn't a mod in your chat yet</h2>${modbot.card(v.login, "hub")}</div>` : ""}
+${needsMod ? `<div class="card" style="border:2px solid #fbbf24"><h2 style="margin-top:0">🛡️ The bot isn't a mod in your chat yet</h2>${modbot.card(v.login, "hub")}</div>` : ""}
 <div class="card"><h2 style="margin-top:0">🌟 Legendary Takeover hours: ${left}</h2>${(() => { const u = require("../shared/game").takeoverUntil(v.uid); return u > Date.now() ? `<p><b>A takeover is running in your chat until ${new Date(u).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT.</b> Starting more hours adds to it.</p>` : ""; })()}${left ? `<form method="post" action="/referrals/launch"><select name="hours" aria-label="Hours" style="margin-right:8px;padding:6px">${Array.from({ length: left }, (_, i) => `<option value="${i + 1}">${i + 1} hour${i ? "s" : ""}</option>`).join("")}</select><button class="btn">Start my Legendary Takeover</button></form><p class="muted">Every deviation in your chat is a Legendary until it ends. Works while you're live. In chat: <code>!legendary 1</code> (or 2, 3…).</p>` : `<p class="muted">You don't have any hours yet. Earn them below.</p>`}
 <p style="margin-bottom:4px"><b>Next free hour:</b> ${mp.done}/${mp.goal} deviations caught in your chat</p><div style="background:#1b2530;border-radius:6px;height:10px;max-width:520px;overflow:hidden"><div style="background:#fbbf24;height:100%;width:${Math.min(100, Math.round(mp.done / mp.goal * 100))}%"></div></div>
 <p class="muted">Every ${mp.goal} deviations caught in your chat = 1 Legendary Takeover hour. Every streamer you refer who reaches ${ref.GOAL} catches = ${ref.REWARD_LAUNCHES} hours + ${fmt(ref.REWARD_STARCHROM)} Starchrom.</p></div>

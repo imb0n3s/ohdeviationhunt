@@ -238,7 +238,11 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function fb(){var ta=document.createElement("textarea");ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){}ta.remove();}});</script>`;
 }
 
-function streamersPage(viewer) {
+// "Make the bot a mod", under the Add button: only for a signed-in streamer whose channel doesn't have the bot as a mod (B 2026-12-27)
+const modbot = require("./modbot")({ esc });
+const modUnderAdd = async (viewer) => (viewer && await modbot.needsMod(viewer.uid) ? `<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><p style="margin:0 0 8px"><b>One more step for ${esc(viewer.login)}: the bot isn't a mod in your chat yet.</b></p>${modbot.card(viewer.login)}</div>` : "");
+
+function streamersPage(viewer, modPart = "") {
   const bot = db.getBotAccount();
   const botName = bot?.login || "the bot";
   return page("For Streamers", `
@@ -247,7 +251,7 @@ function streamersPage(viewer) {
 <div class="card">
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
 <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
-</div>
+${modPart}</div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
 <div class="card"><b>💵 Earn a $25 gift card of your choice.</b> Refer 5 new streamers who each reach 100 captures in their own chat, and bring 10 new players into the game through your stream. Only the first 10 payouts across all streamers. Track your progress in the <a href="/hub/giftcard">Streamer Hub</a> or type <kbd>!ccreferral</kbd> in your chat.</div>
 <div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to Deviation Hunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
@@ -329,7 +333,7 @@ ${obsLinksHtml(viewer)}
 </div>`);
 }
 
-function landing(pool, home = {}) {
+function landing(pool, home = {}, modPart = "") {
   const bot = db.getBotAccount();
   const botName = bot?.login || "the bot";
   return page(cfg.BOT_NAME, `
@@ -338,7 +342,7 @@ function landing(pool, home = {}) {
 <div class="card">
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>
-</div>
+${modPart}</div>
 <div class="stats"><div class="stat"><b>${fmt(db.listEnabledChannels().length)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.all().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
 ${home.youtube && /^[\w-]{11}$/.test(home.youtube) ? `<div class="homevid" style="margin:22px 0 6px">${home.title ? `<h2 style="margin-top:0">${esc(home.title)}</h2>` : ""}<div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${home.youtube}?rel=0" title="${esc(home.title || "Deviation Hunt video")}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>` : ""}
 
@@ -700,7 +704,7 @@ function createApp(pool) {
     } catch { homeCache.at = Date.now(); }
     return homeCache.data;
   }
-  app.get("/", async (req, res) => { await refreshAvatars(); res.send(landing(pool, await homeData())); });
+  app.get("/", async (req, res) => { await refreshAvatars(); const [home, mod] = await Promise.all([homeData(), modUnderAdd(viewerOf(req))]); res.set("Cache-Control", "no-store").send(landing(pool, home, mod)); });
   app.get("/channels", async (req, res) => { await refreshAvatars(); res.send(channelsPage(pool)); });
   app.get("/dex", (req, res) => res.send(dexPage()));
   app.get("/commands", (req, res) => res.send(commandsPage()));
@@ -710,7 +714,7 @@ function createApp(pool) {
     const pages = ["/", "/streamers", "/commands", "/dex", "/channels", "/top", ...db.raw.prepare(`SELECT login FROM players p WHERE EXISTS (SELECT 1 FROM catches c WHERE c.user_id=p.user_id) ORDER BY login LIMIT 2000`).all().map((r) => `/u/${encodeURIComponent(r.login)}`)];
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${esc(cfg.BASE_URL + p)}</loc></url>`).join("")}</urlset>`);
   });
-  app.get("/streamers", (req, res) => res.set("Cache-Control", "no-store").send(streamersPage(viewerOf(req))));
+  app.get("/streamers", async (req, res) => { const v = viewerOf(req); res.set("Cache-Control", "no-store").send(streamersPage(v, await modUnderAdd(v))); });
   app.get("/top", (req, res) => res.send(topPage()));
   app.get("/u", (req, res) => res.redirect(`/u/${encodeURIComponent(String(req.query.login || "").trim().replace(/^@/, "").toLowerCase())}`));
   app.get("/u/:login", (req, res) => {
@@ -1061,7 +1065,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   app.get("/health", (req, res) => res.set("Cache-Control", "no-store").json({ ok: true, channels: pool.channelCount, botSetUp: !!db.getBotAccount(), data: data.info(), livePoll: pool.liveStatus || null,
     eventsub: { session: !!pool.sessionId, attachedAt: pool.attachedAt || null, lastError: pool.lastError || null },
     // two programs since 2026-12-25: what each one runs and since when
-    website: { release: process.env.DH_RELEASE || null, startedAt: STARTED_AT }, bot: { ...pool.botInfo(), connected: pool.connected() } }));
+    modCheck: modbot.source(), website: { release: process.env.DH_RELEASE || null, startedAt: STARTED_AT }, bot: { ...pool.botInfo(), connected: pool.connected() } }));
   // every player login (public anyway via /u/<login>) — used to keep the Twitch panel tester allowlist in sync
   app.get("/api/players", (req, res) => res.json(db.q.playerLogins.all().map((r) => r.login)));
   // Top Streams audit (B 2026-10-11): counters vs. the spawn log vs. the specimens actually caught there
@@ -1124,7 +1128,6 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   const cookie = (state) => `dh_state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`;
 
   // "Make the bot a mod" (website/modbot.js): a separate, optional Twitch approval after adding the game
-  const modbot = require("./modbot")({ esc });
   app.get("/mod-bot", (req, res) => {
     if (!db.getBotAccount()) return res.status(503).send(simple("Not ready", "Bot not set up yet", "The bot owner hasn't finished setup."));
     const state = sign({ purpose: "mod", from: req.query.from === "hub" ? "hub" : "", nonce: crypto.randomBytes(8).toString("hex"), ts: Date.now() });
@@ -1157,10 +1160,10 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
 
   // shown after adding the game, and again after "Make the bot a mod"
-  const addedPage = (user, { modded = false, problem = "" } = {}) => {
+  const addedPage = (user, { modded = false, added = false, problem = "" } = {}) => {
     const regions = require("../shared/region");
     const regionForm = `<form method="post" action="/region" style="margin-top:18px"><input type="hidden" name="t" value="${esc(sign({ id: user.id, ts: Date.now() }))}"><label>Which region do you stream from? <select name="region" required><option value="">Choose…</option>${regions.REGIONS.map((r) => `<option value="${r.key}"${regions.get(user.id) === r.key ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label> <button class="btn" type="submit">Save</button></form>`;
-    return simple("Added", modded ? "Done! The bot is a mod." : `Added to ${user.display_name}'s channel!`,
+    return simple("Added", modded && !added ? "Done! The bot is a mod." : `Added to ${user.display_name}'s channel!`,
       `Deviations will appear every 7 minutes while you're live (change it in the <a href="/hub">Streamer Hub</a>). Want one now? Type <code>!hunt spawn</code> in your chat.
 <h3 style="margin:18px 0 6px">3 quick setup steps</h3>
 <ol style="line-height:1.7;padding-left:22px;margin:0">
@@ -1183,9 +1186,12 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       const user = await twitch.getUser(tok.access_token);
       if (require("../shared/blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use Deviation Hunt."));
 
+      // adding the game or modding the bot also signs them in here, so the site can tell whose channel it is
+      const signIn = () => res.append("Set-Cookie", sessionCookie(sign({ purpose: "session", uid: user.id, login: user.login, exp: Date.now() + SESSION_DAYS * 864e5, ts: Date.now() }), SESSION_DAYS * 86400));
       if (state.purpose === "mod") {
         const ch = db.getChannel(user.id);
         if (!ch?.enabled) return res.status(400).send(simple("Not added yet", `${user.display_name} doesn't have the game yet`, `You signed in to Twitch as <b>${esc(user.display_name)}</b>. <a href="/auth/twitch?action=add">Add the game to this channel</a> first, or sign in to Twitch with your streaming account and try again.`));
+        signIn();
         const r = await modbot.makeMod(tok.access_token, user.id); // used once; the login is never stored
         if (r.ok) { console.log(`[modbot] bot is now a mod in ${user.login}`); pool.modcheck(); }
         if (state.from === "hub" && r.ok) return res.redirect(303, `/hub?ok=1&m=${encodeURIComponent(`Done! The bot is a mod in ${user.display_name}'s chat.`)}`);
@@ -1225,8 +1231,9 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       pool.refreshLive?.();
       if (wasNew) db.setSetting(`welcome3h:${user.id}`, "pending"); // first 3 live hours = Legendary Takeover (B 2026-12-24)
       const refBy = require("../shared/referral").record(user.id, user.login, decodeURIComponent(getCookie(req, "dh_ref") || ""), "web", wasNew);
-      if (refBy) res.setHeader("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
-      return res.send(addedPage(user));
+      if (refBy) res.append("Set-Cookie", "dh_ref=; Path=/; Max-Age=0");
+      signIn();
+      return res.send(addedPage(user, { modded: (await modbot.isMod(user.id)) === true, added: true }));
     } catch (e) {
       console.error("[auth] callback error:", e);
       res.status(500).send(simple("Error", "Something went wrong", esc(e.message)));

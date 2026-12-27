@@ -22,16 +22,49 @@ async function makeMod(token, bid) {
   return { ok: false, why: res.status === 422 ? "vip" : res.status === 401 ? "permission" : /ban/i.test(text) ? "banned" : "twitch" };
 }
 
-// Should we offer the button? From the last nightly check; a channel that (re)joined after it counts as not modded yet.
-function needsMod(bid) {
-  const bot = db.getBotAccount(), ch = db.getChannel(bid);
-  if (!bot || !ch?.enabled || String(bid) === String(bot.user_id)) return false;
-  let last = null; try { last = JSON.parse(db.getSetting("modcheck:last") || "null"); } catch {}
-  const ok = Number(db.getSetting(okKey(bid)) || 0), joined = Math.max(ch.joined_at || 0, ch.readded_at || 0);
-  if (ok > Math.max(last?.at || 0, joined)) return false; // done here since the last check
-  if (!last || joined > last.at) return true;
-  return last.missing.some((c) => c.login === ch.login);
+// Is the bot a mod in this channel right now? true / false, or null when nobody can say (then the button isn't shown: never
+// nag a streamer who already did it). Asks Twitch live with the app's own login (20s cache), then the public mod list, then
+// last night's check. The website must not use the bot's login here: only the bot program refreshes that one.
+let list = { at: 0, set: null, busy: null }, source = null;
+async function fromTwitch(bot) {
+  if (Date.now() - list.at < 20000) return list.set;
+  list.busy ||= (async () => {
+    let set = null;
+    try {
+      const mods = new Set(); let after = null;
+      do {
+        const r = await twitch.helix("GET", "/moderation/channels", { as: "app", query: { user_id: bot.user_id, first: 100, ...(after ? { after } : {}) } });
+        for (const c of r.data || []) mods.add(String(c.broadcaster_id));
+        after = r.pagination?.cursor || null;
+      } while (after);
+      set = mods;
+    } catch (e) { console.warn("[modbot] live check:", e.message.slice(0, 200)); }
+    list = { at: Date.now(), set, busy: null };
+    return set;
+  })();
+  return Promise.race([list.busy, new Promise((r) => setTimeout(r, 4000, null))]); // a slow Twitch never holds up a page
 }
+async function fromPublicList(login, bot) {
+  try {
+    const r = await fetch(`https://api.ivr.fi/v2/twitch/modvip/${encodeURIComponent(login)}`, { signal: AbortSignal.timeout(3000) });
+    const d = r.ok ? await r.json() : null;
+    return Array.isArray(d?.mods) ? d.mods.some((m) => String(m.login).toLowerCase() === bot.login.toLowerCase()) : null;
+  } catch { return null; }
+}
+async function isMod(bid) {
+  const bot = db.getBotAccount(), ch = db.getChannel(bid);
+  if (!bot || !ch) return null;
+  if (String(bid) === String(bot.user_id) || Date.now() - Number(db.getSetting(okKey(bid)) || 0) < 60000) return true; // just done here
+  const set = await fromTwitch(bot);
+  if (set) { source = "twitch"; return set.has(String(bid)); }
+  const pub = await fromPublicList(ch.login, bot);
+  if (pub !== null) { source = "public list"; return pub; }
+  source = "nightly";
+  let last = null; try { last = JSON.parse(db.getSetting("modcheck:last") || "null"); } catch {}
+  return !last || Math.max(ch.joined_at || 0, ch.readded_at || 0) > last.at ? null : !last.missing.some((c) => c.login === ch.login);
+}
+// offer the button: only to a streamer who has the game and whose channel is known not to have the bot as a mod
+const needsMod = async (bid) => !!(bid && db.getChannel(bid)?.enabled && (await isMod(bid)) === false);
 
 module.exports = ({ esc }) => {
   const botLogin = () => db.getBotAccount()?.login || "ohdeviationhunt";
@@ -44,9 +77,10 @@ module.exports = ({ esc }) => {
   };
   // copies the command and opens their own chat: paste, press Enter
   const manual = (login) => `<div class="modman"><p><b>Do it yourself in chat:</b></p><ol><li>Click <a class="btn secondary sm" style="margin:0" href="https://www.twitch.tv/popout/${encodeURIComponent(login)}/chat" target="_blank" rel="noopener" data-cmd="/mod ${esc(botLogin())}" onclick="var a=this;try{navigator.clipboard.writeText(a.dataset.cmd).then(function(){document.getElementById('modcopied').textContent='Copied! Now paste it in your chat.'},function(){document.getElementById('modcopied').textContent='Copy the command below first.'})}catch(e){document.getElementById('modcopied').textContent='Copy the command below first.'}">Copy command and open my chat</a> <span id="modcopied" role="status" class="muted"></span></li><li>Click the message box in your chat and paste (Ctrl+V, or Cmd+V on a Mac).</li><li>Press <b>Enter</b>.</li></ol><p>The command is <code>/mod ${esc(botLogin())}</code></p></div>`;
-  const card = (login, from) => `<p style="margin:0 0 8px">Twitch slows down messages from bots that aren't mods, so spawns and results can go missing.</p>
-<p style="margin:0 0 6px"><a class="btn" href="/mod-bot${from ? `?from=${from}` : ""}">🛡️ Make the bot a mod</a></p>
+  // the button, and under it why it matters
+  const card = (login, from) => `<p style="margin:0 0 8px"><a class="btn" href="/mod-bot${from ? `?from=${from}` : ""}">🛡️ Make the bot a mod</a></p>
+<p style="margin:0 0 8px"><b>Why you need to:</b> Twitch slows down and can drop messages from bots that aren't mods. Without it, your viewers may not see deviations appear, or whether they caught them.</p>
 <p class="muted" style="margin:0 0 8px">Twitch will ask you to let us manage your mods. We use it once, only to mod <b>${esc(botLogin())}</b>, and don't save it.</p>
 <details><summary style="cursor:pointer">I'd rather do it myself</summary>${manual(login)}</details>`;
-  return { SCOPES, makeMod, needsMod, manual, card, why: (w) => (WHY[w] || WHY.twitch)() };
+  return { SCOPES, makeMod, needsMod, isMod, source: () => source, manual, card, why: (w) => (WHY[w] || WHY.twitch)() };
 };
