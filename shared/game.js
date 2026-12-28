@@ -45,6 +45,15 @@ const pctTxt = (x) => `${+(x * 100).toFixed(2)}%`;
 let streamOf = () => null;
 const dayKey = (ms) => new Date(ms).toLocaleDateString("en-CA", { timeZone: ECONOMY.dailyResetTz });
 const hasCaught = (userId) => !!db.q.hasCaught.get(userId);
+// New players (B 2026-12-28): which of their first ECONOMY.newPlayerSureDays Central days today is (1-based), else 0
+function newPlayerDay(p, now = Date.now()) {
+  const n = ECONOMY.newPlayerSureDays || 0;
+  if (!n || !p.created_at) return 0;
+  const d = Math.round((Date.parse(`${dayKey(now)}T12:00:00Z`) - Date.parse(`${dayKey(p.created_at)}T12:00:00Z`)) / 864e5) + 1;
+  return d >= 1 && d <= n ? d : 0;
+}
+// did this player secure a deviation themselves today (Central)? from the throw log (traded-in specimens don't count)
+const caughtToday = (userId, now = Date.now()) => db.raw.prepare(`SELECT at FROM throw_log WHERE user_id=? AND caught=1 AND at>=?`).all(userId, now - 26 * HOUR).some((r) => dayKey(r.at) === dayKey(now));
 // the calendar day before a dayKey ("2026-12-22" -> "2026-12-21")
 const dayBefore = (key) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 const streakBonus = (n) => Math.min(ECONOMY.streak.max, ECONOMY.streak.perDay * Math.max(0, n - 1));
@@ -533,7 +542,12 @@ class Spawns {
     const firstThrow = !(p.attempts > 0);
     // first catch is guaranteed (B 2026-12-22): only at a normal deviation, only until you've secured anything at all
     const streamerSure = String(userId) === String(bid); // B 2026-12-24: the broadcaster catches 100% in their OWN chat, Legendaries + Chaos included
-    const sure = streamerSure || (!!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId));
+    // B 2026-12-28: first 5 Central days = the first catch of each day is guaranteed (normal deviations; not while another
+    // guaranteed throw of theirs is still waiting at a spawn in another chat)
+    const npDay = newPlayerDay(p);
+    const daySure = !streamerSure && !s.variant && npDay > 0 && !caughtToday(userId)
+      && ![...this.active.values()].some((o) => o !== s && o.attempts && o.attempts.get(userId)?.daySure);
+    const sure = streamerSure || (!!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId)) || daySure;
     p.starchrom -= ECONOMY.throwCost;
     db.addSpent(ECONOMY.throwCost);
     p.units[unit] -= 1; // held for this spawn: kept if you catch it (the deviation lives in it), returned if it breaks free
@@ -543,15 +557,19 @@ class Spawns {
     const glove = bestGlove(p);
     const soupMin = soupLeftMin(p);
     const streamerB = 0; // replaced by the 100% streamer catch (B 2026-12-24)
-    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure, at: Date.now() });
+    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure, daySure, at: Date.now() });
     this.persist(bid);
     const left = p.units[unit];
     // short on purpose (B 2026-10-21): what was thrown, grenades + Securement Pods left, active perks
-    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}${streamerSure ? " · 🎙️ streamer: 100% catch" : ""}`;
+    const throwTxt = `🎯 Lv.${gren.level} grenade thrown${gren.bonus ? ` (+${+(gren.bonus * 100).toFixed(1)}%)` : ""} · 💣 ${grenadeCount(p, gren.level)} Lv.${gren.level} left · 📦 ${left} Pod${left === 1 ? "" : "s"} left${glove ? ` · 🧤 +${Math.round(glove.bonus * 100)}% (${p.glove_left})` : ""}${soupMin ? ` · 🍲 +${SOUP.bonus * 100}% (${soupMin}m)` : ""}${streamerSure ? " · 🎙️ streamer: 100% catch" : ""}${daySure && !firstThrow && !p.isNew ? ` · 🎁 new player: today's first catch is guaranteed (day ${npDay} of ${ECONOMY.newPlayerSureDays})` : ""}`;
     // first throw ever (B 2026-12-22): one clear next step instead of the item list
     if (firstThrow || p.isNew) {
       const link = allDayLink(bid);
-      return `@${display} welcome, Meta! ${sure && !streamerSure ? "Your first catch is guaranteed. " : ""}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
+      const nd = ECONOMY.newPlayerSureDays || 0;
+      const offer = streamerSure ? "" : sure
+        ? `This catch is guaranteed${nd ? `, and for your first ${nd} days your first catch each day is guaranteed too` : ""}. `
+        : nd && npDay ? `For your first ${nd} days, your first catch each day is guaranteed (normal deviations). ` : "";
+      return `@${display} welcome, Meta! ${offer}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
     }
     return `@${display}${champStar(userId)} ${throwTxt}`;
   }

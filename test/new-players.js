@@ -21,7 +21,7 @@ const { ECONOMY } = require("../shared/rarity");
   // 1) 20 brand-new players throw at the hardest normal deviation: all 20 must secure it
   await spawns.spawn("100", true, hard);
   const welcome = spawns.attempt("100", "u1", "newbie1", "Newbie1");
-  assert(/welcome/.test(welcome) && /first catch is guaranteed/.test(welcome) && /grenade thrown/.test(welcome) && /twitch\.tv\/ohdeviationhunt/.test(welcome), welcome);
+  assert(/welcome/.test(welcome) && /This catch is guaranteed, and for your first 5 days your first catch each day is guaranteed too/.test(welcome) && welcome.length <= 500 && /grenade thrown/.test(welcome) && /twitch\.tv\/ohdeviationhunt/.test(welcome), welcome);
   for (let i = 2; i <= 20; i++) spawns.attempt("100", `u${i}`, `newbie${i}`, `Newbie${i}`);
   await spawns.resolve("100");
   for (let i = 1; i <= 20; i++) assert(db.q.hasCaught.get(`u${i}`), `u${i} should have caught`);
@@ -33,7 +33,21 @@ const { ECONOMY } = require("../shared/rarity");
   await spawns.resolve("100");
   // 3) no guarantee at a Legendary variation
   const withVar = data.all().find((d) => d.variants && d.variants.length);
-  if (withVar) { await spawns.spawn("100", true, { dev: withVar, variant: withVar.variants[0] }); const w = spawns.attempt("100", "u99", "fresh", "Fresh"); assert(/welcome/.test(w) && !/guaranteed/.test(w), w); assert.strictEqual(spawns.active.get("100").attempts.get("u99").sure, false); await spawns.resolve("100"); }
+  if (withVar) { await spawns.spawn("100", true, { dev: withVar, variant: withVar.variants[0] }); const w = spawns.attempt("100", "u99", "fresh", "Fresh"); assert(/welcome/.test(w) && /For your first 5 days/.test(w) && !/This catch is guaranteed/.test(w), w); assert.strictEqual(spawns.active.get("100").attempts.get("u99").sure, false); await spawns.resolve("100"); }
+  // 3b) first 5 days (B 2026-12-28): the first catch of each day is guaranteed, other throws are not; day 6 = normal
+  const D0 = 864e5, back = (days) => { db.raw.prepare("UPDATE players SET created_at=created_at-? WHERE user_id='u1'").run(days * D0); db.raw.prepare("UPDATE throw_log SET at=at-? WHERE user_id='u1'").run(days * D0); };
+  back(1); // it is now u1's day 2 and they haven't caught today
+  await spawns.spawn("100", true, hard);
+  const day2 = spawns.attempt("100", "u1", "newbie1", "Newbie1");
+  assert(spawns.active.get("100").attempts.get("u1").sure === true && /day 2 of 5/.test(day2), day2);
+  await spawns.resolve("100");
+  await spawns.spawn("100", true, hard); spawns.attempt("100", "u1", "newbie1", "Newbie1");
+  assert.strictEqual(spawns.active.get("100").attempts.get("u1").sure, false); // second catch of the day: normal rate
+  await spawns.resolve("100");
+  back(4); // day 6
+  await spawns.spawn("100", true, hard); const day6 = spawns.attempt("100", "u1", "newbie1", "Newbie1");
+  assert(spawns.active.get("100").attempts.get("u1").sure === false && !/new player/.test(day6), day6);
+  await spawns.resolve("100");
   // 4) streak: day 1, then a claim "yesterday" continues it, a gap resets it
   const sc = () => db.q.getPlayer.get("u5").starchrom;
   let before = sc(); let r = game.daily("u5", "newbie5", "Newbie5", "100");

@@ -274,6 +274,10 @@
 - THROW LOG (B 2026-12-28: weekly active player = 5+ !secure throws in the week, not 1 catch): table throw_log (at = throw time, user_id,
   channel, caught 1/0), one row per throw, written when the spawn resolves (game.js resolve). activity.json "throws" = [{u,c,t,k}] (last 70 days;
   logging started 2026-12-28, nothing before). Blocked accounts' rows are deleted too. The weekly growth report switches to it once a full week exists.
+- NEW PLAYERS, FIRST 5 DAYS (B 2026-12-28, extends PR #2's guaranteed first catch): for a player's first ECONOMY.newPlayerSureDays = 5 Central
+  days (players.created_at day + 4) their FIRST catch of each day is guaranteed (game.js newPlayerDay / caughtToday from throw_log; normal
+  deviations only, not Legendaries; one pending guaranteed throw at a time across chats). Every other throw = normal rate. The very first
+  throw's welcome mentions it; later guaranteed throws show "🎁 new player: today's first catch is guaranteed (day N of 5)". Wiki says so.
 - MAKE THE BOT A MOD (B 2026-12-27): website/modbot.js. Twitch can't prefill a chat command by link, so the "Added" page (step 1), the Streamer Hub (first card,
   above Legendary Takeover, with the reason) and under "Add Deviation Hunt to my channel" (homepage + For Streamers) have a button: /mod-bot -> Twitch approval (channel:manage:moderators) -> Helix adds the
   bot as mod. Token used once, never stored, NEVER revoked (a revocation could remove the game). Fallback: copy "/mod ..." + open their popout chat.

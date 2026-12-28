@@ -89,6 +89,9 @@ const ECONOMY = {
   dailyResetTz: "America/Chicago", // !daily resets at midnight in this time zone
   // New players (B 2026-12-22, growth report: only 11 of 98 new players caught on a second day):
   firstCatchSure: true,   // a player's FIRST throw ever at a normal (non-Legendary) deviation always secures it
+  // B 2026-12-28: and for their first 5 Central days (sign-up day + 4) their FIRST catch of each day is guaranteed too
+  // (normal deviations only; every other throw at the normal rate). 0 = off.
+  newPlayerSureDays: 5,
   // !daily streak: +perDay Starchrom for every day in a row after the first (day 2 +50 … day 7 and on +300),
   // and every 7th day in a row +1 Lv.3 Binding Grenade. Miss a day (midnight Central) = back to day 1.
   streak: { perDay: 50, max: 300, every7Grenade3: 1 },
