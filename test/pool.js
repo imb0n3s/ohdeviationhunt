@@ -50,6 +50,8 @@ const assert = require("assert");
   // --- not full: +1.75% per donor for donors only. Rig the roll just above the base rate: donors catch, the non-donor doesn't
   await sp.spawn("CH", true, { dev, variant });
   for (const id of ["60", "61", "62", "63"]) give(id, 1000);
+  // not new players: their first-5-days guaranteed catch (B 2026-12-28, Legendaries too) would hide the pool bonus
+  db.raw.prepare("UPDATE players SET created_at=created_at-30*86400000 WHERE user_id IN ('60','61','62','63')").run();
   assert.match(sp.donate("CH", "60", "u60", "U60", "10"), /1 donor = \+1\.75% catch chance/);
   assert.match(sp.donate("CH", "61", "u61", "U61", "10"), /2 donors = \+3\.5% catch chance/);
   sp.donate("CH", "62", "u62", "U62", "10");

@@ -31,9 +31,9 @@ const { ECONOMY } = require("../shared/rarity");
   assert(!/welcome/.test(second) && /grenade thrown/.test(second), second);
   const s = spawns.active.get("100"); assert.strictEqual(s.attempts.get("u1").sure, false);
   await spawns.resolve("100");
-  // 3) no guarantee at a Legendary variation
+  // 3) a brand-new player's first catch of the day is guaranteed at a Legendary too (B 2026-12-28)
   const withVar = data.all().find((d) => d.variants && d.variants.length);
-  if (withVar) { await spawns.spawn("100", true, { dev: withVar, variant: withVar.variants[0] }); const w = spawns.attempt("100", "u99", "fresh", "Fresh"); assert(/welcome/.test(w) && /For your first 5 days/.test(w) && !/This catch is guaranteed/.test(w), w); assert.strictEqual(spawns.active.get("100").attempts.get("u99").sure, false); await spawns.resolve("100"); }
+  if (withVar) { await spawns.spawn("100", true, { dev: withVar, variant: withVar.variants[0] }); const w = spawns.attempt("100", "u99", "fresh", "Fresh"); assert(/welcome/.test(w) && /This catch is guaranteed/.test(w), w); assert.strictEqual(spawns.active.get("100").attempts.get("u99").sure, true); await spawns.resolve("100"); }
   // 3b) first 5 days (B 2026-12-28): the first catch of each day is guaranteed, other throws are not; day 6 = normal
   const D0 = 864e5, back = (days) => { db.raw.prepare("UPDATE players SET created_at=created_at-? WHERE user_id='u1'").run(days * D0); db.raw.prepare("UPDATE throw_log SET at=at-? WHERE user_id='u1'").run(days * D0); };
   back(1); // it is now u1's day 2 and they haven't caught today

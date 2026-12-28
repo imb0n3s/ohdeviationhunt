@@ -542,10 +542,10 @@ class Spawns {
     const firstThrow = !(p.attempts > 0);
     // first catch is guaranteed (B 2026-12-22): only at a normal deviation, only until you've secured anything at all
     const streamerSure = String(userId) === String(bid); // B 2026-12-24: the broadcaster catches 100% in their OWN chat, Legendaries + Chaos included
-    // B 2026-12-28: first 5 Central days = the first catch of each day is guaranteed (normal deviations; not while another
+    // B 2026-12-28: first 5 Central days = the first catch of each day is guaranteed (Legendaries too; not while another
     // guaranteed throw of theirs is still waiting at a spawn in another chat)
     const npDay = newPlayerDay(p);
-    const daySure = !streamerSure && !s.variant && npDay > 0 && !caughtToday(userId)
+    const daySure = !streamerSure && npDay > 0 && !caughtToday(userId)
       && ![...this.active.values()].some((o) => o !== s && o.attempts && o.attempts.get(userId)?.daySure);
     const sure = streamerSure || (!!ECONOMY.firstCatchSure && !s.variant && !hasCaught(userId)) || daySure;
     p.starchrom -= ECONOMY.throwCost;
@@ -568,7 +568,7 @@ class Spawns {
       const nd = ECONOMY.newPlayerSureDays || 0;
       const offer = streamerSure ? "" : sure
         ? `This catch is guaranteed${nd ? `, and for your first ${nd} days your first catch each day is guaranteed too` : ""}. `
-        : nd && npDay ? `For your first ${nd} days, your first catch each day is guaranteed (normal deviations). ` : "";
+        : nd && npDay ? `For your first ${nd} days, your first catch each day is guaranteed. ` : "";
       return `@${display} welcome, Meta! ${offer}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
     }
     return `@${display}${champStar(userId)} ${throwTxt}`;
