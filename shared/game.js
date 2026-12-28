@@ -543,7 +543,7 @@ class Spawns {
     const glove = bestGlove(p);
     const soupMin = soupLeftMin(p);
     const streamerB = 0; // replaced by the 100% streamer catch (B 2026-12-24)
-    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure });
+    s.attempts.set(userId, { login, display, unit, isNew: p.isNew, glove: glove ? glove.id : null, grenade: gren.level, bonus: (glove ? glove.bonus : 0) + (soupMin ? SOUP.bonus : 0) + gren.bonus + streamerB, sure, at: Date.now() });
     this.persist(bid);
     const left = p.units[unit];
     // short on purpose (B 2026-10-21): what was thrown, grenades + Securement Pods left, active perks
@@ -591,7 +591,8 @@ class Spawns {
       for (const [userId, a] of s.attempts) {
         const p = loadPlayer(userId, a.login, a.display);
         const donor = s.pool && s.pool.has(userId);
-        if ((poolFull && donor) || a.sure || Math.random() < catchChance(s, a.unit, (a.bonus || 0) + (donor ? this.poolBonus(s) : 0))) {
+        const hit = !!((poolFull && donor) || a.sure || Math.random() < catchChance(s, a.unit, (a.bonus || 0) + (donor ? this.poolBonus(s) : 0)));
+        if (hit) {
           const v = s.variant; // secret until now: the spawn looked like the normal deviation
           const variant = v?.name || "";
           const vr = variantRule(v);
@@ -615,6 +616,7 @@ class Spawns {
           escaped.push(a.display);
         }
         savePlayer(p);
+        db.q.logThrow.run(a.at || Date.now(), userId, bid, hit ? 1 : 0); // B 2026-12-28: per-player throw log for the reports
       }
     })();
     db.logSpawn(bid, s.dev.id, s.variant?.name, s.attempts.size, caught.length);

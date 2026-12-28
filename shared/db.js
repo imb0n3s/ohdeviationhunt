@@ -138,6 +138,9 @@ db.exec(`CREATE INDEX IF NOT EXISTS scrapped_user ON scrapped(user_id)`);
 // every shop / Bits purchase, for the 24/7 stream's BREAKING NEWS ticker (B 2026-10-09)
 db.exec(`CREATE TABLE IF NOT EXISTS purchase_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, user_id TEXT NOT NULL, display TEXT NOT NULL, channel TEXT, what TEXT NOT NULL)`);
 db.exec(`CREATE TABLE IF NOT EXISTS daily_claims (user_id TEXT NOT NULL, stream_id TEXT NOT NULL, channel TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (user_id, stream_id))`);
+// every !secure throw (B 2026-12-28: weekly active player = 5+ throws a week), logged when the spawn resolves; caught 1/0. Activity report "throws".
+db.exec(`CREATE TABLE IF NOT EXISTS throw_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, user_id TEXT NOT NULL, channel TEXT NOT NULL, caught INTEGER NOT NULL DEFAULT 0)`);
+db.exec(`CREATE INDEX IF NOT EXISTS throw_log_at ON throw_log(at)`);
 if (!db.prepare(`SELECT 1 FROM settings WHERE key='migr:hourly_stream'`).get()) {
   // keep timers that were already running: they stay on in the stream the player is in right now
   const since = Date.now() - 20 * 3600e3;
@@ -235,6 +238,7 @@ const q = {
   listActive: db.prepare(`SELECT * FROM active_spawns`),
   logSpawn: db.prepare(`INSERT INTO spawn_log (ts, broadcaster_id, deviation, variant, attempts, caught) VALUES (?, ?, ?, ?, ?, ?)`),
   totalSpawns: db.prepare(`SELECT COUNT(*) AS n FROM spawn_log`),
+  logThrow: db.prepare(`INSERT INTO throw_log (at, user_id, channel, caught) VALUES (?, ?, ?, ?)`),
 };
 
 module.exports = {

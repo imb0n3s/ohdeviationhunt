@@ -271,6 +271,9 @@
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.
   COMPACT TRACKER (B 2026-12-26): /giftcards — owner only, one line per streamer, tap for referrals / new players / check date (others are sent to /hub/giftcard).
   Streamers with NO referrals are listed too as soon as they have a new player, counted or still on the way (website allProgress; B 2026-12-26).
+- THROW LOG (B 2026-12-28: weekly active player = 5+ !secure throws in the week, not 1 catch): table throw_log (at = throw time, user_id,
+  channel, caught 1/0), one row per throw, written when the spawn resolves (game.js resolve). activity.json "throws" = [{u,c,t,k}] (last 70 days;
+  logging started 2026-12-28, nothing before). Blocked accounts' rows are deleted too. The weekly growth report switches to it once a full week exists.
 - MAKE THE BOT A MOD (B 2026-12-27): website/modbot.js. Twitch can't prefill a chat command by link, so the "Added" page (step 1), the Streamer Hub (first card,
   above Legendary Takeover, with the reason) and under "Add Deviation Hunt to my channel" (homepage + For Streamers) have a button: /mod-bot -> Twitch approval (channel:manage:moderators) -> Helix adds the
   bot as mod. Token used once, never stored, NEVER revoked (a revocation could remove the game). Fallback: copy "/mod ..." + open their popout chat.

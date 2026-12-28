@@ -1105,6 +1105,9 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     for (const c of channels) c.lang = langs[c.id] ?? null;
     const dailies = R.prepare(`SELECT user_id u, channel c, at t FROM daily_claims WHERE at>=?`).all(since);
     const spawns = R.prepare(`SELECT ts t, broadcaster_id c, variant v, attempts a, caught n FROM spawn_log WHERE ts>=?`).all(since);
+    // every !secure throw per player (B 2026-12-28: active player = 5+ throws a week); logged from 2026-12-28, empty before
+    let throws = [];
+    try { throws = R.prepare(`SELECT user_id u, channel c, at t, caught k FROM throw_log WHERE at>=?`).all(since); } catch {}
     // Bits per channel, all time, no names: only since Bits were switched on, owner test unlocks left out (B 2026-12-21)
     const own = cfg.OWNER_LOGINS.map((l) => String(l).toLowerCase()), week = Date.now() - 7 * 864e5;
     const bits = R.prepare(`SELECT t.channel c, SUM(t.bits) total, SUM(CASE WHEN t.at>=? THEN t.bits ELSE 0 END) week, COUNT(*) n FROM bits_tx t LEFT JOIN players p ON p.user_id=t.user_id
@@ -1115,7 +1118,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     let stripeSales = [], subs = null;
     try { stripeSales = R.prepare(`SELECT item, COUNT(*) n, SUM(qty) qty, SUM(amount_cents) cents, MIN(at) first, MAX(at) last FROM stripe_tx GROUP BY item`).all(); } catch {}
     try { const st = require("./stripe").subStats(); subs = { fusion: { active: st.active, cancelling: st.cancelling, monthlyUSD: st.monthlyUSD, ever: R.prepare(`SELECT COUNT(*) n FROM fusion_subs`).get().n } }; } catch {}
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, bits, panels, stripeSales, subs });
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, throws, bits, panels, stripeSales, subs });
   });
   // Last nightly mod check (B 2026-12-24), same key as the activity report
   app.get("/report/mods.json", (req, res) => {
