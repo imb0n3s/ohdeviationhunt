@@ -283,3 +283,4 @@
   bot as mod. Token used once, never stored, NEVER revoked (a revocation could remove the game). Fallback: copy "/mod ..." + open their popout chat.
   Shown only to a signed-in streamer with the game whose channel is KNOWN not to have the bot as a mod: modbot.js isMod = live Twitch check (app login, 20s cache)
   -> public mod list (api.ivr.fi) -> nightly check; unknown = hidden. /health modCheck shows the source last used. Adding the game now also signs them in on the site.
+- NO 24/7 PROMO IN STREAMERS' CHATS (B 2026-12-28): chat replies never mention/link the 24/7 stream (game.js allDayLink returns ""; it fed the first-throw welcome and the "!daily only works while live" reply). Don't add it back anywhere in chat.

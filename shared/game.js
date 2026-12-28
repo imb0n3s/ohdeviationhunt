@@ -58,7 +58,8 @@ const caughtToday = (userId, now = Date.now()) => db.raw.prepare(`SELECT at FROM
 const dayBefore = (key) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 const streakBonus = (n) => Math.min(ECONOMY.streak.max, ECONOMY.streak.perDay * Math.max(0, n - 1));
 // where to play when your streamer is offline: the always-on 24/7 channel
-const allDayLink = (bid) => { const b = db.getBotAccount(); return b && String(b.user_id) !== String(bid) ? `twitch.tv/${b.login}` : ""; };
+// B 2026-12-28: never point viewers in a streamer's chat to the 24/7 stream ("most streamers won't like promo to another twitch stream")
+const allDayLink = () => "";
 function dailyToday(userId) { const last = db.q.lastDaily.get(userId)?.at; return !!last && dayKey(last) === dayKey(Date.now()); }
 function setStreamLookup(fn) { streamOf = fn; }
 // Hourly perks belong to ONE live stream: the one where !hourly, the first !secure or !daily switched them on
