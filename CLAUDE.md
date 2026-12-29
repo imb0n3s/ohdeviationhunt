@@ -291,4 +291,4 @@
   PACK_TESTERS (env, default imbon3s; * = everyone). B: nobody else may know the Hub has it, so don't mention it on the site, wiki, Hub News or in chat until he says so.
   Pack ids contain "-", Once Human ids never do (packs.isPackId / MAIN_SQL). While testing, pack creatures count in "total caught" but not in x/61, champions or variants,
   and are left out of trades, fusion, the Twitch panel list and the 24/7 page; they show on /u/<login> only for a player who caught one.
-  "original" = B's own creatures shown as "Feralight" (B 2026-12-29, for now; keep the id), all combat, no fusion, Skill/Activity 1-5 but NO traits ("traits": false); 001-020 of 259 so far, from his Encyclopedia docx + pictures (768px webp). New/changed creatures = shared/ push (bot restarts). Test: node test/packs.js.
+  "original" = B's own creatures shown as "Feralight" (B 2026-12-29, for now; keep the id), all combat, no fusion, Skill/Activity 1-5 but NO traits ("traits": false); 001-030 of 259 so far, from his Encyclopedia docx + pictures (768px webp). New/changed creatures = shared/ push (bot restarts). Test: node test/packs.js.

@@ -242,6 +242,126 @@
    "habitat": "Geothermal mines and old forge workshops",
    "role": "Smithing and smelting",
    "fn": "Metal / Fire · Temperstrike · Smithing and smelting · Habitat: Geothermal mines and old forge workshops"
+  },
+  {
+   "no": 21,
+   "name": "Noctilace",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "021_Noctilace.webp",
+   "element": "Shadow / Air",
+   "ability": "Moonveil",
+   "habitat": "Twilight orchards and abandoned glasshouses",
+   "role": "Stealth support and nighttime gathering",
+   "fn": "Shadow / Air · Moonveil · Stealth support and nighttime gathering · Habitat: Twilight orchards and abandoned glasshouses"
+  },
+  {
+   "no": 22,
+   "name": "Brinehorn",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "022_Brinehorn.webp",
+   "element": "Water / Ice",
+   "ability": "Glacier Breaker",
+   "habitat": "Polar beaches and ice floes",
+   "role": "Ice clearing and water transport",
+   "fn": "Water / Ice · Glacier Breaker · Ice clearing and water transport · Habitat: Polar beaches and ice floes"
+  },
+  {
+   "no": 23,
+   "name": "Inkfolio",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "023_Inkfolio.webp",
+   "element": "Arcane / Spirit",
+   "ability": "Living Index",
+   "habitat": "Forgotten libraries and sealed archive vaults",
+   "role": "Research and relic identification",
+   "fn": "Arcane / Spirit · Living Index · Research and relic identification · Habitat: Forgotten libraries and sealed archive vaults"
+  },
+  {
+   "no": 24,
+   "name": "Glimmercoil",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "024_Glimmercoil.webp",
+   "element": "Light / Electric",
+   "ability": "Radiant Coil",
+   "habitat": "Sunlit limestone caverns and exposed mineral ridges",
+   "role": "Power generation and illumination",
+   "fn": "Light / Electric · Radiant Coil · Power generation and illumination · Habitat: Sunlit limestone caverns and exposed mineral ridges"
+  },
+  {
+   "no": 25,
+   "name": "Tundramble",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "025_Tundramble.webp",
+   "element": "Earth / Ice",
+   "ability": "Frost Ram",
+   "habitat": "Wind-swept tundra and ancient glacial valleys",
+   "role": "Hauling and heavy obstacle clearing",
+   "fn": "Earth / Ice · Frost Ram · Hauling and heavy obstacle clearing · Habitat: Wind-swept tundra and ancient glacial valleys"
+  },
+  {
+   "no": 26,
+   "name": "Cinderbill",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "026_Cinderbill.webp",
+   "element": "Fire / Air",
+   "ability": "Ember Sip",
+   "habitat": "Volcanic flower fields and warm cliff gardens",
+   "role": "Heating and pollination",
+   "fn": "Fire / Air · Ember Sip · Heating and pollination · Habitat: Volcanic flower fields and warm cliff gardens"
+  },
+  {
+   "no": 27,
+   "name": "Prismspindle",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "027_Prismspindle.webp",
+   "element": "Crystal / Metal",
+   "ability": "Lattice Weave",
+   "habitat": "Crystal caverns and derelict metallic bridges",
+   "role": "Construction and binding",
+   "fn": "Crystal / Metal · Lattice Weave · Construction and binding · Habitat: Crystal caverns and derelict metallic bridges"
+  },
+  {
+   "no": 28,
+   "name": "Sourglob",
+   "rarity": "common",
+   "category": "combat",
+   "img": "028_Sourglob.webp",
+   "element": "Toxin / Ooze",
+   "ability": "Solvent Squish",
+   "habitat": "Acidic marsh pools and derelict drainage tunnels",
+   "role": "Recycling and material processing",
+   "fn": "Toxin / Ooze · Solvent Squish · Recycling and material processing · Habitat: Acidic marsh pools and derelict drainage tunnels"
+  },
+  {
+   "no": 29,
+   "name": "Knellfin",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "029_Knellfin.webp",
+   "element": "Water / Shadow",
+   "ability": "Abyss Beacon",
+   "habitat": "Deep ocean trenches and flooded subterranean ruins",
+   "role": "Underwater scouting and resource discovery",
+   "fn": "Water / Shadow · Abyss Beacon · Underwater scouting and resource discovery · Habitat: Deep ocean trenches and flooded subterranean ruins"
+  },
+  {
+   "no": 30,
+   "name": "Reedstride",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "030_Reedstride.webp",
+   "element": "Nature / Earth",
+   "ability": "Marsh Step",
+   "habitat": "Flooded grasslands and river deltas",
+   "role": "Wetland traversal and harvesting",
+   "fn": "Nature / Earth · Marsh Step · Wetland traversal and harvesting · Habitat: Flooded grasslands and river deltas"
   }
  ]
 }
