@@ -1105,7 +1105,7 @@
   {
    "no": 91,
    "name": "Ibexar",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "091_Ibexar.webp",
    "element": "Earth / Ice",
@@ -1141,7 +1141,7 @@
   {
    "no": 94,
    "name": "Cavernawl",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "094_Cavernawl.webp",
    "element": "Earth / Metal",
@@ -1201,7 +1201,7 @@
   {
    "no": 99,
    "name": "Mandivolt",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "099_Mandivolt.webp",
    "element": "Electric / Metal",
