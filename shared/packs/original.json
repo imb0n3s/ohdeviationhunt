@@ -1101,6 +1101,126 @@
    "habitat": "Rocky submerged shelves and opalescent reef caves",
    "role": "Underwater defensive support and crystal gathering",
    "fn": "Water / Crystal · Prism Barricade · Underwater defensive support and crystal gathering · Habitat: Rocky submerged shelves and opalescent reef caves"
+  },
+  {
+   "no": 91,
+   "name": "Ibexar",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "091_Ibexar.webp",
+   "element": "Earth / Ice",
+   "ability": "Summit Grip",
+   "habitat": "Steep alpine ridges and glacial mountain passes",
+   "role": "Mountain traversal and route support",
+   "fn": "Earth / Ice · Summit Grip · Mountain traversal and route support · Habitat: Steep alpine ridges and glacial mountain passes"
+  },
+  {
+   "no": 92,
+   "name": "Gildemane",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "092_Gildemane.webp",
+   "element": "Light / Fire",
+   "ability": "Dawn Roar",
+   "habitat": "Sun-baked golden grasslands and rocky sun temples",
+   "role": "Defensive escort and radiant support",
+   "fn": "Light / Fire · Dawn Roar · Defensive escort and radiant support · Habitat: Sun-baked golden grasslands and rocky sun temples"
+  },
+  {
+   "no": 93,
+   "name": "Zephram",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "093_Zephram.webp",
+   "element": "Air / Nature",
+   "ability": "Canopy Glide",
+   "habitat": "Tall cedar forests and misty upland canopies",
+   "role": "Aerial small-item transport and seed dispersal",
+   "fn": "Air / Nature · Canopy Glide · Aerial small-item transport and seed dispersal · Habitat: Tall cedar forests and misty upland canopies"
+  },
+  {
+   "no": 94,
+   "name": "Cavernawl",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "094_Cavernawl.webp",
+   "element": "Earth / Metal",
+   "ability": "Tunnel Trace",
+   "habitat": "Dry termite plains and red-clay caves",
+   "role": "Burrow scouting and excavation",
+   "fn": "Earth / Metal · Tunnel Trace · Burrow scouting and excavation · Habitat: Dry termite plains and red-clay caves"
+  },
+  {
+   "no": 95,
+   "name": "Ophirlock",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "095_Ophirlock.webp",
+   "element": "Metal / Arcane",
+   "ability": "Seal Cache",
+   "habitat": "Buried treasuries and sealed ancient trading halls",
+   "role": "Secure storage and relic protection",
+   "fn": "Metal / Arcane · Seal Cache · Secure storage and relic protection · Habitat: Buried treasuries and sealed ancient trading halls"
+  },
+  {
+   "no": 96,
+   "name": "Pearlphage",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "096_Pearlphage.webp",
+   "element": "Water / Crystal",
+   "ability": "Nacre Refine",
+   "habitat": "Oyster beds and luminous submerged crystal caves",
+   "role": "Water filtration and mineral processing",
+   "fn": "Water / Crystal · Nacre Refine · Water filtration and mineral processing · Habitat: Oyster beds and luminous submerged crystal caves"
+  },
+  {
+   "no": 97,
+   "name": "Frostmaul",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "097_Frostmaul.webp",
+   "element": "Ice / Earth",
+   "ability": "Snow Rampart",
+   "habitat": "Snowbound tundra and frozen mountain valleys",
+   "role": "Heavy hauling and weather protection",
+   "fn": "Ice / Earth · Snow Rampart · Heavy hauling and weather protection · Habitat: Snowbound tundra and frozen mountain valleys"
+  },
+  {
+   "no": 98,
+   "name": "Noxpetal",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "098_Noxpetal.webp",
+   "element": "Nature / Shadow",
+   "ability": "Midnight Bloom",
+   "habitat": "Moonlit forest clearings and shaded flower groves",
+   "role": "Nocturnal gardening and botanical support",
+   "fn": "Nature / Shadow · Midnight Bloom · Nocturnal gardening and botanical support · Habitat: Moonlit forest clearings and shaded flower groves"
+  },
+  {
+   "no": 99,
+   "name": "Mandivolt",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "099_Mandivolt.webp",
+   "element": "Electric / Metal",
+   "ability": "Chain Haul",
+   "habitat": "Ironstone savannas and dry subterranean colony tunnels",
+   "role": "Logistics and excavation",
+   "fn": "Electric / Metal · Chain Haul · Logistics and excavation · Habitat: Ironstone savannas and dry subterranean colony tunnels"
+  },
+  {
+   "no": 100,
+   "name": "Ashfrill",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "100_Ashfrill.webp",
+   "element": "Fire / Air",
+   "ability": "Cinder Fan",
+   "habitat": "Volcanic scrub forests and geothermal ravines",
+   "role": "Hazard traversal and thermal ventilation",
+   "fn": "Fire / Air · Cinder Fan · Hazard traversal and thermal ventilation · Habitat: Volcanic scrub forests and geothermal ravines"
   }
  ]
 }
