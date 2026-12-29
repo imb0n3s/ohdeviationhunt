@@ -1221,6 +1221,126 @@
    "habitat": "Volcanic scrub forests and geothermal ravines",
    "role": "Hazard traversal and thermal ventilation",
    "fn": "Fire / Air · Cinder Fan · Hazard traversal and thermal ventilation · Habitat: Volcanic scrub forests and geothermal ravines"
+  },
+  {
+   "no": 101,
+   "name": "Umberok",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "101_Umberok.webp",
+   "element": "Nature / Shadow",
+   "ability": "Understory Step",
+   "habitat": "Dense equatorial rainforests and shaded bamboo valleys",
+   "role": "Forest reconnaissance and pathfinding",
+   "fn": "Nature / Shadow · Understory Step · Forest reconnaissance and pathfinding · Habitat: Dense equatorial rainforests and shaded bamboo valleys"
+  },
+  {
+   "no": 102,
+   "name": "Tuskflare",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "102_Tuskflare.webp",
+   "element": "Fire / Earth",
+   "ability": "Ember Plow",
+   "habitat": "Geothermal scrublands and volcanic oak forests",
+   "role": "Land cultivation and heavy obstacle clearing",
+   "fn": "Fire / Earth · Ember Plow · Land cultivation and heavy obstacle clearing · Habitat: Geothermal scrublands and volcanic oak forests"
+  },
+  {
+   "no": 103,
+   "name": "Griplet",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "103_Griplet.webp",
+   "element": "Nature / Crystal",
+   "ability": "Facet Grip",
+   "habitat": "Warm limestone caves and reflective jungle ruins",
+   "role": "Climbing support and small-item gathering",
+   "fn": "Nature / Crystal · Facet Grip · Climbing support and small-item gathering · Habitat: Warm limestone caves and reflective jungle ruins"
+  },
+  {
+   "no": 104,
+   "name": "Murmurmill",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "104_Murmurmill.webp",
+   "element": "Air / Metal",
+   "ability": "Gale Grind",
+   "habitat": "Windy moors and abandoned grain mills",
+   "role": "Wind power and food processing",
+   "fn": "Air / Metal · Gale Grind · Wind power and food processing · Habitat: Windy moors and abandoned grain mills"
+  },
+  {
+   "no": 105,
+   "name": "Abyssalune",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "105_Abyssalune.webp",
+   "element": "Water / Shadow",
+   "ability": "Midnight Jet",
+   "habitat": "Deep ocean trenches and lightless hydrothermal vents",
+   "role": "Deep-sea transport and stealth escort",
+   "fn": "Water / Shadow · Midnight Jet · Deep-sea transport and stealth escort · Habitat: Deep ocean trenches and lightless hydrothermal vents"
+  },
+  {
+   "no": 106,
+   "name": "Brazewing",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "106_Brazewing.webp",
+   "element": "Fire / Metal",
+   "ability": "Forge Pollination",
+   "habitat": "Hot flower meadows near fumaroles and hot springs",
+   "role": "Pollination and resin collection",
+   "fn": "Fire / Metal · Forge Pollination · Pollination and resin collection · Habitat: Hot flower meadows near fumaroles and hot springs"
+  },
+  {
+   "no": 107,
+   "name": "Runecanter",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "107_Runecanter.webp",
+   "element": "Earth / Arcane",
+   "ability": "Leyline Gallop",
+   "habitat": "Ancient stone roads and rolling rune-marked grasslands",
+   "role": "Long-distance transport and exploration",
+   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands"
+  },
+  {
+   "no": 108,
+   "name": "Wavemote",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "108_Wavemote.webp",
+   "element": "Water / Spirit",
+   "ability": "Clearflow Renewal",
+   "habitat": "Remote freshwater springs and forgotten water-treatment chambers",
+   "role": "Water purification and recovery support",
+   "fn": "Water / Spirit · Clearflow Renewal · Water purification and recovery support · Habitat: Remote freshwater springs and forgotten water-treatment chambers"
+  },
+  {
+   "no": 109,
+   "name": "Pelagard",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "109_Pelagard.webp",
+   "element": "Water / Air",
+   "ability": "Harbor Scoop",
+   "habitat": "Coastal marshes and sheltered river estuaries",
+   "role": "Aquatic gathering and coastal cargo transport",
+   "fn": "Water / Air · Harbor Scoop · Aquatic gathering and coastal cargo transport · Habitat: Coastal marshes and sheltered river estuaries"
+  },
+  {
+   "no": 110,
+   "name": "Ceratolith",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "110_Ceratolith.webp",
+   "element": "Earth / Crystal",
+   "ability": "Trihorn Quake",
+   "habitat": "Ancient fossil plateaus and crystal-strewn canyons",
+   "role": "Heavy mining and group defense",
+   "fn": "Earth / Crystal · Trihorn Quake · Heavy mining and group defense · Habitat: Ancient fossil plateaus and crystal-strewn canyons"
   }
  ]
 }
