@@ -8,6 +8,8 @@ const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64u
 const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login, exp: Date.now() + 1e8, ts: Date.now() });
 (async () => {
   await data.refresh(); await require("../shared/traits").refresh();
+  // the real pack has no variations/skins yet: give one creature some for this test
+  data.get("original-fluffynox").variants.push({ name: "Test Variation", kind: "variation", img: null }, { name: "Test Skin", kind: "skin", img: null });
   const said = [], sp = new game.Spawns(async (b, t) => said.push([b, t]));
   sp.streamInfo = new Map();
   const B = "http://127.0.0.1:3997", srv = web.createApp({ spawns: sp, channelCount: 0 }).listen(3997);
@@ -20,7 +22,7 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
   const other = await get("/hub", st); assert.equal(other.s, 200);
   assert.ok(!/creature pack|hub\/pack|original creatures/i.test(other.t));
-  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|test creature/i.test((await get(p, viewer)).t), p);
+  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|fluffynox|pyrokin/i.test((await get(p, viewer)).t), p);
   assert.equal(await post("/hub/pack", st, { pack: "original" }), 404); assert.equal(await post("/hub/pack", null, { pack: "original" }), 404);
   assert.equal(await post("/hub/pack", own, { pack: "original" }, "https://evil.example"), 403);
   db.setSetting("pack:2", "original"); assert.equal(packs.forChannel("2"), null, "a setting alone must not unlock it"); db.setSetting("pack:2", "");
@@ -38,7 +40,7 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   game.setForcedNext(null);
 
   // 3. a real catch (streamer in own chat = 100%), a restart in the middle, then a 2nd one to scrap
-  const c6 = data.get("original-testcreature6"), v = c6.variants[0];
+  const c6 = data.get("original-fluffynox"), v = c6.variants[0];
   game.loadPlayer("1", "imbon3s", "imbon3s"); const before = db.q.getPlayer.get("1").starchrom;
   await sp.spawn("1", true, { dev: c6, variant: v }); assert.ok(sp.attempt("1", "1", "imbon3s", "imbon3s").includes("100% catch"));
   const again = new game.Spawns(async () => {}); clearTimeout(sp.active.get("1").timer); again.restore();
@@ -48,13 +50,13 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   const specs = db.q.userSpecimens.all("1"); assert.equal(specs.length, 2);
   const sum = game.collectionSummary("1"); assert.deepEqual([sum.species, sum.variants, sum.total], [0, 0, 2]);
   assert.equal(game.podsUsed(db.q.getPlayer.get("1").units ? game.loadPlayer("1", "imbon3s", "imbon3s") : {}) >= 2, true);
-  assert.ok(game.specimenText("1", "imbon3s", "imbon3s", "test creature 6", B, "1").includes("Test Creature 6"));
-  assert.equal(game.info("test creature 6", B, "2"), null); assert.ok(game.info("test creature 6", B, "1").startsWith("Test Creature 6"));
+  assert.ok(game.specimenText("1", "imbon3s", "imbon3s", "fluffynox", B, "1").includes("Fluffynox"));
+  assert.equal(game.info("fluffynox", B, "2"), null); assert.ok(game.info("fluffynox", B, "1").startsWith("Fluffynox"));
 
   // 4. pages: his Pods show it, a player without one sees nothing
-  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Original Creatures") && mine.includes("Test Creature 6") && !mine.includes("Test Creature 7")); assert.ok(!mine.includes("fusion left")); assert.ok(mine.includes(`0/${data.all().length}`));
+  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Original Creatures") && mine.includes("Fluffynox") && !mine.includes("Pyrokin")); assert.ok(!mine.includes("fusion left")); assert.ok(mine.includes(`0/${data.all().length}`));
   game.loadPlayer("3", "viewer", "viewer"); assert.ok(!(await get("/u/viewer", own)).t.includes("Original Creatures"));
-  const pic = await fetch(c6.img); assert.equal(pic.status, 200); assert.ok(pic.headers.get("content-type").includes("svg"));
+  const pic = await fetch(c6.img); assert.equal(pic.status, 200); assert.ok(pic.headers.get("content-type").includes("webp"));
 
   // 5. no champion star, no trade, no fusion, nothing on the 24/7 page
   for (let i = 0; i < 70; i++) db.q.addCatch.run("3", `original-fake${i}`, "", "base", Date.now(), "1");
@@ -62,13 +64,15 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
   const vs = db.q.userSpecimens.all("3")[0];
   assert.equal(require("../website/trade").create("3", "imbon3s", [vs.id], [specs[0].id]).error, "pack");
-  assert.ok(!(await get("/trade/new?with=imbon3s", viewer)).t.includes("Test Creature"));
+  assert.ok(!(await get("/trade/new?with=imbon3s", viewer)).t.includes("Fluffynox"));
   assert.equal(require("../website/fusion").mySpecimens("1").length, 0); assert.ok(require("../website/fusion").whyNot(specs[0], []));
-  const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(!liveSrc.t.includes("Test Creature"));
+  const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(!liveSrc.t.includes("Fluffynox"));
 
   // 6. scrap an extra, then switch back
   assert.ok(game.destroySpecimen("1", specs[0].id).ok); assert.equal(game.destroySpecimen("1", specs[1].id).error, "last_one");
   await post("/hub/pack", own, { pack: "once-human" }); assert.equal(packs.forChannel("1"), null); assert.ok(!packs.isPackId(game.rollSpawn("1").dev.id));
+
+  for (const c of packs.all()[0].creatures) assert.equal((await fetch(c.img)).status, 200, c.name);
 
   // 7. bad pack files are refused with a reason; 259 creatures load
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "shiny" }] }), /rarity/);

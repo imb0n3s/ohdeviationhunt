@@ -3,88 +3,124 @@
  "name": "Original Creatures",
  "creatures": [
   {
-   "name": "Test Creature 1",
-   "rarity": "common",
-   "category": "crafting",
-   "img": "test-1.svg",
-   "variants": [
-    {
-     "name": "Test Variation",
-     "kind": "variation",
-     "img": "test-1-variation.svg"
-    },
-    {
-     "name": "Test Skin",
-     "kind": "skin",
-     "img": "test-1-skin.svg"
-    }
-   ]
-  },
-  {
-   "name": "Test Creature 2",
-   "rarity": "common",
-   "category": "territory",
-   "img": "test-2.svg"
-  },
-  {
-   "name": "Test Creature 3",
-   "rarity": "common",
-   "category": "combat",
-   "img": "test-3.svg"
-  },
-  {
-   "name": "Test Creature 4",
-   "rarity": "uncommon",
-   "category": "crafting",
-   "img": "test-4.svg"
-  },
-  {
-   "name": "Test Creature 5",
-   "rarity": "uncommon",
-   "category": "territory",
-   "img": "test-5.svg"
-  },
-  {
-   "name": "Test Creature 6",
+   "no": 1,
+   "name": "Fluffynox",
    "rarity": "rare",
    "category": "combat",
-   "img": "test-6.svg",
-   "variants": [
-    {
-     "name": "Test Variation",
-     "kind": "variation",
-     "img": "test-6-variation.svg"
-    },
-    {
-     "name": "Test Skin",
-     "kind": "skin",
-     "img": "test-6-skin.svg"
-    }
-   ]
+   "img": "001_Fluffynox.webp",
+   "element": "Cosmic",
+   "ability": "Starburst",
+   "habitat": "Night forests",
+   "role": "Exploration",
+   "fn": "Cosmic · Starburst · Exploration · Habitat: Night forests"
   },
   {
-   "name": "Test Creature 7",
+   "no": 2,
+   "name": "Pyrokin",
+   "rarity": "uncommon",
+   "category": "territory",
+   "img": "002_Pyrokin.webp",
+   "element": "Fire",
+   "ability": "Ember Dash",
+   "habitat": "Volcanic slopes",
+   "role": "Heating",
+   "fn": "Fire · Ember Dash · Heating · Habitat: Volcanic slopes"
+  },
+  {
+   "no": 3,
+   "name": "Aquarix",
+   "rarity": "uncommon",
+   "category": "territory",
+   "img": "003_Aquarix.webp",
+   "element": "Water",
+   "ability": "Pearl Current",
+   "habitat": "Coastal pools",
+   "role": "Water gathering",
+   "fn": "Water · Pearl Current · Water gathering · Habitat: Coastal pools"
+  },
+  {
+   "no": 4,
+   "name": "Terrabramble",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "004_Terrabramble.webp",
+   "element": "Earth / Nature",
+   "ability": "Bramble Shield",
+   "habitat": "Ancient woods",
+   "role": "Defense",
+   "fn": "Earth / Nature · Bramble Shield · Defense · Habitat: Ancient woods"
+  },
+  {
+   "no": 5,
+   "name": "Voltwing",
+   "rarity": "uncommon",
+   "category": "territory",
+   "img": "005_Voltwing.webp",
+   "element": "Electric / Air",
+   "ability": "Static Glide",
+   "habitat": "Storm cliffs",
+   "role": "Power generation",
+   "fn": "Electric / Air · Static Glide · Power generation · Habitat: Storm cliffs"
+  },
+  {
+   "no": 6,
+   "name": "Mycoryn",
+   "rarity": "rare",
+   "category": "territory",
+   "img": "006_Mycoryn.webp",
+   "element": "Fungal",
+   "ability": "Spore Veil",
+   "habitat": "Glow caves",
+   "role": "Cultivation",
+   "fn": "Fungal · Spore Veil · Cultivation · Habitat: Glow caves"
+  },
+  {
+   "no": 7,
+   "name": "Verdalith",
+   "rarity": "rare",
+   "category": "territory",
+   "img": "007_Verdalith.webp",
+   "element": "Nature / Air",
+   "ability": "Canopy Surge",
+   "habitat": "High forests",
+   "role": "Gathering",
+   "fn": "Nature / Air · Canopy Surge · Gathering · Habitat: High forests"
+  },
+  {
+   "no": 8,
+   "name": "Chronojell",
+   "rarity": "epic",
+   "category": "crafting",
+   "img": "008_Chronojell.webp",
+   "element": "Time / Metal",
+   "ability": "Clock Pulse",
+   "habitat": "Abandoned workshops",
+   "role": "Crafting",
+   "fn": "Time / Metal · Clock Pulse · Crafting · Habitat: Abandoned workshops"
+  },
+  {
+   "no": 9,
+   "name": "Rosalotl",
+   "rarity": "common",
+   "category": "territory",
+   "img": "009_Rosalotl.webp",
+   "element": "Water / Spirit",
+   "ability": "Restoring Ripple",
+   "habitat": "Warm springs",
+   "role": "Healing",
+   "fn": "Water / Spirit · Restoring Ripple · Healing · Habitat: Warm springs"
+  },
+  {
+   "no": 10,
+   "name": "Cindercarapace",
    "rarity": "rare",
    "category": "crafting",
-   "img": "test-7.svg"
-  },
-  {
-   "name": "Test Creature 8",
-   "rarity": "epic",
-   "category": "territory",
-   "img": "test-8.svg"
-  },
-  {
-   "name": "Test Creature 9",
-   "rarity": "epic",
-   "category": "combat",
-   "img": "test-9.svg"
-  },
-  {
-   "name": "Test Creature 10",
-   "rarity": "legendary",
-   "category": "crafting",
-   "img": "test-10.svg"
+   "img": "010_Cindercarapace.webp",
+   "element": "Fire / Earth",
+   "ability": "Magma Guard",
+   "habitat": "Lava tunnels",
+   "role": "Mining",
+   "fn": "Fire / Earth · Magma Guard · Mining · Habitat: Lava tunnels"
   }
  ]
 }
