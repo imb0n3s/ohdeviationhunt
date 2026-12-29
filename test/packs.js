@@ -20,6 +20,8 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
 
   // 1. who sees / can use the switch
   assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
+  { const n = (k) => data.all().reduce((t, d) => t + d.variants.filter((v) => v.kind === k).length, 0), h = (await get("/hub", own)).t;
+const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("skin")} skins + ${n("variation")} variations`; assert.ok(h.includes(want) && h.includes(`>Once Human (${D + n("skin") + n("variation")})<`), want); console.log("   " + want); }
   const other = await get("/hub", st); assert.equal(other.s, 200);
   assert.ok(!/creature pack|hub\/pack|original creatures|feralight/i.test(other.t));
   for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|feralight|fluffynox|pyrokin/i.test((await get(p, viewer)).t), p);

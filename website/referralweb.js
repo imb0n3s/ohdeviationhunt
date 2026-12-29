@@ -53,9 +53,16 @@ ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p
 <div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>`));
   });
 
+  // dropdown: "Once Human (243)" = deviations + skins + variations, with the breakdown under it (B 2026-12-29); counted live from the lists
+  const sizeOf = (id) => {
+    const list = id === packs.MAIN ? require("../shared/data").all() : packs.all().find((p) => p.id === id)?.creatures || [];
+    const n = (kind) => list.reduce((t, d) => t + d.variants.filter((v) => v.kind === kind).length, 0);
+    const parts = [[list.length, "deviation"], [n("skin"), "skin"], [n("variation"), "variation"]];
+    return { total: parts.reduce((t, [c]) => t + c, 0), text: parts.map(([c, w]) => `${c} ${w}${c === 1 ? "" : "s"}`).join(" + ") };
+  };
   const packCard = (uid) => {
     const cur = packs.forChannel(uid)?.id || packs.MAIN;
-    return `<div class="card"><h2 style="margin-top:0">🧬 Creature pack <span class="muted" style="font-size:.7em">test, only you see this</span></h2><form method="post" action="/hub/pack"><label>Spawn creatures from <select name="pack" aria-label="Creature pack" style="padding:6px">${packs.options().map((o) => `<option value="${esc(o.id)}"${o.id === cur ? " selected" : ""}>${esc(o.name)}${o.count ? ` (${o.count})` : " (default)"}</option>`).join("")}</select></label> <button class="btn">Save</button></form><p class="muted">Only your chat changes, from the next spawn. Starchrom, gloves, grenades and Pods stay the same.</p></div>`;
+    return `<div class="card"><h2 style="margin-top:0">🧬 Creature pack <span class="muted" style="font-size:.7em">test, only you see this</span></h2><form method="post" action="/hub/pack"><label>Spawn creatures from <select name="pack" aria-label="Creature pack" style="padding:6px;max-width:100%">${packs.options().map((o) => `<option value="${esc(o.id)}"${o.id === cur ? " selected" : ""}>${esc(o.name)} (${sizeOf(o.id).total})</option>`).join("")}</select></label> <button class="btn">Save</button></form><p class="muted">${packs.options().map((o) => `<b>${esc(o.name)}:</b> ${sizeOf(o.id).text}`).join("<br>")}</p><p class="muted">Only your chat changes, from the next spawn. Starchrom, gloves, grenades and Pods stay the same.</p></div>`;
   };
   app.post("/hub/pack", form, (req, res, next) => {
     const o = req.get("origin") || req.get("referer") || "";
