@@ -122,6 +122,126 @@
    "habitat": "Lava tunnels",
    "role": "Mining",
    "fn": "Fire / Earth · Magma Guard · Mining · Habitat: Lava tunnels"
+  },
+  {
+   "no": 11,
+   "name": "Lanternook",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "011_Lanternook.webp",
+   "element": "Light / Spirit",
+   "ability": "Guiding Wick",
+   "habitat": "Abandoned shrines and misty woodland paths",
+   "role": "Exploration and lighting",
+   "fn": "Light / Spirit · Guiding Wick · Exploration and lighting · Habitat: Abandoned shrines and misty woodland paths"
+  },
+  {
+   "no": 12,
+   "name": "Cragglut",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "012_Cragglut.webp",
+   "element": "Earth / Crystal",
+   "ability": "Prism Bulwark",
+   "habitat": "Amethyst caves and rocky highlands",
+   "role": "Defense and mining",
+   "fn": "Earth / Crystal · Prism Bulwark · Defense and mining · Habitat: Amethyst caves and rocky highlands"
+  },
+  {
+   "no": 13,
+   "name": "Frostuffle",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "013_Frostuffle.webp",
+   "element": "Ice / Air",
+   "ability": "Rimeflight",
+   "habitat": "Snow-covered alpine forests and frozen peaks",
+   "role": "Aerial scouting and crowd control",
+   "fn": "Ice / Air · Rimeflight · Aerial scouting and crowd control · Habitat: Snow-covered alpine forests and frozen peaks"
+  },
+  {
+   "no": 14,
+   "name": "Mireloom",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "014_Mireloom.webp",
+   "element": "Nature / Toxin",
+   "ability": "Nectar Snare",
+   "habitat": "Humid swamps and carnivorous botanical groves",
+   "role": "Cultivation and crowd control",
+   "fn": "Nature / Toxin · Nectar Snare · Cultivation and crowd control · Habitat: Humid swamps and carnivorous botanical groves"
+  },
+  {
+   "no": 15,
+   "name": "Tinkrill",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "015_Tinkrill.webp",
+   "element": "Metal / Electric",
+   "ability": "Geargrip",
+   "habitat": "Scrapyards and abandoned machine rooms",
+   "role": "Salvaging and repair",
+   "fn": "Metal / Electric · Geargrip · Salvaging and repair · Habitat: Scrapyards and abandoned machine rooms"
+  },
+  {
+   "no": 16,
+   "name": "Umbrawisp",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "016_Umbrawisp.webp",
+   "element": "Shadow / Spirit",
+   "ability": "Veil Glide",
+   "habitat": "Dark caverns and twilight ruins",
+   "role": "Stealth and reconnaissance",
+   "fn": "Shadow / Spirit · Veil Glide · Stealth and reconnaissance · Habitat: Dark caverns and twilight ruins"
+  },
+  {
+   "no": 17,
+   "name": "Duneboggle",
+   "rarity": "common",
+   "category": "combat",
+   "img": "017_Duneboggle.webp",
+   "element": "Earth / Sand",
+   "ability": "Dune Ripple",
+   "habitat": "Dry desert canyons and sandstone dunes",
+   "role": "Resource discovery and traversal",
+   "fn": "Earth / Sand · Dune Ripple · Resource discovery and traversal · Habitat: Dry desert canyons and sandstone dunes"
+  },
+  {
+   "no": 18,
+   "name": "Thundrake",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "018_Thundrake.webp",
+   "element": "Electric / Dragon",
+   "ability": "Thundercrest",
+   "habitat": "Storm-swept mesas and remote mountain ridges",
+   "role": "Aerial combat and power generation",
+   "fn": "Electric / Dragon · Thundercrest · Aerial combat and power generation · Habitat: Storm-swept mesas and remote mountain ridges"
+  },
+  {
+   "no": 19,
+   "name": "Bubblume",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "019_Bubblume.webp",
+   "element": "Water / Nature",
+   "ability": "Bloom Reservoir",
+   "habitat": "Clear springs and submerged gardens",
+   "role": "Water supply and farming",
+   "fn": "Water / Nature · Bloom Reservoir · Water supply and farming · Habitat: Clear springs and submerged gardens"
+  },
+  {
+   "no": 20,
+   "name": "Quillforge",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "020_Quillforge.webp",
+   "element": "Metal / Fire",
+   "ability": "Temperstrike",
+   "habitat": "Geothermal mines and old forge workshops",
+   "role": "Smithing and smelting",
+   "fn": "Metal / Fire · Temperstrike · Smithing and smelting · Habitat: Geothermal mines and old forge workshops"
   }
  ]
 }
