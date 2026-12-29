@@ -530,6 +530,17 @@ function dexPage() {
   return page("All Deviations", `<h1>All Deviations</h1><p>All ${all.length} deviations can appear in chat, pulled from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}`);
 }
 
+// owner-only gallery of the creature packs under test (B 2026-12-29): the dex layout + each creature's number, so B can say which to delete
+function packsPage() {
+  const list = require("../shared/packs").all();
+  const body = list.map((k) => {
+    const all = k.creatures.slice().sort((a, b) => a.no - b.no || a.name.localeCompare(b.name));
+    const n = (r) => all.filter((d) => d.rarity === r).length;
+    return `<h2>${esc(k.name)} <span style="color:var(--muted);font-weight:400">(${all.length})</span></h2><p>${Object.keys(TIERS).map((r) => `<span style="color:${TIERS[r].color}">${n(r)} ${TIERS[r].label}</span>`).join(" · ")}</p><div class="grid">${all.map((d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars"><span>#${String(d.no).padStart(3, "0")}${d.element ? ` · ${esc(d.element)}` : ""}</span></div></div>`).join("")}</div>`;
+  }).join("");
+  return page("Creature packs", `<h1>Creature packs</h1><p class="muted">🔒 Private: only you can open this page.</p>${body}`);
+}
+
 function topPage() {
   // top streams = channels where the most deviations have been secured; everyone (streamers included) is in the top 100
   const streams = db.topStreams(10);
@@ -1036,6 +1047,13 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       console.log(`[admin] ${v.login} spawned in ${c.login}: ${done}`);
     }
     res.redirect(303, "/admin/spawn?done=" + encodeURIComponent(done));
+  });
+  app.get("/admin/packs", (req, res, next) => {
+    const v = viewerOf(req);
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex, nofollow");
+    if (!v) return res.redirect("/login?next=/admin/packs");
+    if (!isOwner(v)) return next(); // same as a page that doesn't exist
+    res.send(packsPage());
   });
   app.get("/admin/nextspawn", (req, res) => {
     const v = viewerOf(req);

@@ -482,6 +482,126 @@
    "habitat": "Shallow coral gardens and sunlit tidal channels",
    "role": "Aquatic cultivation and navigation",
    "fn": "Water / Nature · Reef Bloom · Aquatic cultivation and navigation · Habitat: Shallow coral gardens and sunlit tidal channels"
+  },
+  {
+   "no": 41,
+   "name": "Thornshear",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "041_Thornshear.webp",
+   "element": "Nature / Air",
+   "ability": "Petal Shear",
+   "habitat": "Flowering forest understory and overgrown orchards",
+   "role": "Harvesting and path clearing",
+   "fn": "Nature / Air · Petal Shear · Harvesting and path clearing · Habitat: Flowering forest understory and overgrown orchards"
+  },
+  {
+   "no": 42,
+   "name": "Siltjaw",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "042_Siltjaw.webp",
+   "element": "Earth / Water",
+   "ability": "Silt Surge",
+   "habitat": "Muddy riverbanks and floodplains",
+   "role": "Dredging and wetland defense",
+   "fn": "Earth / Water · Silt Surge · Dredging and wetland defense · Habitat: Muddy riverbanks and floodplains"
+  },
+  {
+   "no": 43,
+   "name": "Bristlebloom",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "043_Bristlebloom.webp",
+   "element": "Nature / Spirit",
+   "ability": "Seed Quills",
+   "habitat": "Autumn woodland floors and bramble thickets",
+   "role": "Cultivation and support",
+   "fn": "Nature / Spirit · Seed Quills · Cultivation and support · Habitat: Autumn woodland floors and bramble thickets"
+  },
+  {
+   "no": 44,
+   "name": "Duneflip",
+   "rarity": "common",
+   "category": "combat",
+   "img": "044_Duneflip.webp",
+   "element": "Earth / Water",
+   "ability": "Sand Skim",
+   "habitat": "Coastal deserts and dry salt basins",
+   "role": "Traversal and water discovery",
+   "fn": "Earth / Water · Sand Skim · Traversal and water discovery · Habitat: Coastal deserts and dry salt basins"
+  },
+  {
+   "no": 45,
+   "name": "Capscout",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "045_Capscout.webp",
+   "element": "Fungal / Light",
+   "ability": "Glow Spore",
+   "habitat": "Damp forest clearings and bioluminescent grottoes",
+   "role": "Farming and illumination",
+   "fn": "Fungal / Light · Glow Spore · Farming and illumination · Habitat: Damp forest clearings and bioluminescent grottoes"
+  },
+  {
+   "no": 46,
+   "name": "Foldwhisp",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "046_Foldwhisp.webp",
+   "element": "Air / Arcane",
+   "ability": "Paper Passage",
+   "habitat": "Abandoned workshops and paper-filled archive halls",
+   "role": "Reconnaissance and courier duties",
+   "fn": "Air / Arcane · Paper Passage · Reconnaissance and courier duties · Habitat: Abandoned workshops and paper-filled archive halls"
+  },
+  {
+   "no": 47,
+   "name": "Puffvolt",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "047_Puffvolt.webp",
+   "element": "Water / Electric",
+   "ability": "Static Puff",
+   "habitat": "Shallow reef channels and stormy lagoons",
+   "role": "Power generation and underwater support",
+   "fn": "Water / Electric · Static Puff · Power generation and underwater support · Habitat: Shallow reef channels and stormy lagoons"
+  },
+  {
+   "no": 48,
+   "name": "Glasslynx",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "048_Glasslynx.webp",
+   "element": "Ice / Crystal",
+   "ability": "Glass Pounce",
+   "habitat": "Glacial ravines and frozen crystal caves",
+   "role": "Traversal and precision combat",
+   "fn": "Ice / Crystal · Glass Pounce · Traversal and precision combat · Habitat: Glacial ravines and frozen crystal caves"
+  },
+  {
+   "no": 49,
+   "name": "Drumble",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "049_Drumble.webp",
+   "element": "Spirit / Metal",
+   "ability": "Resonant Rally",
+   "habitat": "Festival courtyards and abandoned artisan halls",
+   "role": "Team support and coordination",
+   "fn": "Spirit / Metal · Resonant Rally · Team support and coordination · Habitat: Festival courtyards and abandoned artisan halls"
+  },
+  {
+   "no": 50,
+   "name": "Sunstilt",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "050_Sunstilt.webp",
+   "element": "Light / Nature",
+   "ability": "Sunreach",
+   "habitat": "Open grasslands and sunlit elevated groves",
+   "role": "High-reach harvesting and energy support",
+   "fn": "Light / Nature · Sunreach · High-reach harvesting and energy support · Habitat: Open grasslands and sunlit elevated groves"
   }
  ]
 }

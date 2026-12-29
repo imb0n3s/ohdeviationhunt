@@ -32,6 +32,12 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   assert.equal(await post("/hub/pack", own, { pack: "original" }), 303); assert.equal(packs.forChannel("1").id, "original");
   assert.ok((await get("/hub", own)).t.includes('value="original" selected'));
 
+  // private gallery: owner only, every creature with its number
+  { const r = await get("/admin/packs", own); assert.equal(r.s, 200); for (const c of packs.all()[0].creatures) assert.ok(r.t.includes(`<div class="n">${c.name}</div>`) && r.t.includes(`#${String(c.no).padStart(3, "0")}`), c.name);
+    assert.ok((await get("/hub", own)).t.includes("/admin/packs"));
+    for (const c of [st, viewer]) { const x = await get("/admin/packs", c); assert.equal(x.s, 404); assert.ok(!/feralight|fluffynox/i.test(x.t)); }
+    const out = await get("/admin/packs"); assert.equal(out.s, 302); assert.ok(!/feralight|fluffynox/i.test(out.t)); }
+
   // 2. only channel 1 changes, every kind of spawn
   for (let i = 0; i < 3000; i++) { assert.ok(packs.isPackId(game.rollSpawn("1").dev.id)); assert.ok(!packs.isPackId(game.rollSpawn("2").dev.id)); }
   game.startTakeover("1", 1); game.startTakeover("2", 1);

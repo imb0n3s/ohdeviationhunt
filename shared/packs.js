@@ -39,7 +39,7 @@ function build(raw) {
       if (!["variation", "skin"].includes(v.kind)) throw new Error(`"${c.name}" / "${v.name}": kind must be variation or skin`);
       return { name: v.name, kind: v.kind, img: img(v.img) || img(c.img) };
     });
-    return { id: `${id}-${s}`, pack: id, name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false };
+    return { id: `${id}-${s}`, pack: id, no: c.no || 0, element: c.element || "", name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false };
   });
   return { id, name: raw.name, creatures: creatures.sort((a, b) => a.name.localeCompare(b.name)) };
 }
