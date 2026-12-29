@@ -1225,7 +1225,7 @@
   {
    "no": 101,
    "name": "Umberok",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "101_Umberok.webp",
    "element": "Nature / Shadow",
@@ -1249,7 +1249,7 @@
   {
    "no": 103,
    "name": "Griplet",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "103_Griplet.webp",
    "element": "Nature / Crystal",
@@ -1321,7 +1321,7 @@
   {
    "no": 109,
    "name": "Pelagard",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "109_Pelagard.webp",
    "element": "Water / Air",
