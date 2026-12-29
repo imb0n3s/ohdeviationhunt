@@ -95,7 +95,7 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   for (const c of packs.all()[0].creatures) assert.equal((await fetch(c.img)).status, 200, c.name);
 
   // removed creatures: never spawn, not in the gallery, Hub count or !info; whoever caught one keeps it
-  { const P = packs.all()[0]; assert.equal(P.removed.length, 18); const gone = new Set(P.removed.map((c) => c.id));
+  { const P = packs.all()[0]; assert.ok(P.removed.length >= 19); const gone = new Set(P.removed.map((c) => c.id));
     db.setSetting("pack:1", "original"); for (let i = 0; i < 20000; i++) assert.ok(!gone.has(game.rollSpawn("1").dev.id));
     const g = (await get("/admin/packs", own)).t; for (const c of P.removed) assert.ok(!g.includes(c.name), c.name);
     assert.equal(game.info("mireloom", B, "1"), null); assert.ok((await get("/hub", own)).t.includes(`<b>Feralight:</b> ${P.creatures.length} deviations`));

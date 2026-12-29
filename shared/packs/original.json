@@ -739,7 +739,8 @@
    "ability": "Phantom Trail",
    "habitat": "Haunted forests and remote twilight moors",
    "role": "Tracking and stealth escort",
-   "fn": "Shadow / Spirit · Phantom Trail · Tracking and stealth escort · Habitat: Haunted forests and remote twilight moors"
+   "fn": "Shadow / Spirit · Phantom Trail · Tracking and stealth escort · Habitat: Haunted forests and remote twilight moors",
+   "removed": true
   },
   {
    "no": 61,
