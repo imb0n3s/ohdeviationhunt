@@ -1,0 +1,90 @@
+{
+ "id": "original",
+ "name": "Original Creatures",
+ "creatures": [
+  {
+   "name": "Test Creature 1",
+   "rarity": "common",
+   "category": "crafting",
+   "img": "test-1.svg",
+   "variants": [
+    {
+     "name": "Test Variation",
+     "kind": "variation",
+     "img": "test-1-variation.svg"
+    },
+    {
+     "name": "Test Skin",
+     "kind": "skin",
+     "img": "test-1-skin.svg"
+    }
+   ]
+  },
+  {
+   "name": "Test Creature 2",
+   "rarity": "common",
+   "category": "territory",
+   "img": "test-2.svg"
+  },
+  {
+   "name": "Test Creature 3",
+   "rarity": "common",
+   "category": "combat",
+   "img": "test-3.svg"
+  },
+  {
+   "name": "Test Creature 4",
+   "rarity": "uncommon",
+   "category": "crafting",
+   "img": "test-4.svg"
+  },
+  {
+   "name": "Test Creature 5",
+   "rarity": "uncommon",
+   "category": "territory",
+   "img": "test-5.svg"
+  },
+  {
+   "name": "Test Creature 6",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "test-6.svg",
+   "variants": [
+    {
+     "name": "Test Variation",
+     "kind": "variation",
+     "img": "test-6-variation.svg"
+    },
+    {
+     "name": "Test Skin",
+     "kind": "skin",
+     "img": "test-6-skin.svg"
+    }
+   ]
+  },
+  {
+   "name": "Test Creature 7",
+   "rarity": "rare",
+   "category": "crafting",
+   "img": "test-7.svg"
+  },
+  {
+   "name": "Test Creature 8",
+   "rarity": "epic",
+   "category": "territory",
+   "img": "test-8.svg"
+  },
+  {
+   "name": "Test Creature 9",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "test-9.svg"
+  },
+  {
+   "name": "Test Creature 10",
+   "rarity": "legendary",
+   "category": "crafting",
+   "img": "test-10.svg"
+  }
+ ]
+}

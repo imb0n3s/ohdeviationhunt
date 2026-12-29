@@ -1,0 +1,76 @@
+// packs.js — creature packs (B 2026-12-28): a streamer can switch their channel's whole creature list in the Streamer Hub.
+// Same mechanics, wallet, Pods and shop as Once Human; only WHAT spawns changes. "once-human" (the wiki list, data.js) is the default.
+//
+// TEST PHASE: only channels in TESTERS (env PACK_TESTERS, default imbon3s) see the switch or can use a pack. Everyone else
+// always plays Once Human, and nothing on the site mentions packs. Open it to all streamers with PACK_TESTERS=*.
+//
+// A pack = shared/packs/<id>.json: { id, name, creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
+//   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
+//   img = file in ext/packs/<id>/ (or a full https address)
+// Ids are "<pack id>-<name slug>". Once Human ids never contain "-", so the two can't collide and db queries can tell them apart (MAIN_SQL).
+const fs = require("fs");
+const path = require("path");
+const cfg = require("./config");
+const db = require("./db");
+const { TIERS } = require("./rarity");
+
+const DIR = path.join(__dirname, "packs");
+const MAIN = "once-human", MAIN_NAME = "Once Human";
+const TESTERS = (process.env.PACK_TESTERS || "imbon3s").toLowerCase().split(/[\s,]+/).filter(Boolean);
+const CATEGORIES = ["combat", "crafting", "territory"];
+const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+function build(raw) {
+  const id = slug(raw.id);
+  if (!id || !raw.name) throw new Error("needs an id and a name");
+  const img = (f) => (!f ? null : /^https:\/\//.test(f) ? f : `${cfg.BASE_URL}/panel/packs/${id}/${encodeURIComponent(f)}`);
+  const seen = new Set();
+  const creatures = (raw.creatures || []).map((c) => {
+    const s = slug(c.name);
+    if (!s) throw new Error("a creature has no name");
+    if (seen.has(s)) throw new Error(`"${c.name}" is in the list twice`);
+    seen.add(s);
+    if (!TIERS[c.rarity]) throw new Error(`"${c.name}" has an unknown rarity: ${c.rarity}`);
+    if (c.category && !CATEGORIES.includes(c.category)) throw new Error(`"${c.name}" has an unknown category: ${c.category}`);
+    const names = new Set();
+    const variants = (c.variants || []).map((v) => {
+      if (!v.name || names.has(v.name)) throw new Error(`"${c.name}" has a variant with a missing or repeated name`);
+      names.add(v.name);
+      if (!["variation", "skin"].includes(v.kind)) throw new Error(`"${c.name}" / "${v.name}": kind must be variation or skin`);
+      return { name: v.name, kind: v.kind, img: img(v.img) || img(c.img) };
+    });
+    return { id: `${id}-${s}`, pack: id, name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants };
+  });
+  return { id, name: raw.name, creatures: creatures.sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
+// a broken pack file is skipped (logged), never stops the bot or the website
+const PACKS = new Map(), byId = new Map();
+for (const f of fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((x) => x.endsWith(".json")) : []) {
+  try {
+    const p = build(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
+    PACKS.set(p.id, p);
+    for (const c of p.creatures) byId.set(c.id, c);
+  } catch (e) { console.error(`[packs] ${f} skipped: ${e.message}`); }
+}
+
+const isPackId = (id) => String(id || "").includes("-");
+const MAIN_SQL = (col = "deviation") => `instr(${col}, '-')=0`; // only Once Human rows
+const canSwitch = (bid) => TESTERS.includes("*") || TESTERS.includes(String(db.getChannel(bid)?.login || "").toLowerCase());
+
+// the pack a channel plays: { id, name, creatures }, or null = Once Human
+function forChannel(bid) {
+  if (!bid) return null;
+  const p = PACKS.get(db.getSetting(`pack:${bid}`) || "");
+  return p && p.creatures.length && canSwitch(bid) ? p : null;
+}
+function setForChannel(bid, id) {
+  if (!canSwitch(bid)) return false;
+  if (id !== MAIN && !PACKS.get(id)?.creatures.length) return false;
+  db.setSetting(`pack:${bid}`, id === MAIN ? "" : id);
+  return true;
+}
+// what the Hub dropdown offers
+const options = () => [{ id: MAIN, name: MAIN_NAME }, ...[...PACKS.values()].filter((p) => p.creatures.length).map((p) => ({ id: p.id, name: p.name, count: p.creatures.length }))];
+
+module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, MAIN_SQL, canSwitch, forChannel, setForChannel, options };

@@ -65,6 +65,7 @@ function create(fromUid, toLogin, giveList, getList) {
   if (give.length > MAX_PER_SIDE || get.length > MAX_PER_SIDE) return { ok: false, error: "too_many" };
   if (give.some((id) => !db.q.getSpecimen.get(id, fromUid))) return { ok: false, error: "not_yours" };
   if (get.some((id) => !db.q.getSpecimen.get(id, to.user_id))) return { ok: false, error: "not_theirs" };
+  if ([...give.map((id) => db.q.getSpecimen.get(id, fromUid)), ...get.map((id) => db.q.getSpecimen.get(id, to.user_id))].some((sp) => require("../shared/packs").isPackId(sp.deviation))) return { ok: false, error: "pack" };
   const since = now() - EXPIRE_MS;
   if (Q.pendingOut.get(fromUid, since).n >= MAX_OPEN_OUT) return { ok: false, error: "too_many_open" };
   if (Q.pendingPair.get(since, fromUid, to.user_id, to.user_id, fromUid)) return { ok: false, error: "already_open" };
@@ -168,6 +169,7 @@ const pendingCount = (uid) => Q.pendingIn.get(uid, now() - EXPIRE_MS).n;
 const ERR = {
   not_player: "You need to play first — type !secure in chat when a deviation shows up.",
   no_such_player: "No player with that name has played Deviation Hunt yet.",
+  pack: "One of those can't be traded yet.",
   self: "You can't trade with yourself.",
   empty: "Pick at least one of yours and one of theirs.",
   too_many: `Up to ${MAX_PER_SIDE} deviations on each side.`,

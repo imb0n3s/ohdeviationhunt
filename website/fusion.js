@@ -62,6 +62,7 @@ function view(sp) {
 function whyNot(sp, allowedVariants) {
   const dev = data.get(sp.deviation);
   if (!dev) return "Unknown deviation";
+  if (dev.pack) return "This creature can't be fused yet";
   if (!sp.variant) return null;
   if (isChaos(sp.variant)) return "Chaos can't be fused";
   const list = (allowedVariants || []).find((x) => norm(x.deviation) === norm(dev.name));
@@ -248,6 +249,6 @@ const get = (id) => Q.get.get(Number(id));
 const forUser = (uid, n = 20) => Q.forUser.all(uid, n);
 const running = (uid) => Q.running.all(uid);
 const all = (n = 200) => Q.all.all(n);
-const mySpecimens = (uid) => db.q.userSpecimens.all(uid);
+const mySpecimens = (uid) => db.q.userSpecimens.all(uid).filter((sp) => !require("../shared/packs").isPackId(sp.deviation)); // packs: no fusion yet
 
 module.exports = { COST, DURATION, MAX_MIDDLE, plan, board, start, finishDue, reverse, get, forUser, running, all, view, whyNot, mySpecimens };

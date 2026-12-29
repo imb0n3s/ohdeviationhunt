@@ -9,6 +9,7 @@ const path = require("path");
 const vm = require("vm");
 const cfg = require("./config");
 const { rarityOf } = require("./rarity");
+const packs = require("./packs");
 
 const FALLBACK = path.join(__dirname, "combat-fallback.json");
 const REFRESH_MS = 6 * 60 * 60 * 1000;
@@ -107,9 +108,12 @@ function start() {
 }
 
 // Fuzzy lookup by name: "teddy" -> Dr. Teddy, "lonewolf" -> Lonewolf Whisper
-function find(q) {
+// pack = the channel's creature pack (packs.forChannel): its creatures are searched first
+function find(q, pack = null) {
   const s = slug(q);
   if (!s) return null;
+  const own = pack && ((k) => pack.creatures.find((d) => k(d) === s) || pack.creatures.find((d) => k(d).startsWith(s)) || pack.creatures.find((d) => k(d).includes(s)))((d) => slug(d.name));
+  if (own) return own;
   return deviations.find((d) => d.id === s) || deviations.find((d) => d.id.startsWith(s)) || deviations.find((d) => d.id.includes(s)) || null;
 }
 
@@ -146,7 +150,8 @@ function findWithVariant(q) {
 
 module.exports = {
   start, refresh, find, findWithVariant, parse, slug,
-  all: () => deviations,
-  get: (id) => deviations.find((d) => d.id === id),
+  all: () => deviations, // the Once Human list (collections, leaderboards, dex)
+  forChannel: (bid) => packs.forChannel(bid)?.creatures || deviations, // what can spawn in this channel
+  get: (id) => (packs.isPackId(id) ? packs.get(id) : deviations.find((d) => d.id === id)), // any creature, whichever pack
   info: () => ({ count: deviations.length, source, loadedAt }),
 };

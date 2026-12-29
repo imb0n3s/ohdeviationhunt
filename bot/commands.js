@@ -141,7 +141,7 @@ function makeHandler(pool, spawns) {
     const legendaryCmd = (cmd === "!spawn" && /^legend/i.test(args[0] || "")) || (cmd === "!hunt" && /^spawn$/i.test(args[0] || "") && /^legend/i.test(args[1] || ""));
     if (legendaryCmd) {
       if (login !== "imbon3s") return; // only him, anywhere the game runs
-      const pick = game.rollLegendarySpawn();
+      const pick = game.rollLegendarySpawn(bid);
       if (!pick) return reply("No Legendary deviations loaded right now.");
       const r = await spawns.spawn(bid, true, pick);
       if (r.error === "already") return reply("A deviation is already loose — secure it first!");
@@ -267,9 +267,9 @@ function makeHandler(pool, spawns) {
       case "!scrap": return reply(`@${name} scrapping is done in the Securement Pods panel under the stream, or on your collection page (sign in with Twitch): ${cfg.BASE_URL}/me`);
       case "!dev": {
         if (!args.length) return reply(`@${name} usage: !dev <deviation name>`);
-        return reply(game.info(args.join(" "), cfg.BASE_URL) || `@${name} no deviation matches "${args.join(" ")}".`);
+        return reply(game.info(args.join(" "), cfg.BASE_URL, bid) || `@${name} no deviation matches "${args.join(" ")}".`);
       }
-      case "!traits": case "!stats": return reply(game.specimenText(uid, login, name, args.join(" "), cfg.BASE_URL));
+      case "!traits": case "!stats": return reply(game.specimenText(uid, login, name, args.join(" "), cfg.BASE_URL, bid));
       case "!hunttop": case "!leaderboard": return reply(game.top(cfg.BASE_URL));
       case "!todaysleader": case "!todayleader": return reply(game.todaysLeader(bid, spawns.live.has(bid) ? spawns.streamInfo?.get(bid)?.startedAt : null, name));
     }

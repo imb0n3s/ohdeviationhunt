@@ -205,8 +205,8 @@ const q = {
   totalCatches: db.prepare(`SELECT COALESCE((SELECT SUM(count) FROM catches),0) + (SELECT COUNT(*) FROM scrapped) AS n`),
   totalAttempts: db.prepare(`SELECT COALESCE(SUM(attempts),0) AS n FROM players`),
   leaderboard: db.prepare(`SELECT p.user_id, p.display, p.login,
-      COUNT(DISTINCT c.deviation) AS species,
-      COALESCE(SUM(CASE WHEN c.variant<>'' THEN 1 ELSE 0 END),0) AS variants,
+      COUNT(DISTINCT CASE WHEN instr(c.deviation,'-')=0 THEN c.deviation END) AS species, -- '-' = another creature pack (packs.js)
+      COALESCE(SUM(CASE WHEN c.variant<>'' AND instr(c.deviation,'-')=0 THEN 1 ELSE 0 END),0) AS variants,
       COALESCE(SUM(c.count),0) + (SELECT COUNT(*) FROM scrapped s WHERE s.user_id=p.user_id) AS total,
       (p.user_id IN (SELECT broadcaster_id FROM channels WHERE enabled=1)) AS streamer
     FROM players p LEFT JOIN catches c ON c.user_id=p.user_id

@@ -1,0 +1,78 @@
+// node test/packs.js — creature packs (B 2026-12-28): the Hub switch is only there for imbon3s, only his chat changes,
+// and pack catches never touch the x/61 counts, champions, trades, fusion or the 24/7 stream.
+Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "adminkey", DATA_DIR: "/tmp/dhtest-packs", BASE_URL: "http://127.0.0.1:3997" });
+require("fs").rmSync("/tmp/dhtest-packs", { recursive: true, force: true });
+const crypto = require("crypto"), assert = require("assert");
+const web = require("../website/web"), db = require("../shared/db"), data = require("../shared/data"), packs = require("../shared/packs"), game = require("../shared/game");
+const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64url"); return `${b}.${crypto.createHmac("sha256", "adminkey").update(b).digest("base64url")}`; };
+const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login, exp: Date.now() + 1e8, ts: Date.now() });
+(async () => {
+  await data.refresh(); await require("../shared/traits").refresh();
+  const said = [], sp = new game.Spawns(async (b, t) => said.push([b, t]));
+  sp.streamInfo = new Map();
+  const B = "http://127.0.0.1:3997", srv = web.createApp({ spawns: sp, channelCount: 0 }).listen(3997);
+  for (const [id, l] of [["1", "imbon3s"], ["2", "streamy"]]) db.addChannel({ broadcaster_id: id, login: l, display_name: l, joined_via: "test" });
+  const own = sess("1", "imbon3s"), st = sess("2", "streamy"), viewer = sess("3", "viewer");
+  const get = async (p, c) => { const r = await fetch(B + p, { headers: c ? { Cookie: c } : {}, redirect: "manual" }); return { s: r.status, t: await r.text() }; };
+  const post = async (p, c, b, origin = B) => (await fetch(B + p, { method: "POST", redirect: "manual", headers: { ...(c ? { Cookie: c } : {}), Origin: origin, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(b) })).status;
+
+  // 1. who sees / can use the switch
+  assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
+  const other = await get("/hub", st); assert.equal(other.s, 200);
+  assert.ok(!/creature pack|hub\/pack|original creatures/i.test(other.t));
+  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|test creature/i.test((await get(p, viewer)).t), p);
+  assert.equal(await post("/hub/pack", st, { pack: "original" }), 404); assert.equal(await post("/hub/pack", null, { pack: "original" }), 404);
+  assert.equal(await post("/hub/pack", own, { pack: "original" }, "https://evil.example"), 403);
+  db.setSetting("pack:2", "original"); assert.equal(packs.forChannel("2"), null, "a setting alone must not unlock it"); db.setSetting("pack:2", "");
+  await post("/hub/pack", own, { pack: "nope" }); assert.equal(packs.forChannel("1"), null);
+  assert.equal(await post("/hub/pack", own, { pack: "original" }), 303); assert.equal(packs.forChannel("1").id, "original");
+  assert.ok((await get("/hub", own)).t.includes('value="original" selected'));
+
+  // 2. only channel 1 changes, every kind of spawn
+  for (let i = 0; i < 3000; i++) { assert.ok(packs.isPackId(game.rollSpawn("1").dev.id)); assert.ok(!packs.isPackId(game.rollSpawn("2").dev.id)); }
+  game.startTakeover("1", 1); game.startTakeover("2", 1);
+  for (const c of ["1", "2"]) { const { spawn } = await sp.spawn(c, true); assert.ok(spawn.variant); assert.equal(packs.isPackId(spawn.dev.id), c === "1"); await sp.resolve(c); }
+  db.setSetting("takeover:1", "0"); db.setSetting("takeover:2", "0");
+  game.setForcedNext(data.all()[0].id, null);
+  for (const c of ["1", "2"]) { const { spawn } = await sp.spawn(c, true); assert.equal(packs.isPackId(spawn.dev.id), c === "1"); await sp.resolve(c); }
+  game.setForcedNext(null);
+
+  // 3. a real catch (streamer in own chat = 100%), a restart in the middle, then a 2nd one to scrap
+  const c6 = data.get("original-testcreature6"), v = c6.variants[0];
+  game.loadPlayer("1", "imbon3s", "imbon3s"); const before = db.q.getPlayer.get("1").starchrom;
+  await sp.spawn("1", true, { dev: c6, variant: v }); assert.ok(sp.attempt("1", "1", "imbon3s", "imbon3s").includes("100% catch"));
+  const again = new game.Spawns(async () => {}); clearTimeout(sp.active.get("1").timer); again.restore();
+  assert.equal(again.active.get("1").dev.id, c6.id); sp.active.delete("1"); await again.resolve("1");
+  await sp.spawn("1", true, { dev: c6, variant: null }); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
+  assert.ok(db.q.getPlayer.get("1").starchrom > before);
+  const specs = db.q.userSpecimens.all("1"); assert.equal(specs.length, 2);
+  const sum = game.collectionSummary("1"); assert.deepEqual([sum.species, sum.variants, sum.total], [0, 0, 2]);
+  assert.equal(game.podsUsed(db.q.getPlayer.get("1").units ? game.loadPlayer("1", "imbon3s", "imbon3s") : {}) >= 2, true);
+  assert.ok(game.specimenText("1", "imbon3s", "imbon3s", "test creature 6", B, "1").includes("Test Creature 6"));
+  assert.equal(game.info("test creature 6", B, "2"), null); assert.ok(game.info("test creature 6", B, "1").startsWith("Test Creature 6"));
+
+  // 4. pages: his Pods show it, a player without one sees nothing
+  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Original Creatures") && mine.includes("Test Creature 6") && !mine.includes("Test Creature 7")); assert.ok(!mine.includes("fusion left")); assert.ok(mine.includes(`0/${data.all().length}`));
+  game.loadPlayer("3", "viewer", "viewer"); assert.ok(!(await get("/u/viewer", own)).t.includes("Original Creatures"));
+  const pic = await fetch(c6.img); assert.equal(pic.status, 200); assert.ok(pic.headers.get("content-type").includes("svg"));
+
+  // 5. no champion star, no trade, no fusion, nothing on the 24/7 page
+  for (let i = 0; i < 70; i++) db.q.addCatch.run("3", `original-fake${i}`, "", "base", Date.now(), "1");
+  assert.ok(!db.leaderboard(100).some((r) => r.species));
+  const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
+  const vs = db.q.userSpecimens.all("3")[0];
+  assert.equal(require("../website/trade").create("3", "imbon3s", [vs.id], [specs[0].id]).error, "pack");
+  assert.ok(!(await get("/trade/new?with=imbon3s", viewer)).t.includes("Test Creature"));
+  assert.equal(require("../website/fusion").mySpecimens("1").length, 0); assert.ok(require("../website/fusion").whyNot(specs[0], []));
+  const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(!liveSrc.t.includes("Test Creature"));
+
+  // 6. scrap an extra, then switch back
+  assert.ok(game.destroySpecimen("1", specs[0].id).ok); assert.equal(game.destroySpecimen("1", specs[1].id).error, "last_one");
+  await post("/hub/pack", own, { pack: "once-human" }); assert.equal(packs.forChannel("1"), null); assert.ok(!packs.isPackId(game.rollSpawn("1").dev.id));
+
+  // 7. bad pack files are refused with a reason; 259 creatures load
+  assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "shiny" }] }), /rarity/);
+  assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "rare" }, { name: "a", rarity: "rare" }] }), /twice/);
+  assert.equal(packs.build({ id: "x", name: "X", creatures: Array.from({ length: 259 }, (_, i) => ({ name: `C ${i}`, rarity: "common" })) }).creatures.length, 259);
+  console.log("creature packs ✓"); process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });

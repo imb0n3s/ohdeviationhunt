@@ -2,9 +2,10 @@
 const cfg = require("./config");
 const db = require("./db");
 const data = require("./data");
+const packs = require("./packs");
 // Collection Champions (every deviation caught) get a ⭐ after their name in chat (B 2026-12-23)
 let champQ = null;
-const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=?`); const all = data.all().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
+const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=? AND ${packs.MAIN_SQL()}`); const all = data.all().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
 const traits = require("./traits");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
 // Binding Grenades helpers
@@ -178,8 +179,8 @@ function weightedPick(items, weightOf) {
 }
 
 // Pick a deviation: first a rarity tier by weight, then a deviation in it, then maybe a variant
-function rollSpawn() {
-  const all = data.all();
+function rollSpawn(bid) {
+  const all = data.forChannel(bid);
   if (!all.length) return null;
   // the Chaos variation is its own 1-in-375 roll across every spawn
   const chaosDevs = all.filter((d) => d.variants.some(isChaos));
@@ -217,6 +218,7 @@ function setForcedNext(devId, variantName, hours = 3) {
   return f;
 }
 function takeForcedNext(bid) {
+  if (packs.forChannel(bid)) return null; // the owner's pick is a Once Human deviation: not for a channel on another pack
   const f = forcedNext();
   if (!f || f.done.includes(String(bid))) return null;
   const dev = data.get(f.dev);
@@ -227,9 +229,9 @@ function takeForcedNext(bid) {
 }
 
 // a random Legendary (variation/skin/Chaos), weighted like natural spawns — for imbon3s's "!spawn legendary"
-function rollLegendarySpawn() {
+function rollLegendarySpawn(bid) {
   const opts = [];
-  for (const dev of data.all()) for (const v of dev.variants) {
+  for (const dev of data.forChannel(bid)) for (const v of dev.variants) {
     const w = isChaos(v) ? VARIANT.chaos.chance : v.kind === "skin" ? VARIANT.skin.chance : VARIANT.variation.chance;
     opts.push({ dev, variant: v, w });
   }
@@ -436,7 +438,7 @@ class Spawns {
         console.log(`[welcome] ${ch?.login} 3h Legendary Takeover started`);
       }
     } catch (e) { console.error("[welcome]", e.message); }
-    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || ((legendaryHourOn() || takeoverUntil(bid) > Date.now()) && rollLegendarySpawn()) || rollSpawn());
+    const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || ((legendaryHourOn() || takeoverUntil(bid) > Date.now()) && rollLegendarySpawn(bid)) || rollSpawn(bid));
     if (s) s.legendary = traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
     if (!s) { if (welcomeMsg) db.setSetting(`welcome3h:${bid}`, "pending"); return { error: "nodata" }; }
     s.attempts = new Map();
@@ -924,9 +926,10 @@ function starchromText(userId, login, display) {
 
 function collectionSummary(userId) {
   const rows = db.q.listCatches.all(userId);
-  const species = new Set(rows.map((r) => r.deviation));
-  const variants = rows.filter((r) => r.variant).length;
-  const skins = rows.filter((r) => r.variant && r.kind === "skin").length;
+  const main = rows.filter((r) => !packs.isPackId(r.deviation)); // x/61, variations and skins = Once Human only; total = everything
+  const species = new Set(main.map((r) => r.deviation));
+  const variants = main.filter((r) => r.variant).length;
+  const skins = main.filter((r) => r.variant && r.kind === "skin").length;
   const variations = variants - skins;
   const total = rows.reduce((s, r) => s + r.count, 0);
   return { rows, species: species.size, variants, variations, skins, total };
@@ -942,22 +945,22 @@ function dex(userId, login, display, baseUrl) {
 }
 
 
-function info(query, baseUrl) {
-  const d = data.find(query);
+function info(query, baseUrl, bid) {
+  const d = data.find(query, packs.forChannel(bid));
   if (!d) return null;
   const tier = TIERS[d.rarity].label;
   const drops = d.drops.filter((x) => !/:\s*(N\/A|None|TBD)\s*$/i.test(x)).join("; ");
   const extra = d.variants.length ? ` ${d.variants.length} variants/skins to collect.` : "";
   const fn = d.fn ? ` ${d.fn.replace(/\.$/, "")}.` : "";
-  return `${d.name}${fn}${drops ? ` Drops: ${drops}.` : ""}${extra} ${cfg.WIKI_BASE}/Deviation_Main_Page`;
+  return `${d.name}${fn}${drops ? ` Drops: ${drops}.` : ""}${extra}${d.pack ? "" : ` ${cfg.WIKI_BASE}/Deviation_Main_Page`}`;
 }
 
 // !traits [deviation] — your best specimen of that deviation, or your latest catch
-function specimenText(userId, login, display, query, baseUrl) {
+function specimenText(userId, login, display, query, baseUrl, bid) {
   loadPlayer(userId, login, display);
   let sp, dev;
   if (query) {
-    dev = data.find(query);
+    dev = data.find(query, packs.forChannel(bid));
     if (!dev) return `@${display} no deviation matches "${query}".`;
     sp = featuredSpecimen(db.q.specimensOf.all(userId, dev.id), dev); // same one the card features
     if (!sp) return `@${display} you haven't secured a ${dev.name} yet.`;

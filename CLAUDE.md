@@ -285,3 +285,10 @@
   -> public mod list (api.ivr.fi) -> nightly check; unknown = hidden. /health modCheck shows the source last used. Adding the game now also signs them in on the site.
 - NO 24/7 PROMO IN STREAMERS' CHATS (B 2026-12-28): chat replies never mention/link the 24/7 stream (game.js allDayLink returns ""; it fed the first-throw welcome and the "!daily only works while live" reply). Don't add it back anywhere in chat.
   In its place (B 2026-12-28) both replies link the player's own Securement Pods page (game.js podsLink: <BASE_URL>/u/<login>, "View, scrap or trade your deviations").
+
+- CREATURE PACKS (B 2026-12-28, TEST: imbon3s only): shared/packs.js + shared/packs/<id>.json (format in the file header), pictures in ext/packs/<id>/. A channel's whole
+  creature list can be switched on /hub (POST /hub/pack, setting pack:<bid>); same mechanics, wallet and Pods. The switch is shown and works ONLY for channels in
+  PACK_TESTERS (env, default imbon3s; * = everyone). B: nobody else may know the Hub has it, so don't mention it on the site, wiki, Hub News or in chat until he says so.
+  Pack ids contain "-", Once Human ids never do (packs.isPackId / MAIN_SQL). While testing, pack creatures count in "total caught" but not in x/61, champions or variants,
+  and are left out of trades, fusion, the Twitch panel list and the 24/7 page; they show on /u/<login> only for a player who caught one.
+  "original" = 10 numbered test creatures until B sends his 259. New/changed creatures = shared/ push (bot restarts). Test: node test/packs.js.

@@ -8,6 +8,7 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
   const form = express.urlencoded({ extended: false, limit: "1kb" });
   const news = require("./hubnews")(app, { page, esc, viewerOf, isOwner, cfg, express }); // the Hub's News tab
   require("./giftcardweb")(app, { page, esc, fmt, viewerOf, isOwner, cfg, express, tabs: news.tabs }); // the Hub's Gift Card tab (B 2026-12-26)
+  const packs = require("../shared/packs"); // creature packs: the switch only exists for channels allowed to test it
   const modbot = require("./modbot")({ esc }); // "Make the bot a mod" card (B 2026-12-27)
   // the referral link
   app.get("/r/:login([A-Za-z0-9_]{1,40})", (req, res) => {
@@ -44,11 +45,27 @@ ${needsMod ? `<div class="card" style="border:2px solid #fbbf24"><h2 style="marg
 <p class="muted">Every ${mp.goal} deviations caught in your chat = 1 Legendary Takeover hour. Every streamer you refer who reaches ${ref.GOAL} catches = ${ref.REWARD_LAUNCHES} hours + ${fmt(ref.REWARD_STARCHROM)} Starchrom.</p></div>
 ${(() => { try { const gc = require("../shared/giftcard"), g = gc.status(v.uid); return `<div class="card"><h2 style="margin-top:0">💵 Earn a ${gc.RULES.prize}</h2><p style="margin:0 0 6px">${g.steps.streamers}/${gc.RULES.streamers} streamers referred · ${g.steps.at100}/${gc.RULES.streamers} at ${gc.RULES.streamerGoal} catches · ${g.steps.players}/${gc.RULES.players} new players from your stream. <b>${gc.slotsLeft()} of ${gc.cap()} payouts left.</b></p><a href="/hub/giftcard">See your progress and the rules →</a></div>`; } catch { return ""; } })()}
 <div class="card"><h2 style="margin-top:0">⏱️ Spawn timer</h2>${(() => { const g = require("../shared/game"), cur = g.spawnMinutes(v.uid); return `<form method="post" action="/hub/timer"><label>A deviation spawns in your chat every <select name="min" aria-label="Minutes" style="padding:6px">${Array.from({ length: g.SPAWN_MAX - g.SPAWN_MIN + 1 }, (_, i) => g.SPAWN_MIN + i).map((m) => `<option value="${m}"${m === cur ? " selected" : ""}>${m} minutes${m === g.SPAWN_DEFAULT ? " (default)" : ""}</option>`).join("")}</select></label> <button class="btn">Save</button></form><p class="muted">Pick anything from ${g.SPAWN_MIN} to ${g.SPAWN_MAX} minutes. A change applies from the next spawn.</p>`; })()}</div>
+${packs.canSwitch(v.uid) ? packCard(v.uid) : ""}
 <div class="card"><h2 style="margin-top:0">🎙️ Your streamer perks</h2><p style="margin:0">When you throw <code>!secure</code> in your own chat you <b>always catch it</b>, Legendaries and Chaos included.</p></div>
 <div class="card"><h2 style="margin-top:0">🎁 Your referral link</h2><p><input readonly value="${esc(link)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Or have them type <code>!join ${esc(v.login)}</code> in <a href="https://twitch.tv/${esc(db.getBotAccount()?.login || "ohdeviationhunt")}">the bot's chat</a>.</p>
 <h3>Streamers you brought in</h3>${rows ? `<table class="fz-list"><tr><th>Streamer</th><th>Joined</th><th>Deviations caught</th><th>Status</th></tr>${rows}</table>` : `<p class="muted">Nobody yet — share your link!</p>`}</div>
 ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p>Add a <b>Browser</b> source in OBS (600 × 600) with this link:</p><p><input readonly value="${esc(obs)}" style="width:100%;max-width:520px;padding:8px" onclick="this.select()"></p><p class="muted">Keep it private. More options on <a href="/streamers#obs">For Streamers</a>.</p></div>` : ""}
 <div class="card"><h2 style="margin-top:0">How referrals work</h2>${rules}</div>`));
+  });
+
+  const packCard = (uid) => {
+    const cur = packs.forChannel(uid)?.id || packs.MAIN;
+    return `<div class="card"><h2 style="margin-top:0">🧬 Creature pack <span class="muted" style="font-size:.7em">test, only you see this</span></h2><form method="post" action="/hub/pack"><label>Spawn creatures from <select name="pack" aria-label="Creature pack" style="padding:6px">${packs.options().map((o) => `<option value="${esc(o.id)}"${o.id === cur ? " selected" : ""}>${esc(o.name)}${o.count ? ` (${o.count})` : " (default)"}</option>`).join("")}</select></label> <button class="btn">Save</button></form><p class="muted">Only your chat changes, from the next spawn. Starchrom, gloves, grenades and Pods stay the same.</p></div>`;
+  };
+  app.post("/hub/pack", form, (req, res, next) => {
+    const o = req.get("origin") || req.get("referer") || "";
+    if (o && !o.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
+    const v = viewerOf(req), ch = v && db.getChannel(v.uid);
+    if (!ch || !ch.enabled || !packs.canSwitch(v.uid)) return next(); // same as a page that doesn't exist
+    const ok = packs.setForChannel(v.uid, String(req.body.pack || ""));
+    const name = packs.forChannel(v.uid)?.name || packs.MAIN_NAME;
+    if (ok) console.log(`[hub] ${ch.login} switched creature pack to ${name}`);
+    res.redirect(303, `/hub?${ok ? "ok=1&" : ""}m=${encodeURIComponent(ok ? `Creature pack saved: ${name}, starting from the next spawn.` : "That pack isn't available.")}`);
   });
 
   app.post("/hub/timer", form, (req, res) => {

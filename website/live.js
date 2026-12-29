@@ -39,13 +39,13 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const caughtSinceQ = db.raw.prepare(`SELECT COALESCE(SUM(caught),0) AS n FROM spawn_log WHERE broadcaster_id=? AND ts>=?`);
 const recentQ = db.raw.prepare(`SELECT s.deviation, s.variant, s.power, s.mood, s.caught_at, p.display, c.display_name AS chan
   FROM specimens s JOIN players p ON p.user_id=s.user_id LEFT JOIN channels c ON c.broadcaster_id=s.channel
-  ORDER BY s.caught_at DESC LIMIT ?`);
+  WHERE instr(s.deviation,'-')=0 ORDER BY s.caught_at DESC LIMIT ?`); // creature packs under test stay off the 24/7 stream (packs.js)
 
 // Legendary catches (variations / skins / Chaos) on OTHER channels in the last few minutes -> BREAKING NEWS on the ticker (B 2026-10-08)
 const BREAKING_MS = 3 * 60 * 1000;
 const breakingQ = db.raw.prepare(`SELECT s.id, s.deviation, s.variant, s.power, s.mood, s.caught_at, p.display, c.display_name AS chan, c.login
   FROM specimens s JOIN players p ON p.user_id=s.user_id JOIN channels c ON c.broadcaster_id=s.channel
-  WHERE (s.variant<>'' OR (s.power=5 AND s.mood=5)) AND s.caught_at>=? ORDER BY s.caught_at DESC LIMIT 10`);
+  WHERE instr(s.deviation,'-')=0 AND (s.variant<>'' OR (s.power=5 AND s.mood=5)) AND s.caught_at>=? ORDER BY s.caught_at DESC LIMIT 10`);
 
 // accepted trades in the last few minutes -> one-shot BREAKING NEWS on the ticker (B 2026-10-12)
 let tradesQ = null;
@@ -108,7 +108,7 @@ function liveData(pool, ch) {
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
     totalDevs: data.all().length,
     // how many players have every deviation (B 2026-12-23)
-    champCount: (() => { try { return db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(data.all().length).n; } catch { return 0; } })(),
+    champCount: (() => { try { return db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches WHERE instr(deviation,'-')=0 GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(data.all().length).n; } catch { return 0; } })(),
     channelCount: db.listEnabledChannels().length, playerCount: db.countPlayers(), // header totals (B 2026-12-23)
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
     shopSlides: shopSlides(),
