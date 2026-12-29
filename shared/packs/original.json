@@ -6,7 +6,7 @@
   {
    "no": 1,
    "name": "Fluffynox",
-   "rarity": "rare",
+   "rarity": "legendary",
    "category": "combat",
    "img": "001_Fluffynox.webp",
    "element": "Cosmic",
@@ -18,7 +18,7 @@
   {
    "no": 2,
    "name": "Pyrokin",
-   "rarity": "uncommon",
+   "rarity": "legendary",
    "category": "combat",
    "img": "002_Pyrokin.webp",
    "element": "Fire",
@@ -30,7 +30,7 @@
   {
    "no": 3,
    "name": "Aquarix",
-   "rarity": "uncommon",
+   "rarity": "legendary",
    "category": "combat",
    "img": "003_Aquarix.webp",
    "element": "Water",
