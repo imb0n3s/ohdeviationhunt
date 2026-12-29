@@ -435,7 +435,7 @@
   {
    "no": 36,
    "name": "Drillmere",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "036_Drillmere.webp",
    "element": "Earth / Metal",
@@ -549,7 +549,7 @@
   {
    "no": 45,
    "name": "Capscout",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "045_Capscout.webp",
    "element": "Fungal / Light",
@@ -561,7 +561,7 @@
   {
    "no": 46,
    "name": "Foldwhisp",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "046_Foldwhisp.webp",
    "element": "Air / Arcane",
@@ -573,7 +573,7 @@
   {
    "no": 47,
    "name": "Puffvolt",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "047_Puffvolt.webp",
    "element": "Water / Electric",
