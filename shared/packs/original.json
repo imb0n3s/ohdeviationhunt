@@ -602,6 +602,126 @@
    "habitat": "Open grasslands and sunlit elevated groves",
    "role": "High-reach harvesting and energy support",
    "fn": "Light / Nature · Sunreach · High-reach harvesting and energy support · Habitat: Open grasslands and sunlit elevated groves"
+  },
+  {
+   "no": 51,
+   "name": "Veyraven",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "051_Veyraven.webp",
+   "element": "Shadow / Air",
+   "ability": "Night Dispatch",
+   "habitat": "High cliffs, storm-dark forests and old watchtowers",
+   "role": "Courier work and aerial reconnaissance",
+   "fn": "Shadow / Air · Night Dispatch · Courier work and aerial reconnaissance · Habitat: High cliffs, storm-dark forests and old watchtowers"
+  },
+  {
+   "no": 52,
+   "name": "Furnabull",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "052_Furnabull.webp",
+   "element": "Fire / Earth",
+   "ability": "Forge Stampede",
+   "habitat": "Volcanic grasslands and geothermal valleys",
+   "role": "Heavy hauling and furnace support",
+   "fn": "Fire / Earth · Forge Stampede · Heavy hauling and furnace support · Habitat: Volcanic grasslands and geothermal valleys"
+  },
+  {
+   "no": 53,
+   "name": "Hollowhour",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "053_Hollowhour.webp",
+   "element": "Time / Spirit",
+   "ability": "Hourglass Echo",
+   "habitat": "Forgotten observatories and ruined clock chambers",
+   "role": "Navigation and temporal support",
+   "fn": "Time / Spirit · Hourglass Echo · Navigation and temporal support · Habitat: Forgotten observatories and ruined clock chambers"
+  },
+  {
+   "no": 54,
+   "name": "Sprigbit",
+   "rarity": "common",
+   "category": "combat",
+   "img": "054_Sprigbit.webp",
+   "element": "Nature / Earth",
+   "ability": "Seed Cache",
+   "habitat": "Woodland roots, herb gardens and grassland burrows",
+   "role": "Seed gathering and farming",
+   "fn": "Nature / Earth · Seed Cache · Seed gathering and farming · Habitat: Woodland roots, herb gardens and grassland burrows"
+  },
+  {
+   "no": 55,
+   "name": "Marrowtide",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "055_Marrowtide.webp",
+   "element": "Water / Shadow",
+   "ability": "Abyss Rush",
+   "habitat": "Deep ocean channels and submerged canyons",
+   "role": "Aquatic combat and rapid underwater transport",
+   "fn": "Water / Shadow · Abyss Rush · Aquatic combat and rapid underwater transport · Habitat: Deep ocean channels and submerged canyons"
+  },
+  {
+   "no": 56,
+   "name": "Glintskimmer",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "056_Glintskimmer.webp",
+   "element": "Air / Light",
+   "ability": "Sun Glint",
+   "habitat": "Sunny streams and reed-fringed ponds",
+   "role": "Pollination and aerial gathering",
+   "fn": "Air / Light · Sun Glint · Pollination and aerial gathering · Habitat: Sunny streams and reed-fringed ponds"
+  },
+  {
+   "no": 57,
+   "name": "Grimquartz",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "057_Grimquartz.webp",
+   "element": "Earth / Crystal",
+   "ability": "Citadel Guard",
+   "habitat": "Ruined citadels and carved mountain sanctuaries",
+   "role": "Fortification and defense",
+   "fn": "Earth / Crystal · Citadel Guard · Fortification and defense · Habitat: Ruined citadels and carved mountain sanctuaries"
+  },
+  {
+   "no": 58,
+   "name": "Mudmunch",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "058_Mudmunch.webp",
+   "element": "Water / Earth",
+   "ability": "Mud Bath",
+   "habitat": "Wide slow rivers and muddy marshlands",
+   "role": "Recovery support and irrigation",
+   "fn": "Water / Earth · Mud Bath · Recovery support and irrigation · Habitat: Wide slow rivers and muddy marshlands"
+  },
+  {
+   "no": 59,
+   "name": "Pillume",
+   "rarity": "common",
+   "category": "combat",
+   "img": "059_Pillume.webp",
+   "element": "Metal / Earth",
+   "ability": "Roll Haul",
+   "habitat": "Mineral-rich soil and abandoned machine depots",
+   "role": "Small cargo transport and salvage",
+   "fn": "Metal / Earth · Roll Haul · Small cargo transport and salvage · Habitat: Mineral-rich soil and abandoned machine depots"
+  },
+  {
+   "no": 60,
+   "name": "Vesperhound",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "060_Vesperhound.webp",
+   "element": "Shadow / Spirit",
+   "ability": "Phantom Trail",
+   "habitat": "Haunted forests and remote twilight moors",
+   "role": "Tracking and stealth escort",
+   "fn": "Shadow / Spirit · Phantom Trail · Tracking and stealth escort · Habitat: Haunted forests and remote twilight moors"
   }
  ]
 }
