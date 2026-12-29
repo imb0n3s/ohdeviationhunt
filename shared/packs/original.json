@@ -722,6 +722,126 @@
    "habitat": "Haunted forests and remote twilight moors",
    "role": "Tracking and stealth escort",
    "fn": "Shadow / Spirit · Phantom Trail · Tracking and stealth escort · Habitat: Haunted forests and remote twilight moors"
+  },
+  {
+   "no": 61,
+   "name": "Frostglaive",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "061_Frostglaive.webp",
+   "element": "Ice / Water",
+   "ability": "Glacier Break",
+   "habitat": "Arctic beaches and drifting glacier fields",
+   "role": "Ice traversal and heavy rescue transport",
+   "fn": "Ice / Water · Glacier Break · Ice traversal and heavy rescue transport · Habitat: Arctic beaches and drifting glacier fields"
+  },
+  {
+   "no": 62,
+   "name": "Tempestbrach",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "062_Tempestbrach.webp",
+   "element": "Electric / Air",
+   "ability": "Storm Swing",
+   "habitat": "Storm-swept canopy forests and suspended ruins",
+   "role": "Elevated transport and power gathering",
+   "fn": "Electric / Air · Storm Swing · Elevated transport and power gathering · Habitat: Storm-swept canopy forests and suspended ruins"
+  },
+  {
+   "no": 63,
+   "name": "Veilray",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "063_Veilray.webp",
+   "element": "Water / Air",
+   "ability": "Current Veil",
+   "habitat": "Open ocean shelves and mist-filled coastal caves",
+   "role": "Aquatic navigation and escort",
+   "fn": "Water / Air · Current Veil · Aquatic navigation and escort · Habitat: Open ocean shelves and mist-filled coastal caves"
+  },
+  {
+   "no": 64,
+   "name": "Ferripede",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "064_Ferripede.webp",
+   "element": "Metal / Toxin",
+   "ability": "Corrosion Crawl",
+   "habitat": "Abandoned refineries and mineral-rich ravines",
+   "role": "Salvage and obstacle clearing",
+   "fn": "Metal / Toxin · Corrosion Crawl · Salvage and obstacle clearing · Habitat: Abandoned refineries and mineral-rich ravines"
+  },
+  {
+   "no": 65,
+   "name": "Northveil",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "065_Northveil.webp",
+   "element": "Arcane / Metal",
+   "ability": "True Bearing",
+   "habitat": "Old navigation stations and foggy mountain passes",
+   "role": "Pathfinding and expedition support",
+   "fn": "Arcane / Metal · True Bearing · Pathfinding and expedition support · Habitat: Old navigation stations and foggy mountain passes"
+  },
+  {
+   "no": 66,
+   "name": "Mosshelix",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "066_Mosshelix.webp",
+   "element": "Nature / Earth",
+   "ability": "Verdant Trail",
+   "habitat": "Damp stone walls and shaded fern gardens",
+   "role": "Soil enrichment and garden care",
+   "fn": "Nature / Earth · Verdant Trail · Soil enrichment and garden care · Habitat: Damp stone walls and shaded fern gardens"
+  },
+  {
+   "no": 67,
+   "name": "Ashplume",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "067_Ashplume.webp",
+   "element": "Fire / Air",
+   "ability": "Thermal Lift",
+   "habitat": "Volcanic marshes and warm mineral springs",
+   "role": "Aerial lifting and drying support",
+   "fn": "Fire / Air · Thermal Lift · Aerial lifting and drying support · Habitat: Volcanic marshes and warm mineral springs"
+  },
+  {
+   "no": 68,
+   "name": "Dockle",
+   "rarity": "common",
+   "category": "combat",
+   "img": "068_Dockle.webp",
+   "element": "Water / Metal",
+   "ability": "Shell Stow",
+   "habitat": "Rocky tide pools and abandoned harbor docks",
+   "role": "Coastal gathering and small-item transport",
+   "fn": "Water / Metal · Shell Stow · Coastal gathering and small-item transport · Habitat: Rocky tide pools and abandoned harbor docks"
+  },
+  {
+   "no": 69,
+   "name": "Chromavane",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "069_Chromavane.webp",
+   "element": "Nature / Light",
+   "ability": "Prism Fade",
+   "habitat": "Canopy gardens and sunlit crystal groves",
+   "role": "Stealth scouting and mineral discovery",
+   "fn": "Nature / Light · Prism Fade · Stealth scouting and mineral discovery · Habitat: Canopy gardens and sunlit crystal groves"
+  },
+  {
+   "no": 70,
+   "name": "Hushorgan",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "070_Hushorgan.webp",
+   "element": "Spirit / Sound",
+   "ability": "Still Choir",
+   "habitat": "Silent cathedral ruins and resonant underground chambers",
+   "role": "Anomaly containment and sound suppression",
+   "fn": "Spirit / Sound · Still Choir · Anomaly containment and sound suppression · Habitat: Silent cathedral ruins and resonant underground chambers"
   }
  ]
 }
