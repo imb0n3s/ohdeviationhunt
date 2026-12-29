@@ -805,7 +805,7 @@
   {
    "no": 66,
    "name": "Mosshelix",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "066_Mosshelix.webp",
    "element": "Nature / Earth",
@@ -889,7 +889,7 @@
   {
    "no": 73,
    "name": "Reefbastion",
-   "rarity": "epic",
+   "rarity": "common",
    "category": "combat",
    "img": "073_Reefbastion.webp",
    "element": "Water / Crystal",
