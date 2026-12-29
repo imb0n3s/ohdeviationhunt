@@ -362,6 +362,126 @@
    "habitat": "Flooded grasslands and river deltas",
    "role": "Wetland traversal and harvesting",
    "fn": "Nature / Earth · Marsh Step · Wetland traversal and harvesting · Habitat: Flooded grasslands and river deltas"
+  },
+  {
+   "no": 31,
+   "name": "Cairnkin",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "031_Cairnkin.webp",
+   "element": "Earth / Spirit",
+   "ability": "Cairn Ward",
+   "habitat": "Mossy trail markers and ancient mountain paths",
+   "role": "Base defense and stone gathering",
+   "fn": "Earth / Spirit · Cairn Ward · Base defense and stone gathering · Habitat: Mossy trail markers and ancient mountain paths"
+  },
+  {
+   "no": 32,
+   "name": "Steepuff",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "032_Steepuff.webp",
+   "element": "Fire / Water",
+   "ability": "Steam Kettle",
+   "habitat": "Warm kitchens, hot springs and abandoned tea houses",
+   "role": "Cooking and steam-powered crafting",
+   "fn": "Fire / Water · Steam Kettle · Cooking and steam-powered crafting · Habitat: Warm kitchens, hot springs and abandoned tea houses"
+  },
+  {
+   "no": 33,
+   "name": "Tidebraid",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "033_Tidebraid.webp",
+   "element": "Water / Arcane",
+   "ability": "Eightfold Current",
+   "habitat": "Kelp forests, reefs and submerged vaults",
+   "role": "Underwater gathering and crowd control",
+   "fn": "Water / Arcane · Eightfold Current · Underwater gathering and crowd control · Habitat: Kelp forests, reefs and submerged vaults"
+  },
+  {
+   "no": 34,
+   "name": "Echolet",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "034_Echolet.webp",
+   "element": "Shadow / Air",
+   "ability": "Echo Map",
+   "habitat": "Echoing caves and abandoned bell towers",
+   "role": "Scouting and navigation",
+   "fn": "Shadow / Air · Echo Map · Scouting and navigation · Habitat: Echoing caves and abandoned bell towers"
+  },
+  {
+   "no": 35,
+   "name": "Lichenloop",
+   "rarity": "common",
+   "category": "combat",
+   "img": "035_Lichenloop.webp",
+   "element": "Nature / Earth",
+   "ability": "Moss Stitch",
+   "habitat": "Temperate woodland floors and damp stone ruins",
+   "role": "Cultivation and soil restoration",
+   "fn": "Nature / Earth · Moss Stitch · Cultivation and soil restoration · Habitat: Temperate woodland floors and damp stone ruins"
+  },
+  {
+   "no": 36,
+   "name": "Drillmere",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "036_Drillmere.webp",
+   "element": "Earth / Metal",
+   "ability": "Deepcore Dig",
+   "habitat": "Rocky burrows and mineral-rich cave systems",
+   "role": "Mining and excavation",
+   "fn": "Earth / Metal · Deepcore Dig · Mining and excavation · Habitat: Rocky burrows and mineral-rich cave systems"
+  },
+  {
+   "no": 37,
+   "name": "Nimbusheep",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "037_Nimbusheep.webp",
+   "element": "Air / Light",
+   "ability": "Cloud Fleece",
+   "habitat": "High meadows, gentle cloud banks and mountain farms",
+   "role": "Cooling and crop irrigation",
+   "fn": "Air / Light · Cloud Fleece · Cooling and crop irrigation · Habitat: High meadows, gentle cloud banks and mountain farms"
+  },
+  {
+   "no": 38,
+   "name": "Masquindle",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "038_Masquindle.webp",
+   "element": "Spirit / Arcane",
+   "ability": "Masquerade Veil",
+   "habitat": "Forgotten theaters and festival ruins",
+   "role": "Distraction and stealth support",
+   "fn": "Spirit / Arcane · Masquerade Veil · Distraction and stealth support · Habitat: Forgotten theaters and festival ruins"
+  },
+  {
+   "no": 39,
+   "name": "Rivetusk",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "039_Rivetusk.webp",
+   "element": "Metal / Fire",
+   "ability": "Rivet Charge",
+   "habitat": "Industrial ruins and geothermal steelworks",
+   "role": "Heavy transport and obstacle clearing",
+   "fn": "Metal / Fire · Rivet Charge · Heavy transport and obstacle clearing · Habitat: Industrial ruins and geothermal steelworks"
+  },
+  {
+   "no": 40,
+   "name": "Coralcrest",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "040_Coralcrest.webp",
+   "element": "Water / Nature",
+   "ability": "Reef Bloom",
+   "habitat": "Shallow coral gardens and sunlit tidal channels",
+   "role": "Aquatic cultivation and navigation",
+   "fn": "Water / Nature · Reef Bloom · Aquatic cultivation and navigation · Habitat: Shallow coral gardens and sunlit tidal channels"
   }
  ]
 }
