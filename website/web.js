@@ -41,6 +41,7 @@ const getCookie = (req, name) => (req.headers.cookie || "").split(";").map((c) =
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => Number(n).toLocaleString("en-US");
 
+const SITE_HOSTS = ["deviationhunt.com", "deviationhunt.ohwikiguide.com"]; // every address the site is served on
 function page(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title === cfg.BOT_NAME ? "Deviation Hunt — the Once Human deviation-catching game for Twitch chat" : `${title} · Deviation Hunt`)}</title>
@@ -688,6 +689,20 @@ function createApp(pool) {
     if (host.endsWith(".up.railway.app") && !cfg.BASE_URL.includes(host) && req.method === "GET" && !/^\/(ext|panel|auth|health|setup|admin)\b/.test(req.path)) {
       return res.redirect(301, cfg.BASE_URL + req.originalUrl);
     }
+    next();
+  });
+  // Two addresses, one main (B 2026-12-29): deviationhunt.com shows the same site as BASE_URL until the move. Twitch sends sign-ins
+  // back to BASE_URL, so on the other address every sign-in link hops there first (its login cookie has to be set there). The Link
+  // header tells Google which copy is the main one. Both follow BASE_URL, so they flip by themselves on moving day.
+  const mainHost = new URL(cfg.BASE_URL).host;
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const host = String(req.headers.host || "").toLowerCase();
+    const mainUrl = cfg.BASE_URL + "/" + req.originalUrl.replace(/^\/+/, "").replace(/[<>"\s]/g, encodeURIComponent);
+    if (host !== mainHost && SITE_HOSTS.includes(host) && /^\/(login|logout|mod-bot|setup|auth\/twitch)\/?$/i.test(req.path)) {
+      return res.set("Cache-Control", "no-store").redirect(302, mainUrl);
+    }
+    if (!/^\/(ext|panel|auth|health|setup|admin|api)\b/.test(req.path)) res.set("Link", `<${mainUrl}>; rel="canonical"`);
     next();
   });
   require("./extension").mount(app);

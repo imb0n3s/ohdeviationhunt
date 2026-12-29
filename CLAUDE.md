@@ -32,6 +32,9 @@
   move it back to Hosted Test (the button opens a "Move" confirm dialog — click it), then RELOAD the status page and confirm "Current Status: Hosted Test"
   (the move can silently fail); in Local Test the panel loads from localhost and shows blank.
   Panel zip: `npm run zip:ext`, commit a copy to docs/ext-assets/ (git add -f), upload in the Files tab.
+- deviationhunt.com (B bought it 2026-12-29, Namecheap DNS: ALIAS @ -> giq4moul.up.railway.app) shows the same site but is NOT the main
+  address yet: B wants it set up first, don't move until he says. website/web.js SITE_HOSTS sends its sign-in links to BASE_URL and
+  sends a canonical Link header. Moving = Twitch redirect URLs, then BASE_URL env, then forward old pages (keep /ext, /panel, /obs-source, /stripe).
 - Site lives at https://deviationhunt.ohwikiguide.com (Railway custom domain; Cloudflare CNAME
   deviationhunt -> wlw9g11p.up.railway.app, DNS only). BASE_URL env is set to it. The old
   *.up.railway.app address 301-redirects pages; /ext, /auth, /health still answer there.
