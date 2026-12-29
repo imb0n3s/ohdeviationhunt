@@ -1165,7 +1165,7 @@
   {
    "no": 96,
    "name": "Pearlphage",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "096_Pearlphage.webp",
    "element": "Water / Crystal",
@@ -1177,7 +1177,7 @@
   {
    "no": 97,
    "name": "Frostmaul",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "097_Frostmaul.webp",
    "element": "Ice / Earth",
@@ -1237,7 +1237,7 @@
   {
    "no": 102,
    "name": "Tuskflare",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "102_Tuskflare.webp",
    "element": "Fire / Earth",
