@@ -408,7 +408,7 @@ function collectionPage(p, viewer, msg) {
     const shiny = top ? ` shiny${top.kind === "skin" ? " skin" : ""}` : "";
     const sp = feat || best.get(d.id);
     // trait slots 1-3 as a list (used for the main card and every extra specimen)
-    const slots = (x) => `<ul class="tr">${[[1, x.t1, x.t1_level], [2, x.t2], [3, x.t3]].map(([slot, key, lvl]) => (key ? `<li title="${esc(traits.traitEffect(slot, key, lvl, x.variant, d.category))}"><b>${slot}</b>${esc(traits.traitName(slot, key, lvl, x.variant, d.category))}</li>` : `<li class="empty"><b>${slot}</b>Empty slot</li>`)).join("")}</ul>`;
+    const slots = (x) => d.noTraits ? "" : `<ul class="tr">${[[1, x.t1, x.t1_level], [2, x.t2], [3, x.t3]].map(([slot, key, lvl]) => (key ? `<li title="${esc(traits.traitEffect(slot, key, lvl, x.variant, d.category))}"><b>${slot}</b>${esc(traits.traitName(slot, key, lvl, x.variant, d.category))}</li>` : `<li class="empty"><b>${slot}</b>Empty slot</li>`)).join("")}</ul>`;
     const spHtml = sp ? `<div class="sp"><div class="pm"><span title="Skill Rating (Deviant Power)">Skill ${sp.power}/5</span><span title="Activity Rating (Mood)">Activity ${sp.mood}/5</span></div>${d.pack ? "" : `<div class="fz${(sp.fuse_left ?? 1) ? "" : " none"}">🧬 ${sp.fuse_left ?? 1} fusion${(sp.fuse_left ?? 1) === 1 ? "" : "s"} left</div>`}
 ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""}</div>` : "";
     // signed-in owner: scrap any extra specimen (you always keep at least one)

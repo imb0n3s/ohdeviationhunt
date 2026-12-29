@@ -21,8 +21,8 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   // 1. who sees / can use the switch
   assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
   const other = await get("/hub", st); assert.equal(other.s, 200);
-  assert.ok(!/creature pack|hub\/pack|original creatures/i.test(other.t));
-  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|fluffynox|pyrokin/i.test((await get(p, viewer)).t), p);
+  assert.ok(!/creature pack|hub\/pack|original creatures|feralight/i.test(other.t));
+  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|feralight|fluffynox|pyrokin/i.test((await get(p, viewer)).t), p);
   assert.equal(await post("/hub/pack", st, { pack: "original" }), 404); assert.equal(await post("/hub/pack", null, { pack: "original" }), 404);
   assert.equal(await post("/hub/pack", own, { pack: "original" }, "https://evil.example"), 403);
   db.setSetting("pack:2", "original"); assert.equal(packs.forChannel("2"), null, "a setting alone must not unlock it"); db.setSetting("pack:2", "");
@@ -53,14 +53,26 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   assert.ok(game.specimenText("1", "imbon3s", "imbon3s", "fluffynox", B, "1").includes("Fluffynox"));
   assert.equal(game.info("fluffynox", B, "2"), null); assert.ok(game.info("fluffynox", B, "1").startsWith("Fluffynox"));
 
+  // Feralight: combat only, ratings 1-5, never a trait (not even a hidden Legendary one)
+  assert.ok(packs.all()[0].creatures.length >= 10 && packs.all()[0].creatures.every((c) => c.category === "combat" && c.noTraits));
+  for (let i = 0; i < 40; i++) {
+    db.raw.prepare("UPDATE players SET starchrom=9999, units='{\"standard\":5}', grenades='{\"1\":9}' WHERE user_id='1'").run();
+    await sp.spawn("1", true, { dev: c6, variant: null }); assert.equal(sp.active.get("1").legendary, null); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
+  }
+  const got = db.raw.prepare("SELECT * FROM specimens WHERE deviation LIKE 'original-%'").all(); assert.ok(got.length >= 40);
+  for (const x of got) { assert.deepEqual([x.t1, x.t1_level, x.t2, x.t3], [null, null, null, null]); assert.ok(x.power >= 1 && x.power <= 5 && x.mood >= 1 && x.mood <= 5); }
+  assert.ok(!/slot|trait/i.test(game.specimenText("1", "imbon3s", "imbon3s", "fluffynox", B, "1")));
+  await sp.spawn("2", true, { dev: data.all()[0], variant: null }); sp.attempt("2", "2", "streamy", "streamy"); await sp.resolve("2");
+  assert.ok(/slot|trait/i.test(game.specimenText("2", "streamy", "streamy", "", B, "2")), "Once Human keeps its traits");
+
   // 4. pages: his Pods show it, a player without one sees nothing
-  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Original Creatures") && mine.includes("Fluffynox") && !mine.includes("Pyrokin")); assert.ok(!mine.includes("fusion left")); assert.ok(mine.includes(`0/${data.all().length}`));
-  game.loadPlayer("3", "viewer", "viewer"); assert.ok(!(await get("/u/viewer", own)).t.includes("Original Creatures"));
+  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Feralight") && mine.includes("Fluffynox") && !mine.includes("Pyrokin")); assert.ok(!mine.includes("fusion left") && mine.includes("Skill ")); assert.ok(mine.includes(`0/${data.all().length}`));
+  game.loadPlayer("3", "viewer", "viewer"); assert.ok(!(await get("/u/viewer", own)).t.includes("Feralight"));
   const pic = await fetch(c6.img); assert.equal(pic.status, 200); assert.ok(pic.headers.get("content-type").includes("webp"));
 
   // 5. no champion star, no trade, no fusion, nothing on the 24/7 page
   for (let i = 0; i < 70; i++) db.q.addCatch.run("3", `original-fake${i}`, "", "base", Date.now(), "1");
-  assert.ok(!db.leaderboard(100).some((r) => r.species));
+  assert.ok(!db.leaderboard(100).some((r) => r.species && r.login !== "streamy"));
   const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
   const vs = db.q.userSpecimens.all("3")[0];
   assert.equal(require("../website/trade").create("3", "imbon3s", [vs.id], [specs[0].id]).error, "pack");
@@ -69,7 +81,7 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(!liveSrc.t.includes("Fluffynox"));
 
   // 6. scrap an extra, then switch back
-  assert.ok(game.destroySpecimen("1", specs[0].id).ok); assert.equal(game.destroySpecimen("1", specs[1].id).error, "last_one");
+  assert.ok(game.destroySpecimen("1", specs[0].id).ok); for (const x of db.q.userSpecimens.all("1").slice(1)) assert.ok(game.destroySpecimen("1", x.id).ok); assert.equal(game.destroySpecimen("1", db.q.userSpecimens.all("1")[0].id).error, "last_one");
   await post("/hub/pack", own, { pack: "once-human" }); assert.equal(packs.forChannel("1"), null); assert.ok(!packs.isPackId(game.rollSpawn("1").dev.id));
 
   for (const c of packs.all()[0].creatures) assert.equal((await fetch(c.img)).status, 200, c.name);

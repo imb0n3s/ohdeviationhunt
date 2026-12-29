@@ -4,7 +4,7 @@
 // TEST PHASE: only channels in TESTERS (env PACK_TESTERS, default imbon3s) see the switch or can use a pack. Everyone else
 // always plays Once Human, and nothing on the site mentions packs. Open it to all streamers with PACK_TESTERS=*.
 //
-// A pack = shared/packs/<id>.json: { id, name, creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
+// A pack = shared/packs/<id>.json: { id, name, traits?: false (= Skill/Activity ratings only, no trait slots), creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
 //   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
 //   img = file in ext/packs/<id>/ (or a full https address)
 // Ids are "<pack id>-<name slug>". Once Human ids never contain "-", so the two can't collide and db queries can tell them apart (MAIN_SQL).
@@ -39,7 +39,7 @@ function build(raw) {
       if (!["variation", "skin"].includes(v.kind)) throw new Error(`"${c.name}" / "${v.name}": kind must be variation or skin`);
       return { name: v.name, kind: v.kind, img: img(v.img) || img(c.img) };
     });
-    return { id: `${id}-${s}`, pack: id, name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants };
+    return { id: `${id}-${s}`, pack: id, name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false };
   });
   return { id, name: raw.name, creatures: creatures.sort((a, b) => a.name.localeCompare(b.name)) };
 }

@@ -439,7 +439,7 @@ class Spawns {
       }
     } catch (e) { console.error("[welcome]", e.message); }
     const s = pick ? (pick.dev ? { dev: pick.dev, variant: pick.variant || null } : { dev: pick, variant: null }) : (takeForcedNext(bid) || ((legendaryHourOn() || takeoverUntil(bid) > Date.now()) && rollLegendarySpawn(bid)) || rollSpawn(bid));
-    if (s) s.legendary = traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
+    if (s) s.legendary = s.dev.noTraits ? null : traits.rollLegendary(s.dev.name, s.dev.category); // hidden 1-in-400 Legendary trait, never announced
     if (!s) { if (welcomeMsg) db.setSetting(`welcome3h:${bid}`, "pending"); return { error: "nodata" }; }
     s.attempts = new Map();
     s.warned = new Set();
@@ -623,6 +623,7 @@ class Spawns {
           const had = db.q.getCatch.get(userId, s.dev.id, variant);
           db.q.addCatch.run(userId, s.dev.id, variant, v?.kind || "base", Date.now(), bid);
           const sp = traits.rollSpecimen(s.dev.name, variant, s.dev.variants.map((x) => x.name), s.dev.category, s.legendary);
+          if (s.dev.noTraits) Object.assign(sp, { t1: null, t1_level: null, t2: null, t3: null }); // this pack has ratings only
           db.q.addSpecimen.run({ user_id: userId, deviation: s.dev.id, variant, ...sp, caught_at: Date.now(), channel: bid });
           p.starchrom += got + (had ? 0 : ECONOMY.newSpeciesBonus);
           if (!had) firsts.push(a.display);
@@ -972,7 +973,7 @@ function specimenText(userId, login, display, query, baseUrl, bid) {
   const count = db.q.specimensOf.all(userId, sp.deviation).length;
   const nm = `${dev?.name || sp.deviation}${sp.variant ? ` — ${sp.variant}` : ""}`;
   const label = query ? `best ${nm}${count > 1 ? ` (of ${count})` : ""}` : `latest: ${nm}`;
-  return `@${display} ${label} · ${ratingTag(sp)} · ${traits.shortTraits(sp, dev?.category)} ${baseUrl}/u/${login}`;
+  return `@${display} ${label} · ${ratingTag(sp)}${dev?.noTraits ? "" : ` · ${traits.shortTraits(sp, dev?.category)}`} ${baseUrl}/u/${login}`;
 }
 
 // !todaysleader: who has secured the most deviations in this channel during the current broadcast (B 2026-10-09)
