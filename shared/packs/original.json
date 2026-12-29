@@ -300,7 +300,7 @@
   {
    "no": 25,
    "name": "Tundramble",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "025_Tundramble.webp",
    "element": "Earth / Ice",
@@ -609,7 +609,7 @@
   {
    "no": 50,
    "name": "Sunstilt",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "050_Sunstilt.webp",
    "element": "Light / Nature",
