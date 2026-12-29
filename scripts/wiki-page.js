@@ -14,7 +14,7 @@ const { RATING_WEIGHTS, SLOT_CHANCE } = require("../shared/traits");
 const devs = require(path.join(__dirname, "..", "shared", "combat-fallback.json"));
 
 const URL = cfg.BASE_URL;
-const BOT = "ohdeviationhunt";
+const BOT = "deviationhunt";
 const SC = "Starchrom";
 const pct = (x) => `${Math.round(x * 1000) / 10}%`;
 const fmt = (n) => Number(n).toLocaleString("en-US");

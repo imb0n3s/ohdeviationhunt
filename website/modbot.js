@@ -67,7 +67,7 @@ async function isMod(bid) {
 const needsMod = async (bid) => !!(bid && db.getChannel(bid)?.enabled && (await isMod(bid)) === false);
 
 module.exports = ({ esc }) => {
-  const botLogin = () => db.getBotAccount()?.login || "ohdeviationhunt";
+  const botLogin = () => db.getBotAccount()?.login || "deviationhunt";
   const WHY = {
     vip: () => `The bot is a VIP in your channel, and Twitch doesn't allow both. Type <code>/unvip ${esc(botLogin())}</code> in your chat, then try again.`,
     banned: () => `The bot is banned in your channel. Type <code>/unban ${esc(botLogin())}</code> in your chat, then try again.`,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Morning mod report (B 2026-12-24): which channels running Deviation Hunt haven't done /mod OHDeviationHunt.
+"""Morning mod report (B 2026-12-24): which channels running Deviation Hunt haven't done /mod deviationhunt.
 Usage: python3 scripts/mod-check.py <activity-key>  -> plain-text summary of last night's 00:00 Pacific check."""
 import json, sys, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo

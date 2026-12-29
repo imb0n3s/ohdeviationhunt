@@ -1,4 +1,4 @@
-// live.js — a full-screen 1920×1080 page made to be streamed 24/7 (e.g. on the OHDeviationHunt channel) so
+// live.js — a full-screen 1920×1080 page made to be streamed 24/7 (e.g. on the DeviationHunt channel) so
 // people can play any time: /live/<channel login>. It embeds that channel's OBS Source (the deviation card +
 // countdown), and around it shows how to play, the next-spawn timer, recent catches and the leaderboards.
 // A headless browser + ffmpeg on a small server sends this page to Twitch (see docs/live-stream.md).
@@ -425,7 +425,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:${bg ? "#05
 function mount(app, pool) {
   app.get("/obs-shop", (req, res) => res.set("Cache-Control", "no-store").send(shopPage(req.query.bg === "1")));
   app.get("/obs-shop/data", (req, res) => res.set("Cache-Control", "no-store").json(shopData()));
-  const find = (login) => db.getChannelByLogin(String(login || "").toLowerCase());
+  const find = require("./renamed").channelByLogin; // the 24/7 stream still opens /live/ohdeviationhunt
   app.get("/live/:login", (req, res) => {
     const ch = find(req.params.login);
     if (!ch || !ch.enabled) return res.status(404).send("That channel isn't running Deviation Hunt.");

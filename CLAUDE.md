@@ -35,6 +35,9 @@
 - deviationhunt.com (B bought it 2026-12-29, Namecheap DNS: ALIAS @ -> giq4moul.up.railway.app) shows the same site but is NOT the main
   address yet: B wants it set up first, don't move until he says. website/web.js SITE_HOSTS sends its sign-in links to BASE_URL and
   sends a canonical Link header. Moving = Twitch redirect URLs, then BASE_URL env, then forward old pages (keep /ext, /panel, /obs-source, /stripe).
+- BOT ACCOUNT RENAMED ohdeviationhunt -> deviationhunt (B 2026-12-29, same Twitch id 1545869064). website/renamed.js saves the current name by
+  id (start + every 10 min); /live/ohdeviationhunt must keep working (the VPS stream has it open). "ohdeviationhunt" elsewhere (repo, Railway, old
+  notes) is just the old name. shared/ and bot/ only have it in fallbacks/comments: change them the next time the bot restarts anyway.
 - Site lives at https://deviationhunt.ohwikiguide.com (Railway custom domain; Cloudflare CNAME
   deviationhunt -> wlw9g11p.up.railway.app, DNS only). BASE_URL env is set to it. The old
   *.up.railway.app address 301-redirects pages; /ext, /auth, /health still answer there.

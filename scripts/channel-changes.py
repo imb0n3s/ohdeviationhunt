@@ -29,7 +29,7 @@ print(f"\nREMOVED ({len(removed)}):" + ("".join(f"\n- {link(c)} at {when(c['remo
 import time
 PT = ZoneInfo("America/Los_Angeles")
 on = [c for c in d["channels"] if c["enabled"] and str(c["id"]) != str(d.get("bot"))]
-bot_login = next((c["login"] for c in d["channels"] if str(c["id"]) == str(d.get("bot"))), "ohdeviationhunt").lower()
+bot_login = next((c["login"] for c in d["channels"] if str(c["id"]) == str(d.get("bot"))), "deviationhunt").lower()
 last_spawn = {}
 for s in d.get("spawns", []): last_spawn[s["c"]] = max(last_spawn.get(s["c"], 0), s["t"])
 notmod, source, unknown = None, "", []

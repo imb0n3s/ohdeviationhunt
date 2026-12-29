@@ -42,7 +42,7 @@ function commandSections() {
       ["!hunt help", "Lists these mod commands in chat."],
     ] },
     { id: "join", title: "Adding the Game to Your Channel", rows: [
-      ["!join", "Type it in the bot's chat (twitch.tv/ohdeviationhunt) to add Deviation Hunt to your channel, or use Add to my channel on deviationhunt.ohwikiguide.com. Then `/mod ohdeviationhunt` in your chat so it isn't rate-limited."],
+      ["!join", "Type it in the bot's chat (twitch.tv/deviationhunt) to add Deviation Hunt to your channel, or use Add to my channel on deviationhunt.ohwikiguide.com. Then `/mod deviationhunt` in your chat so it isn't rate-limited."],
       ["!leave", "Type it in the bot's chat to remove the game from your channel."],
     ] },
   ];

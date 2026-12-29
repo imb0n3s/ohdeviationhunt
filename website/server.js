@@ -1,5 +1,7 @@
 // server.js — the website program: every page, the Twitch panel's server side, OBS sources, shop, trades and Fusion.
 // Separate from the Twitch bot (bot/bot.js): it can be updated and restarted without the bot noticing.
+// the 24/7 channel stays out of Top Streams under its new name too (shared/db.js reads this once, when it loads)
+process.env.TOP_STREAMS_HIDE = `${process.env.TOP_STREAMS_HIDE || "ohdeviationhunt"},deviationhunt`;
 const cfg = require("../shared/config");
 const bits = require("../shared/bits"); // Bits on/off + glove prices, before anything reads them
 const data = require("../shared/data");
@@ -16,6 +18,7 @@ async function main() {
   setInterval(() => traits.refresh(), 6 * 3600e3).unref();
   setInterval(() => { try { bits.sync(); } catch {} }, 5000).unref();
   await pool.start();
+  await Promise.race([require("./renamed").startNameSync(), new Promise((ok) => setTimeout(ok, 10000))]); // right bot name before the first page
 
   // answers /health only now, with everything loaded: the launcher sends visitors here after that
   const port = Number(process.env.DH_WEB_PORT || cfg.PORT), host = process.env.DH_WEB_PORT ? "127.0.0.1" : undefined;
