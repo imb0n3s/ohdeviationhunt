@@ -842,6 +842,126 @@
    "habitat": "Silent cathedral ruins and resonant underground chambers",
    "role": "Anomaly containment and sound suppression",
    "fn": "Spirit / Sound · Still Choir · Anomaly containment and sound suppression · Habitat: Silent cathedral ruins and resonant underground chambers"
+  },
+  {
+   "no": 71,
+   "name": "Groveclasp",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "071_Groveclasp.webp",
+   "element": "Nature / Earth",
+   "ability": "Canopy Brace",
+   "habitat": "Ancient rainforests and steep woodland slopes",
+   "role": "Forestry and canopy traversal",
+   "fn": "Nature / Earth · Canopy Brace · Forestry and canopy traversal · Habitat: Ancient rainforests and steep woodland slopes"
+  },
+  {
+   "no": 72,
+   "name": "Stormquill",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "072_Stormquill.webp",
+   "element": "Air / Electric",
+   "ability": "Sky Conductor",
+   "habitat": "Rocky coastal cliffs and high thundercloud ridges",
+   "role": "Aerial traversal and storm energy storage",
+   "fn": "Air / Electric · Sky Conductor · Aerial traversal and storm energy storage · Habitat: Rocky coastal cliffs and high thundercloud ridges"
+  },
+  {
+   "no": 73,
+   "name": "Reefbastion",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "073_Reefbastion.webp",
+   "element": "Water / Crystal",
+   "ability": "Breakwater Shell",
+   "habitat": "Outer coral reefs and submerged limestone terraces",
+   "role": "Aquatic shelter and defensive escort",
+   "fn": "Water / Crystal · Breakwater Shell · Aquatic shelter and defensive escort · Habitat: Outer coral reefs and submerged limestone terraces"
+  },
+  {
+   "no": 74,
+   "name": "Sarravex",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "074_Sarravex.webp",
+   "element": "Nature / Toxin",
+   "ability": "Nectar Snare",
+   "habitat": "Humid bogs and mineral-rich tropical valleys",
+   "role": "Pest control and perimeter defense",
+   "fn": "Nature / Toxin · Nectar Snare · Pest control and perimeter defense · Habitat: Humid bogs and mineral-rich tropical valleys"
+  },
+  {
+   "no": 75,
+   "name": "Loampip",
+   "rarity": "common",
+   "category": "combat",
+   "img": "075_Loampip.webp",
+   "element": "Earth / Nature",
+   "ability": "Root Probe",
+   "habitat": "Rainy forest floors and fern-covered uplands",
+   "role": "Foraging and seed discovery",
+   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands"
+  },
+  {
+   "no": 76,
+   "name": "Gravavore",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "076_Gravavore.webp",
+   "element": "Gravity / Void",
+   "ability": "Mass Anchor",
+   "habitat": "Deep impact craters and collapsed research complexes",
+   "role": "Anomaly stabilization and heavy material handling",
+   "fn": "Gravity / Void · Mass Anchor · Anomaly stabilization and heavy material handling · Habitat: Deep impact craters and collapsed research complexes"
+  },
+  {
+   "no": 77,
+   "name": "Sablemaw",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "077_Sablemaw.webp",
+   "element": "Earth / Shadow",
+   "ability": "Bastion Dig",
+   "habitat": "Dry scrublands and rocky burrow networks",
+   "role": "Excavation and defensive construction",
+   "fn": "Earth / Shadow · Bastion Dig · Excavation and defensive construction · Habitat: Dry scrublands and rocky burrow networks"
+  },
+  {
+   "no": 78,
+   "name": "Stitchwarden",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "078_Stitchwarden.webp",
+   "element": "Spirit / Fiber",
+   "ability": "Thread Sentinel",
+   "habitat": "Abandoned farms and overgrown textile workshops",
+   "role": "Perimeter monitoring and textile repair",
+   "fn": "Spirit / Fiber · Thread Sentinel · Perimeter monitoring and textile repair · Habitat: Abandoned farms and overgrown textile workshops"
+  },
+  {
+   "no": 79,
+   "name": "Obsidiscor",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "079_Obsidiscor.webp",
+   "element": "Fire / Toxin",
+   "ability": "Ember Venom",
+   "habitat": "Volcanic fissures and sulfurous desert caves",
+   "role": "Hazard-zone salvage and defense",
+   "fn": "Fire / Toxin · Ember Venom · Hazard-zone salvage and defense · Habitat: Volcanic fissures and sulfurous desert caves"
+  },
+  {
+   "no": 80,
+   "name": "Riftback",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "080_Riftback.webp",
+   "element": "Earth / Metal",
+   "ability": "Faultline Club",
+   "habitat": "Ancient basalt plateaus and ironstone badlands",
+   "role": "Heavy mining and terrain clearing",
+   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands"
   }
  ]
 }
