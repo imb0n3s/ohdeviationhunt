@@ -60,6 +60,8 @@ const streakBonus = (n) => Math.min(ECONOMY.streak.max, ECONOMY.streak.perDay * 
 // where to play when your streamer is offline: the always-on 24/7 channel
 // B 2026-12-28: never point viewers in a streamer's chat to the 24/7 stream ("most streamers won't like promo to another twitch stream")
 const allDayLink = () => "";
+// B 2026-12-28: where the 24/7 link was, point players to their own Securement Pods page instead (view / scrap / trade)
+const podsLink = (login) => login ? `${require("./config").BASE_URL}/u/${String(login).toLowerCase()}` : "";
 function dailyToday(userId) { const last = db.q.lastDaily.get(userId)?.at; return !!last && dayKey(last) === dayKey(Date.now()); }
 function setStreamLookup(fn) { streamOf = fn; }
 // Hourly perks belong to ONE live stream: the one where !hourly, the first !secure or !daily switched them on
@@ -570,7 +572,7 @@ class Spawns {
       const offer = streamerSure ? "" : sure
         ? `This catch is guaranteed${nd ? `, and for your first ${nd} days your first catch each day is guaranteed too` : ""}. `
         : nd && npDay ? `For your first ${nd} days, your first catch each day is guaranteed. ` : "";
-      return `@${display} welcome, Meta! ${offer}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus${link ? `. Play any time at ${link}` : ""}. ${throwTxt}`;
+      return `@${display} welcome, Meta! ${offer}Play every day: your first throw each day is your !daily check-in, with a growing streak bonus. View, scrap or trade your deviations: ${podsLink(login)} ${throwTxt}`;
     }
     return `@${display}${champStar(userId)} ${throwTxt}`;
   }
@@ -695,7 +697,7 @@ const dailyReady = (userId) => !dailyToday(userId);
 function daily(userId, login, display, bid, auto = false) {
   const stream = bid ? streamOf(bid) : null;
   if (!stream && auto) return null;
-  if (!stream) { const link = allDayLink(bid); return `@${display} !daily only works while the stream is live. If the stream just started, Twitch can take a minute or two to show it as live — try !daily again shortly.${link ? ` The 24/7 stream at ${link} is always live.` : ""}`; }
+  if (!stream) { const link = allDayLink(bid); return `@${display} !daily only works while the stream is live. If the stream just started, Twitch can take a minute or two to show it as live — try !daily again shortly.${podsLink(login) ? ` Your Securement Pods: ${podsLink(login)}` : ""}`; }
   const p = loadPlayer(userId, login, display);
   if (!dailyReady(userId)) {
     if (auto) return null;
