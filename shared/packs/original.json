@@ -981,6 +981,126 @@
    "habitat": "Ancient basalt plateaus and ironstone badlands",
    "role": "Heavy mining and terrain clearing",
    "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands"
+  },
+  {
+   "no": 81,
+   "name": "Ferrospine",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "081_Ferrospine.webp",
+   "element": "Metal / Earth",
+   "ability": "Armor Lock",
+   "habitat": "Iron-rich woodland slopes and abandoned quarries",
+   "role": "Cargo protection and excavation support",
+   "fn": "Metal / Earth · Armor Lock · Cargo protection and excavation support · Habitat: Iron-rich woodland slopes and abandoned quarries"
+  },
+  {
+   "no": 82,
+   "name": "Sunjaw",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "082_Sunjaw.webp",
+   "element": "Light / Air",
+   "ability": "Daybreak Signal",
+   "habitat": "High canopy forests and sunlit ravines",
+   "role": "Aerial signaling and navigation",
+   "fn": "Light / Air · Daybreak Signal · Aerial signaling and navigation · Habitat: High canopy forests and sunlit ravines"
+  },
+  {
+   "no": 83,
+   "name": "Tidewaltz",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "083_Tidewaltz.webp",
+   "element": "Water / Light",
+   "ability": "Glow Current",
+   "habitat": "Tide pools and luminous underwater flower beds",
+   "role": "Shallow-water navigation and illumination",
+   "fn": "Water / Light · Glow Current · Shallow-water navigation and illumination · Habitat: Tide pools and luminous underwater flower beds"
+  },
+  {
+   "no": 84,
+   "name": "Shatterveil",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "084_Shatterveil.webp",
+   "element": "Crystal / Spirit",
+   "ability": "Mirror Ward",
+   "habitat": "Shattered observatories and reflective crystal vaults",
+   "role": "Detection and optical defense",
+   "fn": "Crystal / Spirit · Mirror Ward · Detection and optical defense · Habitat: Shattered observatories and reflective crystal vaults"
+  },
+  {
+   "no": 85,
+   "name": "Dunemarshal",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "085_Dunemarshal.webp",
+   "element": "Earth / Fire",
+   "ability": "Saltroad Caravan",
+   "habitat": "Salt flats and sun-baked desert trade routes",
+   "role": "Long-distance hauling and desert traversal",
+   "fn": "Earth / Fire · Saltroad Caravan · Long-distance hauling and desert traversal · Habitat: Salt flats and sun-baked desert trade routes"
+  },
+  {
+   "no": 86,
+   "name": "Kilnkin",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "086_Kilnkin.webp",
+   "element": "Fire / Earth",
+   "ability": "Pocket Firing",
+   "habitat": "Clay banks and ancient pottery workshops",
+   "role": "Ceramic crafting and material processing",
+   "fn": "Fire / Earth · Pocket Firing · Ceramic crafting and material processing · Habitat: Clay banks and ancient pottery workshops"
+  },
+  {
+   "no": 87,
+   "name": "Fathomspike",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "087_Fathomspike.webp",
+   "element": "Ice / Water",
+   "ability": "Polar Passage",
+   "habitat": "Polar seas and deep glacial channels",
+   "role": "Arctic navigation and aquatic escort",
+   "fn": "Ice / Water · Polar Passage · Arctic navigation and aquatic escort · Habitat: Polar seas and deep glacial channels"
+  },
+  {
+   "no": 88,
+   "name": "Razorqueen",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "088_Razorqueen.webp",
+   "element": "Nature / Metal",
+   "ability": "Brush Cleave",
+   "habitat": "Dense tropical woodland and steep fern valleys",
+   "role": "Path clearing and swift ground reconnaissance",
+   "fn": "Nature / Metal · Brush Cleave · Path clearing and swift ground reconnaissance · Habitat: Dense tropical woodland and steep fern valleys"
+  },
+  {
+   "no": 89,
+   "name": "Bramblehusk",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "089_Bramblehusk.webp",
+   "element": "Nature / Earth",
+   "ability": "Rooted Bastion",
+   "habitat": "Flooded mangrove groves and ancient riverbank forests",
+   "role": "Foundation stabilization and timber support",
+   "fn": "Nature / Earth · Rooted Bastion · Foundation stabilization and timber support · Habitat: Flooded mangrove groves and ancient riverbank forests"
+  },
+  {
+   "no": 90,
+   "name": "Quillurchin",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "090_Quillurchin.webp",
+   "element": "Water / Crystal",
+   "ability": "Prism Barricade",
+   "habitat": "Rocky submerged shelves and opalescent reef caves",
+   "role": "Underwater defensive support and crystal gathering",
+   "fn": "Water / Crystal · Prism Barricade · Underwater defensive support and crystal gathering · Habitat: Rocky submerged shelves and opalescent reef caves"
   }
  ]
 }
