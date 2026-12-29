@@ -169,7 +169,8 @@
    "ability": "Nectar Snare",
    "habitat": "Humid swamps and carnivorous botanical groves",
    "role": "Cultivation and crowd control",
-   "fn": "Nature / Toxin · Nectar Snare · Cultivation and crowd control · Habitat: Humid swamps and carnivorous botanical groves"
+   "fn": "Nature / Toxin · Nectar Snare · Cultivation and crowd control · Habitat: Humid swamps and carnivorous botanical groves",
+   "removed": true
   },
   {
    "no": 15,
@@ -193,7 +194,8 @@
    "ability": "Veil Glide",
    "habitat": "Dark caverns and twilight ruins",
    "role": "Stealth and reconnaissance",
-   "fn": "Shadow / Spirit · Veil Glide · Stealth and reconnaissance · Habitat: Dark caverns and twilight ruins"
+   "fn": "Shadow / Spirit · Veil Glide · Stealth and reconnaissance · Habitat: Dark caverns and twilight ruins",
+   "removed": true
   },
   {
    "no": 17,
@@ -205,7 +207,8 @@
    "ability": "Dune Ripple",
    "habitat": "Dry desert canyons and sandstone dunes",
    "role": "Resource discovery and traversal",
-   "fn": "Earth / Sand · Dune Ripple · Resource discovery and traversal · Habitat: Dry desert canyons and sandstone dunes"
+   "fn": "Earth / Sand · Dune Ripple · Resource discovery and traversal · Habitat: Dry desert canyons and sandstone dunes",
+   "removed": true
   },
   {
    "no": 18,
@@ -229,7 +232,8 @@
    "ability": "Bloom Reservoir",
    "habitat": "Clear springs and submerged gardens",
    "role": "Water supply and farming",
-   "fn": "Water / Nature · Bloom Reservoir · Water supply and farming · Habitat: Clear springs and submerged gardens"
+   "fn": "Water / Nature · Bloom Reservoir · Water supply and farming · Habitat: Clear springs and submerged gardens",
+   "removed": true
   },
   {
    "no": 20,
@@ -265,7 +269,8 @@
    "ability": "Glacier Breaker",
    "habitat": "Polar beaches and ice floes",
    "role": "Ice clearing and water transport",
-   "fn": "Water / Ice · Glacier Breaker · Ice clearing and water transport · Habitat: Polar beaches and ice floes"
+   "fn": "Water / Ice · Glacier Breaker · Ice clearing and water transport · Habitat: Polar beaches and ice floes",
+   "removed": true
   },
   {
    "no": 23,
@@ -289,7 +294,8 @@
    "ability": "Radiant Coil",
    "habitat": "Sunlit limestone caverns and exposed mineral ridges",
    "role": "Power generation and illumination",
-   "fn": "Light / Electric · Radiant Coil · Power generation and illumination · Habitat: Sunlit limestone caverns and exposed mineral ridges"
+   "fn": "Light / Electric · Radiant Coil · Power generation and illumination · Habitat: Sunlit limestone caverns and exposed mineral ridges",
+   "removed": true
   },
   {
    "no": 25,
@@ -349,7 +355,8 @@
    "ability": "Abyss Beacon",
    "habitat": "Deep ocean trenches and flooded subterranean ruins",
    "role": "Underwater scouting and resource discovery",
-   "fn": "Water / Shadow · Abyss Beacon · Underwater scouting and resource discovery · Habitat: Deep ocean trenches and flooded subterranean ruins"
+   "fn": "Water / Shadow · Abyss Beacon · Underwater scouting and resource discovery · Habitat: Deep ocean trenches and flooded subterranean ruins",
+   "removed": true
   },
   {
    "no": 30,
@@ -361,7 +368,8 @@
    "ability": "Marsh Step",
    "habitat": "Flooded grasslands and river deltas",
    "role": "Wetland traversal and harvesting",
-   "fn": "Nature / Earth · Marsh Step · Wetland traversal and harvesting · Habitat: Flooded grasslands and river deltas"
+   "fn": "Nature / Earth · Marsh Step · Wetland traversal and harvesting · Habitat: Flooded grasslands and river deltas",
+   "removed": true
   },
   {
    "no": 31,
@@ -421,7 +429,8 @@
    "ability": "Moss Stitch",
    "habitat": "Temperate woodland floors and damp stone ruins",
    "role": "Cultivation and soil restoration",
-   "fn": "Nature / Earth · Moss Stitch · Cultivation and soil restoration · Habitat: Temperate woodland floors and damp stone ruins"
+   "fn": "Nature / Earth · Moss Stitch · Cultivation and soil restoration · Habitat: Temperate woodland floors and damp stone ruins",
+   "removed": true
   },
   {
    "no": 36,
@@ -445,7 +454,8 @@
    "ability": "Cloud Fleece",
    "habitat": "High meadows, gentle cloud banks and mountain farms",
    "role": "Cooling and crop irrigation",
-   "fn": "Air / Light · Cloud Fleece · Cooling and crop irrigation · Habitat: High meadows, gentle cloud banks and mountain farms"
+   "fn": "Air / Light · Cloud Fleece · Cooling and crop irrigation · Habitat: High meadows, gentle cloud banks and mountain farms",
+   "removed": true
   },
   {
    "no": 38,
@@ -481,7 +491,8 @@
    "ability": "Reef Bloom",
    "habitat": "Shallow coral gardens and sunlit tidal channels",
    "role": "Aquatic cultivation and navigation",
-   "fn": "Water / Nature · Reef Bloom · Aquatic cultivation and navigation · Habitat: Shallow coral gardens and sunlit tidal channels"
+   "fn": "Water / Nature · Reef Bloom · Aquatic cultivation and navigation · Habitat: Shallow coral gardens and sunlit tidal channels",
+   "removed": true
   },
   {
    "no": 41,
@@ -493,7 +504,8 @@
    "ability": "Petal Shear",
    "habitat": "Flowering forest understory and overgrown orchards",
    "role": "Harvesting and path clearing",
-   "fn": "Nature / Air · Petal Shear · Harvesting and path clearing · Habitat: Flowering forest understory and overgrown orchards"
+   "fn": "Nature / Air · Petal Shear · Harvesting and path clearing · Habitat: Flowering forest understory and overgrown orchards",
+   "removed": true
   },
   {
    "no": 42,
@@ -505,7 +517,8 @@
    "ability": "Silt Surge",
    "habitat": "Muddy riverbanks and floodplains",
    "role": "Dredging and wetland defense",
-   "fn": "Earth / Water · Silt Surge · Dredging and wetland defense · Habitat: Muddy riverbanks and floodplains"
+   "fn": "Earth / Water · Silt Surge · Dredging and wetland defense · Habitat: Muddy riverbanks and floodplains",
+   "removed": true
   },
   {
    "no": 43,
@@ -517,7 +530,8 @@
    "ability": "Seed Quills",
    "habitat": "Autumn woodland floors and bramble thickets",
    "role": "Cultivation and support",
-   "fn": "Nature / Spirit · Seed Quills · Cultivation and support · Habitat: Autumn woodland floors and bramble thickets"
+   "fn": "Nature / Spirit · Seed Quills · Cultivation and support · Habitat: Autumn woodland floors and bramble thickets",
+   "removed": true
   },
   {
    "no": 44,
@@ -529,7 +543,8 @@
    "ability": "Sand Skim",
    "habitat": "Coastal deserts and dry salt basins",
    "role": "Traversal and water discovery",
-   "fn": "Earth / Water · Sand Skim · Traversal and water discovery · Habitat: Coastal deserts and dry salt basins"
+   "fn": "Earth / Water · Sand Skim · Traversal and water discovery · Habitat: Coastal deserts and dry salt basins",
+   "removed": true
   },
   {
    "no": 45,
@@ -661,7 +676,8 @@
    "ability": "Abyss Rush",
    "habitat": "Deep ocean channels and submerged canyons",
    "role": "Aquatic combat and rapid underwater transport",
-   "fn": "Water / Shadow · Abyss Rush · Aquatic combat and rapid underwater transport · Habitat: Deep ocean channels and submerged canyons"
+   "fn": "Water / Shadow · Abyss Rush · Aquatic combat and rapid underwater transport · Habitat: Deep ocean channels and submerged canyons",
+   "removed": true
   },
   {
    "no": 56,
@@ -697,7 +713,8 @@
    "ability": "Mud Bath",
    "habitat": "Wide slow rivers and muddy marshlands",
    "role": "Recovery support and irrigation",
-   "fn": "Water / Earth · Mud Bath · Recovery support and irrigation · Habitat: Wide slow rivers and muddy marshlands"
+   "fn": "Water / Earth · Mud Bath · Recovery support and irrigation · Habitat: Wide slow rivers and muddy marshlands",
+   "removed": true
   },
   {
    "no": 59,
@@ -709,7 +726,8 @@
    "ability": "Roll Haul",
    "habitat": "Mineral-rich soil and abandoned machine depots",
    "role": "Small cargo transport and salvage",
-   "fn": "Metal / Earth · Roll Haul · Small cargo transport and salvage · Habitat: Mineral-rich soil and abandoned machine depots"
+   "fn": "Metal / Earth · Roll Haul · Small cargo transport and salvage · Habitat: Mineral-rich soil and abandoned machine depots",
+   "removed": true
   },
   {
    "no": 60,

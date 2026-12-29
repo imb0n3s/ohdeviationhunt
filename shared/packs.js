@@ -6,6 +6,7 @@
 //
 // A pack = shared/packs/<id>.json: { id, name, traits?: false (= Skill/Activity ratings only, no trait slots), creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
 //   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
+//   removed: true = B took it out: never spawns, in no list or count; only a player who had already caught it still sees theirs
 //   img = file in ext/packs/<id>/ (or a full https address)
 // Ids are "<pack id>-<name slug>". Once Human ids never contain "-", so the two can't collide and db queries can tell them apart (MAIN_SQL).
 const fs = require("fs");
@@ -39,9 +40,10 @@ function build(raw) {
       if (!["variation", "skin"].includes(v.kind)) throw new Error(`"${c.name}" / "${v.name}": kind must be variation or skin`);
       return { name: v.name, kind: v.kind, img: img(v.img) || img(c.img) };
     });
-    return { id: `${id}-${s}`, pack: id, no: c.no || 0, element: c.element || "", name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false };
+    return { id: `${id}-${s}`, pack: id, no: c.no || 0, element: c.element || "", name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false, removed: !!c.removed };
   });
-  return { id, name: raw.name, creatures: creatures.sort((a, b) => a.name.localeCompare(b.name)) };
+  creatures.sort((a, b) => a.name.localeCompare(b.name));
+  return { id, name: raw.name, creatures: creatures.filter((c) => !c.removed), removed: creatures.filter((c) => c.removed) };
 }
 
 // a broken pack file is skipped (logged), never stops the bot or the website
@@ -50,7 +52,7 @@ for (const f of fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((x) => x.endsWit
   try {
     const p = build(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
     PACKS.set(p.id, p);
-    for (const c of p.creatures) byId.set(c.id, c);
+    for (const c of [...p.creatures, ...p.removed]) byId.set(c.id, c);
   } catch (e) { console.error(`[packs] ${f} skipped: ${e.message}`); }
 }
 

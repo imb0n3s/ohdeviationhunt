@@ -94,6 +94,14 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
 
   for (const c of packs.all()[0].creatures) assert.equal((await fetch(c.img)).status, 200, c.name);
 
+  // removed creatures: never spawn, not in the gallery, Hub count or !info; whoever caught one keeps it
+  { const P = packs.all()[0]; assert.equal(P.removed.length, 18); const gone = new Set(P.removed.map((c) => c.id));
+    db.setSetting("pack:1", "original"); for (let i = 0; i < 20000; i++) assert.ok(!gone.has(game.rollSpawn("1").dev.id));
+    const g = (await get("/admin/packs", own)).t; for (const c of P.removed) assert.ok(!g.includes(c.name), c.name);
+    assert.equal(game.info("mireloom", B, "1"), null); assert.ok((await get("/hub", own)).t.includes(`<b>Feralight:</b> ${P.creatures.length} deviations`));
+    const had = data.get("original-mireloom"); db.raw.prepare("UPDATE players SET starchrom=9999, units='{\"standard\":5}', grenades='{\"1\":9}' WHERE user_id='1'").run(); await sp.spawn("1", true, { dev: had, variant: null }); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
+    assert.ok((await get("/u/imbon3s", own)).t.includes("Mireloom")); }
+
   // 7. bad pack files are refused with a reason; 259 creatures load
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "shiny" }] }), /rarity/);
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "rare" }, { name: "a", rarity: "rare" }] }), /twice/);

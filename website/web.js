@@ -423,7 +423,7 @@ ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""
   };
   const cards = sections(all, cardFor);
   // creatures from other packs: only the ones this player has caught, so nothing shows for anyone else (packs.js)
-  const packCards = require("../shared/packs").all().map((k) => { const got = k.creatures.filter((d) => have.has(d.id)); return got.length ? `<h2>${esc(k.name)} <span class="sub">${got.length}/${k.creatures.length}</span></h2><div class="grid">${got.map(cardFor).join("")}</div>` : ""; }).join("");
+  const packCards = require("../shared/packs").all().map((k) => { const got = k.creatures.filter((d) => have.has(d.id)), old = k.removed.filter((d) => have.has(d.id)); return got.length + old.length ? `<h2>${esc(k.name)} <span class="sub">${got.length}/${k.creatures.length}</span></h2><div class="grid">${[...got, ...old].map(cardFor).join("")}</div>` : ""; }).join("");
   return page(`${p.display}'s Securement Pods`, `
 <h1>${esc(p.display)}'s Securement Pods</h1>${msg && msg.scrap && !msg.dev ? `<div class="snote err">${esc(msg.text)}</div>` : ""}
 ${owner ? `<p class="tradebar"><a class="tbtn" href="/trade">🤝 Trades${tradeMod.pendingCount(p.user_id) ? ` · <b>${tradeMod.pendingCount(p.user_id)} offer${tradeMod.pendingCount(p.user_id) === 1 ? "" : "s"} waiting</b>` : ""}</a></p>`
