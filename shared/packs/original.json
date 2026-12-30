@@ -641,8 +641,7 @@
    "ability": "Forge Stampede",
    "habitat": "Volcanic grasslands and geothermal valleys",
    "role": "Heavy hauling and furnace support",
-   "fn": "Fire / Earth · Forge Stampede · Heavy hauling and furnace support · Habitat: Volcanic grasslands and geothermal valleys",
-   "removed": true
+   "fn": "Fire / Earth · Forge Stampede · Heavy hauling and furnace support · Habitat: Volcanic grasslands and geothermal valleys"
   },
   {
    "no": 53,
@@ -877,7 +876,8 @@
    "ability": "Canopy Brace",
    "habitat": "Ancient rainforests and steep woodland slopes",
    "role": "Forestry and canopy traversal",
-   "fn": "Nature / Earth · Canopy Brace · Forestry and canopy traversal · Habitat: Ancient rainforests and steep woodland slopes"
+   "fn": "Nature / Earth · Canopy Brace · Forestry and canopy traversal · Habitat: Ancient rainforests and steep woodland slopes",
+   "removed": true
   },
   {
    "no": 72,
@@ -926,7 +926,8 @@
    "ability": "Root Probe",
    "habitat": "Rainy forest floors and fern-covered uplands",
    "role": "Foraging and seed discovery",
-   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands"
+   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands",
+   "removed": true
   },
   {
    "no": 76,
@@ -987,7 +988,8 @@
    "ability": "Faultline Club",
    "habitat": "Ancient basalt plateaus and ironstone badlands",
    "role": "Heavy mining and terrain clearing",
-   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands"
+   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands",
+   "removed": true
   },
   {
    "no": 81,
@@ -1136,7 +1138,8 @@
    "ability": "Dawn Roar",
    "habitat": "Sun-baked golden grasslands and rocky sun temples",
    "role": "Defensive escort and radiant support",
-   "fn": "Light / Fire · Dawn Roar · Defensive escort and radiant support · Habitat: Sun-baked golden grasslands and rocky sun temples"
+   "fn": "Light / Fire · Dawn Roar · Defensive escort and radiant support · Habitat: Sun-baked golden grasslands and rocky sun temples",
+   "removed": true
   },
   {
    "no": 93,
@@ -1271,7 +1274,8 @@
    "ability": "Facet Grip",
    "habitat": "Warm limestone caves and reflective jungle ruins",
    "role": "Climbing support and small-item gathering",
-   "fn": "Nature / Crystal · Facet Grip · Climbing support and small-item gathering · Habitat: Warm limestone caves and reflective jungle ruins"
+   "fn": "Nature / Crystal · Facet Grip · Climbing support and small-item gathering · Habitat: Warm limestone caves and reflective jungle ruins",
+   "removed": true
   },
   {
    "no": 104,
@@ -1320,7 +1324,8 @@
    "ability": "Leyline Gallop",
    "habitat": "Ancient stone roads and rolling rune-marked grasslands",
    "role": "Long-distance transport and exploration",
-   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands"
+   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands",
+   "removed": true
   },
   {
    "no": 108,
@@ -1357,7 +1362,8 @@
    "ability": "Trihorn Quake",
    "habitat": "Ancient fossil plateaus and crystal-strewn canyons",
    "role": "Heavy mining and group defense",
-   "fn": "Earth / Crystal · Trihorn Quake · Heavy mining and group defense · Habitat: Ancient fossil plateaus and crystal-strewn canyons"
+   "fn": "Earth / Crystal · Trihorn Quake · Heavy mining and group defense · Habitat: Ancient fossil plateaus and crystal-strewn canyons",
+   "removed": true
   },
   {
    "no": 111,
@@ -1382,7 +1388,8 @@
    "ability": "Tidal Salvage",
    "habitat": "Wooded streams and abandoned riverside workshops",
    "role": "Scavenging and resource recovery",
-   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops"
+   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops",
+   "removed": true
   },
   {
    "no": 113,
@@ -1394,7 +1401,8 @@
    "ability": "Radiant Fan",
    "habitat": "Sunlit ornamental groves and ancient terrace gardens",
    "role": "Illumination and arcane discovery",
-   "fn": "Light / Arcane · Radiant Fan · Illumination and arcane discovery · Habitat: Sunlit ornamental groves and ancient terrace gardens"
+   "fn": "Light / Arcane · Radiant Fan · Illumination and arcane discovery · Habitat: Sunlit ornamental groves and ancient terrace gardens",
+   "removed": true
   },
   {
    "no": 114,
@@ -1480,7 +1488,8 @@
    "ability": "Cinder Harvest",
    "habitat": "Geothermal woodland and ancient fern-rich valleys",
    "role": "Heavy forestry and exploration support",
-   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys"
+   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys",
+   "removed": true
   },
   {
    "no": 121,
@@ -1568,7 +1577,8 @@
    "ability": "Reef Ward",
    "habitat": "Warm coral reefs and underwater limestone arches",
    "role": "Aquatic perimeter defense and reef scouting",
-   "fn": "Water / Toxin · Reef Ward · Aquatic perimeter defense and reef scouting · Habitat: Warm coral reefs and underwater limestone arches"
+   "fn": "Water / Toxin · Reef Ward · Aquatic perimeter defense and reef scouting · Habitat: Warm coral reefs and underwater limestone arches",
+   "removed": true
   },
   {
    "no": 128,
@@ -1592,7 +1602,8 @@
    "ability": "Forge Dominion",
    "habitat": "Ancient volcanic plateaus and obsidian fields",
    "role": "Heavy industrial clearance and area defense",
-   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields"
+   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields",
+   "removed": true
   },
   {
    "no": 130,
@@ -1641,7 +1652,8 @@
    "ability": "Charge Trace",
    "habitat": "Dry utility corridors and sandy industrial ruins",
    "role": "Small salvage scouting and mineral detection",
-   "fn": "Earth / Electric · Charge Trace · Small salvage scouting and mineral detection · Habitat: Dry utility corridors and sandy industrial ruins"
+   "fn": "Earth / Electric · Charge Trace · Small salvage scouting and mineral detection · Habitat: Dry utility corridors and sandy industrial ruins",
+   "removed": true
   },
   {
    "no": 134,
@@ -1997,7 +2009,8 @@
    "ability": "Frost Trail",
    "habitat": "High alpine meadows and frozen mineral slopes",
    "role": "Cold-weather transport support",
-   "fn": "Ice / Crystal · Frost Trail · Cold-weather transport support · Habitat: High alpine meadows and frozen mineral slopes"
+   "fn": "Ice / Crystal · Frost Trail · Cold-weather transport support · Habitat: High alpine meadows and frozen mineral slopes",
+   "removed": true
   },
   {
    "no": 163,
@@ -2118,7 +2131,8 @@
    "ability": "Reed Sweep",
    "habitat": "Sunlit salt marshes and reed-lined lagoons",
    "role": "Wetland gathering and planting supplies",
-   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons"
+   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons",
+   "removed": true
   },
   {
    "no": 173,
@@ -2202,7 +2216,8 @@
    "ability": "Aurora Charge",
    "habitat": "Open grasslands beneath aurora-filled skies",
    "role": "Energy storage and power support",
-   "fn": "Light / Electric · Aurora Charge · Energy storage and power support · Habitat: Open grasslands beneath aurora-filled skies"
+   "fn": "Light / Electric · Aurora Charge · Energy storage and power support · Habitat: Open grasslands beneath aurora-filled skies",
+   "removed": true
   },
   {
    "no": 180,
@@ -2286,7 +2301,8 @@
    "ability": "Canopy Chord",
    "habitat": "Humid tropical forests and dense botanical groves",
    "role": "Seed discovery and forest gathering",
-   "fn": "Nature / Sound · Canopy Chord · Seed discovery and forest gathering · Habitat: Humid tropical forests and dense botanical groves"
+   "fn": "Nature / Sound · Canopy Chord · Seed discovery and forest gathering · Habitat: Humid tropical forests and dense botanical groves",
+   "removed": true
   },
   {
    "no": 187,
@@ -2518,7 +2534,8 @@
    "ability": "Torrent Lance",
    "habitat": "Fast offshore currents and open ocean shelves",
    "role": "Mobile interception and aquatic skirmishing",
-   "fn": "Water / Wind · Torrent Lance · Mobile interception and aquatic skirmishing · Habitat: Fast offshore currents and open ocean shelves"
+   "fn": "Water / Wind · Torrent Lance · Mobile interception and aquatic skirmishing · Habitat: Fast offshore currents and open ocean shelves",
+   "removed": true
   },
   {
    "no": 206,
@@ -2542,7 +2559,8 @@
    "ability": "Frost Trail",
    "habitat": "Snowbound forests and cold highland trails",
    "role": "Route marking and supply location",
-   "fn": "Spirit / Ice · Frost Trail · Route marking and supply location · Habitat: Snowbound forests and cold highland trails"
+   "fn": "Spirit / Ice · Frost Trail · Route marking and supply location · Habitat: Snowbound forests and cold highland trails",
+   "removed": true
   },
   {
    "no": 208,
@@ -2554,7 +2572,8 @@
    "ability": "Cavern Call",
    "habitat": "Ancient fern valleys and echoing sandstone caves",
    "role": "Geological surveying and expedition scouting",
-   "fn": "Earth / Sound · Cavern Call · Geological surveying and expedition scouting · Habitat: Ancient fern valleys and echoing sandstone caves"
+   "fn": "Earth / Sound · Cavern Call · Geological surveying and expedition scouting · Habitat: Ancient fern valleys and echoing sandstone caves",
+   "removed": true
   },
   {
    "no": 209,
