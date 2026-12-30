@@ -1941,6 +1941,126 @@
    "habitat": "Shallow tropical reefs and submerged rock hollows",
    "role": "Aquatic defense and resource discovery",
    "fn": "Water / Electric · Tidal Pulse · Aquatic defense and resource discovery · Habitat: Shallow tropical reefs and submerged rock hollows"
+  },
+  {
+   "no": 161,
+   "name": "Pyrecoati",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "161_Pyrecoati.webp",
+   "element": "Fire / Nature",
+   "ability": "Ember Sweep",
+   "habitat": "Volcanic woodlands and warm rocky ravines",
+   "role": "Close-range defense and displacement",
+   "fn": "Fire / Nature · Ember Sweep · Close-range defense and displacement · Habitat: Volcanic woodlands and warm rocky ravines"
+  },
+  {
+   "no": 162,
+   "name": "Gleamstride",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "162_Gleamstride.webp",
+   "element": "Ice / Crystal",
+   "ability": "Frost Trail",
+   "habitat": "High alpine meadows and frozen mineral slopes",
+   "role": "Cold-weather transport support",
+   "fn": "Ice / Crystal · Frost Trail · Cold-weather transport support · Habitat: High alpine meadows and frozen mineral slopes"
+  },
+  {
+   "no": 163,
+   "name": "Siltbeak",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "163_Siltbeak.webp",
+   "element": "Water / Metal",
+   "ability": "Marsh Gather",
+   "habitat": "Marshes and flooded ruins",
+   "role": "Wetland gathering and logistics",
+   "fn": "Water / Metal · Marsh Gather · Wetland gathering and logistics · Habitat: Marshes and flooded ruins"
+  },
+  {
+   "no": 164,
+   "name": "Thornbast",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "164_Thornbast.webp",
+   "element": "Nature / Earth",
+   "ability": "Briar Weave",
+   "habitat": "Dense cultivated thickets and old greenhouse ruins",
+   "role": "Fiber production and crafting support",
+   "fn": "Nature / Earth · Briar Weave · Fiber production and crafting support · Habitat: Dense cultivated thickets and old greenhouse ruins"
+  },
+  {
+   "no": 165,
+   "name": "Sparknook",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "165_Sparknook.webp",
+   "element": "Metal / Electric",
+   "ability": "Circuit Nest",
+   "habitat": "Machine rooms and old repair stations",
+   "role": "Electrical repair and fabrication",
+   "fn": "Metal / Electric · Circuit Nest · Electrical repair and fabrication · Habitat: Machine rooms and old repair stations"
+  },
+  {
+   "no": 166,
+   "name": "Seasilk",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "166_Seasilk.webp",
+   "element": "Water / Spirit",
+   "ability": "Quiet Current",
+   "habitat": "Calm tidal inlets and flooded caverns",
+   "role": "Aquatic gathering and resource transport",
+   "fn": "Water / Spirit · Quiet Current · Aquatic gathering and resource transport · Habitat: Calm tidal inlets and flooded caverns"
+  },
+  {
+   "no": 167,
+   "name": "Cavernlamp",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "167_Cavernlamp.webp",
+   "element": "Light / Water",
+   "ability": "Flash Signal",
+   "habitat": "Deep submerged mineral passages and dim lake caverns",
+   "role": "Visibility and disruption",
+   "fn": "Light / Water · Flash Signal · Visibility and disruption · Habitat: Deep submerged mineral passages and dim lake caverns"
+  },
+  {
+   "no": 168,
+   "name": "Laceweft",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "168_Laceweft.webp",
+   "element": "Fiber / Spirit",
+   "ability": "Spectral Stitch",
+   "habitat": "Quiet abandoned ateliers and fabric markets",
+   "role": "Textile repair and crafting",
+   "fn": "Fiber / Spirit · Spectral Stitch · Textile repair and crafting · Habitat: Quiet abandoned ateliers and fabric markets"
+  },
+  {
+   "no": 169,
+   "name": "Fulgurook",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "169_Fulgurook.webp",
+   "element": "Electric / Dragon",
+   "ability": "Surge Dash",
+   "habitat": "Storm-swept rocky outcrops and dry gorges",
+   "role": "Mobile combat and interruption",
+   "fn": "Electric / Dragon · Surge Dash · Mobile combat and interruption · Habitat: Storm-swept rocky outcrops and dry gorges"
+  },
+  {
+   "no": 170,
+   "name": "Hyastral",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "170_Hyastral.webp",
+   "element": "Shadow / Crystal",
+   "ability": "Night Shard",
+   "habitat": "Starlit badlands and dark crystal groves",
+   "role": "Defense and shadow-based combat",
+   "fn": "Shadow / Crystal · Night Shard · Defense and shadow-based combat · Habitat: Starlit badlands and dark crystal groves"
   }
  ]
 }
