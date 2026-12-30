@@ -1701,6 +1701,126 @@
    "habitat": "Sunlit abandoned greenhouses and seed-rich meadows",
    "role": "Planting support and airborne seed distribution",
    "fn": "Nature / Air · Seed Courier · Planting support and airborne seed distribution · Habitat: Sunlit abandoned greenhouses and seed-rich meadows"
+  },
+  {
+   "no": 141,
+   "name": "Dripwright",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "141_Dripwright.webp",
+   "element": "Metal / Oil",
+   "ability": "Friction Feed",
+   "habitat": "Forgotten workshops and machinery sheds",
+   "role": "Maintenance and crafting support",
+   "fn": "Metal / Oil · Friction Feed · Maintenance and crafting support · Habitat: Forgotten workshops and machinery sheds"
+  },
+  {
+   "no": 142,
+   "name": "Burrsnout",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "142_Burrsnout.webp",
+   "element": "Earth / Nature",
+   "ability": "Root Probe",
+   "habitat": "Dry scrublands and woodland edges",
+   "role": "Foraging and soil scouting",
+   "fn": "Earth / Nature · Root Probe · Foraging and soil scouting · Habitat: Dry scrublands and woodland edges"
+  },
+  {
+   "no": 143,
+   "name": "Arcstack",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "143_Arcstack.webp",
+   "element": "Electric / Ceramic",
+   "ability": "Static Bank",
+   "habitat": "Derelict substations and utility bays",
+   "role": "Electrical support and energy storage",
+   "fn": "Electric / Ceramic · Static Bank · Electrical support and energy storage · Habitat: Derelict substations and utility bays"
+  },
+  {
+   "no": 144,
+   "name": "Gorashade",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "144_Gorashade.webp",
+   "element": "Nature / Shadow",
+   "ability": "Canopy Sentinel",
+   "habitat": "Dense temperate forests and overgrown industrial courtyards",
+   "role": "Guarding and hazard detection",
+   "fn": "Nature / Shadow · Canopy Sentinel · Guarding and hazard detection · Habitat: Dense temperate forests and overgrown industrial courtyards"
+  },
+  {
+   "no": 145,
+   "name": "Rainshroud",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "145_Rainshroud.webp",
+   "element": "Water / Air",
+   "ability": "Weather Hood",
+   "habitat": "Rain-soaked streets and abandoned transit stops",
+   "role": "Weather protection",
+   "fn": "Water / Air · Weather Hood · Weather protection · Habitat: Rain-soaked streets and abandoned transit stops"
+  },
+  {
+   "no": 146,
+   "name": "Limuvault",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "146_Limuvault.webp",
+   "element": "Water / Earth",
+   "ability": "Shore Seal",
+   "habitat": "Rocky tidal flats and salt marshes",
+   "role": "Wetland transport protection",
+   "fn": "Water / Earth · Shore Seal · Wetland transport protection · Habitat: Rocky tidal flats and salt marshes"
+  },
+  {
+   "no": 147,
+   "name": "Presshearth",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "147_Presshearth.webp",
+   "element": "Fire / Metal",
+   "ability": "Heat Press",
+   "habitat": "Old laundries and tailoring rooms",
+   "role": "Textile maintenance and crafting",
+   "fn": "Fire / Metal · Heat Press · Textile maintenance and crafting · Habitat: Old laundries and tailoring rooms"
+  },
+  {
+   "no": 148,
+   "name": "Crestibis",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "148_Crestibis.webp",
+   "element": "Air / Light",
+   "ability": "Silt Signal",
+   "habitat": "Reed beds and flooded fields",
+   "role": "Foraging and wetland scouting",
+   "fn": "Air / Light · Silt Signal · Foraging and wetland scouting · Habitat: Reed beds and flooded fields"
+  },
+  {
+   "no": 149,
+   "name": "Treadling",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "149_Treadling.webp",
+   "element": "Metal / Rubber",
+   "ability": "Grip Relay",
+   "habitat": "Abandoned garages and road repair yards",
+   "role": "Transport and mobility support",
+   "fn": "Metal / Rubber · Grip Relay · Transport and mobility support · Habitat: Abandoned garages and road repair yards"
+  },
+  {
+   "no": 150,
+   "name": "Sablefrond",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "150_Sablefrond.webp",
+   "element": "Nature / Spirit",
+   "ability": "Root Lattice",
+   "habitat": "Shaded ruins and moist cavern entrances",
+   "role": "Environmental sensing and cultivation",
+   "fn": "Nature / Spirit · Root Lattice · Environmental sensing and cultivation · Habitat: Shaded ruins and moist cavern entrances"
   }
  ]
 }
