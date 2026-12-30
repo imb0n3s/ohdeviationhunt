@@ -2421,6 +2421,126 @@
    "habitat": "High celestial aeries and remote atmospheric rifts",
    "role": "Legendary aerial defense and party support",
    "fn": "Astral / Air · Astral Gale · Legendary aerial defense and party support · Habitat: High celestial aeries and remote atmospheric rifts"
+  },
+  {
+   "no": 201,
+   "name": "Duskmusk",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "201_Duskmusk.webp",
+   "element": "Dark / Nature",
+   "ability": "Shade Mantle",
+   "habitat": "Dense twilight rainforests and high canopy hollows",
+   "role": "Stealth support and close-range defense",
+   "fn": "Dark / Nature · Shade Mantle · Stealth support and close-range defense · Habitat: Dense twilight rainforests and high canopy hollows"
+  },
+  {
+   "no": 202,
+   "name": "Nautishear",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "202_Nautishear.webp",
+   "element": "Water / Crystal",
+   "ability": "Pearl Facet",
+   "habitat": "Deep reef cliffs and quiet submerged caverns",
+   "role": "Aquatic mineral processing and crystal refinement",
+   "fn": "Water / Crystal · Pearl Facet · Aquatic mineral processing and crystal refinement · Habitat: Deep reef cliffs and quiet submerged caverns"
+  },
+  {
+   "no": 203,
+   "name": "Coronvex",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "203_Coronvex.webp",
+   "element": "Air / Fire",
+   "ability": "Crown Dive",
+   "habitat": "Rocky tropical ridges and geothermal cliffs",
+   "role": "Aerial disruption and heat-based defense",
+   "fn": "Air / Fire · Crown Dive · Aerial disruption and heat-based defense · Habitat: Rocky tropical ridges and geothermal cliffs"
+  },
+  {
+   "no": 204,
+   "name": "Sundroath",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "204_Sundroath.webp",
+   "element": "Nature / Venom",
+   "ability": "Dew Gather",
+   "habitat": "Peat bogs and acidic marsh fringes",
+   "role": "Botanical gathering and reagent collection",
+   "fn": "Nature / Venom · Dew Gather · Botanical gathering and reagent collection · Habitat: Peat bogs and acidic marsh fringes"
+  },
+  {
+   "no": 205,
+   "name": "Sabrelith",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "205_Sabrelith.webp",
+   "element": "Water / Wind",
+   "ability": "Torrent Lance",
+   "habitat": "Fast offshore currents and open ocean shelves",
+   "role": "Mobile interception and aquatic skirmishing",
+   "fn": "Water / Wind · Torrent Lance · Mobile interception and aquatic skirmishing · Habitat: Fast offshore currents and open ocean shelves"
+  },
+  {
+   "no": 206,
+   "name": "Velvigrav",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "206_Velvigrav.webp",
+   "element": "Earth / Arcane",
+   "ability": "Mineral Nest",
+   "habitat": "Subterranean geodes and abandoned mineral tunnels",
+   "role": "Stone consolidation and structural component crafting",
+   "fn": "Earth / Arcane · Mineral Nest · Stone consolidation and structural component crafting · Habitat: Subterranean geodes and abandoned mineral tunnels"
+  },
+  {
+   "no": 207,
+   "name": "Frostserein",
+   "rarity": "common",
+   "category": "combat",
+   "img": "207_Frostserein.webp",
+   "element": "Spirit / Ice",
+   "ability": "Frost Trail",
+   "habitat": "Snowbound forests and cold highland trails",
+   "role": "Route marking and supply location",
+   "fn": "Spirit / Ice · Frost Trail · Route marking and supply location · Habitat: Snowbound forests and cold highland trails"
+  },
+  {
+   "no": 208,
+   "name": "Crestosaur",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "208_Crestosaur.webp",
+   "element": "Earth / Sound",
+   "ability": "Cavern Call",
+   "habitat": "Ancient fern valleys and echoing sandstone caves",
+   "role": "Geological surveying and expedition scouting",
+   "fn": "Earth / Sound · Cavern Call · Geological surveying and expedition scouting · Habitat: Ancient fern valleys and echoing sandstone caves"
+  },
+  {
+   "no": 209,
+   "name": "Skimbar",
+   "rarity": "common",
+   "category": "combat",
+   "img": "209_Skimbar.webp",
+   "element": "Water / Lightning",
+   "ability": "Surface Spark",
+   "habitat": "Still marsh pools and sheltered freshwater inlets",
+   "role": "Conductive particle separation and water processing",
+   "fn": "Water / Lightning · Surface Spark · Conductive particle separation and water processing · Habitat: Still marsh pools and sheltered freshwater inlets"
+  },
+  {
+   "no": 210,
+   "name": "Zenithram",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "210_Zenithram.webp",
+   "element": "Astral / Lightning",
+   "ability": "Heavenbreak",
+   "habitat": "Remote thunder peaks and high atmospheric rifts",
+   "role": "Legendary guardian and protective lightning support",
+   "fn": "Astral / Lightning · Heavenbreak · Legendary guardian and protective lightning support · Habitat: Remote thunder peaks and high atmospheric rifts"
   }
  ]
 }
