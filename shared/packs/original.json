@@ -616,7 +616,8 @@
    "ability": "Sunreach",
    "habitat": "Open grasslands and sunlit elevated groves",
    "role": "High-reach harvesting and energy support",
-   "fn": "Light / Nature · Sunreach · High-reach harvesting and energy support · Habitat: Open grasslands and sunlit elevated groves"
+   "fn": "Light / Nature · Sunreach · High-reach harvesting and energy support · Habitat: Open grasslands and sunlit elevated groves",
+   "removed": true
   },
   {
    "no": 51,
@@ -640,7 +641,8 @@
    "ability": "Forge Stampede",
    "habitat": "Volcanic grasslands and geothermal valleys",
    "role": "Heavy hauling and furnace support",
-   "fn": "Fire / Earth · Forge Stampede · Heavy hauling and furnace support · Habitat: Volcanic grasslands and geothermal valleys"
+   "fn": "Fire / Earth · Forge Stampede · Heavy hauling and furnace support · Habitat: Volcanic grasslands and geothermal valleys",
+   "removed": true
   },
   {
    "no": 53,
@@ -689,7 +691,8 @@
    "ability": "Sun Glint",
    "habitat": "Sunny streams and reed-fringed ponds",
    "role": "Pollination and aerial gathering",
-   "fn": "Air / Light · Sun Glint · Pollination and aerial gathering · Habitat: Sunny streams and reed-fringed ponds"
+   "fn": "Air / Light · Sun Glint · Pollination and aerial gathering · Habitat: Sunny streams and reed-fringed ponds",
+   "removed": true
   },
   {
    "no": 57,
@@ -788,7 +791,8 @@
    "ability": "Corrosion Crawl",
    "habitat": "Abandoned refineries and mineral-rich ravines",
    "role": "Salvage and obstacle clearing",
-   "fn": "Metal / Toxin · Corrosion Crawl · Salvage and obstacle clearing · Habitat: Abandoned refineries and mineral-rich ravines"
+   "fn": "Metal / Toxin · Corrosion Crawl · Salvage and obstacle clearing · Habitat: Abandoned refineries and mineral-rich ravines",
+   "removed": true
   },
   {
    "no": 65,
@@ -824,7 +828,8 @@
    "ability": "Thermal Lift",
    "habitat": "Volcanic marshes and warm mineral springs",
    "role": "Aerial lifting and drying support",
-   "fn": "Fire / Air · Thermal Lift · Aerial lifting and drying support · Habitat: Volcanic marshes and warm mineral springs"
+   "fn": "Fire / Air · Thermal Lift · Aerial lifting and drying support · Habitat: Volcanic marshes and warm mineral springs",
+   "removed": true
   },
   {
    "no": 68,
@@ -884,7 +889,8 @@
    "ability": "Sky Conductor",
    "habitat": "Rocky coastal cliffs and high thundercloud ridges",
    "role": "Aerial traversal and storm energy storage",
-   "fn": "Air / Electric · Sky Conductor · Aerial traversal and storm energy storage · Habitat: Rocky coastal cliffs and high thundercloud ridges"
+   "fn": "Air / Electric · Sky Conductor · Aerial traversal and storm energy storage · Habitat: Rocky coastal cliffs and high thundercloud ridges",
+   "removed": true
   },
   {
    "no": 73,
@@ -920,7 +926,8 @@
    "ability": "Root Probe",
    "habitat": "Rainy forest floors and fern-covered uplands",
    "role": "Foraging and seed discovery",
-   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands"
+   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands",
+   "removed": true
   },
   {
    "no": 76,
@@ -944,7 +951,8 @@
    "ability": "Bastion Dig",
    "habitat": "Dry scrublands and rocky burrow networks",
    "role": "Excavation and defensive construction",
-   "fn": "Earth / Shadow · Bastion Dig · Excavation and defensive construction · Habitat: Dry scrublands and rocky burrow networks"
+   "fn": "Earth / Shadow · Bastion Dig · Excavation and defensive construction · Habitat: Dry scrublands and rocky burrow networks",
+   "removed": true
   },
   {
    "no": 78,
@@ -980,7 +988,8 @@
    "ability": "Faultline Club",
    "habitat": "Ancient basalt plateaus and ironstone badlands",
    "role": "Heavy mining and terrain clearing",
-   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands"
+   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands",
+   "removed": true
   },
   {
    "no": 81,
@@ -992,7 +1001,8 @@
    "ability": "Armor Lock",
    "habitat": "Iron-rich woodland slopes and abandoned quarries",
    "role": "Cargo protection and excavation support",
-   "fn": "Metal / Earth · Armor Lock · Cargo protection and excavation support · Habitat: Iron-rich woodland slopes and abandoned quarries"
+   "fn": "Metal / Earth · Armor Lock · Cargo protection and excavation support · Habitat: Iron-rich woodland slopes and abandoned quarries",
+   "removed": true
   },
   {
    "no": 82,
@@ -1004,7 +1014,8 @@
    "ability": "Daybreak Signal",
    "habitat": "High canopy forests and sunlit ravines",
    "role": "Aerial signaling and navigation",
-   "fn": "Light / Air · Daybreak Signal · Aerial signaling and navigation · Habitat: High canopy forests and sunlit ravines"
+   "fn": "Light / Air · Daybreak Signal · Aerial signaling and navigation · Habitat: High canopy forests and sunlit ravines",
+   "removed": true
   },
   {
    "no": 83,
@@ -1040,7 +1051,8 @@
    "ability": "Saltroad Caravan",
    "habitat": "Salt flats and sun-baked desert trade routes",
    "role": "Long-distance hauling and desert traversal",
-   "fn": "Earth / Fire · Saltroad Caravan · Long-distance hauling and desert traversal · Habitat: Salt flats and sun-baked desert trade routes"
+   "fn": "Earth / Fire · Saltroad Caravan · Long-distance hauling and desert traversal · Habitat: Salt flats and sun-baked desert trade routes",
+   "removed": true
   },
   {
    "no": 86,
@@ -1076,7 +1088,8 @@
    "ability": "Brush Cleave",
    "habitat": "Dense tropical woodland and steep fern valleys",
    "role": "Path clearing and swift ground reconnaissance",
-   "fn": "Nature / Metal · Brush Cleave · Path clearing and swift ground reconnaissance · Habitat: Dense tropical woodland and steep fern valleys"
+   "fn": "Nature / Metal · Brush Cleave · Path clearing and swift ground reconnaissance · Habitat: Dense tropical woodland and steep fern valleys",
+   "removed": true
   },
   {
    "no": 89,
@@ -1112,7 +1125,8 @@
    "ability": "Summit Grip",
    "habitat": "Steep alpine ridges and glacial mountain passes",
    "role": "Mountain traversal and route support",
-   "fn": "Earth / Ice · Summit Grip · Mountain traversal and route support · Habitat: Steep alpine ridges and glacial mountain passes"
+   "fn": "Earth / Ice · Summit Grip · Mountain traversal and route support · Habitat: Steep alpine ridges and glacial mountain passes",
+   "removed": true
   },
   {
    "no": 92,
@@ -1148,7 +1162,8 @@
    "ability": "Tunnel Trace",
    "habitat": "Dry termite plains and red-clay caves",
    "role": "Burrow scouting and excavation",
-   "fn": "Earth / Metal · Tunnel Trace · Burrow scouting and excavation · Habitat: Dry termite plains and red-clay caves"
+   "fn": "Earth / Metal · Tunnel Trace · Burrow scouting and excavation · Habitat: Dry termite plains and red-clay caves",
+   "removed": true
   },
   {
    "no": 95,
@@ -1208,7 +1223,8 @@
    "ability": "Chain Haul",
    "habitat": "Ironstone savannas and dry subterranean colony tunnels",
    "role": "Logistics and excavation",
-   "fn": "Electric / Metal · Chain Haul · Logistics and excavation · Habitat: Ironstone savannas and dry subterranean colony tunnels"
+   "fn": "Electric / Metal · Chain Haul · Logistics and excavation · Habitat: Ironstone savannas and dry subterranean colony tunnels",
+   "removed": true
   },
   {
    "no": 100,
@@ -1232,7 +1248,8 @@
    "ability": "Understory Step",
    "habitat": "Dense equatorial rainforests and shaded bamboo valleys",
    "role": "Forest reconnaissance and pathfinding",
-   "fn": "Nature / Shadow · Understory Step · Forest reconnaissance and pathfinding · Habitat: Dense equatorial rainforests and shaded bamboo valleys"
+   "fn": "Nature / Shadow · Understory Step · Forest reconnaissance and pathfinding · Habitat: Dense equatorial rainforests and shaded bamboo valleys",
+   "removed": true
   },
   {
    "no": 102,
@@ -1292,7 +1309,8 @@
    "ability": "Forge Pollination",
    "habitat": "Hot flower meadows near fumaroles and hot springs",
    "role": "Pollination and resin collection",
-   "fn": "Fire / Metal · Forge Pollination · Pollination and resin collection · Habitat: Hot flower meadows near fumaroles and hot springs"
+   "fn": "Fire / Metal · Forge Pollination · Pollination and resin collection · Habitat: Hot flower meadows near fumaroles and hot springs",
+   "removed": true
   },
   {
    "no": 107,
@@ -1304,7 +1322,8 @@
    "ability": "Leyline Gallop",
    "habitat": "Ancient stone roads and rolling rune-marked grasslands",
    "role": "Long-distance transport and exploration",
-   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands"
+   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands",
+   "removed": true
   },
   {
    "no": 108,
@@ -1328,7 +1347,8 @@
    "ability": "Harbor Scoop",
    "habitat": "Coastal marshes and sheltered river estuaries",
    "role": "Aquatic gathering and coastal cargo transport",
-   "fn": "Water / Air · Harbor Scoop · Aquatic gathering and coastal cargo transport · Habitat: Coastal marshes and sheltered river estuaries"
+   "fn": "Water / Air · Harbor Scoop · Aquatic gathering and coastal cargo transport · Habitat: Coastal marshes and sheltered river estuaries",
+   "removed": true
   },
   {
    "no": 110,
@@ -1352,7 +1372,8 @@
    "ability": "Wetland Sieve",
    "habitat": "Flooded tropical forests and reed-filled riverbanks",
    "role": "Wetland harvesting and irrigation support",
-   "fn": "Water / Nature · Wetland Sieve · Wetland harvesting and irrigation support · Habitat: Flooded tropical forests and reed-filled riverbanks"
+   "fn": "Water / Nature · Wetland Sieve · Wetland harvesting and irrigation support · Habitat: Flooded tropical forests and reed-filled riverbanks",
+   "removed": true
   },
   {
    "no": 112,
@@ -1364,7 +1385,8 @@
    "ability": "Tidal Salvage",
    "habitat": "Wooded streams and abandoned riverside workshops",
    "role": "Scavenging and resource recovery",
-   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops"
+   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops",
+   "removed": true
   },
   {
    "no": 113,
@@ -1412,7 +1434,8 @@
    "ability": "Tide Skip",
    "habitat": "Estuary mudflats and mangrove shallows",
    "role": "Shallow-water scouting and gathering",
-   "fn": "Earth / Water · Tide Skip · Shallow-water scouting and gathering · Habitat: Estuary mudflats and mangrove shallows"
+   "fn": "Earth / Water · Tide Skip · Shallow-water scouting and gathering · Habitat: Estuary mudflats and mangrove shallows",
+   "removed": true
   },
   {
    "no": 117,
@@ -1448,7 +1471,8 @@
    "ability": "Chorus Pulse",
    "habitat": "Warm deciduous forests and sunlit orchard valleys",
    "role": "Companion signaling and orchard support",
-   "fn": "Sound / Nature · Chorus Pulse · Companion signaling and orchard support · Habitat: Warm deciduous forests and sunlit orchard valleys"
+   "fn": "Sound / Nature · Chorus Pulse · Companion signaling and orchard support · Habitat: Warm deciduous forests and sunlit orchard valleys",
+   "removed": true
   },
   {
    "no": 120,
@@ -1460,7 +1484,8 @@
    "ability": "Cinder Harvest",
    "habitat": "Geothermal woodland and ancient fern-rich valleys",
    "role": "Heavy forestry and exploration support",
-   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys"
+   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys",
+   "removed": true
   },
   {
    "no": 121,
@@ -1472,7 +1497,8 @@
    "ability": "Stride Sweep",
    "habitat": "Dry grasslands and rocky savanna plateaus",
    "role": "Ground reconnaissance and path clearing",
-   "fn": "Air / Earth · Stride Sweep · Ground reconnaissance and path clearing · Habitat: Dry grasslands and rocky savanna plateaus"
+   "fn": "Air / Earth · Stride Sweep · Ground reconnaissance and path clearing · Habitat: Dry grasslands and rocky savanna plateaus",
+   "removed": true
   },
   {
    "no": 122,
@@ -1484,7 +1510,8 @@
    "ability": "Cavern Seep",
    "habitat": "Cold cave streams and subterranean limestone pools",
    "role": "Underground water scouting and drainage",
-   "fn": "Water / Shadow · Cavern Seep · Underground water scouting and drainage · Habitat: Cold cave streams and subterranean limestone pools"
+   "fn": "Water / Shadow · Cavern Seep · Underground water scouting and drainage · Habitat: Cold cave streams and subterranean limestone pools",
+   "removed": true
   },
   {
    "no": 123,
@@ -1508,7 +1535,8 @@
    "ability": "Moonbound Vault",
    "habitat": "Twilight scrublands and dry red-earth valleys",
    "role": "Light cargo transport and scouting",
-   "fn": "Shadow / Earth · Moonbound Vault · Light cargo transport and scouting · Habitat: Twilight scrublands and dry red-earth valleys"
+   "fn": "Shadow / Earth · Moonbound Vault · Light cargo transport and scouting · Habitat: Twilight scrublands and dry red-earth valleys",
+   "removed": true
   },
   {
    "no": 125,
@@ -1520,7 +1548,8 @@
    "ability": "Stem Bind",
    "habitat": "Bamboo forests and tall dry reed beds",
    "role": "Fiber gathering and lightweight construction",
-   "fn": "Nature / Fiber · Stem Bind · Fiber gathering and lightweight construction · Habitat: Bamboo forests and tall dry reed beds"
+   "fn": "Nature / Fiber · Stem Bind · Fiber gathering and lightweight construction · Habitat: Bamboo forests and tall dry reed beds",
+   "removed": true
   },
   {
    "no": 126,
@@ -1568,7 +1597,8 @@
    "ability": "Forge Dominion",
    "habitat": "Ancient volcanic plateaus and obsidian fields",
    "role": "Heavy industrial clearance and area defense",
-   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields"
+   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields",
+   "removed": true
   },
   {
    "no": 130,
@@ -1580,7 +1610,8 @@
    "ability": "Winter Canopy",
    "habitat": "Cold alder forests and snowy riverside valleys",
    "role": "Forest hauling and frost-season cultivation",
-   "fn": "Nature / Ice · Winter Canopy · Forest hauling and frost-season cultivation · Habitat: Cold alder forests and snowy riverside valleys"
+   "fn": "Nature / Ice · Winter Canopy · Forest hauling and frost-season cultivation · Habitat: Cold alder forests and snowy riverside valleys",
+   "removed": true
   },
   {
    "no": 131,
@@ -1676,7 +1707,8 @@
    "ability": "Creek Cache",
    "habitat": "Reed-lined creeks and woodland stream banks",
    "role": "Wetland gathering and small-item recovery",
-   "fn": "Water / Nature · Creek Cache · Wetland gathering and small-item recovery · Habitat: Reed-lined creeks and woodland stream banks"
+   "fn": "Water / Nature · Creek Cache · Wetland gathering and small-item recovery · Habitat: Reed-lined creeks and woodland stream banks",
+   "removed": true
   },
   {
    "no": 139,
@@ -1724,7 +1756,8 @@
    "ability": "Root Probe",
    "habitat": "Dry scrublands and woodland edges",
    "role": "Foraging and soil scouting",
-   "fn": "Earth / Nature · Root Probe · Foraging and soil scouting · Habitat: Dry scrublands and woodland edges"
+   "fn": "Earth / Nature · Root Probe · Foraging and soil scouting · Habitat: Dry scrublands and woodland edges",
+   "removed": true
   },
   {
    "no": 143,
@@ -1748,7 +1781,8 @@
    "ability": "Canopy Sentinel",
    "habitat": "Dense temperate forests and overgrown industrial courtyards",
    "role": "Guarding and hazard detection",
-   "fn": "Nature / Shadow · Canopy Sentinel · Guarding and hazard detection · Habitat: Dense temperate forests and overgrown industrial courtyards"
+   "fn": "Nature / Shadow · Canopy Sentinel · Guarding and hazard detection · Habitat: Dense temperate forests and overgrown industrial courtyards",
+   "removed": true
   },
   {
    "no": 145,
@@ -1772,7 +1806,8 @@
    "ability": "Shore Seal",
    "habitat": "Rocky tidal flats and salt marshes",
    "role": "Wetland transport protection",
-   "fn": "Water / Earth · Shore Seal · Wetland transport protection · Habitat: Rocky tidal flats and salt marshes"
+   "fn": "Water / Earth · Shore Seal · Wetland transport protection · Habitat: Rocky tidal flats and salt marshes",
+   "removed": true
   },
   {
    "no": 147,
@@ -1796,7 +1831,8 @@
    "ability": "Silt Signal",
    "habitat": "Reed beds and flooded fields",
    "role": "Foraging and wetland scouting",
-   "fn": "Air / Light · Silt Signal · Foraging and wetland scouting · Habitat: Reed beds and flooded fields"
+   "fn": "Air / Light · Silt Signal · Foraging and wetland scouting · Habitat: Reed beds and flooded fields",
+   "removed": true
   },
   {
    "no": 149,
@@ -1976,7 +2012,8 @@
    "ability": "Marsh Gather",
    "habitat": "Marshes and flooded ruins",
    "role": "Wetland gathering and logistics",
-   "fn": "Water / Metal · Marsh Gather · Wetland gathering and logistics · Habitat: Marshes and flooded ruins"
+   "fn": "Water / Metal · Marsh Gather · Wetland gathering and logistics · Habitat: Marshes and flooded ruins",
+   "removed": true
   },
   {
    "no": 164,
@@ -2084,7 +2121,8 @@
    "ability": "Reed Sweep",
    "habitat": "Sunlit salt marshes and reed-lined lagoons",
    "role": "Wetland gathering and planting supplies",
-   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons"
+   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons",
+   "removed": true
   },
   {
    "no": 173,
@@ -2276,7 +2314,8 @@
    "ability": "Spore Flick",
    "habitat": "Fern-covered rocky forests and damp tree hollows",
    "role": "Crowd control and woodland defense",
-   "fn": "Toxin / Nature · Spore Flick · Crowd control and woodland defense · Habitat: Fern-covered rocky forests and damp tree hollows"
+   "fn": "Toxin / Nature · Spore Flick · Crowd control and woodland defense · Habitat: Fern-covered rocky forests and damp tree hollows",
+   "removed": true
   },
   {
    "no": 189,
@@ -2324,7 +2363,8 @@
    "ability": "Deep Current",
    "habitat": "Deep rivers, gravel channels and floodplain pools",
    "role": "Waterborne resource gathering and transport",
-   "fn": "Water / Metal · Deep Current · Waterborne resource gathering and transport · Habitat: Deep rivers, gravel channels and floodplain pools"
+   "fn": "Water / Metal · Deep Current · Waterborne resource gathering and transport · Habitat: Deep rivers, gravel channels and floodplain pools",
+   "removed": true
   },
   {
    "no": 193,
@@ -2372,7 +2412,8 @@
    "ability": "Mirage Snare",
    "habitat": "Arid sandstone fissures and desert caves",
    "role": "Ambush disruption and area control",
-   "fn": "Earth / Venom · Mirage Snare · Ambush disruption and area control · Habitat: Arid sandstone fissures and desert caves"
+   "fn": "Earth / Venom · Mirage Snare · Ambush disruption and area control · Habitat: Arid sandstone fissures and desert caves",
+   "removed": true
   },
   {
    "no": 197,
@@ -2432,7 +2473,8 @@
    "ability": "Shade Mantle",
    "habitat": "Dense twilight rainforests and high canopy hollows",
    "role": "Stealth support and close-range defense",
-   "fn": "Dark / Nature · Shade Mantle · Stealth support and close-range defense · Habitat: Dense twilight rainforests and high canopy hollows"
+   "fn": "Dark / Nature · Shade Mantle · Stealth support and close-range defense · Habitat: Dense twilight rainforests and high canopy hollows",
+   "removed": true
   },
   {
    "no": 202,
@@ -2528,7 +2570,8 @@
    "ability": "Surface Spark",
    "habitat": "Still marsh pools and sheltered freshwater inlets",
    "role": "Conductive particle separation and water processing",
-   "fn": "Water / Lightning · Surface Spark · Conductive particle separation and water processing · Habitat: Still marsh pools and sheltered freshwater inlets"
+   "fn": "Water / Lightning · Surface Spark · Conductive particle separation and water processing · Habitat: Still marsh pools and sheltered freshwater inlets",
+   "removed": true
   },
   {
    "no": 210,
