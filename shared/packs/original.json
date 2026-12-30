@@ -1357,7 +1357,7 @@
   {
    "no": 112,
    "name": "Rivermask",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "112_Rivermask.webp",
    "element": "Water / Shadow",
@@ -1441,7 +1441,7 @@
   {
    "no": 119,
    "name": "Voxcicada",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "119_Voxcicada.webp",
    "element": "Sound / Nature",
