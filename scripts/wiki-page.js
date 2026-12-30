@@ -160,6 +160,8 @@ ${table(["Item", "Description", "Price"], [
 You have up to '''${ECONOMY.unitCap} Securement Pods''' — every deviation you've caught '''and''' every empty Securement Unit takes one. '''Free units''' (hourly and ${cmd("!daily")}) keep coming until you use '''${ECONOMY.freeUnitCap} Pods'''; after that you buy Securement Units with ${SC} (${cmd("!buy <amount>")}), up to ${ECONOMY.unitCap}. Free space by scrapping extra specimens on your collection page or in the Twitch panel.
 
 '''Gloves wear out.''' Each successful catch made wearing them uses one up; when they run out they're gone and you buy a new pair (${GLOVES.map((g) => `${g.name} ${g.catches}`).join(", ")} — the same Starchrom per catch for every pair). Throws that miss don't count. '''You wear one pair of gloves at a time.''' Buying a better pair replaces the one you have — there's '''no refund''' for the old pair, and gloves can't be scrapped. You can't buy a pair weaker than (or the same as) the one you wear. The bonus is added to the catch chance (a ${pct(TIERS.legendary.catch)} Legendary becomes ${pct(TIERS.legendary.catch + GLOVES[GLOVES.length - 1].bonus)} with ${GLOVES[GLOVES.length - 1].name}), still capped at ${pct(ECONOMY.maxCatchChance)}.
+'''Store (website, by card).''' The website's '''Shop''' page also has a Store where you pay by card through Stripe: Starchrom packs, +5 permanent Securement Pod space and Artisan's Touch. Add what you want to the cart and pay for everything together.
+
 ${process.env.BITS_LIVE === "1" ? `
 '''Bits Shop (Twitch panel).''' In the Securement Pods panel's Shop tab you can also use Bits (Bits support the streamer whose channel you're in):
 ${table(["Item", "What you get", "Bits"], [

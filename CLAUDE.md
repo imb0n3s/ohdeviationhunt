@@ -305,3 +305,8 @@
   test links in a fold-out. Streamers must never have to put ?/& options together themselves: a new link option = a new ready-made row in obsLinksHtml (web.js). Check: node test/obs-links.js.
 - SHOP PAGE (B 2026-12-30): the website Shop (Starchrom items + the Stripe "Store" box) is its own page /shop, "Shop" in the menu, no longer on /u/<login> (which has a 🛒 Shop button).
   Signed out = items and prices + sign in. Purchases still post to /u/<login>/buy and /artisan/…, then return to /shop?shop=<code>; old /u/<login>?shop=… forwards there.
+- STORE CART (B 2026-12-30): /shop shows the Starchrom Shop and the card Store side by side. The Store sells the Bits packs too, at 1 Bit = 1 cent (stripe.js PRODUCTS,
+  built from BITS_PACKS), + Artisan's Touch ×3. Cart = the player's browser (localStorage) -> POST /shop/checkout -> ONE Stripe Checkout -> webhook credits all of it once
+  (stripe_tx: one row per item, "<session>#2"…; metadata cart "starchrom500:2,pods5:1"). Stripe refuses under $0.50, so the cart does too. Each item needs an active Stripe price with lookup key
+  dh_<sku>_web and the SAME amount as shown, or checkout refuses. New Deviation Hunt Stripe products all have metadata app=deviationhunt (count them in the investor report;
+  the feed's stripeSales already does). STRIPE_AUTOMATIC_TAX is off in Railway and Stripe Tax isn't set up (no head office / registrations): no sales tax is collected. Website only: never link or mention the Store in the Twitch panel. Test: node test/store-cart.js.

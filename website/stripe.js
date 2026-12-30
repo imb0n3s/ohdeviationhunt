@@ -1,9 +1,10 @@
 // stripe.js — website-only card payments through B's Stripe account (B 2026-11-25).
 // Never used by the Twitch panel: the panel only ever takes Bits.
 //
+// The Store on /shop: a cart of PRODUCTS (below) paid in one Stripe Checkout, credited by the webhook.
 // Artisan's Touch ×3 for $2.99 (Stripe price lookup key "artisan3_web"): Stripe Checkout -> webhook
 // checkout.session.completed -> +3 stored Artisan's Touch (players.artisan_left), used one at a time from the shop
-// on the player's own Securement Pods page. Each use repairs the worn gloves to full catches, or gives 1,250
+// on the Shop page. Each use repairs the worn gloves to full catches, or gives 1,250
 // Starchrom when there is nothing to repair (same as the 250-Bit one in the panel).
 //
 // Railway env: STRIPE_SECRET_KEY (a restricted key is enough: Checkout Sessions write, Prices read),
@@ -13,14 +14,21 @@
 const crypto = require("crypto");
 const db = require("../shared/db");
 const game = require("../shared/game");
+const { BITS_PACKS } = require("../shared/rarity");
 
 const KEY = process.env.STRIPE_SECRET_KEY || "";
 const WHSEC = process.env.STRIPE_WEBHOOK_SECRET || "";
 const AUTO_TAX = process.env.STRIPE_AUTOMATIC_TAX !== "0";
 
+// Everything in the Store (B 2026-12-30: the Bits packs too, at 1 Bit = 1 cent, all paid together from a cart).
+// Each one is a Stripe product found by its price's lookup key. cents = the price shown; checkoutUrl refuses if Stripe's differs.
 const PRODUCTS = {
-  artisan3: { lookupKey: "artisan3_web", name: "Artisan's Touch ×3", uses: 3, price: "$2.99" },
+  artisan3: { lookupKey: "artisan3_web", name: "Artisan's Touch ×3", uses: 3, cents: 299 },
+  ...Object.fromEntries(BITS_PACKS.filter((x) => x.starchrom || x.capacity).map((x) => [x.sku, { lookupKey: `dh_${x.sku}_web`, cents: x.bits, starchrom: x.starchrom || 0, capacity: x.capacity || 0,
+    name: x.starchrom ? `${x.starchrom.toLocaleString("en-US")} Starchrom` : `+${x.capacity} Securement Pod space` }])),
 };
+const MIN_CENTS = 50; // Stripe's smallest card payment in USD
+const MAX_QTY = 20; // of one item in a cart
 const ARTISAN_STARCHROM = 1250; // nothing to repair: same as the panel's 250 Bits × 5
 
 db.raw.exec(`CREATE TABLE IF NOT EXISTS stripe_tx (session_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, item TEXT NOT NULL,
@@ -58,22 +66,51 @@ async function priceId(lookupKey) {
   return id;
 }
 
-// -> Stripe Checkout URL for one pack, paid by the signed-in player (uid) from the Shop page
-async function checkoutUrl(item, player, baseUrl) {
-  const P = PRODUCTS[item];
-  if (!P || !enabled()) throw new Error("not available");
-  const back = `${baseUrl}/shop`;
+// a cart from the browser ([{id, qty}] or its JSON) -> [{id, qty}] we really sell, or null. Prices never come from the browser.
+function readCart(x) {
+  try { if (typeof x === "string") x = JSON.parse(x); } catch { return null; }
+  if (!Array.isArray(x) || !x.length || x.length > Object.keys(PRODUCTS).length) return null;
+  const out = [];
+  for (const l of x) {
+    const id = String(l?.id), qty = Number(l?.qty);
+    if (!Object.hasOwn(PRODUCTS, id) || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY || out.some((o) => o.id === id)) return null;
+    out.push({ id, qty });
+  }
+  return out;
+}
+const cartCents = (cart) => cart.reduce((n, l) => n + PRODUCTS[l.id].cents * l.qty, 0);
+const cartText = (cart) => cart.map((l) => (l.qty > 1 ? `${l.qty} × ` : "") + PRODUCTS[l.id].name).join(" + ");
+const cartKey = (cart) => cart.map((l) => `${l.id}:${l.qty}`).join(","); // what the payment carries, read back by credit()
+
+// Stripe's price ids for a whole cart in one request
+async function cartPrices(cart) {
+  const need = cart.filter((l) => !(Date.now() - priceCache.get(PRODUCTS[l.id].lookupKey)?.at < 3600e3));
+  if (need.length) {
+    const j = await api("GET", `/prices?active=true&limit=100&${need.map((l) => `lookup_keys[]=${encodeURIComponent(PRODUCTS[l.id].lookupKey)}`).join("&")}`);
+    for (const pr of j.data || []) priceCache.set(pr.lookup_key, { id: pr.id, cents: pr.unit_amount, at: Date.now() });
+  }
+  return cart.map((l) => {
+    const P = PRODUCTS[l.id], c = priceCache.get(P.lookupKey);
+    if (!c) throw new Error(`no active Stripe price with lookup key ${P.lookupKey}`);
+    if (c.cents !== P.cents) { priceCache.delete(P.lookupKey); throw new Error(`${l.id}: Stripe says ${c.cents} cents, the Store shows ${P.cents}`); }
+    return c.id;
+  });
+}
+
+// -> Stripe Checkout URL for everything in the cart, paid by the signed-in player from the Shop page
+async function checkoutUrl(cart, player, baseUrl) {
+  if (!enabled() || !cart?.length || cartCents(cart) < MIN_CENTS) throw new Error("not available");
+  const back = `${baseUrl}/shop`, ids = await cartPrices(cart), key = cartKey(cart);
   const form = {
     mode: "payment",
-    "line_items[0][price]": await priceId(P.lookupKey),
-    "line_items[0][quantity]": "1",
     client_reference_id: player.user_id,
-    "metadata[uid]": player.user_id, "metadata[login]": player.login, "metadata[item]": item,
-    "payment_intent_data[metadata][uid]": player.user_id, "payment_intent_data[metadata][item]": item,
-    "payment_intent_data[description]": `${P.name} for ${player.login} (Deviation Hunt)`,
+    "metadata[uid]": player.user_id, "metadata[login]": player.login, "metadata[cart]": key,
+    "payment_intent_data[metadata][uid]": player.user_id, "payment_intent_data[metadata][cart]": key,
+    "payment_intent_data[description]": `${cartText(cart)} for ${player.login} (Deviation Hunt)`.slice(0, 900),
     success_url: `${back}?shop=stripe_paid&t=${Date.now().toString(36)}`,
     cancel_url: `${back}?shop=stripe_cancel`,
   };
+  cart.forEach((l, n) => { form[`line_items[${n}][price]`] = ids[n]; form[`line_items[${n}][quantity]`] = String(l.qty); });
   if (AUTO_TAX) form["automatic_tax[enabled]"] = "true";
   const s = await api("POST", "/checkout/sessions", form);
   return s.url;
@@ -92,22 +129,36 @@ function verify(raw, header) {
   try { return JSON.parse(raw); } catch { return null; }
 }
 
-// a paid Checkout session -> credit once (stripe_tx keyed by the session id)
+// a paid Checkout session -> credit everything in it, once. stripe_tx gets one row per item (first row = the session id, which is
+// what stops a second credit; then "<id>#2"…), so the reports keep adding up per item; the rows' cents add up to what was paid.
 function credit(session) {
   if (session.payment_status !== "paid") return { skipped: "not paid" };
-  const item = session.metadata?.item, uid = session.metadata?.uid || session.client_reference_id, P = PRODUCTS[item];
-  if (!P || !uid) return { skipped: "not ours" };
+  const m = session.metadata || {}, uid = m.uid || session.client_reference_id;
+  const cart = m.cart ? readCart(String(m.cart).split(",").map((x) => ({ id: x.split(":")[0], qty: Number(x.split(":")[1]) })))
+    : Object.hasOwn(PRODUCTS, String(m.item)) ? [{ id: m.item, qty: 1 }] : null; // m.item = a payment started before the cart
+  if (!cart || !uid) return { skipped: "not ours" };
   const row = db.q.getPlayer.get(uid);
   if (!row) return { skipped: "no player" };
   let credited = false;
   db.tx(() => {
-    credited = Q.addTx.run(session.id, uid, item, P.uses, session.amount_total ?? null, session.currency || null, Date.now()).changes === 1;
-    if (credited) {
-      Q.addArtisan.run(P.uses, uid);
-      db.logPurchase(uid, row.display, row.last_channel, `${P.name} (website)`);
+    const paid = session.amount_total ?? cartCents(cart), now = Date.now();
+    let left = paid;
+    credited = cart.every((l, n) => {
+      const P = PRODUCTS[l.id], cents = n === cart.length - 1 ? left : Math.min(left, P.cents * l.qty);
+      left -= cents;
+      return Q.addTx.run(n ? `${session.id}#${n + 1}` : session.id, uid, l.id, (P.uses || 1) * l.qty, cents, session.currency || null, now).changes === 1;
+    });
+    if (!credited) return;
+    const sum = (k) => cart.reduce((t, l) => t + (PRODUCTS[l.id][k] || 0) * l.qty, 0);
+    if (sum("starchrom") || sum("capacity")) {
+      const p = game.loadPlayer(row.user_id, row.login, row.display);
+      p.starchrom += sum("starchrom"); p.extra_cap = (p.extra_cap || 0) + sum("capacity");
+      game.savePlayer(p);
     }
+    if (sum("uses")) Q.addArtisan.run(sum("uses"), uid);
+    db.logPurchase(uid, row.display, row.last_channel, `${cartText(cart)} (website)`);
   })();
-  return { credited, login: row.login, item };
+  return { credited, login: row.login, cart: cartKey(cart) };
 }
 
 // use one stored Artisan's Touch: repair the worn gloves to full, or 1,250 Starchrom when there's nothing to repair
@@ -210,5 +261,5 @@ function subStats(now = Date.now()) {
 }
 const allSubs = () => S.all.all();
 
-module.exports = { enabled, artisanLeft, checkoutUrl, verify, credit, useArtisan, PRODUCTS, ARTISAN_STARCHROM,
+module.exports = { enabled, taxOn: AUTO_TAX, MIN_CENTS, MAX_QTY, readCart, cartCents, artisanLeft, checkoutUrl, verify, credit, useArtisan, PRODUCTS, ARTISAN_STARCHROM,
   isSubscribed, subOf, subCheckoutUrl, portalUrl, handle, subStats, allSubs };

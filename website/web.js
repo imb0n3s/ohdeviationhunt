@@ -57,6 +57,9 @@ p{color:var(--muted)}.card{background:var(--card);border-radius:12px;padding:18p
 .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff;background:var(--twitch);margin:4px 6px 4px 0}
 .btn.secondary{background:transparent;border:1px solid var(--muted);color:var(--text)}.btn:hover{filter:brightness(1.1)}
 code,kbd{background:#0b1016;padding:2px 7px;border-radius:5px;color:#c9e7ff;font-size:.93em}
+.shop2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.shop2>.card{margin:0}@media(max-width:860px){.shop2{grid-template-columns:minmax(0,1fr)}}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 10px}.pk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:92px;padding:10px 6px;border:0;border-radius:10px;background:linear-gradient(135deg,#9146ff,#772ce8);color:#fff;font:inherit;text-align:center;cursor:pointer}.pk:hover:enabled{filter:brightness(1.12)}.pk:disabled{cursor:default}.pk b{font-size:1.25rem;line-height:1.2}.pk span{font-weight:700;font-size:.85rem;line-height:1.2}.pk i{font-style:normal;font-weight:700;margin-top:3px}.pk em{font-style:normal;font-size:.72rem;font-weight:800;background:#fff;color:#5b21b6;border-radius:999px;padding:1px 8px;margin-top:4px}
+.srow{display:flex;flex-wrap:wrap;gap:6px}.srow em{font-style:normal;opacity:.85}.srow em::before{content:"· "}.cart{margin-top:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}.cl{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.cl span:first-child{flex:1;min-width:0;color:var(--text)}.cl .cm{min-width:62px;text-align:right;color:var(--text)}.cl button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}.cl b{min-width:20px;text-align:center}.cl button:disabled{opacity:.4}.ctot{display:flex;justify-content:space-between;padding:10px 0;font-size:1.1rem;color:var(--text)}#cartp{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#04121c;font:inherit;font-weight:800;cursor:pointer}#cartp:disabled{background:var(--card);color:var(--muted);cursor:default}#cartn{margin:8px 0 0}#cartn:empty{display:none}
 .shopbox{scroll-margin-top:16px}.shophead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:10px}.shophead b{font-size:1.15rem;color:var(--text)}.shophead span{color:var(--text)}
 .muted{color:var(--muted);font-size:.9em}.btn.sm{padding:7px 14px;font-size:.9rem;margin:0 4px}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
@@ -477,27 +480,50 @@ const scrapHelp = () => `<h2 id="scrap">How to Scrap Extra Deviations</h2>
 const IMG_BASE = "https://raw.githubusercontent.com/imb0n3s/ohdeviationhunt/main/ext/";
 const SHOP_MSG = {
   not_enough: "Not enough Starchrom for that.", owned: "You already own those gloves.", outclassed: "You already wear better gloves.",
-  stripe_paid: "Thanks! Your 3 Artisan's Touch are being added — refresh in a few seconds if you don't see them yet.", stripe_cancel: "Payment cancelled — nothing was charged.", stripe_err: "Couldn't start the card payment. Try again in a minute.", artisan_none: "You don't have an Artisan's Touch to use.", bad_qty: "Pick an amount between 1 and 100.", full: "Your Securement Pods are full.", too_many: "That would go over your Securement Pod limit.", unknown_item: "That item isn't sold here.", signin: "Sign in with Twitch to shop.",
+  stripe_paid: "Thanks! What you bought is being added to your account. Refresh in a few seconds if you don't see it yet.", stripe_cancel: "Payment cancelled — nothing was charged.", stripe_cart: "Something in your cart couldn't be read. Try adding it again.", stripe_err: "Couldn't start the card payment. Try again in a minute.", artisan_none: "You don't have an Artisan's Touch to use.", bad_qty: "Pick an amount between 1 and 100.", full: "Your Securement Pods are full.", too_many: "That would go over your Securement Pod limit.", unknown_item: "That item isn't sold here.", signin: "Sign in with Twitch to shop.",
 };
-// Paid with real money (card through Stripe) — its own box under the Starchrom shop, so money items never mix with
-// Starchrom items (B 2026-11-25). Website only, never in the Twitch panel. Add future card items here.
+// Paid with real money (card through Stripe) — its own box next to the Starchrom shop, so money items never mix with
+// Starchrom items (B 2026-11-25). Website only, never in the Twitch panel. Items = stripe.js PRODUCTS; they go in a cart kept in the
+// player's browser and are paid together (B 2026-12-30). live = null: signed out, prices only.
+const usd = (cents) => `$${(cents / 100).toFixed(2)}`;
 function paidBox(p, live) {
-  const items = [artisanCard(p, live)].filter(Boolean).join("");
-  return items ? `<div class="card shopbox" id="store"><div class="shophead"><b>💳 Store</b><span>Paid by card through Stripe · sales tax added where it applies</span></div><div class="shopgrid">${items}</div></div>` : "";
-}
-// Artisan's Touch ×3 for $2.99, paid by card through Stripe — website only, never in the Twitch panel (B 2026-11-25)
-function artisanCard(p, live) {
   const stripe = require("./stripe");
   if (!stripe.enabled()) return "";
-  const have = stripe.artisanLeft(p.user_id), g = game.bestGlove(live), worn = g && (live.glove_left || 0) < g.catches;
+  const P = stripe.PRODUCTS, on = !!live;
+  const tiles = Object.entries(P).filter(([, x]) => x.starchrom || x.capacity).map(([id, x]) => `<button type="button" class="pk" data-add="${id}"${on ? "" : " disabled"}><b>${x.starchrom ? fmt(x.starchrom) : `+${x.capacity}`}</b><span>${x.starchrom ? "Starchrom" : "Securement Pod space"}</span><i>${usd(x.cents)}</i><em data-in="${id}" hidden></em></button>`).join("");
+  const have = on ? stripe.artisanLeft(p.user_id) : 0, g = on && game.bestGlove(live), worn = g && (live.glove_left || 0) < g.catches;
   const use = have ? `<form method="post" action="/u/${esc(p.login)}/artisan/use" style="display:inline"><button>Use one${worn ? ` (repair ${esc(g.name)})` : ` (+${fmt(stripe.ARTISAN_STARCHROM)} Starchrom)`}</button></form>` : "";
-  return `<div class="si glove" style="--gc:#f59e0b"><img src="${IMG_BASE}artisan.png" alt=""><div class="sb"><div class="sn">Artisan's Touch ×3 <span class="rar">$2.99</span></div><div class="sd">Each one repairs your worn gloves to their full number of catches. Not wearing gloves, or they're like new? That one gives ${fmt(stripe.ARTISAN_STARCHROM)} Starchrom instead · <b>you have ${have}</b></div><form method="post" action="/u/${esc(p.login)}/artisan/checkout" style="display:inline"><button>Buy 3 for $2.99</button></form> ${use}</div></div>`;
+  const artisan = `<div class="si glove" style="--gc:#f59e0b"><img src="${IMG_BASE}artisan.png" alt=""><div class="sb"><div class="sn">Artisan's Touch ×3 <span class="rar">${usd(P.artisan3.cents)}</span></div><div class="sd">Each one repairs your worn gloves to their full number of catches. Not wearing gloves, or they're like new? That one gives ${fmt(stripe.ARTISAN_STARCHROM)} Starchrom instead${on ? ` · <b>you have ${have}</b>` : ""}</div>${on ? `<div class="srow"><button type="button" data-add="artisan3">Add to cart <em data-in="artisan3" hidden></em></button>${use}</div>` : ""}</div></div>`;
+  return `<div class="card shopbox" id="store"><div class="shophead"><b>💳 Store</b><span>Pay by card through Stripe${stripe.taxOn ? " · sales tax added where it applies" : ""}</span></div>
+<p class="sd">Starchrom packs, or permanent space for more Securement Pods.${on ? " Click to add to your cart, then pay for everything together." : ""}</p><div class="pks">${tiles}</div>${artisan}
+${on ? `<form method="post" action="/shop/checkout" class="cart" id="cart"><b>🛒 Your cart</b><div id="cartl"></div><input type="hidden" name="cart"><div class="ctot"><span>Total</span><b id="cartt">$0.00</b></div><button id="cartp" disabled>Pay with card</button><p class="sd" id="cartn"></p></form>
+<script>(function(){
+var P=${JSON.stringify(Object.fromEntries(Object.entries(P).map(([id, x]) => [id, [x.name, x.cents]])))},MIN=${stripe.MIN_CENTS},MAX=${stripe.MAX_QTY},K="dh_cart_"+${JSON.stringify(String(p.user_id))},c={},$=function(i){return document.getElementById(i)};
+try{c=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+if(/[?&]shop=stripe_paid/.test(location.search)){c={};history.replaceState(null,"",location.pathname);save();}
+Object.keys(c).forEach(function(i){if(!P[i]||!(c[i]>=1&&c[i]<=MAX))delete c[i];});
+function save(){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
+function money(n){return "$"+(n/100).toFixed(2)}
+function draw(){var L=$("cartl"),t=0,ids=Object.keys(P).filter(function(i){return c[i]});L.textContent="";
+ids.forEach(function(i){t+=P[i][1]*c[i];var r=document.createElement("div");r.className="cl";var n=document.createElement("span");n.textContent=P[i][0];r.appendChild(n);
+[["\u2212",-1,"One less"],[c[i],0],["+",1,"One more"]].forEach(function(b){var x=document.createElement(b[1]?"button":"b");x.textContent=b[0];if(b[1]){x.type="button";x.setAttribute("aria-label",b[2]+": "+P[i][0]);x.onclick=function(){add(i,b[1])};if(b[1]>0&&c[i]>=MAX)x.disabled=true;}r.appendChild(x);});
+var m=document.createElement("span");m.className="cm";m.textContent=money(P[i][1]*c[i]);r.appendChild(m);L.appendChild(r);});
+$("cartt").textContent=money(t);$("cartp").disabled=t<MIN;$("cartp").textContent=t?"Pay "+money(t)+" with card":"Pay with card";
+$("cartn").textContent=!ids.length?"Your cart is empty.":t<MIN?"Card payments start at "+money(MIN)+". Add "+money(MIN-t)+" more to pay.":"";
+document.querySelectorAll("[data-in]").forEach(function(e){var n=c[e.getAttribute("data-in")];e.hidden=!n;e.textContent=n?n+" in cart":"";});
+$("cart").elements.cart.value=JSON.stringify(ids.map(function(i){return{id:i,qty:c[i]}}));}
+function add(i,n){c[i]=Math.min(MAX,(c[i]||0)+n);if(c[i]<1)delete c[i];save();draw();}
+document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){add(b.getAttribute("data-add"),1)}});
+$("cart").onsubmit=function(){setTimeout(function(){$("cartp").disabled=true;$("cartp").textContent="Opening Stripe\u2026"},0)};
+addEventListener("pageshow",function(e){if(e.persisted)draw()});draw();})();</script>` : ""}</div>`;
 }
+// Starchrom shop and card Store side by side (one under the other on a phone)
+const sideBySide = (left, store) => (store ? `<style>main{max-width:1240px}</style><div class="shop2">${left}${store}</div>` : left);
 
 // the Shop has its own page, /shop (B 2026-12-30: off the Securement Pods page). Signed out, or signed in but never played:
 // what's sold and the prices, nothing to buy with yet.
 function shopPage(viewer, p, msg) {
-  const intro = `<h1>🛒 Shop</h1><p>Spend the Starchrom you earn in chat. What you buy works on every channel running ${esc(cfg.BOT_NAME)}.</p>`;
+  const intro = `<h1>🛒 Shop</h1><p>Spend the Starchrom you earn in chat${require("./stripe").enabled() ? ", or pay by card in the Store" : ""}. What you buy works on every channel running ${esc(cfg.BOT_NAME)}.</p>`;
   if (p) { const live = game.loadPlayer(p.user_id, p.login, p.display); return page("Shop", `${intro}${webShop(p, live, viewer, msg)}
 <p>💣 Binding Grenades: <b>${esc(game.grenadeText(live))}</b> · Securement Pods used: <b>${game.podsUsed(live)}/${game.unitCap(live)}</b> (caught + empty)${(() => { const g = game.bestGlove(live); return g ? ` · 🧤 <b style="color:${g.color}">${esc(g.name)}</b> (+${Math.round(g.bonus * 100)}% catch, ${live.glove_left} catch${live.glove_left === 1 ? "" : "es"} left)` : ""; })()}</p>
 <p><a href="/me">← My Securement Pods</a></p>`); }
@@ -506,7 +532,7 @@ function shopPage(viewer, p, msg) {
   return page("Shop", `${intro}<div class="card">${note}${viewer
     ? `You're signed in as <b>${esc(viewer.login)}</b>, but you haven't played yet. Type <kbd>!secure</kbd> in any channel running ${esc(cfg.BOT_NAME)} the next time a deviation is spotted (<a href="/channels">where to play</a>), then come back to shop. · <a href="/logout?next=/shop">sign out</a>`
     : `<a class="btn sm" href="/login?next=/shop">Sign in with Twitch</a> to see your Starchrom and buy. <span class="muted">(Only confirms who you are — no permissions.)</span>`}</div>
-<div class="card shopbox"><div class="shopgrid">${items}</div></div>`);
+${sideBySide(`<div class="card shopbox"><div class="shophead"><b>🛒 Starchrom Shop</b></div><div class="shopgrid">${items}</div></div>`, paidBox(null, null))}`);
 }
 
 function webShop(p, live, viewer, msg) {
@@ -534,7 +560,7 @@ function webShop(p, live, viewer, msg) {
     if (!room) return `<div class="si"><img src="${IMG_BASE}${esc(it.icon)}" alt=""><div class="sb"><div class="sn">${esc(it.name)}</div><div class="sd">${esc(it.desc)} · ${fmt(it.price)} Starchrom each</div><button disabled>Securement Pods full (${game.podsUsed(live)}/${game.unitCap(live)})</button></div></div>`;
     return `<div class="si"><img src="${IMG_BASE}${esc(it.icon)}" alt=""><div class="sb"><div class="sn">${esc(it.name)}</div><div class="sd">${esc(it.desc)} · ${fmt(it.price)} Starchrom each</div>${form(it, `<input type="number" name="qty" min="1" max="${Math.min(it.maxQty, room)}" value="1"><button ${live.starchrom < it.price ? "disabled" : ""}>${live.starchrom < it.price ? `Need ${fmt(it.price - live.starchrom)} more` : "Buy"}</button> <span class="muted">you can buy ${max} (${game.podsUsed(live)}/${game.unitCap(live)} pods used)</span>`)}</div></div>`;
   }).join("");
-  return `<div class="card shopbox">${note}<div class="shophead"><b>${fmt(live.starchrom)} Starchrom</b><span>${live.units.standard || 0} Securement Units</span><span class="muted">Signed in as ${esc(viewer.login)} · <a href="/logout?next=/shop">sign out</a></span></div><div class="shopgrid">${items}</div></div>` + paidBox(p, live);
+  return `${note}` + sideBySide(`<div class="card shopbox"><div class="shophead"><b>🛒 Starchrom Shop</b><span><b>${fmt(live.starchrom)}</b> Starchrom · ${live.units.standard || 0} Securement Units</span><span class="muted">Signed in as ${esc(viewer.login)} · <a href="/logout?next=/shop">sign out</a></span></div><div class="shopgrid">${items}</div></div>`, paidBox(p, live));
 }
 
 function commandsPage() {
@@ -833,7 +859,20 @@ function createApp(pool) {
       console.log(`[stripe] ${row.login} used Artisan's Touch: ${r.repaired || r.starchrom + " Starchrom"}`);
       return back(r.repaired ? `artisan_ok:${r.repaired}` : `artisan_sc:${r.starchrom}`);
     }
-    try { res.redirect(303, await stripe.checkoutUrl("artisan3", row, cfg.BASE_URL)); }
+    try { res.redirect(303, await stripe.checkoutUrl([{ id: "artisan3", qty: 1 }], row, cfg.BASE_URL)); }
+    catch (e) { console.warn(`[stripe] checkout failed for ${row.login}: ${e.message}`); back("stripe_err"); }
+  });
+  // everything in the Store cart in one payment (B 2026-12-30)
+  app.post("/shop/checkout", express.urlencoded({ extended: false, limit: "4kb" }), async (req, res) => {
+    const back = (code) => res.set("Cache-Control", "no-store").redirect(303, `/shop?shop=${code}&t=${Date.now().toString(36)}`);
+    const origin = req.get("origin") || req.get("referer") || "";
+    if (origin && !origin.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
+    const viewer = viewerOf(req), row = viewer && db.q.getPlayer.get(viewer.uid), stripe = require("./stripe");
+    if (!row) return back("signin");
+    if (!stripe.enabled()) return back("unknown_item");
+    const cart = stripe.readCart(req.body.cart);
+    if (!cart || stripe.cartCents(cart) < stripe.MIN_CENTS) return back("stripe_cart");
+    try { res.redirect(303, await stripe.checkoutUrl(cart, row, cfg.BASE_URL)); }
     catch (e) { console.warn(`[stripe] checkout failed for ${row.login}: ${e.message}`); back("stripe_err"); }
   });
   app.post("/stripe/webhook", express.raw({ type: "*/*", limit: "256kb" }), (req, res) => {

@@ -32,7 +32,7 @@ const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64u
   g = await page("/shop", sess("A", "alice")); assert.ok(g.t.includes('name="item"')); require("fs").writeFileSync("/tmp/shop.html", g.t);
   g = await page("/shop"); assert.ok(g.t.includes("/login?next=/shop") && g.t.includes("Savior Gloves") && !g.t.includes('name="item"')); require("fs").writeFileSync("/tmp/shop-out.html", g.t);
   g = await page("/shop", sess("Z", "zed")); assert.ok(g.t.includes("haven't played yet") && !g.t.includes('name="item"')); assert.ok(!require("../shared/db").q.getPlayer.get("Z"));
-  g = await page("/u/alice?shop=stripe_paid", sess("A", "alice")); assert.equal(g.l, "/shop?shop=stripe_paid"); assert.ok((await page(g.l, sess("A", "alice"))).t.includes("Your 3 Artisan"));
+  g = await page("/u/alice?shop=stripe_paid", sess("A", "alice")); assert.equal(g.l, "/shop?shop=stripe_paid"); assert.ok((await page(g.l, sess("A", "alice"))).t.includes("What you bought is being added"));
   for (const n of ["/shop", "/hub", "/hub/news", "/hub/giftcard"]) { const st = new URL((await page("/login?next=" + n)).l).searchParams.get("state"); assert.equal(JSON.parse(Buffer.from(st.split(".")[0], "base64url")).next, n); }
   assert.equal((await page("/logout?next=/shop")).l, "/shop"); console.log("shop has its own page");
   html = await (await fetch(`${base}/u/alice`)).text(); assert.ok(html.includes("Sign in with Twitch") && !html.includes('name="item"'));
