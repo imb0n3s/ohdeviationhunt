@@ -2181,6 +2181,126 @@
    "habitat": "High celestial rifts and luminous mineral groves",
    "role": "Protective energy barriers and support",
    "fn": "Arcane / Dragon · Celestial Span · Protective energy barriers and support · Habitat: High celestial rifts and luminous mineral groves"
+  },
+  {
+   "no": 181,
+   "name": "Furnstride",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "181_Furnstride.webp",
+   "element": "Fire / Earth",
+   "ability": "Ember Furrow",
+   "habitat": "Hot scrublands and red sandstone gullies",
+   "role": "Close-range protection and terrain control",
+   "fn": "Fire / Earth · Ember Furrow · Close-range protection and terrain control · Habitat: Hot scrublands and red sandstone gullies"
+  },
+  {
+   "no": 182,
+   "name": "Abyssflit",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "182_Abyssflit.webp",
+   "element": "Water / Air",
+   "ability": "Glide Harvest",
+   "habitat": "Wind-swept tropical lakes and offshore shallows",
+   "role": "Surface-water gathering and transport",
+   "fn": "Water / Air · Glide Harvest · Surface-water gathering and transport · Habitat: Wind-swept tropical lakes and offshore shallows"
+  },
+  {
+   "no": 183,
+   "name": "Cirruspaw",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "183_Cirruspaw.webp",
+   "element": "Air / Light",
+   "ability": "Cloud Pocket",
+   "habitat": "High meadow rock fields and cloudy mountain overlooks",
+   "role": "Lightweight cargo protection",
+   "fn": "Air / Light · Cloud Pocket · Lightweight cargo protection · Habitat: High meadow rock fields and cloudy mountain overlooks"
+  },
+  {
+   "no": 184,
+   "name": "Glacislink",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "184_Glacislink.webp",
+   "element": "Ice / Earth",
+   "ability": "Ice Channel",
+   "habitat": "Glaciated limestone cracks and alpine stone beds",
+   "role": "Terrain traversal and interruption",
+   "fn": "Ice / Earth · Ice Channel · Terrain traversal and interruption · Habitat: Glaciated limestone cracks and alpine stone beds"
+  },
+  {
+   "no": 185,
+   "name": "Somnivane",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "185_Somnivane.webp",
+   "element": "Spirit / Light",
+   "ability": "Dream Focus",
+   "habitat": "Silent dream hollows and moonlit crystalline ruins",
+   "role": "Arcane refinement and enchantment support",
+   "fn": "Spirit / Light · Dream Focus · Arcane refinement and enchantment support · Habitat: Silent dream hollows and moonlit crystalline ruins"
+  },
+  {
+   "no": 186,
+   "name": "Turacrest",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "186_Turacrest.webp",
+   "element": "Nature / Sound",
+   "ability": "Canopy Chord",
+   "habitat": "Humid tropical forests and dense botanical groves",
+   "role": "Seed discovery and forest gathering",
+   "fn": "Nature / Sound · Canopy Chord · Seed discovery and forest gathering · Habitat: Humid tropical forests and dense botanical groves"
+  },
+  {
+   "no": 187,
+   "name": "Mirrormantle",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "187_Mirrormantle.webp",
+   "element": "Crystal / Metal",
+   "ability": "Prismatic Polish",
+   "habitat": "Geode chambers and crystal-lined workshops",
+   "role": "Crystal processing and precision fabrication",
+   "fn": "Crystal / Metal · Prismatic Polish · Crystal processing and precision fabrication · Habitat: Geode chambers and crystal-lined workshops"
+  },
+  {
+   "no": 188,
+   "name": "Tanglequoll",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "188_Tanglequoll.webp",
+   "element": "Toxin / Nature",
+   "ability": "Spore Flick",
+   "habitat": "Fern-covered rocky forests and damp tree hollows",
+   "role": "Crowd control and woodland defense",
+   "fn": "Toxin / Nature · Spore Flick · Crowd control and woodland defense · Habitat: Fern-covered rocky forests and damp tree hollows"
+  },
+  {
+   "no": 189,
+   "name": "Triluxor",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "189_Triluxor.webp",
+   "element": "Mineral / Metal",
+   "ability": "Fossil Press",
+   "habitat": "Ancient fossil beds and underground mineral terraces",
+   "role": "Mineral compression and crafting support",
+   "fn": "Mineral / Metal · Fossil Press · Mineral compression and crafting support · Habitat: Ancient fossil beds and underground mineral terraces"
+  },
+  {
+   "no": 190,
+   "name": "Asterquay",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "190_Asterquay.webp",
+   "element": "Water / Arcane",
+   "ability": "Starlit Tide",
+   "habitat": "Luminous deep-water sanctuaries and celestial tidal caverns",
+   "role": "Team protection and mystical aquatic defense",
+   "fn": "Water / Arcane · Starlit Tide · Team protection and mystical aquatic defense · Habitat: Luminous deep-water sanctuaries and celestial tidal caverns"
   }
  ]
 }
