@@ -1581,6 +1581,126 @@
    "habitat": "Cold alder forests and snowy riverside valleys",
    "role": "Forest hauling and frost-season cultivation",
    "fn": "Nature / Ice · Winter Canopy · Forest hauling and frost-season cultivation · Habitat: Cold alder forests and snowy riverside valleys"
+  },
+  {
+   "no": 131,
+   "name": "Postmite",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "131_Postmite.webp",
+   "element": "Metal / Spirit",
+   "ability": "Lost Dispatch",
+   "habitat": "Abandoned neighborhood mail routes and post offices",
+   "role": "Lost-item recovery and storage logistics",
+   "fn": "Metal / Spirit · Lost Dispatch · Lost-item recovery and storage logistics · Habitat: Abandoned neighborhood mail routes and post offices"
+  },
+  {
+   "no": 132,
+   "name": "Tapeskein",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "132_Tapeskein.webp",
+   "element": "Sound / Shadow",
+   "ability": "Memory Loop",
+   "habitat": "Forgotten recording studios and electronic salvage rooms",
+   "role": "Reconnaissance and audio memory",
+   "fn": "Sound / Shadow · Memory Loop · Reconnaissance and audio memory · Habitat: Forgotten recording studios and electronic salvage rooms"
+  },
+  {
+   "no": 133,
+   "name": "Copperhop",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "133_Copperhop.webp",
+   "element": "Earth / Electric",
+   "ability": "Charge Trace",
+   "habitat": "Dry utility corridors and sandy industrial ruins",
+   "role": "Small salvage scouting and mineral detection",
+   "fn": "Earth / Electric · Charge Trace · Small salvage scouting and mineral detection · Habitat: Dry utility corridors and sandy industrial ruins"
+  },
+  {
+   "no": 134,
+   "name": "Knotwarden",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "134_Knotwarden.webp",
+   "element": "Nature / Spirit",
+   "ability": "Sap Stitch",
+   "habitat": "Driftwood piles and deserted forest cabins",
+   "role": "Wood repair and structural inspection",
+   "fn": "Nature / Spirit · Sap Stitch · Wood repair and structural inspection · Habitat: Driftwood piles and deserted forest cabins"
+  },
+  {
+   "no": 135,
+   "name": "Bootskulk",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "135_Bootskulk.webp",
+   "element": "Earth / Shadow",
+   "ability": "Trail Imprint",
+   "habitat": "Old campgrounds and abandoned road maintenance depots",
+   "role": "Tracking and terrain scouting",
+   "fn": "Earth / Shadow · Trail Imprint · Tracking and terrain scouting · Habitat: Old campgrounds and abandoned road maintenance depots"
+  },
+  {
+   "no": 136,
+   "name": "Fogcoil",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "136_Fogcoil.webp",
+   "element": "Air / Void",
+   "ability": "Silent Passage",
+   "habitat": "Foggy alleyways and sealed ventilation passages",
+   "role": "Stealth support and hazard traversal",
+   "fn": "Air / Void · Silent Passage · Stealth support and hazard traversal · Habitat: Foggy alleyways and sealed ventilation passages"
+  },
+  {
+   "no": 137,
+   "name": "Lenswraith",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "137_Lenswraith.webp",
+   "element": "Light / Arcane",
+   "ability": "Spectral Focus",
+   "habitat": "Dusty photography labs and ruined observation towers",
+   "role": "Anomaly detection and environmental scouting",
+   "fn": "Light / Arcane · Spectral Focus · Anomaly detection and environmental scouting · Habitat: Dusty photography labs and ruined observation towers"
+  },
+  {
+   "no": 138,
+   "name": "Dapplemink",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "138_Dapplemink.webp",
+   "element": "Water / Nature",
+   "ability": "Creek Cache",
+   "habitat": "Reed-lined creeks and woodland stream banks",
+   "role": "Wetland gathering and small-item recovery",
+   "fn": "Water / Nature · Creek Cache · Wetland gathering and small-item recovery · Habitat: Reed-lined creeks and woodland stream banks"
+  },
+  {
+   "no": 139,
+   "name": "Rulestep",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "139_Rulestep.webp",
+   "element": "Metal / Fiber",
+   "ability": "Measure Twice",
+   "habitat": "Abandoned carpentry shops and repair benches",
+   "role": "Construction measurement and crafting support",
+   "fn": "Metal / Fiber · Measure Twice · Construction measurement and crafting support · Habitat: Abandoned carpentry shops and repair benches"
+  },
+  {
+   "no": 140,
+   "name": "Cradleflit",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "140_Cradleflit.webp",
+   "element": "Nature / Air",
+   "ability": "Seed Courier",
+   "habitat": "Sunlit abandoned greenhouses and seed-rich meadows",
+   "role": "Planting support and airborne seed distribution",
+   "fn": "Nature / Air · Seed Courier · Planting support and airborne seed distribution · Habitat: Sunlit abandoned greenhouses and seed-rich meadows"
   }
  ]
 }
