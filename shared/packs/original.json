@@ -2061,6 +2061,126 @@
    "habitat": "Starlit badlands and dark crystal groves",
    "role": "Defense and shadow-based combat",
    "fn": "Shadow / Crystal · Night Shard · Defense and shadow-based combat · Habitat: Starlit badlands and dark crystal groves"
+  },
+  {
+   "no": 171,
+   "name": "Flarepalm",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "171_Flarepalm.webp",
+   "element": "Fire / Nature",
+   "ability": "Canopy Spark",
+   "habitat": "Sun-warmed forest canopies and volcanic woodland edges",
+   "role": "Mobile combat and close-range defense",
+   "fn": "Fire / Nature · Canopy Spark · Mobile combat and close-range defense · Habitat: Sun-warmed forest canopies and volcanic woodland edges"
+  },
+  {
+   "no": 172,
+   "name": "Petalwade",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "172_Petalwade.webp",
+   "element": "Water / Nature",
+   "ability": "Reed Sweep",
+   "habitat": "Sunlit salt marshes and reed-lined lagoons",
+   "role": "Wetland gathering and planting supplies",
+   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons"
+  },
+  {
+   "no": 173,
+   "name": "Discuspark",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "173_Discuspark.webp",
+   "element": "Water / Electric",
+   "ability": "Current Filament",
+   "habitat": "Deep clear river basins and submerged crystal springs",
+   "role": "Electrical support for aquatic crafting",
+   "fn": "Water / Electric · Current Filament · Electrical support for aquatic crafting · Habitat: Deep clear river basins and submerged crystal springs"
+  },
+  {
+   "no": 174,
+   "name": "Voidlatch",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "174_Voidlatch.webp",
+   "element": "Void / Spirit",
+   "ability": "Null Anchor",
+   "habitat": "Dark dimensional rifts and submerged obsidian caverns",
+   "role": "Interruption and control",
+   "fn": "Void / Spirit · Null Anchor · Interruption and control · Habitat: Dark dimensional rifts and submerged obsidian caverns"
+  },
+  {
+   "no": 175,
+   "name": "Rimebask",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "175_Rimebask.webp",
+   "element": "Ice / Water",
+   "ability": "Cold Cache",
+   "habitat": "Icy coastlines and sheltered glacial pools",
+   "role": "Cold storage and coastal collection",
+   "fn": "Ice / Water · Cold Cache · Cold storage and coastal collection · Habitat: Icy coastlines and sheltered glacial pools"
+  },
+  {
+   "no": 176,
+   "name": "Bloomrusk",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "176_Bloomrusk.webp",
+   "element": "Nature / Spirit",
+   "ability": "Bloom Cache",
+   "habitat": "Bamboo woodlands and luminous botanical gardens",
+   "role": "Plant resource gathering and storage",
+   "fn": "Nature / Spirit · Bloom Cache · Plant resource gathering and storage · Habitat: Bamboo woodlands and luminous botanical gardens"
+  },
+  {
+   "no": 177,
+   "name": "Basalux",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "177_Basalux.webp",
+   "element": "Fire / Crystal",
+   "ability": "Magma Guard",
+   "habitat": "Basalt caves and volcanic mineral terraces",
+   "role": "Defense and heat-based combat",
+   "fn": "Fire / Crystal · Magma Guard · Defense and heat-based combat · Habitat: Basalt caves and volcanic mineral terraces"
+  },
+  {
+   "no": 178,
+   "name": "Chimekin",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "178_Chimekin.webp",
+   "element": "Sound / Metal",
+   "ability": "Resonance Tune",
+   "habitat": "Quiet workshops and abandoned acoustic laboratory rooms",
+   "role": "Instrument calibration and metal crafting",
+   "fn": "Sound / Metal · Resonance Tune · Instrument calibration and metal crafting · Habitat: Quiet workshops and abandoned acoustic laboratory rooms"
+  },
+  {
+   "no": 179,
+   "name": "Aurorazeb",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "179_Aurorazeb.webp",
+   "element": "Light / Electric",
+   "ability": "Aurora Charge",
+   "habitat": "Open grasslands beneath aurora-filled skies",
+   "role": "Energy storage and power support",
+   "fn": "Light / Electric · Aurora Charge · Energy storage and power support · Habitat: Open grasslands beneath aurora-filled skies"
+  },
+  {
+   "no": 180,
+   "name": "Astracleft",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "180_Astracleft.webp",
+   "element": "Arcane / Dragon",
+   "ability": "Celestial Span",
+   "habitat": "High celestial rifts and luminous mineral groves",
+   "role": "Protective energy barriers and support",
+   "fn": "Arcane / Dragon · Celestial Span · Protective energy barriers and support · Habitat: High celestial rifts and luminous mineral groves"
   }
  ]
 }
