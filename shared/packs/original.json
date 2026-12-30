@@ -1945,7 +1945,7 @@
   {
    "no": 161,
    "name": "Pyrecoati",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "161_Pyrecoati.webp",
    "element": "Fire / Nature",
@@ -1969,7 +1969,7 @@
   {
    "no": 163,
    "name": "Siltbeak",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "163_Siltbeak.webp",
    "element": "Water / Metal",
@@ -1981,7 +1981,7 @@
   {
    "no": 164,
    "name": "Thornbast",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "164_Thornbast.webp",
    "element": "Nature / Earth",
@@ -2005,7 +2005,7 @@
   {
    "no": 166,
    "name": "Seasilk",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "166_Seasilk.webp",
    "element": "Water / Spirit",
