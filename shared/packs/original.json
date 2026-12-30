@@ -1465,7 +1465,7 @@
   {
    "no": 121,
    "name": "Talonspur",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "121_Talonspur.webp",
    "element": "Air / Earth",
@@ -1477,7 +1477,7 @@
   {
    "no": 122,
    "name": "Gloomgill",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "122_Gloomgill.webp",
    "element": "Water / Shadow",
@@ -1501,7 +1501,7 @@
   {
    "no": 124,
    "name": "Duskpouch",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "124_Duskpouch.webp",
    "element": "Shadow / Earth",
@@ -1513,7 +1513,7 @@
   {
    "no": 125,
    "name": "Silkstrider",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "125_Silkstrider.webp",
    "element": "Nature / Fiber",
