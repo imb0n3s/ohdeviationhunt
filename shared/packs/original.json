@@ -926,8 +926,7 @@
    "ability": "Root Probe",
    "habitat": "Rainy forest floors and fern-covered uplands",
    "role": "Foraging and seed discovery",
-   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands",
-   "removed": true
+   "fn": "Earth / Nature · Root Probe · Foraging and seed discovery · Habitat: Rainy forest floors and fern-covered uplands"
   },
   {
    "no": 76,
@@ -988,8 +987,7 @@
    "ability": "Faultline Club",
    "habitat": "Ancient basalt plateaus and ironstone badlands",
    "role": "Heavy mining and terrain clearing",
-   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands",
-   "removed": true
+   "fn": "Earth / Metal · Faultline Club · Heavy mining and terrain clearing · Habitat: Ancient basalt plateaus and ironstone badlands"
   },
   {
    "no": 81,
@@ -1322,8 +1320,7 @@
    "ability": "Leyline Gallop",
    "habitat": "Ancient stone roads and rolling rune-marked grasslands",
    "role": "Long-distance transport and exploration",
-   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands",
-   "removed": true
+   "fn": "Earth / Arcane · Leyline Gallop · Long-distance transport and exploration · Habitat: Ancient stone roads and rolling rune-marked grasslands"
   },
   {
    "no": 108,
@@ -1385,8 +1382,7 @@
    "ability": "Tidal Salvage",
    "habitat": "Wooded streams and abandoned riverside workshops",
    "role": "Scavenging and resource recovery",
-   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops",
-   "removed": true
+   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops"
   },
   {
    "no": 113,
@@ -1484,8 +1480,7 @@
    "ability": "Cinder Harvest",
    "habitat": "Geothermal woodland and ancient fern-rich valleys",
    "role": "Heavy forestry and exploration support",
-   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys",
-   "removed": true
+   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys"
   },
   {
    "no": 121,
@@ -1597,8 +1592,7 @@
    "ability": "Forge Dominion",
    "habitat": "Ancient volcanic plateaus and obsidian fields",
    "role": "Heavy industrial clearance and area defense",
-   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields",
-   "removed": true
+   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields"
   },
   {
    "no": 130,
@@ -1720,7 +1714,8 @@
    "ability": "Measure Twice",
    "habitat": "Abandoned carpentry shops and repair benches",
    "role": "Construction measurement and crafting support",
-   "fn": "Metal / Fiber · Measure Twice · Construction measurement and crafting support · Habitat: Abandoned carpentry shops and repair benches"
+   "fn": "Metal / Fiber · Measure Twice · Construction measurement and crafting support · Habitat: Abandoned carpentry shops and repair benches",
+   "removed": true
   },
   {
    "no": 140,
@@ -1744,7 +1739,8 @@
    "ability": "Friction Feed",
    "habitat": "Forgotten workshops and machinery sheds",
    "role": "Maintenance and crafting support",
-   "fn": "Metal / Oil · Friction Feed · Maintenance and crafting support · Habitat: Forgotten workshops and machinery sheds"
+   "fn": "Metal / Oil · Friction Feed · Maintenance and crafting support · Habitat: Forgotten workshops and machinery sheds",
+   "removed": true
   },
   {
    "no": 142,
@@ -1769,7 +1765,8 @@
    "ability": "Static Bank",
    "habitat": "Derelict substations and utility bays",
    "role": "Electrical support and energy storage",
-   "fn": "Electric / Ceramic · Static Bank · Electrical support and energy storage · Habitat: Derelict substations and utility bays"
+   "fn": "Electric / Ceramic · Static Bank · Electrical support and energy storage · Habitat: Derelict substations and utility bays",
+   "removed": true
   },
   {
    "no": 144,
@@ -2121,8 +2118,7 @@
    "ability": "Reed Sweep",
    "habitat": "Sunlit salt marshes and reed-lined lagoons",
    "role": "Wetland gathering and planting supplies",
-   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons",
-   "removed": true
+   "fn": "Water / Nature · Reed Sweep · Wetland gathering and planting supplies · Habitat: Sunlit salt marshes and reed-lined lagoons"
   },
   {
    "no": 173,
