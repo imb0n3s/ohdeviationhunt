@@ -1585,7 +1585,7 @@
   {
    "no": 131,
    "name": "Postmite",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "131_Postmite.webp",
    "element": "Metal / Spirit",
@@ -1609,7 +1609,7 @@
   {
    "no": 133,
    "name": "Copperhop",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "133_Copperhop.webp",
    "element": "Earth / Electric",
@@ -1633,7 +1633,7 @@
   {
    "no": 135,
    "name": "Bootskulk",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "135_Bootskulk.webp",
    "element": "Earth / Shadow",
@@ -1681,7 +1681,7 @@
   {
    "no": 139,
    "name": "Rulestep",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "139_Rulestep.webp",
    "element": "Metal / Fiber",
