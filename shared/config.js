@@ -6,6 +6,9 @@ function req(name) {
   return v;
 }
 
+// MOVED to deviationhunt.com (B 2026-12-30). Railway's BASE_URL still has the old address (changing it there redeploys everything),
+// so the bot and the website both switch it here. The old address keeps forwarding.
+if (process.env.BASE_URL?.replace(/\/$/, "") === "https://deviationhunt.ohwikiguide.com") process.env.BASE_URL = "https://deviationhunt.com";
 const cfg = {
   PORT: Number(process.env.PORT || 3000),
   BASE_URL: (process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/$/, ""),

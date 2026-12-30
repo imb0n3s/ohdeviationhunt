@@ -2,9 +2,6 @@
 // Separate from the Twitch bot (bot/bot.js): it can be updated and restarted without the bot noticing.
 // the 24/7 channel stays out of Top Streams under its new name too (shared/db.js reads this once, when it loads)
 process.env.TOP_STREAMS_HIDE = `${process.env.TOP_STREAMS_HIDE || "ohdeviationhunt"},deviationhunt`;
-// MOVED to deviationhunt.com (B 2026-12-30). Railway's BASE_URL still has the old address (changing it there redeploys everything, bot included),
-// so the website sets the new one itself. The bot's chat links keep the old address until it restarts for something else; they forward.
-if (process.env.BASE_URL?.replace(/\/$/, "") === "https://deviationhunt.ohwikiguide.com") process.env.BASE_URL = "https://deviationhunt.com";
 const cfg = require("../shared/config");
 const bits = require("../shared/bits"); // Bits on/off + glove prices, before anything reads them
 const data = require("../shared/data");

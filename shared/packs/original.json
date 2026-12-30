@@ -1837,7 +1837,7 @@
   {
    "no": 152,
    "name": "Sapphurr",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "152_Sapphurr.webp",
    "element": "Water / Light",
@@ -1849,7 +1849,7 @@
   {
    "no": 153,
    "name": "Vinetread",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "153_Vinetread.webp",
    "element": "Nature / Earth",
@@ -1873,7 +1873,7 @@
   {
    "no": 155,
    "name": "Glacibek",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "155_Glacibek.webp",
    "element": "Ice / Insect",
@@ -1885,7 +1885,7 @@
   {
    "no": 156,
    "name": "Duneskarn",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "156_Duneskarn.webp",
    "element": "Earth / Dragon",
