@@ -4,7 +4,7 @@ Usage: python3 scripts/weekly-report.py <activity-key>  -> prints a Markdown rep
 Data: <BASE>/report/activity.json?key=... (last 70 days, token-protected) + public /api/stats."""
 import json, sys, urllib.request, collections, datetime as dt
 from zoneinfo import ZoneInfo
-BASE = "https://deviationhunt.ohwikiguide.com"; CT = ZoneInfo("America/Chicago")
+BASE = "https://deviationhunt.com"; CT = ZoneInfo("America/Chicago")
 get = lambda p: json.load(urllib.request.urlopen(BASE + p, timeout=60))
 d = get("/report/activity.json?key=" + sys.argv[1]); life = get("/api/stats")
 now = d["at"]; H = 3600e3; D = 24 * H

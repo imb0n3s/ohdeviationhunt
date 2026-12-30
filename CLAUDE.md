@@ -32,14 +32,17 @@
   move it back to Hosted Test (the button opens a "Move" confirm dialog — click it), then RELOAD the status page and confirm "Current Status: Hosted Test"
   (the move can silently fail); in Local Test the panel loads from localhost and shows blank.
   Panel zip: `npm run zip:ext`, commit a copy to docs/ext-assets/ (git add -f), upload in the Files tab.
-- deviationhunt.com (B bought it 2026-12-29, Namecheap DNS: ALIAS @ -> giq4moul.up.railway.app) shows the same site but is NOT the main
-  address yet: B wants it set up first, don't move until he says. website/web.js SITE_HOSTS sends its sign-in links to BASE_URL and
-  sends a canonical Link header. Moving = Twitch redirect URLs, then BASE_URL env, then forward old pages (keep /ext, /panel, /obs-source, /stripe).
+- SITE MOVED to https://deviationhunt.com (B 2026-12-30; Namecheap DNS: ALIAS @ -> giq4moul.up.railway.app). website/server.js sets BASE_URL to it;
+  Railway's BASE_URL env still says the old address (changing it redeploys everything, bot included). The BOT still posts old links, which
+  forward: the next time shared/ changes anyway (bot restarts), add the same one-line BASE_URL switch to shared/config.js, then drop it from server.js.
+  https://deviationhunt.ohwikiguide.com must stay up forever (Cloudflare record + Railway domain): pages 301 to the new address, but the Twitch panel
+  (/ext, /panel, and every address sent to the panel: website/extension.js), OBS links (/obs-…), /live, /stripe and /report answer on both, never forward.
+  Undo: remove the BASE_URL line in server.js and push. Test: node test/two-hosts.js .
 - BOT ACCOUNT RENAMED ohdeviationhunt -> deviationhunt (B 2026-12-29, same Twitch id 1545869064). website/renamed.js saves the current name by
   id (start + every 10 min); /live/ohdeviationhunt must keep working (the VPS stream has it open). "ohdeviationhunt" elsewhere (repo, Railway, old
   notes) is just the old name. shared/ and bot/ only have it in fallbacks/comments: change them the next time the bot restarts anyway.
-- Site lives at https://deviationhunt.ohwikiguide.com (Railway custom domain; Cloudflare CNAME
-  deviationhunt -> wlw9g11p.up.railway.app, DNS only). BASE_URL env is set to it. The old
+- Old address https://deviationhunt.ohwikiguide.com (Railway custom domain; Cloudflare CNAME
+  deviationhunt -> wlw9g11p.up.railway.app, DNS only). The older
   *.up.railway.app address 301-redirects pages; /ext, /auth, /health still answer there.
   Twitch app redirect URLs and the extension allowlists include both addresses.
 - A Railway redeploy (root files only) takes both offline for a short while (the volume prevents overlap). Railway Watch

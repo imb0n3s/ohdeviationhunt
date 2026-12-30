@@ -5,7 +5,7 @@
 //
 // Re-run and re-publish whenever rarity.js, config.js, traits.js or the commands change.
 for (const k of ["TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET", "ADMIN_KEY", "SESSION_SECRET"]) process.env[k] ||= "wiki"; // config.js needs them; unused here
-process.env.BASE_URL ||= "https://deviationhunt.ohwikiguide.com";
+process.env.BASE_URL ||= "https://deviationhunt.com";
 const path = require("path");
 const cfg = require("../shared/config");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, rarityOf, isChaos, setBitsLive, BITS_PACKS } = require("../shared/rarity");

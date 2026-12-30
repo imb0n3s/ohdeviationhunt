@@ -4,7 +4,7 @@ Usage: python3 scripts/channel-changes.py <activity-key> [hours=24]  -> plain-te
 import json, sys, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
 CT = ZoneInfo("America/Chicago")
-d = json.load(urllib.request.urlopen("https://deviationhunt.ohwikiguide.com/report/activity.json?key=" + sys.argv[1], timeout=60))
+d = json.load(urllib.request.urlopen("https://deviationhunt.com/report/activity.json?key=" + sys.argv[1], timeout=60))
 hours = float(sys.argv[2]) if len(sys.argv) > 2 else 24
 now = d["at"]; since = now - hours * 3600e3
 when = lambda t: dt.datetime.fromtimestamp(t / 1000, CT).strftime("%b %d %-I:%M %p CT")
@@ -34,13 +34,13 @@ last_spawn = {}
 for s in d.get("spawns", []): last_spawn[s["c"]] = max(last_spawn.get(s["c"], 0), s["t"])
 notmod, source, unknown = None, "", []
 try:
-    m = json.load(urllib.request.urlopen("https://deviationhunt.ohwikiguide.com/report/mods.json?key=" + sys.argv[1], timeout=60))
+    m = json.load(urllib.request.urlopen("https://deviationhunt.com/report/mods.json?key=" + sys.argv[1], timeout=60))
     L = m.get("last")
     if L and dt.datetime.fromtimestamp(L["at"] / 1000, PT).date() == dt.datetime.fromtimestamp(m["now"] / 1000, PT).date():
         miss = {c["login"] for c in L["missing"]}
         notmod, source = [c for c in on if c["login"] in miss], f"the server's nightly check at {when(L['at'])}"
     elif (m.get("error") or {}).get("needsSetup"):
-        source = "NOTE: the server's nightly mod check can't run until B opens https://deviationhunt.ohwikiguide.com/setup and logs in to Twitch as the bot once"
+        source = "NOTE: the server's nightly mod check can't run until B opens https://deviationhunt.com/setup and logs in to Twitch as the bot once"
 except Exception as e:
     source = f"NOTE: the server's mod check couldn't be read ({e})"
 if notmod is None:

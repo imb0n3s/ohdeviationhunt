@@ -4,7 +4,7 @@ Usage: python3 scripts/mod-check.py <activity-key>  -> plain-text summary of las
 import json, sys, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
 CT, PT = ZoneInfo("America/Chicago"), ZoneInfo("America/Los_Angeles")
-d = json.load(urllib.request.urlopen("https://deviationhunt.ohwikiguide.com/report/mods.json?key=" + sys.argv[1], timeout=60))
+d = json.load(urllib.request.urlopen("https://deviationhunt.com/report/mods.json?key=" + sys.argv[1], timeout=60))
 at = lambda t, z=CT: dt.datetime.fromtimestamp(t / 1000, z)
 when = lambda t: at(t).strftime("%b %d %-I:%M %p CT")
 last, err = d["last"], d["error"]

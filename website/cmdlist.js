@@ -26,14 +26,14 @@ function commandSections() {
       ["!todaysleader", "Who has secured the most deviations in this stream so far (top 5)."],
       ["!hunt", "A quick how-to-play reminder in chat."],
     ] },
-    { id: "streamer", title: "Streamer & Mod Commands", note: "For the broadcaster and moderators (Lead Moderators too), in your own chat. Setup, the OBS Source and the spawn alert: see For Streamers (deviationhunt.ohwikiguide.com/streamers).", rows: [
+    { id: "streamer", title: "Streamer & Mod Commands", note: "For the broadcaster and moderators (Lead Moderators too), in your own chat. Setup, the OBS Source and the spawn alert: see For Streamers (deviationhunt.com/streamers).", rows: [
       ["!hunt spawn", "Spawn a random deviation right now."],
       ["!hourlycheck", "Lists everyone whose hourly timer is running in this channel right now, with minutes until their next free Securement Unit."],
       ["!todaysleader", "Who has secured the most deviations in this stream so far (top 5)."],
       ["!streamtop [month|all]", "Top 5 catchers in your channel this month and of all time. `!streamtop month` or `!streamtop all` for just one. Also `!topcatchers`."],
       ["!hunt off / !hunt on", "Pause or resume spawns. Other commands keep working."],
       ["!hunt status", "Live status, spawn settings, what's loose right now, and spawn/catch totals for your channel."],
-      ["!ccreferral", "Broadcaster, in your own chat: your progress toward the $25 gift card (streamers referred, referred streamers at 100 captures, new players from your stream, the 30-day check). Anyone else gets a short explanation. Details: deviationhunt.ohwikiguide.com/hub/giftcard"],
+      ["!ccreferral", "Broadcaster, in your own chat: your progress toward the $25 gift card (streamers referred, referred streamers at 100 captures, new players from your stream, the 30-day check). Anyone else gets a short explanation. Details: deviationhunt.com/hub/giftcard"],
       ["!hunt obs", "Your OBS Source link — a Browser Source that shows the deviation and its countdown on stream while it can be caught, with a spawn alert sound (\"A Deviation has been located\"). Add `?volume=40` or `?sound=0` to the link to change it."],
       ["!hunt chatdelay <seconds>", `When the OBS Source is on stream, wait this long before posting a new spawn and the catch result in chat so the overlay shows them first (0–30, default ${cfg.RESULT_CHAT_DELAY_SECONDS}).`],
       ["!hunt spawnchat on / off", "Turn off the \"spotted in chat\" chat message so new deviations only show on your OBS Source. Who caught it / if it got away still posts in chat. Only applies while the OBS Source is open; otherwise chat still announces spawns."],
@@ -42,7 +42,7 @@ function commandSections() {
       ["!hunt help", "Lists these mod commands in chat."],
     ] },
     { id: "join", title: "Adding the Game to Your Channel", rows: [
-      ["!join", "Type it in the bot's chat (twitch.tv/deviationhunt) to add Deviation Hunt to your channel, or use Add to my channel on deviationhunt.ohwikiguide.com. Then `/mod deviationhunt` in your chat so it isn't rate-limited."],
+      ["!join", "Type it in the bot's chat (twitch.tv/deviationhunt) to add Deviation Hunt to your channel, or use Add to my channel on deviationhunt.com. Then `/mod deviationhunt` in your chat so it isn't rate-limited."],
       ["!leave", "Type it in the bot's chat to remove the game from your channel."],
     ] },
   ];

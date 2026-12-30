@@ -702,18 +702,18 @@ function createApp(pool) {
     }
     next();
   });
-  // Two addresses, one main (B 2026-12-29): deviationhunt.com shows the same site as BASE_URL until the move. Twitch sends sign-ins
-  // back to BASE_URL, so on the other address every sign-in link hops there first (its login cookie has to be set there). The Link
-  // header tells Google which copy is the main one. Both follow BASE_URL, so they flip by themselves on moving day.
+  // Two addresses, one main (B 2026-12-30: moved to deviationhunt.com). Every page on the other address forwards to the same page on
+  // BASE_URL; not cached by browsers, so moving back stays possible. What programs load is answered on BOTH, never forwarded: the
+  // Twitch panel (/ext, /panel), streamers' OBS links (/obs-…), the 24/7 stream (/live), Stripe's webhook, reports, /health, /auth/callback.
+  // The Link header tells Google which copy is the main one.
   const mainHost = new URL(cfg.BASE_URL).host;
   app.use((req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
+    if (/^\/(ext|panel|obs-source|obs-shop|obs-preview|live|stripe|report|health|api|auth\/callback|hub\/unread)(\/|$)/i.test(req.path)) return next();
     const host = String(req.headers.host || "").toLowerCase();
     const mainUrl = cfg.BASE_URL + "/" + req.originalUrl.replace(/^\/+/, "").replace(/[<>"\s]/g, encodeURIComponent);
-    if (host !== mainHost && SITE_HOSTS.includes(host) && /^\/(login|logout|mod-bot|setup|auth\/twitch)\/?$/i.test(req.path)) {
-      return res.set("Cache-Control", "no-store").redirect(302, mainUrl);
-    }
-    if (!/^\/(ext|panel|auth|health|setup|admin|api)\b/.test(req.path)) res.set("Link", `<${mainUrl}>; rel="canonical"`);
+    if (host !== mainHost && SITE_HOSTS.includes(host)) return res.set("Cache-Control", "no-store").redirect(301, mainUrl);
+    if (!/^\/(auth|setup|admin)\b/.test(req.path)) res.set("Link", `<${mainUrl}>; rel="canonical"`);
     next();
   });
   require("./extension").mount(app);
