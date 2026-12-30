@@ -1705,7 +1705,7 @@
   {
    "no": 141,
    "name": "Dripwright",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "141_Dripwright.webp",
    "element": "Metal / Oil",
@@ -1765,7 +1765,7 @@
   {
    "no": 146,
    "name": "Limuvault",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "146_Limuvault.webp",
    "element": "Water / Earth",
@@ -1789,7 +1789,7 @@
   {
    "no": 148,
    "name": "Crestibis",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "148_Crestibis.webp",
    "element": "Air / Light",
@@ -1801,7 +1801,7 @@
   {
    "no": 149,
    "name": "Treadling",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "149_Treadling.webp",
    "element": "Metal / Rubber",
