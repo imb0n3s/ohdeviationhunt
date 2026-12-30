@@ -2197,7 +2197,7 @@
   {
    "no": 182,
    "name": "Abyssflit",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "182_Abyssflit.webp",
    "element": "Water / Air",
@@ -2209,7 +2209,7 @@
   {
    "no": 183,
    "name": "Cirruspaw",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "183_Cirruspaw.webp",
    "element": "Air / Light",
@@ -2245,7 +2245,7 @@
   {
    "no": 186,
    "name": "Turacrest",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "186_Turacrest.webp",
    "element": "Nature / Sound",
@@ -2269,7 +2269,7 @@
   {
    "no": 188,
    "name": "Tanglequoll",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "188_Tanglequoll.webp",
    "element": "Toxin / Nature",
@@ -2281,7 +2281,7 @@
   {
    "no": 189,
    "name": "Triluxor",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "189_Triluxor.webp",
    "element": "Mineral / Metal",
