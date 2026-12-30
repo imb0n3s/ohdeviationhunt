@@ -2077,7 +2077,7 @@
   {
    "no": 172,
    "name": "Petalwade",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "172_Petalwade.webp",
    "element": "Water / Nature",
@@ -2113,7 +2113,7 @@
   {
    "no": 175,
    "name": "Rimebask",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "175_Rimebask.webp",
    "element": "Ice / Water",
@@ -2125,7 +2125,7 @@
   {
    "no": 176,
    "name": "Bloomrusk",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "176_Bloomrusk.webp",
    "element": "Nature / Spirit",
@@ -2161,7 +2161,7 @@
   {
    "no": 179,
    "name": "Aurorazeb",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "179_Aurorazeb.webp",
    "element": "Light / Electric",
