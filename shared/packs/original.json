@@ -1821,6 +1821,126 @@
    "habitat": "Shaded ruins and moist cavern entrances",
    "role": "Environmental sensing and cultivation",
    "fn": "Nature / Spirit · Root Lattice · Environmental sensing and cultivation · Habitat: Shaded ruins and moist cavern entrances"
+  },
+  {
+   "no": 151,
+   "name": "Blazekite",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "151_Blazekite.webp",
+   "element": "Fire / Air",
+   "ability": "Furnace Draft",
+   "habitat": "Thermal cliffs and sun-heated canyons",
+   "role": "Aerial mobility and warmth support",
+   "fn": "Fire / Air · Furnace Draft · Aerial mobility and warmth support · Habitat: Thermal cliffs and sun-heated canyons"
+  },
+  {
+   "no": 152,
+   "name": "Sapphurr",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "152_Sapphurr.webp",
+   "element": "Water / Light",
+   "ability": "Ripple Beacon",
+   "habitat": "Clear freshwater pools and shaded riverbanks",
+   "role": "Aquatic scouting and underwater recovery",
+   "fn": "Water / Light · Ripple Beacon · Aquatic scouting and underwater recovery · Habitat: Clear freshwater pools and shaded riverbanks"
+  },
+  {
+   "no": 153,
+   "name": "Vinetread",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "153_Vinetread.webp",
+   "element": "Nature / Earth",
+   "ability": "Seedstep",
+   "habitat": "Grassy floodplains and cultivated forest margins",
+   "role": "Farming and land restoration",
+   "fn": "Nature / Earth · Seedstep · Farming and land restoration · Habitat: Grassy floodplains and cultivated forest margins"
+  },
+  {
+   "no": 154,
+   "name": "Cyclovex",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "154_Cyclovex.webp",
+   "element": "Electric / Air",
+   "ability": "Cyclone Charge",
+   "habitat": "Windswept plateaus and storm-prone ridgelines",
+   "role": "Power generation and air-current manipulation",
+   "fn": "Electric / Air · Cyclone Charge · Power generation and air-current manipulation · Habitat: Windswept plateaus and storm-prone ridgelines"
+  },
+  {
+   "no": 155,
+   "name": "Glacibek",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "155_Glacibek.webp",
+   "element": "Ice / Insect",
+   "ability": "Rime Leap",
+   "habitat": "Glacial caves and snowy alpine crevices",
+   "role": "Cold-terrain mobility and scouting",
+   "fn": "Ice / Insect · Rime Leap · Cold-terrain mobility and scouting · Habitat: Glacial caves and snowy alpine crevices"
+  },
+  {
+   "no": 156,
+   "name": "Duneskarn",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "156_Duneskarn.webp",
+   "element": "Earth / Dragon",
+   "ability": "Burrow Break",
+   "habitat": "Arid ravines and wind-carved sandstone ridges",
+   "role": "Excavation and terrain traversal",
+   "fn": "Earth / Dragon · Burrow Break · Excavation and terrain traversal · Habitat: Arid ravines and wind-carved sandstone ridges"
+  },
+  {
+   "no": 157,
+   "name": "Stellavelle",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "157_Stellavelle.webp",
+   "element": "Light / Arcane",
+   "ability": "Spectrum Mend",
+   "habitat": "High-altitude luminous groves and clear crystalline caverns",
+   "role": "Healing and team support",
+   "fn": "Light / Arcane · Spectrum Mend · Healing and team support · Habitat: High-altitude luminous groves and clear crystalline caverns"
+  },
+  {
+   "no": 158,
+   "name": "Venomtrill",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "158_Venomtrill.webp",
+   "element": "Toxin / Sound",
+   "ability": "Resonant Venom",
+   "habitat": "Damp violet fungal thickets and sheltered mineral caves",
+   "role": "Crowd control and cave scouting",
+   "fn": "Toxin / Sound · Resonant Venom · Crowd control and cave scouting · Habitat: Damp violet fungal thickets and sheltered mineral caves"
+  },
+  {
+   "no": 159,
+   "name": "Obscuril",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "159_Obscuril.webp",
+   "element": "Shadow / Spirit",
+   "ability": "Twilight Phase",
+   "habitat": "Moonlit ravines and abandoned underground sanctuaries",
+   "role": "Stealth support and scouting",
+   "fn": "Shadow / Spirit · Twilight Phase · Stealth support and scouting · Habitat: Moonlit ravines and abandoned underground sanctuaries"
+  },
+  {
+   "no": 160,
+   "name": "Mantisurge",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "160_Mantisurge.webp",
+   "element": "Water / Electric",
+   "ability": "Tidal Pulse",
+   "habitat": "Shallow tropical reefs and submerged rock hollows",
+   "role": "Aquatic defense and resource discovery",
+   "fn": "Water / Electric · Tidal Pulse · Aquatic defense and resource discovery · Habitat: Shallow tropical reefs and submerged rock hollows"
   }
  ]
 }
