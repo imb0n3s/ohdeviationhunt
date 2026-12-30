@@ -83,6 +83,7 @@ code,kbd{background:#0b1016;padding:2px 7px;border-radius:5px;color:#c9e7ff;font
 .cpl{display:flex;flex-direction:column;min-width:170px}.cpl span{color:var(--muted);font-size:.8rem}
 .cpr{display:flex;gap:8px;align-items:center;flex:1 1 100%;min-width:0}.cpr code{flex:1;min-width:0;white-space:normal;word-break:break-all;font-size:.9rem;padding:6px 8px}
 .cpb{flex:none;cursor:pointer;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px;padding:5px 12px;font-weight:700}.cpb:hover{background:var(--accent);color:#fff}.cpb.ok{border-color:#22c55e;color:#22c55e}
+.cpg{margin:18px 0}.cpg>div:first-child span,.cpg summary span{color:var(--muted);font-size:.85rem}.cpg summary{cursor:pointer}
 .cpn{margin:4px 0 8px}.cpn.ok{color:#86efac}
 .xh{margin:6px 0;font-size:.72rem}.xs{background:#0b1016;border-radius:8px;padding:6px 8px;margin:6px 0}.xs.best{box-shadow:0 0 0 1px var(--accent)}
 .xr b{color:#fde68a}.bt{background:var(--accent);color:#04121c;border-radius:99px;padding:0 6px;font-size:.65rem;font-weight:800;margin-left:4px}
@@ -224,14 +225,23 @@ function obsLinksHtml(viewer) {
   const ch = viewer && db.getChannel(viewer.uid);
   const base = ch && ch.enabled ? require("../shared/obslink").linkFor(ch.broadcaster_id) : `${cfg.BASE_URL}/obs-source/YOURCODE`;
   const row = (label, url, note) => `<div class="cpy"><div class="cpl"><b>${label}</b>${note ? `<span>${note}</span>` : ""}</div><div class="cpr"><code>${esc(url)}</code><button type="button" class="cpb" data-url="${esc(url)}">📋 Copy</button></div></div>`;
+  // every version with and without sound, so nobody has to put link options together (B 2026-12-30)
+  const group = (title, note, rows) => `<div class="cpg"><div><b>${title}</b> <span>${note}</span></div>${rows}</div>`;
+  const sounds = (url, sep) => row("🔊 With sound", url, "full volume") + row("🔉 Quieter", `${url}${sep}volume=40`, "40% volume") + row("🔇 No sound", `${url}${sep}sound=0`);
   const who = ch && ch.enabled
     ? `<p class="cpn ok">✅ These are <b>your</b> links, ${esc(ch.display_name)} — copy and paste them straight into OBS.</p>`
     : `<p class="cpn">Replace <b>YOURCODE</b> with your channel's code: type <kbd>!hunt obs</kbd> in your chat and the bot replies with your link. Or <a href="/login?next=%2Fstreamers">sign in with Twitch</a> on this page to see your own links ready to copy.</p>`;
   return `<div id="obs-links">${who}
-${row("Deviation only", base, "hidden until a deviation appears · 600 × 600")}
-${row("Countdown version", base + "?countdown=1", "ring counting down between spawns · 600 × 600")}
-${row("Progress bar", base + "/bar", "see-through bar that fills until the next deviation · 600 × 50")}
-${row("Shop overlay", cfg.BASE_URL + "/obs-shop", "for your break scene · same for everyone · 800 × 450")}
+${group("Deviation only", "hidden until a deviation appears · 600 × 600", sounds(base, "?"))}
+${group("Countdown version", "ring counting down between spawns · 600 × 600", sounds(base + "?countdown=1", "&"))}
+${group("Progress bar", "see-through bar that fills until the next deviation · 600 × 50", row("🔇 Never plays sound", base + "/bar"))}
+${group("Shop overlay", "for your break scene · same for everyone · 800 × 450", row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop", "see-through background") + row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop?bg=1", "dark box behind it"))}
+<details class="cpg"><summary><b>🧪 Test links</b> <span>to position the source and set your volume. Swap your real link back in when you're done.</span></summary>
+${row("Hear the normal alert", base + "?demo=base", "shows a sample deviation")}
+${row("Hear the Legendary alert", base + "?demo=variation", "shows a sample Variation")}
+${row("See the countdown", base + "?demo=countdown", "no sound")}
+${row("See who caught it", base + "?demo=result", "no sound")}
+</details>
 </div>
 <script>document.addEventListener("click",function(e){var b=e.target.closest(".cpb");if(!b)return;var u=b.getAttribute("data-url");
 function done(){var t=b.textContent;b.textContent="✅ Copied!";b.classList.add("ok");setTimeout(function(){b.textContent=t;b.classList.remove("ok");},1500);}
@@ -277,8 +287,8 @@ ${modPart}</div>
 <div style="margin:10px 0 14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#2c3e2d,#1d2b38);max-width:640px">
 <iframe src="/obs-source/demo/bar" title="Progress bar demo" loading="lazy" scrolling="no" style="display:block;width:100%;height:50px;border:0;background:transparent" allowtransparency="true"></iframe>
 <div style="font-size:.8rem;color:var(--muted);margin-top:6px"><b>Progress bar</b> (live demo on a sample background): it fills for 50 seconds, then a deviation is "spotted" for 10.</div></div>
-<p>Type <kbd>!hunt obs</kbd> in your chat (broadcaster or mods) and the bot replies with your channel's link. In OBS add a <b>Browser</b> source with that link, size <b>600 × 600</b>. Add <code>?demo=1</code> to the end while you position it so you can see it (or <code>?demo=result</code> to see the "who caught it" card), then remove it.</p>
-<p><b>⏱️ Your OBS links</b> — add each one as a <b>Browser</b> source (use one, or mix them in different scenes):</p>
+<p>Type <kbd>!hunt obs</kbd> in your chat (broadcaster or mods) and the bot replies with your channel's link. In OBS add a <b>Browser</b> source with that link, size <b>600 × 600</b>. Every link is below, with and without sound. To see it while you position it, use one of the <b>Test links</b>.</p>
+<p><b>⏱️ Your OBS links</b> — add each one as a <b>Browser</b> source (pick the version you like, then with or without sound; you can mix them in different scenes):</p>
 ${obsLinksHtml(viewer)}
 <ul style="margin-top:6px;line-height:1.7">
 <li><b>Deviation only</b> stays <b>hidden until a deviation appears</b>, shows just the deviation while it can be caught (and who caught it), then hides again. No countdown to the next one.</li>
@@ -286,8 +296,8 @@ ${obsLinksHtml(viewer)}
 <li><b>Progress bar</b>: a simple <b>see-through bar</b> that starts empty and fills up as the next deviation gets closer (with the time left) — it's <b>one bar</b>: when a deviation appears, that same bar turns gold and says <b>"Deviation spotted! !secure"</b> until it's gone, then empties and fills up again.</li>
 </ul>
 
-<p>More about the <b>countdown version</b>: between spawns it shows a ring counting down to the next deviation (or "Zzz — say hi in chat" when chat has been quiet), then the deviation, then who caught it, then back to the countdown. Use <code>&amp;</code> to combine options, e.g. <code>?countdown=1&amp;volume=40</code>. Preview it with <code>?demo=countdown</code>.</p>
-<p><b>🔊 Spawn alert:</b> when a deviation appears, the OBS Source plays a scanner ping and a voice says <i>"A Deviation has been located."</i> Variations and Skins get a golden sparkle and <i>"A Legendary Deviation has been located."</i> (with surprise mode on, every spawn gets the normal alert so nothing is given away). In the Browser source's properties tick <b>Control audio via OBS</b>: the alert then goes to your <b>stream only</b> — your viewers hear it, you don't (OBS doesn't play it to your speakers unless you turn on monitoring) — and it gets its own volume slider in your Audio Mixer. Link options: <code>?volume=40</code> (0–100, default 100), or <b>turn the sound off</b> with <code>?sound=0</code> (or mute the source in your Audio Mixer). <code>?demo=base</code> plays the normal alert and <code>?demo=variation</code> the Legendary one, so you can set the level.</p>
+<p>More about the <b>countdown version</b>: between spawns it shows a ring counting down to the next deviation (or "Zzz — say hi in chat" when chat has been quiet), then the deviation, then who caught it, then back to the countdown.</p>
+<p><b>🔊 Spawn alert:</b> when a deviation appears, the OBS Source plays a scanner ping and a voice says <i>"A Deviation has been located."</i> Variations and Skins get a golden sparkle and <i>"A Legendary Deviation has been located."</i> (with surprise mode on, every spawn gets the normal alert so nothing is given away). In the Browser source's properties tick <b>Control audio via OBS</b>: the alert then goes to your <b>stream only</b> — your viewers hear it, you don't (OBS doesn't play it to your speakers unless you turn on monitoring) — and it gets its own volume slider in your Audio Mixer. <b>Want it quieter or silent?</b> Copy the <b>🔉 Quieter</b> or <b>🔇 No sound</b> link above. For another volume, change the 40 in the Quieter link to any number from 0 to 100. The <b>Test links</b> play each alert so you can set the level.</p>
 <h3 style="margin:18px 0 6px">Your OBS Source options</h3>
 <p style="margin-top:0">Type these in your chat (broadcaster or mods). They only change your channel.</p>
 <table class="cmds"><tr><th>Command</th><th>What it does</th></tr>
@@ -327,7 +337,7 @@ ${obsLinksHtml(viewer)}
 <h2>Good to Know</h2>
 <div class="card">
 <p style="margin-top:0"><b>Lead Moderators and mods</b> can use every command above in your chat.</p>
-<p><b>Turn the spawn sound off:</b> add <code>?sound=0</code> to the end of your OBS Source link (Browser source → Properties → URL), or mute the source in your OBS Audio Mixer. Quieter instead: <code>?volume=40</code> (0–100) or lower its slider in the Audio Mixer.</p>
+<p><b>Turn the spawn sound off:</b> copy the <b>🔇 No sound</b> link from <a href="#obs-links">your OBS links</a> into the Browser source (Properties → URL), or mute the source in your OBS Audio Mixer. Quieter instead: the <b>🔉 Quieter</b> link, or lower its slider in the Audio Mixer.</p>
 <p><b>Streaming together (Shared Chat)?</b> If only your channel runs ${esc(cfg.BOT_NAME)}, viewers in your partner's chat can play in your game, and the bot's messages show in both chats. If both channels run it, each game only counts what's typed in its own chat, so one <kbd>!secure</kbd> is one throw, in the channel where it was typed.</p>
 <p><b>Leaving:</b> <kbd>!hunt leave</kbd> in your chat (or Remove it above). Everyone keeps their Securement Pods.</p>
 <p style="margin-bottom:0">Questions? Ask in our <a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a> or on <a href="${esc(cfg.WIKI_BASE)}/Deviation_Hunt">the wiki page</a>.</p>
