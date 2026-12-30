@@ -1461,6 +1461,126 @@
    "habitat": "Geothermal woodland and ancient fern-rich valleys",
    "role": "Heavy forestry and exploration support",
    "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys"
+  },
+  {
+   "no": 121,
+   "name": "Talonspur",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "121_Talonspur.webp",
+   "element": "Air / Earth",
+   "ability": "Stride Sweep",
+   "habitat": "Dry grasslands and rocky savanna plateaus",
+   "role": "Ground reconnaissance and path clearing",
+   "fn": "Air / Earth · Stride Sweep · Ground reconnaissance and path clearing · Habitat: Dry grasslands and rocky savanna plateaus"
+  },
+  {
+   "no": 122,
+   "name": "Gloomgill",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "122_Gloomgill.webp",
+   "element": "Water / Shadow",
+   "ability": "Cavern Seep",
+   "habitat": "Cold cave streams and subterranean limestone pools",
+   "role": "Underground water scouting and drainage",
+   "fn": "Water / Shadow · Cavern Seep · Underground water scouting and drainage · Habitat: Cold cave streams and subterranean limestone pools"
+  },
+  {
+   "no": 123,
+   "name": "Waxwarden",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "123_Waxwarden.webp",
+   "element": "Fire / Spirit",
+   "ability": "Everwick",
+   "habitat": "Forgotten candleworks and candlelit ruin halls",
+   "role": "Illumination and controlled heating",
+   "fn": "Fire / Spirit · Everwick · Illumination and controlled heating · Habitat: Forgotten candleworks and candlelit ruin halls"
+  },
+  {
+   "no": 124,
+   "name": "Duskpouch",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "124_Duskpouch.webp",
+   "element": "Shadow / Earth",
+   "ability": "Moonbound Vault",
+   "habitat": "Twilight scrublands and dry red-earth valleys",
+   "role": "Light cargo transport and scouting",
+   "fn": "Shadow / Earth · Moonbound Vault · Light cargo transport and scouting · Habitat: Twilight scrublands and dry red-earth valleys"
+  },
+  {
+   "no": 125,
+   "name": "Silkstrider",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "125_Silkstrider.webp",
+   "element": "Nature / Fiber",
+   "ability": "Stem Bind",
+   "habitat": "Bamboo forests and tall dry reed beds",
+   "role": "Fiber gathering and lightweight construction",
+   "fn": "Nature / Fiber · Stem Bind · Fiber gathering and lightweight construction · Habitat: Bamboo forests and tall dry reed beds"
+  },
+  {
+   "no": 126,
+   "name": "Sporehulk",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "126_Sporehulk.webp",
+   "element": "Nature / Toxin",
+   "ability": "Soil Reclaim",
+   "habitat": "Ancient damp forests and abandoned compost chambers",
+   "role": "Organic recycling and soil restoration",
+   "fn": "Nature / Toxin · Soil Reclaim · Organic recycling and soil restoration · Habitat: Ancient damp forests and abandoned compost chambers"
+  },
+  {
+   "no": 127,
+   "name": "Venomveil",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "127_Venomveil.webp",
+   "element": "Water / Toxin",
+   "ability": "Reef Ward",
+   "habitat": "Warm coral reefs and underwater limestone arches",
+   "role": "Aquatic perimeter defense and reef scouting",
+   "fn": "Water / Toxin · Reef Ward · Aquatic perimeter defense and reef scouting · Habitat: Warm coral reefs and underwater limestone arches"
+  },
+  {
+   "no": 128,
+   "name": "Prismharp",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "128_Prismharp.webp",
+   "element": "Sound / Crystal",
+   "ability": "Harmonic Weave",
+   "habitat": "Echoing crystal grottoes and ruined amphitheaters",
+   "role": "Crystal preservation and support",
+   "fn": "Sound / Crystal · Harmonic Weave · Crystal preservation and support · Habitat: Echoing crystal grottoes and ruined amphitheaters"
+  },
+  {
+   "no": 129,
+   "name": "Tyranforge",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "129_Tyranforge.webp",
+   "element": "Fire / Metal",
+   "ability": "Forge Dominion",
+   "habitat": "Ancient volcanic plateaus and obsidian fields",
+   "role": "Heavy industrial clearance and area defense",
+   "fn": "Fire / Metal · Forge Dominion · Heavy industrial clearance and area defense · Habitat: Ancient volcanic plateaus and obsidian fields"
+  },
+  {
+   "no": 130,
+   "name": "Alderhorn",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "130_Alderhorn.webp",
+   "element": "Nature / Ice",
+   "ability": "Winter Canopy",
+   "habitat": "Cold alder forests and snowy riverside valleys",
+   "role": "Forest hauling and frost-season cultivation",
+   "fn": "Nature / Ice · Winter Canopy · Forest hauling and frost-season cultivation · Habitat: Cold alder forests and snowy riverside valleys"
   }
  ]
 }
