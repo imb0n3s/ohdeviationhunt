@@ -1341,6 +1341,126 @@
    "habitat": "Ancient fossil plateaus and crystal-strewn canyons",
    "role": "Heavy mining and group defense",
    "fn": "Earth / Crystal · Trihorn Quake · Heavy mining and group defense · Habitat: Ancient fossil plateaus and crystal-strewn canyons"
+  },
+  {
+   "no": 111,
+   "name": "Marshtrunk",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "111_Marshtrunk.webp",
+   "element": "Water / Nature",
+   "ability": "Wetland Sieve",
+   "habitat": "Flooded tropical forests and reed-filled riverbanks",
+   "role": "Wetland harvesting and irrigation support",
+   "fn": "Water / Nature · Wetland Sieve · Wetland harvesting and irrigation support · Habitat: Flooded tropical forests and reed-filled riverbanks"
+  },
+  {
+   "no": 112,
+   "name": "Rivermask",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "112_Rivermask.webp",
+   "element": "Water / Shadow",
+   "ability": "Tidal Salvage",
+   "habitat": "Wooded streams and abandoned riverside workshops",
+   "role": "Scavenging and resource recovery",
+   "fn": "Water / Shadow · Tidal Salvage · Scavenging and resource recovery · Habitat: Wooded streams and abandoned riverside workshops"
+  },
+  {
+   "no": 113,
+   "name": "Aureopeak",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "113_Aureopeak.webp",
+   "element": "Light / Arcane",
+   "ability": "Radiant Fan",
+   "habitat": "Sunlit ornamental groves and ancient terrace gardens",
+   "role": "Illumination and arcane discovery",
+   "fn": "Light / Arcane · Radiant Fan · Illumination and arcane discovery · Habitat: Sunlit ornamental groves and ancient terrace gardens"
+  },
+  {
+   "no": 114,
+   "name": "Bronzebell",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "114_Bronzebell.webp",
+   "element": "Sound / Metal",
+   "ability": "Resonant Guard",
+   "habitat": "Silent temple courtyards and abandoned foundry halls",
+   "role": "Early warning and structural monitoring",
+   "fn": "Sound / Metal · Resonant Guard · Early warning and structural monitoring · Habitat: Silent temple courtyards and abandoned foundry halls"
+  },
+  {
+   "no": 115,
+   "name": "Voltmoray",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "115_Voltmoray.webp",
+   "element": "Water / Electric",
+   "ability": "Current Charge",
+   "habitat": "Deep reef crevices and underwater mineral tunnels",
+   "role": "Aquatic power generation and ore detection",
+   "fn": "Water / Electric · Current Charge · Aquatic power generation and ore detection · Habitat: Deep reef crevices and underwater mineral tunnels"
+  },
+  {
+   "no": 116,
+   "name": "Siltperch",
+   "rarity": "common",
+   "category": "combat",
+   "img": "116_Siltperch.webp",
+   "element": "Earth / Water",
+   "ability": "Tide Skip",
+   "habitat": "Estuary mudflats and mangrove shallows",
+   "role": "Shallow-water scouting and gathering",
+   "fn": "Earth / Water · Tide Skip · Shallow-water scouting and gathering · Habitat: Estuary mudflats and mangrove shallows"
+  },
+  {
+   "no": 117,
+   "name": "Ferrilob",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "117_Ferrilob.webp",
+   "element": "Metal / Crystal",
+   "ability": "Ore Clasp",
+   "habitat": "Rocky submarine caverns and iron-rich coastal cliffs",
+   "role": "Mining and mineral sorting",
+   "fn": "Metal / Crystal · Ore Clasp · Mining and mineral sorting · Habitat: Rocky submarine caverns and iron-rich coastal cliffs"
+  },
+  {
+   "no": 118,
+   "name": "Anchorwight",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "118_Anchorwight.webp",
+   "element": "Spirit / Metal",
+   "ability": "Mooring Seal",
+   "habitat": "Ship graveyards and abandoned coastal docks",
+   "role": "Mooring, structural stabilization and salvage",
+   "fn": "Spirit / Metal · Mooring Seal · Mooring, structural stabilization and salvage · Habitat: Ship graveyards and abandoned coastal docks"
+  },
+  {
+   "no": 119,
+   "name": "Voxcicada",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "119_Voxcicada.webp",
+   "element": "Sound / Nature",
+   "ability": "Chorus Pulse",
+   "habitat": "Warm deciduous forests and sunlit orchard valleys",
+   "role": "Companion signaling and orchard support",
+   "fn": "Sound / Nature · Chorus Pulse · Companion signaling and orchard support · Habitat: Warm deciduous forests and sunlit orchard valleys"
+  },
+  {
+   "no": 120,
+   "name": "Therizorn",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "120_Therizorn.webp",
+   "element": "Nature / Fire",
+   "ability": "Cinder Harvest",
+   "habitat": "Geothermal woodland and ancient fern-rich valleys",
+   "role": "Heavy forestry and exploration support",
+   "fn": "Nature / Fire · Cinder Harvest · Heavy forestry and exploration support · Habitat: Geothermal woodland and ancient fern-rich valleys"
   }
  ]
 }
