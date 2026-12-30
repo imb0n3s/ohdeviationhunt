@@ -2301,6 +2301,126 @@
    "habitat": "Luminous deep-water sanctuaries and celestial tidal caverns",
    "role": "Team protection and mystical aquatic defense",
    "fn": "Water / Arcane · Starlit Tide · Team protection and mystical aquatic defense · Habitat: Luminous deep-water sanctuaries and celestial tidal caverns"
+  },
+  {
+   "no": 191,
+   "name": "Cindervaal",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "191_Cindervaal.webp",
+   "element": "Fire / Light",
+   "ability": "Solar Pounce",
+   "habitat": "Dry grasslands and sun-baked rock terraces",
+   "role": "Fast melee interception and radiant defense",
+   "fn": "Fire / Light · Solar Pounce · Fast melee interception and radiant defense · Habitat: Dry grasslands and sun-baked rock terraces"
+  },
+  {
+   "no": 192,
+   "name": "Rivenscale",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "192_Rivenscale.webp",
+   "element": "Water / Metal",
+   "ability": "Deep Current",
+   "habitat": "Deep rivers, gravel channels and floodplain pools",
+   "role": "Waterborne resource gathering and transport",
+   "fn": "Water / Metal · Deep Current · Waterborne resource gathering and transport · Habitat: Deep rivers, gravel channels and floodplain pools"
+  },
+  {
+   "no": 193,
+   "name": "Chortlecrest",
+   "rarity": "common",
+   "category": "combat",
+   "img": "193_Chortlecrest.webp",
+   "element": "Air / Sound",
+   "ability": "Echo Survey",
+   "habitat": "Dry eucalyptus groves and elevated woodland hollows",
+   "role": "Resource detection and scouting",
+   "fn": "Air / Sound · Echo Survey · Resource detection and scouting · Habitat: Dry eucalyptus groves and elevated woodland hollows"
+  },
+  {
+   "no": 194,
+   "name": "Luminastel",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "194_Luminastel.webp",
+   "element": "Light / Water",
+   "ability": "Prism Weave",
+   "habitat": "Bioluminescent reef caves and sheltered tidal chambers",
+   "role": "Light-fiber refinement and illumination support",
+   "fn": "Light / Water · Prism Weave · Light-fiber refinement and illumination support · Habitat: Bioluminescent reef caves and sheltered tidal chambers"
+  },
+  {
+   "no": 195,
+   "name": "Verdantusk",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "195_Verdantusk.webp",
+   "element": "Earth / Nature",
+   "ability": "Root Bastion",
+   "habitat": "Ancient woodland clearings and moss-covered hills",
+   "role": "Heavy defense and defensive terrain support",
+   "fn": "Earth / Nature · Root Bastion · Heavy defense and defensive terrain support · Habitat: Ancient woodland clearings and moss-covered hills"
+  },
+  {
+   "no": 196,
+   "name": "Sandsolix",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "196_Sandsolix.webp",
+   "element": "Earth / Venom",
+   "ability": "Mirage Snare",
+   "habitat": "Arid sandstone fissures and desert caves",
+   "role": "Ambush disruption and area control",
+   "fn": "Earth / Venom · Mirage Snare · Ambush disruption and area control · Habitat: Arid sandstone fissures and desert caves"
+  },
+  {
+   "no": 197,
+   "name": "Orbicern",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "197_Orbicern.webp",
+   "element": "Metal / Arcane",
+   "ability": "Alloy Bloom",
+   "habitat": "Ancient mineral workshops and magnetic caverns",
+   "role": "Metal refinement and crystal fabrication",
+   "fn": "Metal / Arcane · Alloy Bloom · Metal refinement and crystal fabrication · Habitat: Ancient mineral workshops and magnetic caverns"
+  },
+  {
+   "no": 198,
+   "name": "Thornvolt",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "198_Thornvolt.webp",
+   "element": "Lightning / Earth",
+   "ability": "Static Sift",
+   "habitat": "Sunny gravel flats and dry volcanic sand",
+   "role": "Conductive mineral sorting and field processing",
+   "fn": "Lightning / Earth · Static Sift · Conductive mineral sorting and field processing · Habitat: Sunny gravel flats and dry volcanic sand"
+  },
+  {
+   "no": 199,
+   "name": "Frostsilque",
+   "rarity": "common",
+   "category": "combat",
+   "img": "199_Frostsilque.webp",
+   "element": "Ice / Air",
+   "ability": "Glacial Thread",
+   "habitat": "Wind-sheltered alpine forests and frozen meadows",
+   "role": "Cold-resistant fiber production",
+   "fn": "Ice / Air · Glacial Thread · Cold-resistant fiber production · Habitat: Wind-sheltered alpine forests and frozen meadows"
+  },
+  {
+   "no": 200,
+   "name": "Aethervyr",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "200_Aethervyr.webp",
+   "element": "Astral / Air",
+   "ability": "Astral Gale",
+   "habitat": "High celestial aeries and remote atmospheric rifts",
+   "role": "Legendary aerial defense and party support",
+   "fn": "Astral / Air · Astral Gale · Legendary aerial defense and party support · Habitat: High celestial aeries and remote atmospheric rifts"
   }
  ]
 }
