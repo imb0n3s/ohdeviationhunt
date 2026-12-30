@@ -393,7 +393,8 @@
    "ability": "Steam Kettle",
    "habitat": "Warm kitchens, hot springs and abandoned tea houses",
    "role": "Cooking and steam-powered crafting",
-   "fn": "Fire / Water · Steam Kettle · Cooking and steam-powered crafting · Habitat: Warm kitchens, hot springs and abandoned tea houses"
+   "fn": "Fire / Water · Steam Kettle · Cooking and steam-powered crafting · Habitat: Warm kitchens, hot springs and abandoned tea houses",
+   "removed": true
   },
   {
    "no": 33,
@@ -467,7 +468,8 @@
    "ability": "Masquerade Veil",
    "habitat": "Forgotten theaters and festival ruins",
    "role": "Distraction and stealth support",
-   "fn": "Spirit / Arcane · Masquerade Veil · Distraction and stealth support · Habitat: Forgotten theaters and festival ruins"
+   "fn": "Spirit / Arcane · Masquerade Veil · Distraction and stealth support · Habitat: Forgotten theaters and festival ruins",
+   "removed": true
   },
   {
    "no": 39,
@@ -1064,7 +1066,8 @@
    "ability": "Pocket Firing",
    "habitat": "Clay banks and ancient pottery workshops",
    "role": "Ceramic crafting and material processing",
-   "fn": "Fire / Earth · Pocket Firing · Ceramic crafting and material processing · Habitat: Clay banks and ancient pottery workshops"
+   "fn": "Fire / Earth · Pocket Firing · Ceramic crafting and material processing · Habitat: Clay banks and ancient pottery workshops",
+   "removed": true
   },
   {
    "no": 87,
@@ -1176,7 +1179,8 @@
    "ability": "Seal Cache",
    "habitat": "Buried treasuries and sealed ancient trading halls",
    "role": "Secure storage and relic protection",
-   "fn": "Metal / Arcane · Seal Cache · Secure storage and relic protection · Habitat: Buried treasuries and sealed ancient trading halls"
+   "fn": "Metal / Arcane · Seal Cache · Secure storage and relic protection · Habitat: Buried treasuries and sealed ancient trading halls",
+   "removed": true
   },
   {
    "no": 96,
@@ -1463,7 +1467,8 @@
    "ability": "Mooring Seal",
    "habitat": "Ship graveyards and abandoned coastal docks",
    "role": "Mooring, structural stabilization and salvage",
-   "fn": "Spirit / Metal · Mooring Seal · Mooring, structural stabilization and salvage · Habitat: Ship graveyards and abandoned coastal docks"
+   "fn": "Spirit / Metal · Mooring Seal · Mooring, structural stabilization and salvage · Habitat: Ship graveyards and abandoned coastal docks",
+   "removed": true
   },
   {
    "no": 119,
@@ -1527,7 +1532,8 @@
    "ability": "Everwick",
    "habitat": "Forgotten candleworks and candlelit ruin halls",
    "role": "Illumination and controlled heating",
-   "fn": "Fire / Spirit · Everwick · Illumination and controlled heating · Habitat: Forgotten candleworks and candlelit ruin halls"
+   "fn": "Fire / Spirit · Everwick · Illumination and controlled heating · Habitat: Forgotten candleworks and candlelit ruin halls",
+   "removed": true
   },
   {
    "no": 124,
@@ -1590,7 +1596,8 @@
    "ability": "Harmonic Weave",
    "habitat": "Echoing crystal grottoes and ruined amphitheaters",
    "role": "Crystal preservation and support",
-   "fn": "Sound / Crystal · Harmonic Weave · Crystal preservation and support · Habitat: Echoing crystal grottoes and ruined amphitheaters"
+   "fn": "Sound / Crystal · Harmonic Weave · Crystal preservation and support · Habitat: Echoing crystal grottoes and ruined amphitheaters",
+   "removed": true
   },
   {
    "no": 129,
@@ -1628,7 +1635,8 @@
    "ability": "Lost Dispatch",
    "habitat": "Abandoned neighborhood mail routes and post offices",
    "role": "Lost-item recovery and storage logistics",
-   "fn": "Metal / Spirit · Lost Dispatch · Lost-item recovery and storage logistics · Habitat: Abandoned neighborhood mail routes and post offices"
+   "fn": "Metal / Spirit · Lost Dispatch · Lost-item recovery and storage logistics · Habitat: Abandoned neighborhood mail routes and post offices",
+   "removed": true
   },
   {
    "no": 132,
@@ -1640,7 +1648,8 @@
    "ability": "Memory Loop",
    "habitat": "Forgotten recording studios and electronic salvage rooms",
    "role": "Reconnaissance and audio memory",
-   "fn": "Sound / Shadow · Memory Loop · Reconnaissance and audio memory · Habitat: Forgotten recording studios and electronic salvage rooms"
+   "fn": "Sound / Shadow · Memory Loop · Reconnaissance and audio memory · Habitat: Forgotten recording studios and electronic salvage rooms",
+   "removed": true
   },
   {
    "no": 133,
@@ -1677,7 +1686,8 @@
    "ability": "Trail Imprint",
    "habitat": "Old campgrounds and abandoned road maintenance depots",
    "role": "Tracking and terrain scouting",
-   "fn": "Earth / Shadow · Trail Imprint · Tracking and terrain scouting · Habitat: Old campgrounds and abandoned road maintenance depots"
+   "fn": "Earth / Shadow · Trail Imprint · Tracking and terrain scouting · Habitat: Old campgrounds and abandoned road maintenance depots",
+   "removed": true
   },
   {
    "no": 136,
@@ -1701,7 +1711,8 @@
    "ability": "Spectral Focus",
    "habitat": "Dusty photography labs and ruined observation towers",
    "role": "Anomaly detection and environmental scouting",
-   "fn": "Light / Arcane · Spectral Focus · Anomaly detection and environmental scouting · Habitat: Dusty photography labs and ruined observation towers"
+   "fn": "Light / Arcane · Spectral Focus · Anomaly detection and environmental scouting · Habitat: Dusty photography labs and ruined observation towers",
+   "removed": true
   },
   {
    "no": 138,
@@ -1803,7 +1814,8 @@
    "ability": "Weather Hood",
    "habitat": "Rain-soaked streets and abandoned transit stops",
    "role": "Weather protection",
-   "fn": "Water / Air · Weather Hood · Weather protection · Habitat: Rain-soaked streets and abandoned transit stops"
+   "fn": "Water / Air · Weather Hood · Weather protection · Habitat: Rain-soaked streets and abandoned transit stops",
+   "removed": true
   },
   {
    "no": 146,
@@ -1828,7 +1840,8 @@
    "ability": "Heat Press",
    "habitat": "Old laundries and tailoring rooms",
    "role": "Textile maintenance and crafting",
-   "fn": "Fire / Metal · Heat Press · Textile maintenance and crafting · Habitat: Old laundries and tailoring rooms"
+   "fn": "Fire / Metal · Heat Press · Textile maintenance and crafting · Habitat: Old laundries and tailoring rooms",
+   "removed": true
   },
   {
    "no": 148,
@@ -1853,7 +1866,8 @@
    "ability": "Grip Relay",
    "habitat": "Abandoned garages and road repair yards",
    "role": "Transport and mobility support",
-   "fn": "Metal / Rubber · Grip Relay · Transport and mobility support · Habitat: Abandoned garages and road repair yards"
+   "fn": "Metal / Rubber · Grip Relay · Transport and mobility support · Habitat: Abandoned garages and road repair yards",
+   "removed": true
   },
   {
    "no": 150,
