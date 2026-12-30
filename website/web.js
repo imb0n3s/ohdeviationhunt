@@ -125,7 +125,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9em}footer a{color:var(--mu
 nav{display:flex;gap:18px;margin-bottom:24px;flex-wrap:wrap}nav a.me{color:var(--accent);font-weight:700}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
 nav a.hubnew,nav a.hubnew:hover{background:#dc2626;color:#fff;border-radius:8px;padding:2px 10px;margin:-2px 0;box-shadow:0 0 12px rgba(239,68,68,.75)}
 .tradebar{margin:.2em 0 1em}.tbtn{display:inline-block;padding:9px 16px;border-radius:10px;background:#0ea5e9;color:#04121c;font-weight:800;text-decoration:none}.tbtn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-</style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/channels">Where to Play</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
+</style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/channels">Where to Play</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/shop">Shop</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
 <footer>Deviation data from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">ohwikiguide.com</a> · <a href="${esc(cfg.TERMS_URL)}">Terms</a> · <a href="${esc(cfg.PRIVACY_URL)}">Privacy</a>${cfg.DISCORD_URL ? ` · <a href="${esc(cfg.DISCORD_URL)}">Discord</a>` : ""} · Fan-made, not affiliated with Starry Studio / NetEase.</footer></main></body></html>`;
 }
 const simple = (title, heading, text, extra = "") => page(title, `<h1>${esc(heading)}</h1><p>${text}</p>${extra}<p><a href="/">&larr; Back</a></p>`);
@@ -436,7 +436,7 @@ ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""
   const packCards = require("../shared/packs").all().map((k) => { const got = k.creatures.filter((d) => have.has(d.id)), old = k.removed.filter((d) => have.has(d.id)); return got.length + old.length ? `<h2>${esc(k.name)} <span class="sub">${got.length}/${k.creatures.length}</span></h2><div class="grid">${[...got, ...old].map(cardFor).join("")}</div>` : ""; }).join("");
   return page(`${p.display}'s Securement Pods`, `
 <h1>${esc(p.display)}'s Securement Pods</h1>${msg && msg.scrap && !msg.dev ? `<div class="snote err">${esc(msg.text)}</div>` : ""}
-${owner ? `<p class="tradebar"><a class="tbtn" href="/trade">🤝 Trades${tradeMod.pendingCount(p.user_id) ? ` · <b>${tradeMod.pendingCount(p.user_id)} offer${tradeMod.pendingCount(p.user_id) === 1 ? "" : "s"} waiting</b>` : ""}</a></p>`
+${owner ? `<p class="tradebar"><a class="tbtn" href="/trade">🤝 Trades${tradeMod.pendingCount(p.user_id) ? ` · <b>${tradeMod.pendingCount(p.user_id)} offer${tradeMod.pendingCount(p.user_id) === 1 ? "" : "s"} waiting</b>` : ""}</a> <a class="tbtn ghost" id="shop" href="/shop">🛒 Shop</a></p>`
   : viewer ? `<p class="tradebar"><a class="tbtn" href="/trade/new?with=${encodeURIComponent(p.login)}">🤝 Trade with ${esc(p.display)}</a></p>`
   : `<p class="tradebar"><a class="tbtn ghost" href="/login?next=${encodeURIComponent(`/u/${p.login}`)}">🤝 Sign in with Twitch to trade with ${esc(p.display)}</a></p>`}
 <div class="stats"><div class="stat"><b>${c.species}/${all.length}</b>deviations</div><div class="stat"><b>${c.variations}/${totalOf("variation")}</b>variations</div><div class="stat"><b style="color:#f0abfc">${c.skins}/${totalOf("skin")}</b>skins</div><div class="stat"><b>${game.podsUsed(live)}/${game.unitCap(live)}</b>Securement Pods<br>${fmt(Object.values(live.units || {}).reduce((a, n) => a + (n || 0), 0))} Empty Securement Pods</div><div class="stat"><b>${fmt(game.grenadeTotal(live))}</b>Binding Grenades<br>${GRENADES.map((g) => `<span style="color:${g.color}">Lv.${g.level}</span> ×${fmt(game.grenadeCount(live, g.level))}`).join("<br>")}</div><div class="stat"><b>${fmt(p.starchrom)}</b>Starchrom</div></div>
@@ -449,7 +449,6 @@ function f(){const ms=at-Date.now();if(ms<=0){l.textContent="any moment now";i.s
 f();setInterval(f,1000);})();</script>`;
 })()}
 ${owner ? `<p class="snote ok" style="text-align:left">♻️ Have duplicates? Click the red <b>Scrap extras</b> button at the bottom of any card marked ×2 or more to scrap the copies you don't want (${fmt(ECONOMY.destroyValue)} Starchrom + ${ECONOMY.destroyUnits} Securement Unit each). <a href="#scrap">How scrapping works</a></p>` : ""}<p>Each card shows your top specimen — your best skin, else your best variation, else your best one: its Skill Rating and Activity Rating (1–5) and its traits (0–3) (hover a trait for what it does).</p>
-<div id="shop">${webShop(p, live, viewer, msg)}</div>
 <p>Empty Securement Units: <b>${units.standard || 0}</b> · 💣 Binding Grenades: <b>${esc(game.grenadeText(live))}</b> · Securement Pods used: <b>${game.podsUsed(live)}/${game.unitCap(live)}</b> (caught + empty)${(() => { const g = game.bestGlove(live); return g ? ` · 🧤 <b style="color:${g.color}">${esc(g.name)}</b> (+${Math.round(g.bonus * 100)}% catch, ${live.glove_left} catch${live.glove_left === 1 ? "" : "es"} left)` : ""; })()} · next free unit: ${game.nextUnitIn(live)} (1 every hour while you're in a live stream, after today's <kbd>!daily</kbd>)</p>
 ${cards}${packCards}
 ${owner ? scrapHelp() : ""}`);
@@ -478,7 +477,7 @@ const scrapHelp = () => `<h2 id="scrap">How to Scrap Extra Deviations</h2>
 const IMG_BASE = "https://raw.githubusercontent.com/imb0n3s/ohdeviationhunt/main/ext/";
 const SHOP_MSG = {
   not_enough: "Not enough Starchrom for that.", owned: "You already own those gloves.", outclassed: "You already wear better gloves.",
-  stripe_paid: "Thanks! Your 3 Artisan's Touch are being added — refresh in a few seconds if you don't see them yet.", stripe_cancel: "Payment cancelled — nothing was charged.", stripe_err: "Couldn't start the card payment. Try again in a minute.", artisan_none: "You don't have an Artisan's Touch to use.", bad_qty: "Pick an amount between 1 and 100.", full: "Your Securement Pods are full.", too_many: "That would go over your Securement Pod limit.", unknown_item: "That item isn't sold here.", signin: "Sign in with Twitch as the owner of this page to shop.",
+  stripe_paid: "Thanks! Your 3 Artisan's Touch are being added — refresh in a few seconds if you don't see them yet.", stripe_cancel: "Payment cancelled — nothing was charged.", stripe_err: "Couldn't start the card payment. Try again in a minute.", artisan_none: "You don't have an Artisan's Touch to use.", bad_qty: "Pick an amount between 1 and 100.", full: "Your Securement Pods are full.", too_many: "That would go over your Securement Pod limit.", unknown_item: "That item isn't sold here.", signin: "Sign in with Twitch to shop.",
 };
 // Paid with real money (card through Stripe) — its own box under the Starchrom shop, so money items never mix with
 // Starchrom items (B 2026-11-25). Website only, never in the Twitch panel. Add future card items here.
@@ -495,10 +494,23 @@ function artisanCard(p, live) {
   return `<div class="si glove" style="--gc:#f59e0b"><img src="${IMG_BASE}artisan.png" alt=""><div class="sb"><div class="sn">Artisan's Touch ×3 <span class="rar">$2.99</span></div><div class="sd">Each one repairs your worn gloves to their full number of catches. Not wearing gloves, or they're like new? That one gives ${fmt(stripe.ARTISAN_STARCHROM)} Starchrom instead · <b>you have ${have}</b></div><form method="post" action="/u/${esc(p.login)}/artisan/checkout" style="display:inline"><button>Buy 3 for $2.99</button></form> ${use}</div></div>`;
 }
 
+// the Shop has its own page, /shop (B 2026-12-30: off the Securement Pods page). Signed out, or signed in but never played:
+// what's sold and the prices, nothing to buy with yet.
+function shopPage(viewer, p, msg) {
+  const intro = `<h1>🛒 Shop</h1><p>Spend the Starchrom you earn in chat. What you buy works on every channel running ${esc(cfg.BOT_NAME)}.</p>`;
+  if (p) { const live = game.loadPlayer(p.user_id, p.login, p.display); return page("Shop", `${intro}${webShop(p, live, viewer, msg)}
+<p>💣 Binding Grenades: <b>${esc(game.grenadeText(live))}</b> · Securement Pods used: <b>${game.podsUsed(live)}/${game.unitCap(live)}</b> (caught + empty)${(() => { const g = game.bestGlove(live); return g ? ` · 🧤 <b style="color:${g.color}">${esc(g.name)}</b> (+${Math.round(g.bonus * 100)}% catch, ${live.glove_left} catch${live.glove_left === 1 ? "" : "es"} left)` : ""; })()}</p>
+<p><a href="/me">← My Securement Pods</a></p>`); }
+  const note = msg ? `<div class="note ${msg.ok ? "ok" : "err"}">${esc(msg.text)}</div>` : "";
+  const items = shop.ITEMS.map((it) => `<div class="si${it.color ? ` glove" style="--gc:${esc(it.color)}` : ""}"><img src="${IMG_BASE}${esc(it.icon)}" alt=""><div class="sb"><div class="sn">${esc(it.name)}${it.kind === "gloves" ? ` <span class="rar">${esc(it.rarity)}</span>` : ""}</div><div class="sd">${it.kind === "gloves" ? `+${Math.round(it.bonus * 100)}% catch chance on every throw · lasts ${GLOVES.find((g) => g.id === it.glove).catches} successful catches` : esc(it.desc)} · <b>${fmt(it.price)} Starchrom</b></div></div></div>`).join("");
+  return page("Shop", `${intro}<div class="card">${note}${viewer
+    ? `You're signed in as <b>${esc(viewer.login)}</b>, but you haven't played yet. Type <kbd>!secure</kbd> in any channel running ${esc(cfg.BOT_NAME)} the next time a deviation is spotted (<a href="/channels">where to play</a>), then come back to shop. · <a href="/logout?next=/shop">sign out</a>`
+    : `<a class="btn sm" href="/login?next=/shop">Sign in with Twitch</a> to see your Starchrom and buy. <span class="muted">(Only confirms who you are — no permissions.)</span>`}</div>
+<div class="card shopbox"><div class="shopgrid">${items}</div></div>`);
+}
+
 function webShop(p, live, viewer, msg) {
-  const note = msg && !msg.scrap ? `<div class="note ${msg.ok ? "ok" : "err"}">${esc(msg.text)}</div>` : "";
-  if (!viewer) return `<div class="card shopbox">${note}<b>🛒 Shop</b> — is this your page? <a class="btn sm" href="/login?next=${encodeURIComponent("/u/" + p.login)}">Sign in with Twitch</a> to spend your Starchrom on Securement Units and Gloves. <span class="muted">(Only confirms who you are — no permissions.)</span></div>`;
-  if (viewer.uid !== p.user_id) return `<div class="card shopbox">${note}Signed in as <b>${esc(viewer.login)}</b> · <a href="/u/${esc(viewer.login)}">go to your Securement Pods</a> to shop · <a href="/logout?next=${encodeURIComponent("/u/" + p.login)}">sign out</a></div>`;
+  const note = msg ? `<div class="note ${msg.ok ? "ok" : "err"}">${esc(msg.text)}</div>` : "";
   const best = game.bestGlove(live);
   const form = (it, inner) => `<form method="post" action="/u/${esc(p.login)}/buy"><input type="hidden" name="item" value="${esc(it.id)}">${inner}</form>`;
   const items = shop.ITEMS.map((it) => {
@@ -522,7 +534,7 @@ function webShop(p, live, viewer, msg) {
     if (!room) return `<div class="si"><img src="${IMG_BASE}${esc(it.icon)}" alt=""><div class="sb"><div class="sn">${esc(it.name)}</div><div class="sd">${esc(it.desc)} · ${fmt(it.price)} Starchrom each</div><button disabled>Securement Pods full (${game.podsUsed(live)}/${game.unitCap(live)})</button></div></div>`;
     return `<div class="si"><img src="${IMG_BASE}${esc(it.icon)}" alt=""><div class="sb"><div class="sn">${esc(it.name)}</div><div class="sd">${esc(it.desc)} · ${fmt(it.price)} Starchrom each</div>${form(it, `<input type="number" name="qty" min="1" max="${Math.min(it.maxQty, room)}" value="1"><button ${live.starchrom < it.price ? "disabled" : ""}>${live.starchrom < it.price ? `Need ${fmt(it.price - live.starchrom)} more` : "Buy"}</button> <span class="muted">you can buy ${max} (${game.podsUsed(live)}/${game.unitCap(live)} pods used)</span>`)}</div></div>`;
   }).join("");
-  return `<div class="card shopbox">${note}<div class="shophead"><b>🛒 Shop</b><span>${fmt(live.starchrom)} Starchrom · ${live.units.standard || 0} Securement Units</span><span class="muted">Signed in as ${esc(viewer.login)} · <a href="/logout?next=${encodeURIComponent("/u/" + p.login)}">sign out</a></span></div><div class="shopgrid">${items}</div></div>` + paidBox(p, live);
+  return `<div class="card shopbox">${note}<div class="shophead"><b>${fmt(live.starchrom)} Starchrom</b><span>${live.units.standard || 0} Securement Units</span><span class="muted">Signed in as ${esc(viewer.login)} · <a href="/logout?next=/shop">sign out</a></span></div><div class="shopgrid">${items}</div></div>` + paidBox(p, live);
 }
 
 function commandsPage() {
@@ -531,7 +543,7 @@ function commandsPage() {
   const secs = require("./cmdlist").commandSections();
   return page("Commands", `<h1>Commands</h1>
 <p>Type these in the chat of any channel running ${esc(cfg.BOT_NAME)} (<a href="/channels">where to play</a>). Your Securement Pods are the same on every channel.</p>
-${secs.map((s) => `<h2>${esc(s.title)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : ""}${table(s.rows)}${s.id === "viewer" ? `<p>You can also shop and see every specimen in the <b>Securement Pods</b> panel under the stream, or on <a href="/me">your own page</a> here.</p>` : ""}`).join("\n")}`);
+${secs.map((s) => `<h2>${esc(s.title)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : ""}${table(s.rows)}${s.id === "viewer" ? `<p>You can also shop and see every specimen in the <b>Securement Pods</b> panel under the stream, or here on the website: <a href="/shop">Shop</a> and <a href="/me">My Securement Pods</a>.</p>` : ""}`).join("\n")}`);
 }
 
 function dexPage() {
@@ -750,15 +762,13 @@ function createApp(pool) {
   // search engines (B 2026-10-10: the site didn't show up on Google)
   app.get("/robots.txt", (req, res) => res.type("text/plain").send(`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /admin\nDisallow: /ext/\nDisallow: /obs-source/\nSitemap: ${cfg.BASE_URL}/sitemap.xml\n`));
   app.get("/sitemap.xml", (req, res) => {
-    const pages = ["/", "/streamers", "/commands", "/dex", "/channels", "/top", ...db.raw.prepare(`SELECT login FROM players p WHERE EXISTS (SELECT 1 FROM catches c WHERE c.user_id=p.user_id) ORDER BY login LIMIT 2000`).all().map((r) => `/u/${encodeURIComponent(r.login)}`)];
+    const pages = ["/", "/streamers", "/commands", "/dex", "/channels", "/top", "/shop", ...db.raw.prepare(`SELECT login FROM players p WHERE EXISTS (SELECT 1 FROM catches c WHERE c.user_id=p.user_id) ORDER BY login LIMIT 2000`).all().map((r) => `/u/${encodeURIComponent(r.login)}`)];
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${esc(cfg.BASE_URL + p)}</loc></url>`).join("")}</urlset>`);
   });
   app.get("/streamers", async (req, res) => { const v = viewerOf(req); res.set("Cache-Control", "no-store").send(streamersPage(v, await modUnderAdd(v))); });
   app.get("/top", (req, res) => res.send(topPage()));
   app.get("/u", (req, res) => res.redirect(`/u/${encodeURIComponent(String(req.query.login || "").trim().replace(/^@/, "").toLowerCase())}`));
-  app.get("/u/:login", (req, res) => {
-    const p = db.q.getPlayerByLogin.get(String(req.params.login).toLowerCase());
-    if (!p) return res.status(404).send(simple("Not found", "No Securement Pods yet", `${esc(req.params.login)} hasn't secured anything yet. Catch one with <kbd>!secure</kbd> in any channel running ${esc(cfg.BOT_NAME)}.`));
+  app.get("/shop", (req, res) => {
     const code = String(req.query.shop || "");
     let msg = null;
     if (code.startsWith("ok:")) { const [, id, n] = code.split(":"); const it = shop.find(id); if (it) msg = { ok: true, text: `Bought ${it.kind === "grenades" ? `${Number(n) * 5} Lv.${it.level} Binding Grenades` : it.kind === "gloves" ? it.name : it.kind === "soup" ? `Capture Soup — +${it.bonus * 100}% catch chance for the next hour` : `${n} ${it.name}${Number(n) > 1 ? "s" : ""}`}!` }; }
@@ -766,6 +776,14 @@ function createApp(pool) {
     else if (code.startsWith("artisan_sc:")) msg = { ok: true, text: `Artisan's Touch used — nothing to repair, so you got ${fmt(Number(code.slice(11)) || 0)} Starchrom.` };
     else if (code === "stripe_paid" || code === "stripe_cancel") msg = { ok: code === "stripe_paid", text: SHOP_MSG[code] };
     else if (SHOP_MSG[code]) msg = { ok: false, text: SHOP_MSG[code] };
+    const viewer = viewerOf(req);
+    res.set("Cache-Control", "no-store").send(shopPage(viewer, viewer && db.q.getPlayer.get(viewer.uid), msg));
+  });
+  app.get("/u/:login", (req, res) => {
+    const p = db.q.getPlayerByLogin.get(String(req.params.login).toLowerCase());
+    if (!p) return res.status(404).send(simple("Not found", "No Securement Pods yet", `${esc(req.params.login)} hasn't secured anything yet. Catch one with <kbd>!secure</kbd> in any channel running ${esc(cfg.BOT_NAME)}.`));
+    if (req.query.shop) return res.redirect(303, `/shop?shop=${encodeURIComponent(String(req.query.shop))}`); // old address of the Shop (e.g. a card payment started before the move)
+    let msg = null;
     const sc = String(req.query.scrap || "");
     if (sc) {
       const [what, dev] = sc.split(":");
@@ -779,7 +797,7 @@ function createApp(pool) {
   // buy from your own collection page (signed-in owner only; same-site form posts only)
   app.post("/u/:login/buy", express.urlencoded({ extended: false, limit: "2kb" }), (req, res) => {
     const login = String(req.params.login).toLowerCase();
-    const back = (code) => res.set("Cache-Control", "no-store").redirect(303, `/u/${encodeURIComponent(login)}?shop=${encodeURIComponent(code)}&t=${Date.now().toString(36)}#shop`);
+    const back = (code) => res.set("Cache-Control", "no-store").redirect(303, `/shop?shop=${encodeURIComponent(code)}&t=${Date.now().toString(36)}`);
     const origin = req.get("origin") || req.get("referer") || "";
     if (origin && !origin.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
     const viewer = viewerOf(req);
@@ -801,7 +819,7 @@ function createApp(pool) {
   // Stripe (website only, B 2026-11-25): Artisan's Touch ×3 checkout, using one, and Stripe's webhook
   app.post("/u/:login/artisan/:action(checkout|use)", express.urlencoded({ extended: false, limit: "1kb" }), async (req, res) => {
     const login = String(req.params.login).toLowerCase();
-    const back = (code) => res.set("Cache-Control", "no-store").redirect(303, `/u/${encodeURIComponent(login)}?shop=${encodeURIComponent(code)}&t=${Date.now().toString(36)}#shop`);
+    const back = (code) => res.set("Cache-Control", "no-store").redirect(303, `/shop?shop=${encodeURIComponent(code)}&t=${Date.now().toString(36)}`);
     const origin = req.get("origin") || req.get("referer") || "";
     if (origin && !origin.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
     const viewer = viewerOf(req), row = db.q.getPlayerByLogin.get(login);
@@ -1095,7 +1113,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
   });
 
   app.get("/login", (req, res) => {
-    const next = /^\/(u\/[a-z0-9_]{1,40}|me|streamers|trade|trade\/log|trade\/admin|fusion|fusion\/admin|referrals|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
+    const next = /^\/(u\/[a-z0-9_]{1,40}|me|shop|streamers|hub|hub\/news|hub\/giftcard|giftcards|trade|trade\/log|trade\/admin|fusion|fusion\/admin|referrals|setup|admin\/[a-z]+)$/i.test(String(req.query.next || "")) ? req.query.next : "/";
     const state = sign({ purpose: "viewer", next, nonce: crypto.randomBytes(8).toString("hex"), ts: Date.now() });
     // after a sign-out, make Twitch ask which account (force_verify shows "Not you?"); otherwise Twitch silently
     // signs you straight back in as whoever is logged in to twitch.tv in that browser (B 2026-10-11, phone)
@@ -1104,7 +1122,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     res.redirect(twitch.authorizeUrl({ scopes: [], state, forceVerify: switching }));
   });
   app.get("/logout", (req, res) => {
-    const next = /^\/u\/[a-z0-9_]{1,40}$/i.test(String(req.query.next || "")) ? req.query.next : "/";
+    const next = /^\/(shop|u\/[a-z0-9_]{1,40})$/i.test(String(req.query.next || "")) ? req.query.next : "/";
     res.setHeader("Set-Cookie", [sessionCookie("", 0), `dh_switch=1; Path=/; SameSite=Lax; Max-Age=86400${cfg.BASE_URL.startsWith("https") ? "; Secure" : ""}`]);
     res.redirect(next);
   });
@@ -1253,7 +1271,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         const hasPlayer = !!db.q.getPlayer.get(user.id);
         // back to where they came from: /me, /streamers, the trades page, or someone else's page (e.g. "Sign in to trade with X")
         const otherPage = /^\/u\/[a-z0-9_]{1,40}$/i.test(state.next || "") && state.next.toLowerCase() !== `/u/${user.login}`;
-        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(trade(\/log|\/admin)?|fusion(\/admin)?|referrals|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}#shop` : (state.next || "/"));
+        return res.redirect(state.next === "/me" ? "/me" : state.next === "/streamers" ? "/streamers#obs-links" : /^\/(shop|hub(\/news|\/giftcard)?|giftcards|trade(\/log|\/admin)?|fusion(\/admin)?|referrals|setup|admin\/[a-z]+)$/.test(state.next || "") ? state.next : otherPage ? state.next : hasPlayer ? `/u/${encodeURIComponent(user.login)}` : (state.next || "/"));
       }
       if (state.purpose === "bot") {
         const wasSetUp = !!db.getBotAccount();

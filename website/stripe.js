@@ -58,11 +58,11 @@ async function priceId(lookupKey) {
   return id;
 }
 
-// -> Stripe Checkout URL for one pack, paid by the signed-in player (uid) from their own page
+// -> Stripe Checkout URL for one pack, paid by the signed-in player (uid) from the Shop page
 async function checkoutUrl(item, player, baseUrl) {
   const P = PRODUCTS[item];
   if (!P || !enabled()) throw new Error("not available");
-  const back = `${baseUrl}/u/${encodeURIComponent(player.login)}`;
+  const back = `${baseUrl}/shop`;
   const form = {
     mode: "payment",
     "line_items[0][price]": await priceId(P.lookupKey),
@@ -71,8 +71,8 @@ async function checkoutUrl(item, player, baseUrl) {
     "metadata[uid]": player.user_id, "metadata[login]": player.login, "metadata[item]": item,
     "payment_intent_data[metadata][uid]": player.user_id, "payment_intent_data[metadata][item]": item,
     "payment_intent_data[description]": `${P.name} for ${player.login} (Deviation Hunt)`,
-    success_url: `${back}?shop=stripe_paid&t=${Date.now().toString(36)}#shop`,
-    cancel_url: `${back}?shop=stripe_cancel#shop`,
+    success_url: `${back}?shop=stripe_paid&t=${Date.now().toString(36)}`,
+    cancel_url: `${back}?shop=stripe_cancel`,
   };
   if (AUTO_TAX) form["automatic_tax[enabled]"] = "true";
   const s = await api("POST", "/checkout/sessions", form);

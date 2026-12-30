@@ -150,7 +150,7 @@ Fuse deviations on the website: sign in with Twitch and open '''Fusion''' in the
 `));
 
 out.push(box("Shop", "Securement Units, Binding Grenades, Capture Soup & Gloves", `
-Buy with ${cmd("!buy")} in chat, in the Securement Pods panel's '''Shop''' tab, or on your own collection page (signed in with Twitch). Buying gloves in the panel or on the website is announced in the chat of the live stream you're playing in.
+Buy with ${cmd("!buy")} in chat, in the Securement Pods panel's '''Shop''' tab, or on the website's '''Shop''' page (${code(`<nowiki>${URL}/shop</nowiki>`)}, signed in with Twitch). Buying gloves in the panel or on the website is announced in the chat of the live stream you're playing in.
 ${table(["Item", "Description", "Price"], [
   ["'''Securement Unit'''", "Houses one deviation you catch. Only used when a catch succeeds; you need an empty one to throw. " + cmd("!buy <amount>"), `${fmt(unitPrice)} ${SC}`],
   ...GRENADES.map((g) => [`'''<span style="color:${g.color};">${g.name}</span>''' <small>(pack of ${GRENADE_PACK})</small>`, `Every ${cmd("!secure")} throw uses one Binding Grenade.${g.bonus ? ` Lv.${g.level} adds '''+${+(g.bonus * 100).toFixed(1)}% catch chance'''.` : " Lv.1 adds no extra catch chance."} ${cmd(g.level === 1 ? "!buy grenade" : "!buy grenade" + g.level)} · use it with ${cmd("!secure " + g.level)}`, `${fmt(g.packPrice)} ${SC}`]),

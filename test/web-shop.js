@@ -24,8 +24,17 @@ const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64u
   r = await buy(sess("A", "alice"), { item: "bbqgloves" }); assert.match(r.headers.get("location"), /outclassed/);
   r = await fetch(`${base}/u/alice/buy`, { method: "POST", redirect: "manual", headers: { Origin: "https://evil.example", Cookie: sess("A", "alice"), "Content-Type": "application/x-www-form-urlencoded" }, body: "item=unit&qty=1" });
   assert.equal(r.status, 403); console.log("cross-site post blocked");
-  let html = await (await fetch(`${base}/u/alice?shop=ok:saviorgloves:1`, { headers: { Cookie: sess("A", "alice") } })).text();
-  assert.ok(html.includes("Bought Savior Gloves!") && html.includes("✓ Owned · 30 catches left"));
+  let html = await (await fetch(`${base}/shop?shop=ok:saviorgloves:1`, { headers: { Cookie: sess("A", "alice") } })).text();
+  assert.ok(html.includes("Bought Savior Gloves!") && html.includes("✓ Owned · 30 catches left") && html.includes('action="/u/alice/buy"'));
+  // the Shop is its own page, off the Securement Pods page (B 2026-12-30)
+  const page = async (p, c) => { const r = await fetch(base + p, { redirect: "manual", headers: c ? { Cookie: c } : {} }); return { s: r.status, l: r.headers.get("location"), t: await r.text() }; };
+  let g = await page("/u/alice", sess("A", "alice")); assert.ok(!g.t.includes('name="item"') && !g.t.includes("shopgrid\"") && g.t.includes('href="/shop">🛒 Shop')); require("fs").writeFileSync("/tmp/pods.html", g.t);
+  g = await page("/shop", sess("A", "alice")); assert.ok(g.t.includes('name="item"')); require("fs").writeFileSync("/tmp/shop.html", g.t);
+  g = await page("/shop"); assert.ok(g.t.includes("/login?next=/shop") && g.t.includes("Savior Gloves") && !g.t.includes('name="item"')); require("fs").writeFileSync("/tmp/shop-out.html", g.t);
+  g = await page("/shop", sess("Z", "zed")); assert.ok(g.t.includes("haven't played yet") && !g.t.includes('name="item"')); assert.ok(!require("../shared/db").q.getPlayer.get("Z"));
+  g = await page("/u/alice?shop=stripe_paid", sess("A", "alice")); assert.equal(g.l, "/shop?shop=stripe_paid"); assert.ok((await page(g.l, sess("A", "alice"))).t.includes("Your 3 Artisan"));
+  for (const n of ["/shop", "/hub", "/hub/news", "/hub/giftcard"]) { const st = new URL((await page("/login?next=" + n)).l).searchParams.get("state"); assert.equal(JSON.parse(Buffer.from(st.split(".")[0], "base64url")).next, n); }
+  assert.equal((await page("/logout?next=/shop")).l, "/shop"); console.log("shop has its own page");
   html = await (await fetch(`${base}/u/alice`)).text(); assert.ok(html.includes("Sign in with Twitch") && !html.includes('name="item"'));
   html = await (await fetch(`${base}/u/alice`, { headers: { Cookie: sess("B", "bob") } })).text(); assert.ok(!html.includes('name="item"'));
   require("fs").writeFileSync("/tmp/webshop.html", (await (await fetch(`${base}/u/alice`, { headers: { Cookie: sess("A", "alice") } })).text()));
