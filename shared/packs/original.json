@@ -2733,6 +2733,126 @@
    "habitat": "Celestial mountain sanctuaries and luminous high-altitude ruins",
    "role": "Legendary aerial and ground defense",
    "fn": "Astral / Light · Dawnward · Legendary aerial and ground defense · Habitat: Celestial mountain sanctuaries and luminous high-altitude ruins"
+  },
+  {
+   "no": 221,
+   "name": "Peekorbit",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "221_Peekorbit.webp",
+   "element": "Spirit / Sight",
+   "ability": "Far Peek",
+   "habitat": "Twilight corridors and shadowed ruins",
+   "role": "Scouting and concealed resources",
+   "fn": "Spirit / Sight · Far Peek · Scouting and concealed resources · Habitat: Twilight corridors and shadowed ruins"
+  },
+  {
+   "no": 222,
+   "name": "Foldrift",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "222_Foldrift.webp",
+   "element": "Space / Kinetic",
+   "ability": "Plane Slip",
+   "habitat": "Narrow dimensional fissures and folded cavern passages",
+   "role": "Evasion and close-range displacement",
+   "fn": "Space / Kinetic · Plane Slip · Evasion and close-range displacement · Habitat: Narrow dimensional fissures and folded cavern passages"
+  },
+  {
+   "no": 223,
+   "name": "Poreveil",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "223_Poreveil.webp",
+   "element": "Water / Venom",
+   "ability": "Cleanse Pores",
+   "habitat": "Mineral springs and sheltered polluted marsh pockets",
+   "role": "Fluid purification and reagent preparation",
+   "fn": "Water / Venom · Cleanse Pores · Fluid purification and reagent preparation · Habitat: Mineral springs and sheltered polluted marsh pockets"
+  },
+  {
+   "no": 224,
+   "name": "Keplerrump",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "224_Keplerrump.webp",
+   "element": "Gravity / Astral",
+   "ability": "Orbit Aegis",
+   "habitat": "Low-gravity rifts and abandoned suspended stone fields",
+   "role": "Protective interception and orbital defense",
+   "fn": "Gravity / Astral · Orbit Aegis · Protective interception and orbital defense · Habitat: Low-gravity rifts and abandoned suspended stone fields"
+  },
+  {
+   "no": 225,
+   "name": "Morrowpatch",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "225_Morrowpatch.webp",
+   "element": "Spirit / Memory",
+   "ability": "Memory Patch",
+   "habitat": "Quiet attic corners and long-abandoned memorial shrines",
+   "role": "Pattern preservation and crafting support",
+   "fn": "Spirit / Memory · Memory Patch · Pattern preservation and crafting support · Habitat: Quiet attic corners and long-abandoned memorial shrines"
+  },
+  {
+   "no": 226,
+   "name": "Gleambend",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "226_Gleambend.webp",
+   "element": "Light / Space",
+   "ability": "Light Slip",
+   "habitat": "Sunlit rift edges and luminous crystalline passages",
+   "role": "Optical pathfinding and exploration",
+   "fn": "Light / Space · Light Slip · Optical pathfinding and exploration · Habitat: Sunlit rift edges and luminous crystalline passages"
+  },
+  {
+   "no": 227,
+   "name": "Dreadlull",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "227_Dreadlull.webp",
+   "element": "Dream / Shadow",
+   "ability": "Nightmare Siphon",
+   "habitat": "Quiet dream hollows and shadowed sleeping chambers",
+   "role": "Rest support and dream anomaly containment",
+   "fn": "Dream / Shadow · Nightmare Siphon · Rest support and dream anomaly containment · Habitat: Quiet dream hollows and shadowed sleeping chambers"
+  },
+  {
+   "no": 228,
+   "name": "Brinetch",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "228_Brinetch.webp",
+   "element": "Salt / Water",
+   "ability": "Salt Bloom",
+   "habitat": "Brine pools and ancient salt flats",
+   "role": "Salt extraction and reagent preparation",
+   "fn": "Salt / Water · Salt Bloom · Salt extraction and reagent preparation · Habitat: Brine pools and ancient salt flats"
+  },
+  {
+   "no": 229,
+   "name": "Laglace",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "229_Laglace.webp",
+   "element": "Time / Spirit",
+   "ability": "Delay Step",
+   "habitat": "Stuttering temporal rifts and quiet fractured corridors",
+   "role": "Timing disruption and evasive combat",
+   "fn": "Time / Spirit · Delay Step · Timing disruption and evasive combat · Habitat: Stuttering temporal rifts and quiet fractured corridors"
+  },
+  {
+   "no": 230,
+   "name": "Eclipsavor",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "230_Eclipsavor.webp",
+   "element": "Astral / Shadow",
+   "ability": "Totality Ward",
+   "habitat": "Ancient celestial rifts and rare lightless summits",
+   "role": "Legendary light absorption and radiant defense",
+   "fn": "Astral / Shadow · Totality Ward · Legendary light absorption and radiant defense · Habitat: Ancient celestial rifts and rare lightless summits"
   }
  ]
 }
