@@ -2853,6 +2853,126 @@
    "habitat": "Ancient celestial rifts and rare lightless summits",
    "role": "Legendary light absorption and radiant defense",
    "fn": "Astral / Shadow · Totality Ward · Legendary light absorption and radiant defense · Habitat: Ancient celestial rifts and rare lightless summits"
+  },
+  {
+   "no": 231,
+   "name": "Taffyhex",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "231_Taffyhex.webp",
+   "element": "Spirit / Venom",
+   "ability": "Grin Catch",
+   "habitat": "Dim rift alleys and damp abandoned halls",
+   "role": "Mischievous close-range restraint",
+   "fn": "Spirit / Venom · Grin Catch · Mischievous close-range restraint · Habitat: Dim rift alleys and damp abandoned halls"
+  },
+  {
+   "no": 232,
+   "name": "Thermavane",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "232_Thermavane.webp",
+   "element": "Ice / Fire",
+   "ability": "Heat Exchange",
+   "habitat": "Temperature-shifting rifts and frost-lined geothermal chambers",
+   "role": "Thermal protection and close-range temperature control",
+   "fn": "Ice / Fire · Heat Exchange · Thermal protection and close-range temperature control · Habitat: Temperature-shifting rifts and frost-lined geothermal chambers"
+  },
+  {
+   "no": 233,
+   "name": "Rustmolt",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "233_Rustmolt.webp",
+   "element": "Metal / Earth",
+   "ability": "Oxide Feast",
+   "habitat": "Weathered salvage yards and mineral-rich tunnels",
+   "role": "Metal salvage cleaning and oxide processing",
+   "fn": "Metal / Earth · Oxide Feast · Metal salvage cleaning and oxide processing · Habitat: Weathered salvage yards and mineral-rich tunnels"
+  },
+  {
+   "no": 234,
+   "name": "Buoylume",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "234_Buoylume.webp",
+   "element": "Air / Water",
+   "ability": "Float Lift",
+   "habitat": "Flooded rift passages and calm marsh channels",
+   "role": "Buoyant cargo transport and traversal assistance",
+   "fn": "Air / Water · Float Lift · Buoyant cargo transport and traversal assistance · Habitat: Flooded rift passages and calm marsh channels"
+  },
+  {
+   "no": 235,
+   "name": "Petrilatch",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "235_Petrilatch.webp",
+   "element": "Earth / Kinetic",
+   "ability": "Stone Touch",
+   "habitat": "Fractured organic rock fields and buried rift chambers",
+   "role": "Close-range hardening and impact protection",
+   "fn": "Earth / Kinetic · Stone Touch · Close-range hardening and impact protection · Habitat: Fractured organic rock fields and buried rift chambers"
+  },
+  {
+   "no": 236,
+   "name": "Seammend",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "236_Seammend.webp",
+   "element": "Spirit / Earth",
+   "ability": "Fracture Mend",
+   "habitat": "Ancient fractured masonry chambers and clay-rich rifts",
+   "role": "Material repair and component restoration",
+   "fn": "Spirit / Earth · Fracture Mend · Material repair and component restoration · Habitat: Ancient fractured masonry chambers and clay-rich rifts"
+  },
+  {
+   "no": 237,
+   "name": "Innervista",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "237_Innervista.webp",
+   "element": "Sight / Spirit",
+   "ability": "Inner Sight",
+   "habitat": "Dim mineral labyrinths and underground rift passages",
+   "role": "Subsurface exploration and resource detection",
+   "fn": "Sight / Spirit · Inner Sight · Subsurface exploration and resource detection · Habitat: Dim mineral labyrinths and underground rift passages"
+  },
+  {
+   "no": 238,
+   "name": "Stasamber",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "238_Stasamber.webp",
+   "element": "Time / Resin",
+   "ability": "Stasis Coat",
+   "habitat": "Slow-time rifts and resin-rich anomalous groves",
+   "role": "Ingredient preservation and process stability",
+   "fn": "Time / Resin · Stasis Coat · Ingredient preservation and process stability · Habitat: Slow-time rifts and resin-rich anomalous groves"
+  },
+  {
+   "no": 239,
+   "name": "Stormtell",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "239_Stormtell.webp",
+   "element": "Weather / Air",
+   "ability": "Pressure Sense",
+   "habitat": "High misty ridges and shifting atmospheric pockets",
+   "role": "Weather warning and safe expedition routing",
+   "fn": "Weather / Air · Pressure Sense · Weather warning and safe expedition routing · Habitat: High misty ridges and shifting atmospheric pockets"
+  },
+  {
+   "no": 240,
+   "name": "Fracthalon",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "240_Fracthalon.webp",
+   "element": "Astral / Space",
+   "ability": "Branchward",
+   "habitat": "Fractal rifts and luminous geometric sanctuaries",
+   "role": "Legendary multidirectional protection and defensive support",
+   "fn": "Astral / Space · Branchward · Legendary multidirectional protection and defensive support · Habitat: Fractal rifts and luminous geometric sanctuaries"
   }
  ]
 }
