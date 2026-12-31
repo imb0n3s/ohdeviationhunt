@@ -2,6 +2,7 @@
 // people can play any time: /live/<channel login>. It embeds that channel's OBS Source (the deviation card +
 // countdown), and around it shows how to play, the next-spawn timer, recent catches and the leaderboards.
 // A headless browser + ffmpeg on a small server sends this page to Twitch (see docs/live-stream.md).
+const champ = require("./champ");
 const cfg = require("../shared/config");
 const { GLOVES, GRENADES, GRENADE_PACK } = require("../shared/rarity");
 const shopRows = (withCmd) => {
@@ -97,9 +98,9 @@ function liveData(pool, ch) {
       return { id: "s" + r.id, who: r.display, name: d?.name || r.deviation, variant: r.variant ? `${v?.kind === "skin" ? "Skin" : "Variation"}: ${r.variant}` : "", rating: `${r.power}/${r.mood}`, chan: r.chan, login: r.login };
     }),
     // imbon3s is on both lists again (B 2026-10-11)
-    // 👑 full collection first, then ⭐ all of Once Human, then whoever has the most different ones (B 2026-12-31)
-    metas: db.leaderboard(500, "all").map((r) => ({ name: r.display, species: r.species, total: r.total, mark: require("../shared/game").champMark(r.once, r.species) }))
-      .sort((a, b) => ["", "⭐", "👑"].indexOf(b.mark) - ["", "⭐", "👑"].indexOf(a.mark) || b.species - a.species).slice(0, 5),
+    // 👑 full collection first, then 🐾 all of Feralight, then ⭐ all of Once Human, then whoever has the most different ones (B 2026-12-31)
+    metas: db.leaderboard(500, "all").map((r) => ({ name: r.display, species: r.species, total: r.total, mark: champ.mark(r.once, r.species) }))
+      .sort((a, b) => champ.rank(b.mark) - champ.rank(a.mark) || b.species - a.species).slice(0, 5),
     // most deviations collected in total (every catch, duplicates and scrapped ones too)
     most: db.mostCaught(5).map((r) => ({ name: r.display, total: r.total })),
     // Most Bits used in the 24/7 channel (B 2026-12-23): top 5 viewers, since Bits went live, owner test unlocks left out
@@ -112,7 +113,7 @@ function liveData(pool, ch) {
     totalDevs: data.collection().length,
     // how many players have every deviation (B 2026-12-23)
     ...(() => { const n = (sql, all) => { try { return all ? db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches WHERE ${sql} GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(all).n : 0; } catch { return 0; } };
-      return { champCount: n("instr(deviation,'-')=0", data.all().length), crownCount: n("deviation NOT IN (SELECT deviation FROM pack_out)", data.collection().length) }; })(),
+      return { champCount: n("instr(deviation,'-')=0", data.all().length), pawCount: n("instr(deviation,'-')>0 AND deviation NOT IN (SELECT deviation FROM pack_out)", champ.feralTotal()), crownCount: n("deviation NOT IN (SELECT deviation FROM pack_out)", data.collection().length) }; })(),
     channelCount: db.listEnabledChannels().length, playerCount: db.countPlayers(), // header totals (B 2026-12-23)
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
     shopSlides: shopSlides(),
@@ -227,7 +228,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     <kbd>!shop</kbd><div>units, grenades, soup &amp; gloves</div></div></div>
   <div class="card" style="flex:1;overflow:hidden"><h2 class="stencil">Recent Catches</h2><div class="rec" id="rec"></div></div>
   <div class="card"><div class="lbw" id="lbw">
-    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small><b id="chcount" class="tot"></b></small></h2><div class="chkey">⭐ all ${data.all().length} Once Human &nbsp;·&nbsp; 👑 all ${data.collection().length} with Feralight</div><div id="metas"></div></div>
+    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small><b id="chcount" class="tot"></b></small></h2><div class="chkey">⭐ all ${data.all().length} Once Human &nbsp;·&nbsp; 🐾 all ${champ.feralTotal()} Feralight &nbsp;·&nbsp; 👑 all ${data.collection().length}</div><div id="metas"></div></div>
     <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small><b id="pcount" class="tot"></b>deviations caught in total</small></h2><div id="most"></div></div>
     <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small><b id="ccount" class="tot"></b>deviations secured</small></h2><div id="streams"></div></div>
     <div class="rk off" id="bitsv"><h2 class="stencil">💎 Most Bits Used <small>on this channel</small></h2><div id="bitstop"></div></div>
@@ -353,7 +354,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.mark?m.mark+' ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
     document.getElementById("what").textContent=st.pack?"Catch "+st.pack+" creatures":"Catch Once Human deviations";
-    document.getElementById("chcount").textContent=Number(st.champCount||0).toLocaleString()+" ⭐ · "+Number(st.crownCount||0).toLocaleString()+" 👑";
+    document.getElementById("chcount").textContent=Number(st.champCount||0).toLocaleString()+" ⭐ · "+Number(st.pawCount||0).toLocaleString()+" 🐾 · "+Number(st.crownCount||0).toLocaleString()+" 👑";
     document.getElementById("pcount").textContent=st.playerCount?Number(st.playerCount).toLocaleString()+" players · ":"";
     document.getElementById("ccount").textContent=st.channelCount?Number(st.channelCount).toLocaleString()+" streams total · ":"";
     document.getElementById("bitstop").innerHTML=(st.bitsTop||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">💎 '+Number(m.bits).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';

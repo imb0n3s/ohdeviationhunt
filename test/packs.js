@@ -85,6 +85,11 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
     for (const c of packs.all()[0].creatures) add(c.id);
     assert.equal(row().species, N); assert.equal(game.collectionSummary("9").species, N); assert.equal(game.champStar("9"), " 👑"); assert.ok((await get("/top")).t.includes(">👑</span>"));
     const lv = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([lv.champCount, lv.crownCount, lv.totalDevs, lv.metas[0].mark], [1, 1, N, "👑"]);
+    // 🐾 = every Feralight creature without all of Once Human (B 2026-12-31): one short = nothing
+    game.loadPlayer("7", "paws", "Paws"); const P = packs.all()[0].creatures, give = (id) => db.q.addCatch.run("7", id, "", "base", Date.now(), "2"), paw = async () => /paws"[^>]*>Paws<\/a> <span title="Collection Champion: every Feralight creature">🐾</.test((await get("/top")).t);
+    for (const c of P.slice(1)) give(c.id); give(data.all()[0].id); give(packs.all()[0].removed[0].id); assert.equal(await paw(), false);
+    give(P[0].id); assert.equal(await paw(), true); const lp = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([lp.champCount, lp.pawCount, lp.crownCount, lp.metas[0].mark, lp.metas[1].mark], [1, 2, 1, "👑", "🐾"]);
+    if (process.env.KEEP) { require("fs").writeFileSync("/tmp/lk", "1"); await new Promise((r) => setTimeout(r, 25000)); }
     assert.ok(game.dex("9", "fan", "Fan", B).includes(`${N}/${N} deviations`)); assert.ok((await get("/u/fan")).t.includes(`<b>${N}/${N}</b>`)); }
   const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
   const vs = db.q.userSpecimens.all("3")[0];
