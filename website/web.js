@@ -266,7 +266,7 @@ function streamersPage(viewer, modPart = "") {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
 <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 ${modPart}</div>
-<div class="card"><b>🐾 New: choose what spawns in your chat.</b> Keep the Once Human deviations, or switch your channel to <b>Feralight</b>, ${require("../shared/packs").all()[0]?.creatures.length || "our"} original creatures made for ${esc(cfg.BOT_NAME)} (<a href="/feralight">see them all</a>). Same commands, same Starchrom, same Pods. Switch any time in the <a href="/hub">Streamer Hub</a>.</div>
+<div class="card"><b>🐾 New: choose what spawns in your chat.</b> Keep the Once Human deviations, or switch your channel to <b>Feralight</b>, ${require("../shared/packs").all()[0]?.creatures.length || "our"} original creatures made for ${esc(cfg.BOT_NAME)} (<a href="/dex#feralight">see them all</a>). Same commands, same Starchrom, same Pods. Switch any time in the <a href="/hub">Streamer Hub</a>.</div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
 <div class="card"><b>💵 Earn a $25 gift card of your choice.</b> Refer 5 new streamers who each reach 100 captures in their own chat, and bring 10 new players into the game through your stream. Only the first 10 payouts across all streamers. Track your progress in the <a href="/hub/giftcard">Streamer Hub</a> or type <kbd>!ccreferral</kbd> in your chat.</div>
 <div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to Deviation Hunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
@@ -576,18 +576,25 @@ ${secs.map((s) => `<h2>${esc(s.title)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : 
 function dexPage() {
   const all = data.all();
   const cards = sections(all, (d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars">${d.variants.length ? `<span>${[["variation", "variation"], ["skin", "skin"]].map(([k, l]) => { const n = d.variants.filter((v) => v.kind === k).length; return n ? `${n} ${l}${n > 1 ? "s" : ""}` : ""; }).filter(Boolean).join(" · ")} · <b style="color:${TIERS.legendary.color}">Legendary</b></span>` : ""}</div></div>`);
-  return page("All Deviations", `<h1>All Deviations</h1><p>These ${all.length} Once Human deviations come from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>. On channels that play Feralight, ${data.collection().length - all.length} original creatures appear instead: <a href="/feralight">see all of Feralight</a>. The full collection is both: ${data.collection().length}.</p>${cards}`);
+  // two tabs on one page (B 2026-12-31): Once Human first, each creature pack (Feralight) next to it, opened by /dex#feralight.
+  // /feralight forwards there. The hidden tab's pictures are lazy, so they only load once it's opened.
+  const list = require("../shared/packs").all().map((k) => ({ key: k.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: k.name, n: k.creatures.length, html: packCards(k) }));
+  const tabs = [{ key: "oncehuman", name: "Once Human", n: all.length, html: `<p>These ${all.length} Once Human deviations come from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}` }, ...list];
+  return page("All Deviations", `<h1>All Deviations</h1>${tabs.length > 1 ? `<p>The full collection is ${data.collection().length} deviations: ${tabs.map((t) => `${t.n} ${esc(t.name)}`).join(" + ")}.</p>
+<style>.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.dtabs a{padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;text-decoration:none}.dtabs a small{color:var(--muted);font-weight:600;margin-left:4px}.dtabs a[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}.dtabs a[aria-selected=true] small{color:#fff}</style>
+<div class="dtabs" role="tablist">${tabs.map((t, n) => `<a role="tab" id="tab-${t.key}" href="#${t.key}" aria-controls="dex-${t.key}" aria-selected="${!n}">${esc(t.name)} <small>${t.n}</small></a>`).join("")}</div>` : ""}
+${tabs.map((t, n) => `<div class="dpane" id="dex-${t.key}" role="tabpanel" aria-labelledby="tab-${t.key}"${n ? " hidden" : ""}>${t.html}</div>`).join("\n")}
+<script>(function(){var T=[].slice.call(document.querySelectorAll(".dtabs a"));function show(){var k=location.hash.slice(1).toLowerCase(),on=T.filter(function(a){return a.hash==="#"+k})[0]||T[0];
+T.forEach(function(a){var y=a===on;a.setAttribute("aria-selected",y);document.getElementById(a.getAttribute("aria-controls")).hidden=!y;});}
+T.forEach(function(a){a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,"",a.hash);show();});});
+addEventListener("hashchange",show);addEventListener("popstate",show);if(T.length)show();})();</script>`);
 }
 
-// /feralight: public gallery of the creature packs (B 2026-12-31 "Make it public"): the dex layout + each creature's number
-function packsPage() {
-  const list = require("../shared/packs").all();
-  const body = list.map((k) => {
-    const all = k.creatures.slice().sort((a, b) => a.no - b.no || a.name.localeCompare(b.name));
-    const n = (r) => all.filter((d) => d.rarity === r).length;
-    return `<h2>${esc(k.name)} <span style="color:var(--muted);font-weight:400">(${all.length})</span></h2><p>${Object.keys(TIERS).map((r) => `<span style="color:${TIERS[r].color}">${n(r)} ${TIERS[r].label}</span>`).join(" · ")}</p><div class="grid">${all.map((d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars"><span>#${String(d.no).padStart(3, "0")}${d.element ? ` · ${esc(d.element)}` : ""}</span></div></div>`).join("")}</div>`;
-  }).join("");
-  return page("Feralight", `<h1>🐾 Feralight</h1><p>Original creatures made for ${esc(cfg.BOT_NAME)}. Any streamer can switch their channel to them in the <a href="/hub">Streamer Hub</a>. They count toward your full collection, together with the <a href="/dex">Once Human deviations</a>.</p>${body}`);
+// one creature pack in the dex layout, with each creature's number (public since B 2026-12-31 "Make it public")
+function packCards(k) {
+  const all = k.creatures.slice().sort((a, b) => a.no - b.no || a.name.localeCompare(b.name));
+  const n = (r) => all.filter((d) => d.rarity === r).length;
+  return `<p>Original creatures made for ${esc(cfg.BOT_NAME)}. They appear on channels that play ${esc(k.name)}: any streamer can switch to them in the <a href="/hub">Streamer Hub</a>.</p><p>${Object.keys(TIERS).map((r) => `<span style="color:${TIERS[r].color}">${n(r)} ${TIERS[r].label}</span>`).join(" · ")}</p><div class="grid">${all.map((d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars"><span>#${String(d.no).padStart(3, "0")}${d.element ? ` · ${esc(d.element)}` : ""}</span></div></div>`).join("")}</div>`;
 }
 
 function topPage() {
@@ -609,7 +616,7 @@ function topPage() {
 <style>.lbpair{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;grid-template-areas:"h1 h2" "p1 p2" "t1 t2"}.lbpair h2,.lbpair p{margin-bottom:10px}.lbpair .card{padding:10px 12px}.lbpair th,.lbpair td{padding:8px 6px}.lbpair .split{white-space:nowrap}.lbpair>*{min-width:0}@media(max-width:560px){.lbpair .card{padding:6px 4px}.lbpair th,.lbpair td{padding:7px 3px;font-size:.82rem}.lbpair .split{font-size:.68rem}.lbpair td a{overflow-wrap:anywhere}}@media(max-width:900px){.lbpair{grid-template-columns:1fr;grid-template-areas:"h1" "p1" "t1" "h2" "p2" "t2"}}</style>
 <h2>🎥 Top Streams</h2><p><b>${fmt(db.listEnabledChannels().length)} streams</b> run Deviation Hunt. The streams where viewers have secured the most deviations.</p>${streamTable}
 ${referrerBoard(25)}
-<div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>👑 = has the full collection, Once Human + <a href="/feralight">Feralight</a> (${nDev})</div>
+<div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>👑 = has the full collection, Once Human + <a href="/dex#feralight">Feralight</a> (${nDev})</div>
 <div class="lbpair"><h2 style="grid-area:h1">🏆 Metas — Top 100</h2><p style="grid-area:p1"><b>${fmt(db.countPlayers())} Metas</b> in total. Ranked by how many deviations each Meta has caught (duplicates count).</p><div style="grid-area:t1">${table(ranked("viewers"), "Meta")}</div>
 <h2 style="grid-area:h2">⭐ Top Streamers</h2><p style="grid-area:p2">Ranked by how many deviations each Streamer has caught (duplicates count).</p><div style="grid-area:t2">${table(ranked("streamers"), "Streamer")}</div></div>`);
 }
@@ -1118,8 +1125,8 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     }
     res.redirect(303, "/admin/spawn?done=" + encodeURIComponent(done));
   });
-  app.get("/feralight", (req, res) => res.send(packsPage()));
-  app.get("/admin/packs", (req, res) => res.redirect(301, "/feralight")); // was the private gallery until 2026-12-31
+  app.get("/feralight", (req, res) => res.redirect(302, "/dex#feralight")); // a tab on All Deviations now
+  app.get("/admin/packs", (req, res) => res.redirect(302, "/dex#feralight")); // was the private gallery until 2026-12-31
   app.get("/admin/nextspawn", (req, res) => {
     const v = viewerOf(req);
     if (!v) return res.redirect("/login?next=/admin/nextspawn");
