@@ -108,6 +108,7 @@ function liveData(pool, ch) {
         WHERE t.channel=? AND t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.user_id ORDER BY bits DESC LIMIT 5`).all(bot || "", +(db.getSetting("bits:enabledAt") || 0), ...own);
     } catch (e) { return []; } })(),
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
+    pack: require("../shared/packs").forChannel(bid)?.name || null, // what spawns right now (the 24/7 channel follows the clock)
     totalDevs: data.collection().length,
     // how many players have every deviation (B 2026-12-23)
     ...(() => { const n = (sql, all) => { try { return all ? db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches WHERE ${sql} GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(all).n : 0; } catch { return 0; } };
@@ -210,7 +211,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
 </style></head><body>
 <div id="bg"></div>
 <header><img src="/panel/dh-logo.png" alt="">
-  <div><div class="t stencil">Deviation Hunt</div><div class="s"><span class="badge">24/7</span>Catch Once Human deviations right here in chat</div></div></header>
+  <div><div class="t stencil">Deviation Hunt</div><div class="s"><span class="badge">24/7</span><span id="what">Catch Once Human deviations</span> right here in chat</div></div></header>
 
 <div id="stage">
   <!-- the countdown version of the OBS Source: countdown ring → deviation card → who caught it → countdown -->
@@ -351,6 +352,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     // Collection Champions: how many of the deviations they have (x/61); a ⭐ once they have them all (B 2026-10-09)
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.mark?m.mark+' ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
+    document.getElementById("what").textContent=st.pack?"Catch "+st.pack+" creatures":"Catch Once Human deviations";
     document.getElementById("chcount").textContent=Number(st.champCount||0).toLocaleString()+" ⭐ · "+Number(st.crownCount||0).toLocaleString()+" 👑";
     document.getElementById("pcount").textContent=st.playerCount?Number(st.playerCount).toLocaleString()+" players · ":"";
     document.getElementById("ccount").textContent=st.channelCount?Number(st.channelCount).toLocaleString()+" streams total · ":"";
