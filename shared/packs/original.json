@@ -3093,6 +3093,114 @@
    "habitat": "Ancient impossible-space rifts and distorted celestial sanctuaries",
    "role": "Legendary trajectory redirection and protective support",
    "fn": "Space / Astral · Loop Return · Legendary trajectory redirection and protective support · Habitat: Ancient impossible-space rifts and distorted celestial sanctuaries"
+  },
+  {
+   "no": 251,
+   "name": "Grimsmirth",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "251_Grimsmirth.webp",
+   "element": "Spirit / Emotion",
+   "ability": "Mirth Turn",
+   "habitat": "Twilight rift theaters and eerily quiet ruin courtyards",
+   "role": "Fear disruption and morale protection",
+   "fn": "Spirit / Emotion · Mirth Turn · Fear disruption and morale protection · Habitat: Twilight rift theaters and eerily quiet ruin courtyards"
+  },
+  {
+   "no": 252,
+   "name": "Plasmarind",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "252_Plasmarind.webp",
+   "element": "Lightning / Metal",
+   "ability": "Plasma Join",
+   "habitat": "Electrified mineral fissures and storm-charged workshops",
+   "role": "Precision conductive material joining",
+   "fn": "Lightning / Metal · Plasma Join · Precision conductive material joining · Habitat: Electrified mineral fissures and storm-charged workshops"
+  },
+  {
+   "no": 253,
+   "name": "Witherhour",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "253_Witherhour.webp",
+   "element": "Time / Nature",
+   "ability": "Maturity Rush",
+   "habitat": "Rapid-aging rifts and ancient decomposing groves",
+   "role": "Organic compost preparation and material maturation",
+   "fn": "Time / Nature · Maturity Rush · Organic compost preparation and material maturation · Habitat: Rapid-aging rifts and ancient decomposing groves"
+  },
+  {
+   "no": 254,
+   "name": "Somniguard",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "254_Somniguard.webp",
+   "element": "Dream / Sight",
+   "ability": "Sleepwatch",
+   "habitat": "Quiet dream hollows and resting sanctuaries",
+   "role": "Night watch and rest protection",
+   "fn": "Dream / Sight · Sleepwatch · Night watch and rest protection · Habitat: Quiet dream hollows and resting sanctuaries"
+  },
+  {
+   "no": 255,
+   "name": "Slipsheen",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "255_Slipsheen.webp",
+   "element": "Kinetic / Water",
+   "ability": "Friction Veil",
+   "habitat": "Smooth mineral corridors and harsh gravel rifts",
+   "role": "Low-friction cargo movement and traversal assistance",
+   "fn": "Kinetic / Water · Friction Veil · Low-friction cargo movement and traversal assistance · Habitat: Smooth mineral corridors and harsh gravel rifts"
+  },
+  {
+   "no": 256,
+   "name": "Sootlattice",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "256_Sootlattice.webp",
+   "element": "Air / Carbon",
+   "ability": "Carbon Mesh",
+   "habitat": "Soot-filled rifts and deep carbon-rich mineral chambers",
+   "role": "Lightweight carbon composite preparation",
+   "fn": "Air / Carbon · Carbon Mesh · Lightweight carbon composite preparation · Habitat: Soot-filled rifts and deep carbon-rich mineral chambers"
+  },
+  {
+   "no": 257,
+   "name": "Gloombrag",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "257_Gloombrag.webp",
+   "element": "Shadow / Spirit",
+   "ability": "False Giant",
+   "habitat": "Moonless rift clearings and dim broken sanctuaries",
+   "role": "Decoy intimidation and protective distraction",
+   "fn": "Shadow / Spirit · False Giant · Decoy intimidation and protective distraction · Habitat: Moonless rift clearings and dim broken sanctuaries"
+  },
+  {
+   "no": 258,
+   "name": "Breathveil",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "258_Breathveil.webp",
+   "element": "Air / Water",
+   "ability": "Air Canopy",
+   "habitat": "Flooded ruins and submerged atmospheric pockets",
+   "role": "Breathing support and aquatic exploration",
+   "fn": "Air / Water · Air Canopy · Breathing support and aquatic exploration · Habitat: Flooded ruins and submerged atmospheric pockets"
+  },
+  {
+   "no": 259,
+   "name": "Concordyre",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "259_Concordyre.webp",
+   "element": "Astral / Kinetic",
+   "ability": "Wave Accord",
+   "habitat": "The final convergence of ancient harmonic rifts and celestial sanctuaries",
+   "role": "Legendary energy stabilization and protective equilibrium",
+   "fn": "Astral / Kinetic · Wave Accord · Legendary energy stabilization and protective equilibrium · Habitat: The final convergence of ancient harmonic rifts and celestial sanctuaries"
   }
  ]
 }
