@@ -4,7 +4,7 @@
 // TEST PHASE: only channels in TESTERS (env PACK_TESTERS, default imbon3s) see the switch or can use a pack. Everyone else
 // always plays Once Human, and nothing on the site mentions packs. Open it to all streamers with PACK_TESTERS=*.
 //
-// A pack = shared/packs/<id>.json: { id, name, traits?: false (= Skill/Activity ratings only, no trait slots), creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
+// A pack = shared/packs/<id>.json: { id, name, traits?: false (= Skill/Activity ratings only, no trait slots), weights?: { <rarity>: spawn weight } (its own tier odds; a missing tier = rarity.js TIERS), creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
 //   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
 //   removed: true = B took it out: never spawns, in no list or count; only a player who had already caught it still sees theirs
 //   img = file in ext/packs/<id>/ (or a full https address)
@@ -25,6 +25,7 @@ function build(raw) {
   const id = slug(raw.id);
   if (!id || !raw.name) throw new Error("needs an id and a name");
   const img = (f) => (!f ? null : /^https:\/\//.test(f) ? f : `${cfg.BASE_URL}/panel/packs/${id}/${encodeURIComponent(f)}`);
+  for (const [t, w] of Object.entries(raw.weights || {})) if (!TIERS[t] || !(Number(w) > 0)) throw new Error(`weights: "${t}" must be a rarity with a number above 0`);
   const seen = new Set();
   const creatures = (raw.creatures || []).map((c) => {
     const s = slug(c.name);
@@ -48,7 +49,7 @@ function build(raw) {
   const live = creatures.filter((c) => !c.removed);
   creatures.forEach((c) => { c.srcNo = c.no; c.no = 0; });
   live.slice().sort((a, b) => a.srcNo - b.srcNo).forEach((c, i) => { c.no = i + 1; });
-  return { id, name: raw.name, creatures: live, removed: creatures.filter((c) => c.removed) };
+  return { id, name: raw.name, weights: raw.weights || {}, creatures: live, removed: creatures.filter((c) => c.removed) };
 }
 
 // a broken pack file is skipped (logged), never stops the bot or the website

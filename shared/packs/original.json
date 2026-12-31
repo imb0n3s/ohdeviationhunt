@@ -2,6 +2,13 @@
  "id": "original",
  "name": "Feralight",
  "traits": false,
+ "weights": {
+  "common": 42,
+  "uncommon": 28,
+  "rare": 18,
+  "epic": 10,
+  "legendary": 2
+ },
  "creatures": [
   {
    "no": 1,

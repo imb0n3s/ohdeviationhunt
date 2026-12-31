@@ -104,6 +104,12 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
     const had = data.get("original-mireloom"); db.raw.prepare("UPDATE players SET starchrom=9999, units='{\"standard\":5}', grenades='{\"1\":9}' WHERE user_id='1'").run(); await sp.spawn("1", true, { dev: had, variant: null }); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
     assert.ok((await get("/u/imbon3s", own)).t.includes("Mireloom")); }
 
+  // own tier odds: Feralight Legendary 2%, Once Human keeps 4%
+  { const pct = (bid) => { let n = 0; const N = 60000; for (let i = 0; i < N; i++) if (game.rollSpawn(bid).dev.rarity === "legendary") n++; return n / N; };
+    db.setSetting("pack:1", "original"); const f = pct("1"); assert.ok(f > 0.016 && f < 0.024, `Feralight Legendary ${f}`);
+    const T = require("../shared/rarity").TIERS; assert.equal(T.legendary.weight, 4); assert.equal(T.common.weight, 40);
+    assert.throws(() => packs.build({ id: "x", name: "X", weights: { shiny: 2 }, creatures: [] }), /weights/); }
+
   // 7. bad pack files are refused with a reason; 259 creatures load
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "shiny" }] }), /rarity/);
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "rare" }, { name: "a", rarity: "rare" }] }), /twice/);

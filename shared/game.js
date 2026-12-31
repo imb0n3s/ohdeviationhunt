@@ -189,7 +189,8 @@ function rollSpawn(bid) {
     return { dev, variant: dev.variants.find(isChaos) };
   }
   const tiersPresent = Object.keys(TIERS).filter((t) => all.some((d) => d.rarity === t));
-  const tier = weightedPick(tiersPresent, (t) => TIERS[t].weight);
+  const own = packs.forChannel(bid)?.weights || {}; // a creature pack can have its own tier odds (Feralight: Legendary 2%)
+  const tier = weightedPick(tiersPresent, (t) => own[t] || TIERS[t].weight);
   const pool = all.filter((d) => d.rarity === tier);
   const dev = pool[Math.floor(Math.random() * pool.length)];
   let variant = null;
