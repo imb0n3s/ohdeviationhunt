@@ -207,7 +207,8 @@ const q = {
   totalCatches: db.prepare(`SELECT COALESCE((SELECT SUM(count) FROM catches),0) + (SELECT COUNT(*) FROM scrapped) AS n`),
   totalAttempts: db.prepare(`SELECT COALESCE(SUM(attempts),0) AS n FROM players`),
   leaderboard: db.prepare(`SELECT p.user_id, p.display, p.login,
-      COUNT(DISTINCT CASE WHEN c.deviation NOT IN (SELECT deviation FROM pack_out) THEN c.deviation END) AS species, -- full collection: Once Human + creature packs (B 2026-12-31)
+      COUNT(DISTINCT CASE WHEN c.deviation NOT IN (SELECT deviation FROM pack_out) THEN c.deviation END) AS species,
+      COUNT(DISTINCT CASE WHEN instr(c.deviation,'-')=0 THEN c.deviation END) AS once, -- Once Human only; species = full collection: Once Human + creature packs (B 2026-12-31)
       COALESCE(SUM(CASE WHEN c.variant<>'' AND c.deviation NOT IN (SELECT deviation FROM pack_out) THEN 1 ELSE 0 END),0) AS variants,
       COALESCE(SUM(c.count),0) + (SELECT COUNT(*) FROM scrapped s WHERE s.user_id=p.user_id) AS total,
       (p.user_id IN (SELECT broadcaster_id FROM channels WHERE enabled=1)) AS streamer

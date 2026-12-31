@@ -3,9 +3,11 @@ const cfg = require("./config");
 const db = require("./db");
 const data = require("./data");
 const packs = require("./packs");
-// Collection Champions (every deviation caught) get a ⭐ after their name in chat (B 2026-12-23)
+// Collection Champions, shown after their name in chat and on every leaderboard (B 2026-12-31):
+// ⭐ = every Once Human deviation, 👑 = the full collection (Once Human + Feralight). The 👑 replaces the ⭐.
 let champQ = null;
-const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=? AND ${packs.COUNTED_SQL()}`); const all = data.collection().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
+const champMark = (once, species) => { const o = data.all().length, all = data.collection().length; return !o ? "" : once >= o && species >= all ? "👑" : once >= o ? "⭐" : ""; };
+const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n, COUNT(DISTINCT CASE WHEN instr(deviation,'-')=0 THEN deviation END) once FROM catches WHERE user_id=? AND ${packs.COUNTED_SQL()}`); const r = champQ.get(String(userId)), m = champMark(r.once, r.n); return m && ` ${m}`; } catch { return ""; } };
 const traits = require("./traits");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
 // Binding Grenades helpers
@@ -1047,4 +1049,4 @@ startHourly = locked(startHourly); daily = locked(daily); buy = locked(buy); des
 unitNotices = locked(unitNotices); setForcedNext = locked(setForcedNext); takeForcedNext = locked(takeForcedNext);
 for (const m of ["attempt", "donate"]) Spawns.prototype[m] = locked(Spawns.prototype[m]);
 
-module.exports = { SPAWN_MIN, SPAWN_MAX, SPAWN_DEFAULT, setSpawnMinutes, dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };
+module.exports = { champMark, champStar, SPAWN_MIN, SPAWN_MAX, SPAWN_DEFAULT, setSpawnMinutes, dailyReady, spawnMinutes, legendaryHourOn, takeoverUntil, christmasDay, startTakeover, forcedNext, setForcedNext, HOURLY_ON_SHORT, streamTop, centralMonthStart, grenadeCount, grenadeText, grenadeTotal, freeRoom, todaysLeader, fixDuplicateTraits, rollLegendarySpawn, timerCheck, hourlyCheck, hourly, startHourly, HOURLY_ON_TEXT, specimenOrder, featuredSpecimen, backfillVariantTraits, soupLeftMin, announcePurchase, setAnnouncer, starchromText, unitCap, unitRoom, podsUsed, bestGlove, refundAllMisses, hourlyStatus, setStreamLookup, unitNotices, destroySpecimen, savePlayer, nextUnitIn, specimenText, ratingTag, Spawns, daily, shop, buy, inventory, dex, info, top, collectionSummary, loadPlayer, rollSpawn, catchChance, rewardFor, unitsText };

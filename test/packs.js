@@ -80,11 +80,11 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   { const N = data.collection().length; assert.equal(N, data.all().length + packs.all()[0].creatures.length);
     game.loadPlayer("9", "fan", "Fan"); const add = (id) => db.q.addCatch.run("9", id, "", "base", Date.now(), "2"), row = () => db.leaderboard(100).find((r) => r.login === "fan");
     for (const d of data.all()) add(d.id); add(packs.all()[0].removed[0].id);
-    assert.equal(row().species, data.all().length); assert.equal(game.collectionSummary("9").species, data.all().length); assert.ok(!(await get("/top")).t.includes("Collection Champion"));
-    assert.equal(JSON.parse((await get("/live/streamy/data")).t).champCount, 0);
+    assert.equal(row().species, data.all().length); assert.equal(game.collectionSummary("9").species, data.all().length); assert.equal(game.champStar("9"), " ⭐"); { const t = (await get("/top")).t; assert.ok(t.includes(">⭐</span>") && !t.includes(">👑</span>")); }
+    { const l = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([l.champCount, l.crownCount, l.metas[0].mark], [1, 0, "⭐"]); } assert.equal(game.champStar("1"), "");
     for (const c of packs.all()[0].creatures) add(c.id);
-    assert.equal(row().species, N); assert.equal(game.collectionSummary("9").species, N); assert.ok((await get("/top")).t.includes("Collection Champion"));
-    const lv = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([lv.champCount, lv.totalDevs], [1, N]);
+    assert.equal(row().species, N); assert.equal(game.collectionSummary("9").species, N); assert.equal(game.champStar("9"), " 👑"); assert.ok((await get("/top")).t.includes(">👑</span>"));
+    const lv = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([lv.champCount, lv.crownCount, lv.totalDevs, lv.metas[0].mark], [1, 1, N, "👑"]);
     assert.ok(game.dex("9", "fan", "Fan", B).includes(`${N}/${N} deviations`)); assert.ok((await get("/u/fan")).t.includes(`<b>${N}/${N}</b>`)); }
   const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
   const vs = db.q.userSpecimens.all("3")[0];

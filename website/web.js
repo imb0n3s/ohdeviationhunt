@@ -598,16 +598,18 @@ function topPage() {
     : `<p>No deviations secured yet.</p>`;
   // ranked by deviations caught in total, duplicates included (B 2026-10-08), then species collected.
   // Streamers (channels running the game) have their own tab, Top Streamers; the Top 100 is viewers only (B 2026-10-12)
-  const nDev = data.collection().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
+  const nOnce = data.all().length, nDev = data.collection().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
+  const mark = (r) => { const m = game.champMark(r.once, r.species); return m && ` <span title="Collection Champion: ${m === "👑" ? "the full collection, Once Human + Feralight" : "every Once Human deviation"}">${m}</span>`; };
   const ranked = (who) => db.leaderboard(100000, who).sort((a, b) => b.total - a.total || b.species - a.species || b.variants - a.variants).slice(0, 100);
   const table = (rows, label) => rows.length
-    ? `<div class="card"><table><tr><th>#</th><th>${label}</th><th>Caught</th><th>Deviations</th><th>Variants</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="/u/${esc(r.login)}">${esc(r.display)}</a>${nDev && r.species >= nDev ? ' <span title="Collection Champion: every deviation">⭐</span>' : ""}</td><td><b>${fmt(r.total)}</b></td><td>${r.species}/${nDev}</td><td>${r.variants}/${nVar}</td></tr>`).join("")}</table></div>`
+    ? `<div class="card"><table><tr><th>#</th><th>${label}</th><th>Caught</th><th>Deviations</th><th>Variants</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="/u/${esc(r.login)}">${esc(r.display)}</a>${mark(r)}</td><td><b>${fmt(r.total)}</b></td><td>${r.species}/${nDev}<br><small class="muted" style="white-space:nowrap">${r.once}/${nOnce} Once Human<br>${r.species - r.once}/${nDev - nOnce} Feralight</small></td><td>${r.variants}/${nVar}</td></tr>`).join("")}</table></div>`
     : `<p>No one here yet.</p>`;
   // Top 100 (viewers only) with Top Streamers right next to it (B 2026-10-12)
   return page("Leaderboard", `<h1>Leaderboard</h1>
 <style>.lbpair{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;grid-template-areas:"h1 h2" "p1 p2" "t1 t2"}.lbpair h2,.lbpair p{margin-bottom:10px}.lbpair .card{padding:10px 12px}.lbpair th,.lbpair td{padding:8px 6px}@media(max-width:900px){.lbpair{grid-template-columns:1fr;grid-template-areas:"h1" "p1" "t1" "h2" "p2" "t2"}}</style>
 <h2>🎥 Top Streams</h2><p><b>${fmt(db.listEnabledChannels().length)} streams</b> run Deviation Hunt. The streams where viewers have secured the most deviations.</p>${streamTable}
 ${referrerBoard(25)}
+<div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>👑 = has the full collection, Once Human + <a href="/feralight">Feralight</a> (${nDev})</div>
 <div class="lbpair"><h2 style="grid-area:h1">🏆 Metas — Top 100</h2><p style="grid-area:p1"><b>${fmt(db.countPlayers())} Metas</b> in total. Ranked by how many deviations each Meta has caught (duplicates count).</p><div style="grid-area:t1">${table(ranked("viewers"), "Meta")}</div>
 <h2 style="grid-area:h2">⭐ Top Streamers</h2><p style="grid-area:p2">Ranked by how many deviations each Streamer has caught (duplicates count).</p><div style="grid-area:t2">${table(ranked("streamers"), "Streamer")}</div></div>`);
 }
