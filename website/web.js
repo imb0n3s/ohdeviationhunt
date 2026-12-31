@@ -617,7 +617,7 @@ function topPage() {
   // ranked by deviations caught in total, duplicates included (B 2026-10-08), then species collected.
   // Streamers (channels running the game) have their own tab, Top Streamers; the Top 100 is viewers only (B 2026-10-12)
   const nOnce = data.all().length, nDev = data.collection().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
-  const mark = (r) => { const m = game.champMark(r.once, r.species); return m && ` <span title="Collection Champion: ${m === "👑" ? "the full collection, Once Human + Feralight" : "every Once Human deviation"}">${m}</span>`; };
+  const mark = (r) => { const c = require("./champ"), m = c.mark(r.once, r.species); return m && ` <span title="Collection Champion: ${c.NAMES[m]}">${m}</span>`; };
   const ranked = (who) => db.leaderboard(100000, who).sort((a, b) => b.total - a.total || b.species - a.species || b.variants - a.variants).slice(0, 100);
   const table = (rows, label) => rows.length
     // one line per player, one number per column, "out of" in the header; fixed widths so both tables line up (B 2026-12-31)
@@ -632,7 +632,7 @@ function topPage() {
 @media(max-width:560px){main .card{padding:8px 8px}.card table:not(.lb) :is(th,td){font-size:.82rem;padding:8px 3px}.lb .all{display:none}.lb .c0{width:26px}.lb .c1{width:46px}.lb .c2{width:50px}.lb th{font-size:.66rem;padding:8px 3px}.lb th small{font-size:.62rem}.lb td{font-size:.84rem;padding:0 3px}}</style>
 <h2>🎥 Top Streams</h2><p><b>${fmt(db.listEnabledChannels().length)} streams</b> run DeviationHunt. The streams where viewers have secured the most deviations.</p>${streamTable}
 ${referrerBoard(25)}
-<div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>👑 = has the full collection, Once Human + <a href="/dex#feralight">Feralight</a> (${nDev})</div>
+<div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>🐾 = has every <a href="/dex#feralight">Feralight</a> creature (${nDev - nOnce})<br>👑 = has both, the full collection (${nDev})</div>
 <div class="lbpair"><h2 style="grid-area:h1">🏆 Metas — Top 100</h2><p style="grid-area:p1"><b>${fmt(db.countPlayers())} Metas</b> in total. Ranked by how many deviations each Meta has caught (duplicates count).</p><div style="grid-area:t1">${table(ranked("viewers"), "Meta")}</div>
 <h2 style="grid-area:h2">⭐ Top Streamers</h2><p style="grid-area:p2">Ranked by how many deviations each Streamer has caught (duplicates count).</p><div style="grid-area:t2">${table(ranked("streamers"), "Streamer")}</div></div>`);
 }
