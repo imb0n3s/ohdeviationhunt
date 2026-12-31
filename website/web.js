@@ -437,7 +437,10 @@ ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""
   };
   const cards = sections(all, cardFor);
   // creature packs: part of the full collection (B 2026-12-31), missing ones greyed out; a creature B took out only shows for who has it
-  const packCards = require("../shared/packs").all().map((k) => { const list = k.creatures.slice().sort((a, b) => a.no - b.no), old = k.removed.filter((d) => have.has(d.id)); return `<h2 id="${esc(k.name.toLowerCase())}">${esc(k.name)} <span class="sub">${list.filter((d) => have.has(d.id)).length}/${list.length}</span></h2><div class="grid">${[...list, ...old].map(cardFor).join("")}</div>`; }).join("");
+  // one tab each, with how many this player has (B 2026-12-31: less scrolling)
+  const tabs = [{ key: "oncehuman", name: "Once Human", n: `${all.filter((d) => have.has(d.id)).length}/${all.length}`, html: cards },
+    ...require("../shared/packs").all().map((k) => { const list = k.creatures.slice().sort((a, b) => a.no - b.no), old = k.removed.filter((d) => have.has(d.id));
+      return { key: k.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: k.name, n: `${list.filter((d) => have.has(d.id)).length}/${list.length}`, html: `<div class="grid" style="margin-top:16px">${[...list, ...old].map(cardFor).join("")}</div>` }; })];
   return page(`${p.display}'s Securement Pods`, `
 <h1>${esc(p.display)}'s Securement Pods</h1>${msg && msg.scrap && !msg.dev ? `<div class="snote err">${esc(msg.text)}</div>` : ""}
 ${owner ? `<p class="tradebar"><a class="tbtn" href="/trade">🤝 Trades${tradeMod.pendingCount(p.user_id) ? ` · <b>${tradeMod.pendingCount(p.user_id)} offer${tradeMod.pendingCount(p.user_id) === 1 ? "" : "s"} waiting</b>` : ""}</a> <a class="tbtn ghost" id="shop" href="/shop">🛒 Shop</a></p>`
@@ -454,7 +457,7 @@ f();setInterval(f,1000);})();</script>`;
 })()}
 ${owner ? `<p class="snote ok" style="text-align:left">♻️ Have duplicates? Click the red <b>Scrap extras</b> button at the bottom of any card marked ×2 or more to scrap the copies you don't want (${fmt(ECONOMY.destroyValue)} Starchrom + ${ECONOMY.destroyUnits} Securement Unit each). <a href="#scrap">How scrapping works</a></p>` : ""}<p>Each card shows your top specimen — your best skin, else your best variation, else your best one: its Skill Rating and Activity Rating (1–5) and its traits (0–3) (hover a trait for what it does).</p>
 <p>Empty Securement Units: <b>${units.standard || 0}</b> · 💣 Binding Grenades: <b>${esc(game.grenadeText(live))}</b> · Securement Pods used: <b>${game.podsUsed(live)}/${game.unitCap(live)}</b> (caught + empty)${(() => { const g = game.bestGlove(live); return g ? ` · 🧤 <b style="color:${g.color}">${esc(g.name)}</b> (+${Math.round(g.bonus * 100)}% catch, ${live.glove_left} catch${live.glove_left === 1 ? "" : "es"} left)` : ""; })()} · next free unit: ${game.nextUnitIn(live)} (1 every hour while you're in a live stream, after today's <kbd>!daily</kbd>)</p>
-${cards}${packCards}
+${dexTabs(tabs)}
 ${owner ? scrapHelp() : ""}`);
 }
 
@@ -580,14 +583,22 @@ function dexPage() {
   // /feralight forwards there. The hidden tab's pictures are lazy, so they only load once it's opened.
   const list = require("../shared/packs").all().map((k) => ({ key: k.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: k.name, n: k.creatures.length, html: packCards(k) }));
   const tabs = [{ key: "oncehuman", name: "Once Human", n: all.length, html: `<p>These ${all.length} Once Human deviations come from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}` }, ...list];
-  return page("All Deviations", `<h1>All Deviations</h1>${tabs.length > 1 ? `<p>The full collection is ${data.collection().length} deviations: ${tabs.map((t) => `${t.n} ${esc(t.name)}`).join(" + ")}.</p>
-<style>.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.dtabs a{padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;text-decoration:none}.dtabs a small{color:var(--muted);font-weight:600;margin-left:4px}.dtabs a[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}.dtabs a[aria-selected=true] small{color:#fff}</style>
-<div class="dtabs" role="tablist">${tabs.map((t, n) => `<a role="tab" id="tab-${t.key}" href="#${t.key}" aria-controls="dex-${t.key}" aria-selected="${!n}">${esc(t.name)} <small>${t.n}</small></a>`).join("")}</div>` : ""}
+  return page("All Deviations", `<h1>All Deviations</h1>${tabs.length > 1 ? `<p>The full collection is ${data.collection().length} deviations: ${tabs.map((t) => `${t.n} ${esc(t.name)}`).join(" + ")}.</p>` : ""}
+${dexTabs(tabs)}`);
+}
+
+// Once Human | Feralight tabs, shared by All Deviations and the Securement Pods pages (B 2026-12-31). tabs = [{key, name, n, html}];
+// #<key> in the address opens a tab, and so does a link to a card inside it (after scrapping: #d-<id>); any other #link leaves the tab alone.
+function dexTabs(tabs) {
+  if (tabs.length < 2) return tabs[0].html;
+  return `<style>.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;scroll-margin-top:12px}.dtabs a{padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;text-decoration:none}.dtabs a small{color:var(--muted);font-weight:600;margin-left:4px}.dtabs a[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}.dtabs a[aria-selected=true] small{color:#fff}</style>
+<div class="dtabs" role="tablist">${tabs.map((t, n) => `<a role="tab" id="tab-${t.key}" href="#${t.key}" aria-controls="dex-${t.key}" aria-selected="${!n}">${esc(t.name)} <small>${t.n}</small></a>`).join("")}</div>
 ${tabs.map((t, n) => `<div class="dpane" id="dex-${t.key}" role="tabpanel" aria-labelledby="tab-${t.key}"${n ? " hidden" : ""}>${t.html}</div>`).join("\n")}
-<script>(function(){var T=[].slice.call(document.querySelectorAll(".dtabs a"));function show(){var k=location.hash.slice(1).toLowerCase(),on=T.filter(function(a){return a.hash==="#"+k})[0]||T[0];
-T.forEach(function(a){var y=a===on;a.setAttribute("aria-selected",y);document.getElementById(a.getAttribute("aria-controls")).hidden=!y;});}
+<script>(function(){var T=[].slice.call(document.querySelectorAll(".dtabs a")),pane=function(a){return document.getElementById(a.getAttribute("aria-controls"))};
+function show(){var k="";try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}var el=k&&document.getElementById(k),on=T.filter(function(a){return a.hash==="#"+k.toLowerCase()||(el&&pane(a).contains(el))})[0];
+if(!on){if(k)return;on=T[0];}T.forEach(function(a){var y=a===on;a.setAttribute("aria-selected",y);pane(a).hidden=!y;});if(el&&pane(on).contains(el))el.scrollIntoView({block:"center"});}
 T.forEach(function(a){a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,"",a.hash);show();});});
-addEventListener("hashchange",show);addEventListener("popstate",show);if(T.length)show();})();</script>`);
+addEventListener("hashchange",show);addEventListener("popstate",show);show();})();</script>`;
 }
 
 // one creature pack in the dex layout, with each creature's number (public since B 2026-12-31 "Make it public")

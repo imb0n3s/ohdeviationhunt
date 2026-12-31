@@ -310,3 +310,4 @@
   (stripe_tx: one row per item, "<session>#2"…; metadata cart "starchrom500:2,pods5:1"). Stripe refuses under $0.50, so the cart does too. Each item needs an active Stripe price with lookup key
   dh_<sku>_web and the SAME amount as shown, or checkout refuses. New Deviation Hunt Stripe products all have metadata app=deviationhunt (count them in the investor report;
   the feed's stripeSales already does). STRIPE_AUTOMATIC_TAX is off in Railway and Stripe Tax isn't set up (no head office / registrations): no sales tax is collected. Website only: never link or mention the Store in the Twitch panel. Test: node test/store-cart.js.
+- ONCE HUMAN | FERALIGHT TABS (B 2026-12-31): /dex and every Securement Pods page (/u/<login>) show them as two tabs (web.js dexTabs): #feralight opens that tab, #d-<id> opens the tab that has the card (used after scrapping).
