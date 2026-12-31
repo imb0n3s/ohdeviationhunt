@@ -4,9 +4,9 @@ const db = require("./db");
 const data = require("./data");
 const packs = require("./packs");
 // Collection Champions, shown after their name in chat and on every leaderboard (B 2026-12-31):
-// ⭐ = every Once Human deviation, 👑 = the full collection (Once Human + Feralight). The 👑 replaces the ⭐.
+// ⭐ = every Once Human deviation, 🐾 = every Feralight creature, 👑 = the full collection (both). Only one shows.
 let champQ = null;
-const champMark = (once, species) => { const o = data.all().length, all = data.collection().length; return !o ? "" : once >= o && species >= all ? "👑" : once >= o ? "⭐" : ""; };
+const champMark = (once, species) => { const o = data.all().length, all = data.collection().length; return !o ? "" : once >= o && species >= all ? "👑" : once >= o ? "⭐" : all > o && species - once >= all - o ? "🐾" : ""; };
 const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n, COUNT(DISTINCT CASE WHEN instr(deviation,'-')=0 THEN deviation END) once FROM catches WHERE user_id=? AND ${packs.COUNTED_SQL()}`); const r = champQ.get(String(userId)), m = champMark(r.once, r.n); return m && ` ${m}`; } catch { return ""; } };
 const traits = require("./traits");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
