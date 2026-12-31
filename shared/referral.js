@@ -1,5 +1,5 @@
 // referral.js — streamer referral program (B 2026-12-07).
-// A streamer who already runs Deviation Hunt shares their link (<BASE_URL>/r/<login>) or tells a new streamer to type
+// A streamer who already runs DeviationHunt shares their link (<BASE_URL>/r/<login>) or tells a new streamer to type
 // "!join <login>" in the bot's chat. When that NEW channel (never had the game before) reaches 100 deviations caught in
 // its own chat, the referrer gets 1,500 Starchrom and 5 Legendary Takeover HOURS (B 2026-12-21; were 5 single launches): while a
 // takeover runs, every deviation in the referrer's own chat is a Legendary. Spend them all at once or 1 hour at a time
@@ -85,7 +85,7 @@ function randomLegendary() {
 // A takeover already running is extended.
 function launch(uid, spawns, hours = 1) {
   const ch = db.getChannel(uid);
-  if (!ch || !ch.enabled) return { ok: false, error: "Your channel doesn't run Deviation Hunt." };
+  if (!ch || !ch.enabled) return { ok: false, error: "Your channel doesn't run DeviationHunt." };
   if (!spawns.live.has(uid) && !spawns.alwaysOn?.(uid)) return { ok: false, error: "Go live first — Legendary Takeover hours only start while your stream is live." };
   const h = Math.floor(Number(hours));
   const left = launchesLeft(uid);
@@ -120,7 +120,7 @@ function streamReminder(bid, startedAt) {
   db.setSetting(k, JSON.stringify({ last: startedAt, n }));
   if ((n - 1) % REMIND_EVERY !== 0) return null;
   const base = require("./config").BASE_URL;
-  return `@${ch.display_name} Know a streamer who'd like Deviation Hunt? Send them your link: ${base}/r/${ch.login}. ` +
+  return `@${ch.display_name} Know a streamer who'd like DeviationHunt? Send them your link: ${base}/r/${ch.login}. ` +
     `When they add the game and reach ${GOAL} catches, you get ${REWARD_STARCHROM.toLocaleString("en-US")} Starchrom + ${REWARD_LAUNCHES} Legendary Takeover hours. ` +
     `They can also type !join ${ch.login} in twitch.tv/${bot?.login || "ohdeviationhunt"}'s chat.`;
 }

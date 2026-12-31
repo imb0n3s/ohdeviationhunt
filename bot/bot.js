@@ -158,7 +158,7 @@ async function main() {
         if (!spawns.live.has(p.referrer_uid)) continue;
         db.raw.prepare(`UPDATE gift_payouts SET announced=1 WHERE referrer_uid=?`).run(p.referrer_uid);
         const ch = db.getChannel(p.referrer_uid);
-        pool.send(p.referrer_uid, `🎉 @${ch?.display_name || ch?.login || "streamer"} you earned the ${gc.RULES.prize} from Deviation Hunt! Message Bones on Discord to pick your card: ${cfg.DISCORD_URL} · ${cfg.BASE_URL}/hub/giftcard`);
+        pool.send(p.referrer_uid, `🎉 @${ch?.display_name || ch?.login || "streamer"} you earned the ${gc.RULES.prize} from DeviationHunt! Message Bones on Discord to pick your card: ${cfg.DISCORD_URL} · ${cfg.BASE_URL}/hub/giftcard`);
       }
     } catch (e) { console.error("[giftcard]", e.message); }
   }, 10 * 60 * 1000).unref();

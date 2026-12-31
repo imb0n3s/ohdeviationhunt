@@ -31,5 +31,5 @@ function shouldAsk(bid) {
   db.setSetting(k, String(Date.now()));
   return true;
 }
-const ASK = (name) => `@${name} quick one for Deviation Hunt: which region do you stream from? Type !region NA, LATAM, EU, MEA, ASIA or OCE (only you can set it).`;
+const ASK = (name) => `@${name} quick one for DeviationHunt: which region do you stream from? Type !region NA, LATAM, EU, MEA, ASIA or OCE (only you can set it).`;
 module.exports = { REGIONS, CODES, find, nameOf, get, set, shouldAsk, ASK };

@@ -3,7 +3,6 @@
 // the 24/7 channel stays out of Top Streams under its new name too (shared/db.js reads this once, when it loads)
 process.env.TOP_STREAMS_HIDE = `${process.env.TOP_STREAMS_HIDE || "ohdeviationhunt"},deviationhunt`;
 const cfg = require("../shared/config");
-cfg.BOT_NAME = "DeviationHunt"; // one word on the whole website (B 2026-12-31)
 const bits = require("../shared/bits"); // Bits on/off + glove prices, before anything reads them
 const data = require("../shared/data");
 const traits = require("../shared/traits");

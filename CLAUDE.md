@@ -311,5 +311,5 @@
   dh_<sku>_web and the SAME amount as shown, or checkout refuses. New Deviation Hunt Stripe products all have metadata app=deviationhunt (count them in the investor report;
   the feed's stripeSales already does). STRIPE_AUTOMATIC_TAX is off in Railway and Stripe Tax isn't set up (no head office / registrations): no sales tax is collected. Website only: never link or mention the Store in the Twitch panel. Test: node test/store-cart.js.
 - ONCE HUMAN | FERALIGHT TABS (B 2026-12-31): /dex and every Securement Pods page (/u/<login>) show them as two tabs (web.js dexTabs): #feralight opens that tab, #d-<id> opens the tab that has the card (used after scrapping).
-- NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31). Done on the whole website (server.js sets cfg.BOT_NAME; texts in website/). Still two words: chat messages (bot/, shared/ + BOT_NAME in shared/config.js;
-  change them the next time the bot restarts anyway, then drop the server.js line), the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
+- NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31), on the website and in chat (BOT_NAME in shared/config.js). Still two words: the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
+- BOT RESTARTS ONLY WHEN NO STREAMER IS LIVE (B 2026-12-31): push bot/ or shared/ changes when nobody but the 24/7 channel is live with the game; until then keep them on a branch.

@@ -1,4 +1,4 @@
-// blocklist.js — Twitch accounts banned from Deviation Hunt (auravella 2026-10-09 → unblocked by B 2026-10-14).
+// blocklist.js — Twitch accounts banned from DeviationHunt (auravella 2026-10-09 → unblocked by B 2026-10-14).
 // A blocked account is wiped from the game on every start (player, collection, channel, stats) and can't come back:
 // the bot ignores their chat commands, won't join their channel, and the website / panel refuse them.
 // Add more with the Railway env BLOCKED_LOGINS="name1,name2" (these defaults always stay blocked).

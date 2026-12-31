@@ -1,4 +1,4 @@
-// game.js — the Deviation Hunt rules: players, spawns, securing, shop, daily
+// game.js — the DeviationHunt rules: players, spawns, securing, shop, daily
 const cfg = require("./config");
 const db = require("./db");
 const data = require("./data");
@@ -439,7 +439,7 @@ class Spawns {
         const until = Math.max(Date.now(), takeoverUntil(bid)) + 3 * 3600e3;
         db.setSetting(`takeover:${bid}`, String(until));
         const ch = db.getChannel(bid), cfg = require("./config");
-        welcomeMsg = `🎉 Thank you for having Deviation Hunt in your stream, @${ch?.display_name || ch?.login || "streamer"}! As a welcome gift, the next 3 hours are a 🌟 LEGENDARY TAKEOVER: every deviation spotted in this chat is a Legendary! Join our Discord for updates or questions: ${cfg.DISCORD_URL}`;
+        welcomeMsg = `🎉 Thank you for having DeviationHunt in your stream, @${ch?.display_name || ch?.login || "streamer"}! As a welcome gift, the next 3 hours are a 🌟 LEGENDARY TAKEOVER: every deviation spotted in this chat is a Legendary! Join our Discord for updates or questions: ${cfg.DISCORD_URL}`;
         console.log(`[welcome] ${ch?.login} 3h Legendary Takeover started`);
       }
     } catch (e) { console.error("[welcome]", e.message); }
