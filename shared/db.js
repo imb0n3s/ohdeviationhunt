@@ -48,6 +48,8 @@ CREATE TABLE IF NOT EXISTS players (
 CREATE INDEX IF NOT EXISTS players_login ON players(login);
 
 -- one row per (player, deviation, variant). variant '' = base form
+-- creatures B took out of a pack: still owned by whoever caught one, but not part of the full collection (filled by packs.js on start)
+CREATE TABLE IF NOT EXISTS pack_out (deviation TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS catches (
   user_id      TEXT NOT NULL,
   deviation    TEXT NOT NULL,
@@ -205,8 +207,8 @@ const q = {
   totalCatches: db.prepare(`SELECT COALESCE((SELECT SUM(count) FROM catches),0) + (SELECT COUNT(*) FROM scrapped) AS n`),
   totalAttempts: db.prepare(`SELECT COALESCE(SUM(attempts),0) AS n FROM players`),
   leaderboard: db.prepare(`SELECT p.user_id, p.display, p.login,
-      COUNT(DISTINCT CASE WHEN instr(c.deviation,'-')=0 THEN c.deviation END) AS species, -- '-' = another creature pack (packs.js)
-      COALESCE(SUM(CASE WHEN c.variant<>'' AND instr(c.deviation,'-')=0 THEN 1 ELSE 0 END),0) AS variants,
+      COUNT(DISTINCT CASE WHEN c.deviation NOT IN (SELECT deviation FROM pack_out) THEN c.deviation END) AS species, -- full collection: Once Human + creature packs (B 2026-12-31)
+      COALESCE(SUM(CASE WHEN c.variant<>'' AND c.deviation NOT IN (SELECT deviation FROM pack_out) THEN 1 ELSE 0 END),0) AS variants,
       COALESCE(SUM(c.count),0) + (SELECT COUNT(*) FROM scrapped s WHERE s.user_id=p.user_id) AS total,
       (p.user_id IN (SELECT broadcaster_id FROM channels WHERE enabled=1)) AS streamer
     FROM players p LEFT JOIN catches c ON c.user_id=p.user_id

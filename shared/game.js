@@ -5,7 +5,7 @@ const data = require("./data");
 const packs = require("./packs");
 // Collection Champions (every deviation caught) get a ⭐ after their name in chat (B 2026-12-23)
 let champQ = null;
-const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=? AND ${packs.MAIN_SQL()}`); const all = data.all().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
+const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n FROM catches WHERE user_id=? AND ${packs.COUNTED_SQL()}`); const all = data.collection().length; return all && champQ.get(String(userId)).n >= all ? " ⭐" : ""; } catch { return ""; } };
 const traits = require("./traits");
 const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
 // Binding Grenades helpers
@@ -161,7 +161,7 @@ function savePlayer(p) {
 // "303 Starchrom | 21 deviations (12/61 unique)" — used where the full unit list is too noisy
 function bagText(p) {
   const c = collectionSummary(p.user_id);
-  return `${fmt(p.starchrom)} ${SC} | ${c.total} deviation${c.total === 1 ? "" : "s"} (${c.species}/${data.all().length} unique) — see your deviations, ratings & traits: ${cfg.BASE_URL}/u/${p.login}`;
+  return `${fmt(p.starchrom)} ${SC} | ${c.total} deviation${c.total === 1 ? "" : "s"} (${c.species}/${data.collection().length} unique) — see your deviations, ratings & traits: ${cfg.BASE_URL}/u/${p.login}`;
 }
 
 function unitsText(p) {
@@ -930,7 +930,7 @@ function starchromText(userId, login, display) {
 
 function collectionSummary(userId) {
   const rows = db.q.listCatches.all(userId);
-  const main = rows.filter((r) => !packs.isPackId(r.deviation)); // x/61, variations and skins = Once Human only; total = everything
+  const main = rows.filter((r) => !packs.isPackId(r.deviation) || !packs.get(r.deviation)?.removed); // full collection = Once Human + creature packs; total = everything
   const species = new Set(main.map((r) => r.deviation));
   const variants = main.filter((r) => r.variant).length;
   const skins = main.filter((r) => r.variant && r.kind === "skin").length;
@@ -942,7 +942,7 @@ function collectionSummary(userId) {
 function dex(userId, login, display, baseUrl) {
   loadPlayer(userId, login, display);
   const c = collectionSummary(userId);
-  const all = data.all();
+  const all = data.collection();
   const totalOf = (kind) => all.reduce((s, d) => s + d.variants.filter((v) => v.kind === kind).length, 0);
   if (!c.total) return `@${display} your Securement Pods are empty — wait for a deviation to show up and type !secure! Collection page: ${baseUrl}/u/${login}`;
   return `@${display} 📖 Securement Pods: ${c.species}/${all.length} deviations, ${c.variations}/${totalOf("variation")} variations, ${c.skins}/${totalOf("skin")} skins, ${c.total} secured in total. ${baseUrl}/u/${login}`;

@@ -266,7 +266,7 @@ function streamersPage(viewer, modPart = "") {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
 <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a> (<kbd>!leave</kbd> there removes it).` : ""}</p>
 ${modPart}</div>
-<div class="card"><b>🐾 New: choose what spawns in your chat.</b> Keep the Once Human deviations, or switch your channel to <b>Feralight</b>, ${require("../shared/packs").all()[0]?.creatures.length || "our"} original creatures made for ${esc(cfg.BOT_NAME)}. Same commands, same Starchrom, same Pods. Switch any time in the <a href="/hub">Streamer Hub</a>.</div>
+<div class="card"><b>🐾 New: choose what spawns in your chat.</b> Keep the Once Human deviations, or switch your channel to <b>Feralight</b>, ${require("../shared/packs").all()[0]?.creatures.length || "our"} original creatures made for ${esc(cfg.BOT_NAME)} (<a href="/feralight">see them all</a>). Same commands, same Starchrom, same Pods. Switch any time in the <a href="/hub">Streamer Hub</a>.</div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
 <div class="card"><b>💵 Earn a $25 gift card of your choice.</b> Refer 5 new streamers who each reach 100 captures in their own chat, and bring 10 new players into the game through your stream. Only the first 10 payouts across all streamers. Track your progress in the <a href="/hub/giftcard">Streamer Hub</a> or type <kbd>!ccreferral</kbd> in your chat.</div>
 <div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to Deviation Hunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
@@ -358,7 +358,7 @@ function landing(pool, home = {}, modPart = "") {
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>
 ${modPart}</div>
-<div class="stats"><div class="stat"><b>${fmt(db.listEnabledChannels().length)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.all().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
+<div class="stats"><div class="stat"><b>${fmt(db.listEnabledChannels().length)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.collection().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
 ${home.youtube && /^[\w-]{11}$/.test(home.youtube) ? `<div class="homevid" style="margin:22px 0 6px">${home.title ? `<h2 style="margin-top:0">${esc(home.title)}</h2>` : ""}<div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${home.youtube}?rel=0" title="${esc(home.title || "Deviation Hunt video")}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>` : ""}
 
 ${(() => { const c = channelList(pool, { limit: 12 }); return `<h2>Where to Play <span class="sub">${c.live} live · ${c.total} channel${c.total === 1 ? "" : "s"}</span></h2>
@@ -436,14 +436,14 @@ ${slots(sp)}${sp.variant ? `<div class="bv">best: ${esc(sp.variant)}</div>` : ""
     return `<div class="dev ${h ? "" : "missing"}${shiny}" id="d-${esc(d.id)}">${h ? `<span class="c">×${h.count}</span>` : ""}${gotVars.filter((v) => v.kind === "variation").length ? `<span class="vb" title="Variations secured">✨ ${gotVars.filter((v) => v.kind === "variation").length}</span>` : ""}${gotVars.filter((v) => v.kind === "skin").length ? `<span class="vb sk" title="Skins secured">✨ ${gotVars.filter((v) => v.kind === "skin").length}</span>` : ""}<img loading="lazy" src="${esc((top && top.img) || d.img || "")}" alt="${esc(d.name)}"><div class="n">${h ? esc(d.name) : "???"}</div>${top ? `<div class="vn">✨ ${top.kind === "skin" ? "Skin" : "Variation"}: ${esc(top.name)}</div>` : ""}${tierTag(d.rarity)}${d.variants.length ? `<div class="t" style="color:${TIERS.legendary.color};font-size:.8em">variations &amp; skins: Legendary</div>` : ""}${spHtml}${h ? vars : ""}${note}${scrapHtml}${viewHtml}</div>`;
   };
   const cards = sections(all, cardFor);
-  // creatures from other packs: only the ones this player has caught, so nothing shows for anyone else (packs.js)
-  const packCards = require("../shared/packs").all().map((k) => { const got = k.creatures.filter((d) => have.has(d.id)), old = k.removed.filter((d) => have.has(d.id)); return got.length + old.length ? `<h2>${esc(k.name)} <span class="sub">${got.length}/${k.creatures.length}</span></h2><div class="grid">${[...got, ...old].map(cardFor).join("")}</div>` : ""; }).join("");
+  // creature packs: part of the full collection (B 2026-12-31), missing ones greyed out; a creature B took out only shows for who has it
+  const packCards = require("../shared/packs").all().map((k) => { const list = k.creatures.slice().sort((a, b) => a.no - b.no), old = k.removed.filter((d) => have.has(d.id)); return `<h2 id="${esc(k.name.toLowerCase())}">${esc(k.name)} <span class="sub">${list.filter((d) => have.has(d.id)).length}/${list.length}</span></h2><div class="grid">${[...list, ...old].map(cardFor).join("")}</div>`; }).join("");
   return page(`${p.display}'s Securement Pods`, `
 <h1>${esc(p.display)}'s Securement Pods</h1>${msg && msg.scrap && !msg.dev ? `<div class="snote err">${esc(msg.text)}</div>` : ""}
 ${owner ? `<p class="tradebar"><a class="tbtn" href="/trade">🤝 Trades${tradeMod.pendingCount(p.user_id) ? ` · <b>${tradeMod.pendingCount(p.user_id)} offer${tradeMod.pendingCount(p.user_id) === 1 ? "" : "s"} waiting</b>` : ""}</a> <a class="tbtn ghost" id="shop" href="/shop">🛒 Shop</a></p>`
   : viewer ? `<p class="tradebar"><a class="tbtn" href="/trade/new?with=${encodeURIComponent(p.login)}">🤝 Trade with ${esc(p.display)}</a></p>`
   : `<p class="tradebar"><a class="tbtn ghost" href="/login?next=${encodeURIComponent(`/u/${p.login}`)}">🤝 Sign in with Twitch to trade with ${esc(p.display)}</a></p>`}
-<div class="stats"><div class="stat"><b>${c.species}/${all.length}</b>deviations</div><div class="stat"><b>${c.variations}/${totalOf("variation")}</b>variations</div><div class="stat"><b style="color:#f0abfc">${c.skins}/${totalOf("skin")}</b>skins</div><div class="stat"><b>${game.podsUsed(live)}/${game.unitCap(live)}</b>Securement Pods<br>${fmt(Object.values(live.units || {}).reduce((a, n) => a + (n || 0), 0))} Empty Securement Pods</div><div class="stat"><b>${fmt(game.grenadeTotal(live))}</b>Binding Grenades<br>${GRENADES.map((g) => `<span style="color:${g.color}">Lv.${g.level}</span> ×${fmt(game.grenadeCount(live, g.level))}`).join("<br>")}</div><div class="stat"><b>${fmt(p.starchrom)}</b>Starchrom</div></div>
+<div class="stats"><div class="stat"><b>${c.species}/${data.collection().length}</b>deviations</div><div class="stat"><b>${c.variations}/${totalOf("variation")}</b>variations</div><div class="stat"><b style="color:#f0abfc">${c.skins}/${totalOf("skin")}</b>skins</div><div class="stat"><b>${game.podsUsed(live)}/${game.unitCap(live)}</b>Securement Pods<br>${fmt(Object.values(live.units || {}).reduce((a, n) => a + (n || 0), 0))} Empty Securement Pods</div><div class="stat"><b>${fmt(game.grenadeTotal(live))}</b>Binding Grenades<br>${GRENADES.map((g) => `<span style="color:${g.color}">Lv.${g.level}</span> ×${fmt(game.grenadeCount(live, g.level))}`).join("<br>")}</div><div class="stat"><b>${fmt(p.starchrom)}</b>Starchrom</div></div>
 ${!owner ? "" : (() => { // hourly reward timer (only on your own page) (B 2026-10-11: the bar is a timer, labelled so it isn't mistaken for a scroll bar)
   const hs = game.hourlyStatus(live);
   if (hs.state !== "running") return `<div class="tbar off"><span>⏱ Hourly reward timer: off — type <kbd>!hourly</kbd> in the live stream you're watching to start it</span></div>`;
@@ -576,10 +576,10 @@ ${secs.map((s) => `<h2>${esc(s.title)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : 
 function dexPage() {
   const all = data.all();
   const cards = sections(all, (d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars">${d.variants.length ? `<span>${[["variation", "variation"], ["skin", "skin"]].map(([k, l]) => { const n = d.variants.filter((v) => v.kind === k).length; return n ? `${n} ${l}${n > 1 ? "s" : ""}` : ""; }).filter(Boolean).join(" · ")} · <b style="color:${TIERS.legendary.color}">Legendary</b></span>` : ""}</div></div>`);
-  return page("All Deviations", `<h1>All Deviations</h1><p>All ${all.length} deviations can appear in chat, pulled from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>.</p>${cards}`);
+  return page("All Deviations", `<h1>All Deviations</h1><p>These ${all.length} Once Human deviations come from the <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">wiki</a>. On channels that play Feralight, ${data.collection().length - all.length} original creatures appear instead: <a href="/feralight">see all of Feralight</a>. The full collection is both: ${data.collection().length}.</p>${cards}`);
 }
 
-// owner-only gallery of the creature packs under test (B 2026-12-29): the dex layout + each creature's number, so B can say which to delete
+// /feralight: public gallery of the creature packs (B 2026-12-31 "Make it public"): the dex layout + each creature's number
 function packsPage() {
   const list = require("../shared/packs").all();
   const body = list.map((k) => {
@@ -587,7 +587,7 @@ function packsPage() {
     const n = (r) => all.filter((d) => d.rarity === r).length;
     return `<h2>${esc(k.name)} <span style="color:var(--muted);font-weight:400">(${all.length})</span></h2><p>${Object.keys(TIERS).map((r) => `<span style="color:${TIERS[r].color}">${n(r)} ${TIERS[r].label}</span>`).join(" · ")}</p><div class="grid">${all.map((d) => `<div class="dev"><img loading="lazy" src="${esc(d.img || "")}" alt="${esc(d.name)}"><div class="n">${esc(d.name)}</div>${tierTag(d.rarity)}<div class="vars"><span>#${String(d.no).padStart(3, "0")}${d.element ? ` · ${esc(d.element)}` : ""}</span></div></div>`).join("")}</div>`;
   }).join("");
-  return page("Creature packs", `<h1>Creature packs</h1><p class="muted">🔒 Private: only you can open this page.</p>${body}`);
+  return page("Feralight", `<h1>🐾 Feralight</h1><p>Original creatures made for ${esc(cfg.BOT_NAME)}. Any streamer can switch their channel to them in the <a href="/hub">Streamer Hub</a>. They count toward your full collection, together with the <a href="/dex">Once Human deviations</a>.</p>${body}`);
 }
 
 function topPage() {
@@ -598,7 +598,7 @@ function topPage() {
     : `<p>No deviations secured yet.</p>`;
   // ranked by deviations caught in total, duplicates included (B 2026-10-08), then species collected.
   // Streamers (channels running the game) have their own tab, Top Streamers; the Top 100 is viewers only (B 2026-10-12)
-  const nDev = data.all().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
+  const nDev = data.collection().length, nVar = data.all().reduce((n, d) => n + d.variants.length, 0);
   const ranked = (who) => db.leaderboard(100000, who).sort((a, b) => b.total - a.total || b.species - a.species || b.variants - a.variants).slice(0, 100);
   const table = (rows, label) => rows.length
     ? `<div class="card"><table><tr><th>#</th><th>${label}</th><th>Caught</th><th>Deviations</th><th>Variants</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="/u/${esc(r.login)}">${esc(r.display)}</a>${nDev && r.species >= nDev ? ' <span title="Collection Champion: every deviation">⭐</span>' : ""}</td><td><b>${fmt(r.total)}</b></td><td>${r.species}/${nDev}</td><td>${r.variants}/${nVar}</td></tr>`).join("")}</table></div>`
@@ -1116,13 +1116,8 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     }
     res.redirect(303, "/admin/spawn?done=" + encodeURIComponent(done));
   });
-  app.get("/admin/packs", (req, res, next) => {
-    const v = viewerOf(req);
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex, nofollow");
-    if (!v) return res.redirect("/login?next=/admin/packs");
-    if (!isOwner(v)) return next(); // same as a page that doesn't exist
-    res.send(packsPage());
-  });
+  app.get("/feralight", (req, res) => res.send(packsPage()));
+  app.get("/admin/packs", (req, res) => res.redirect(301, "/feralight")); // was the private gallery until 2026-12-31
   app.get("/admin/nextspawn", (req, res) => {
     const v = viewerOf(req);
     if (!v) return res.redirect("/login?next=/admin/nextspawn");

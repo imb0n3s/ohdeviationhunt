@@ -63,14 +63,14 @@ const playerInfo = (p) => ({ login: p.login, display: p.display, starchrom: p.st
 
 const specView = (x, d) => ({
   id: x.id, variant: x.variant || null, skill: x.power, activity: x.mood, caughtAt: x.caught_at,
-  traits: [[1, x.t1, x.t1_level], [2, x.t2, null], [3, x.t3, null]].map(([slot, key, lvl]) => ({
+  traits: d.noTraits ? [] : [[1, x.t1, x.t1_level], [2, x.t2, null], [3, x.t3, null]].map(([slot, key, lvl]) => ({
     slot, name: traits.traitName(slot, key, lvl, x.variant, d.category), effect: traits.traitEffect(slot, key, lvl, x.variant, d.category),
   })),
 });
 
 function bagFor(userId) {
   const p = db.q.getPlayer.get(userId);
-  const all = data.all();
+  const all = data.collection(); // Feralight too (B 2026-12-31)
   const specs = p ? db.q.userSpecimens.all(userId) : [];
   const best = new Map(), count = new Map(), owned = new Map();
   for (const sp of specs) {
@@ -92,7 +92,7 @@ function bagFor(userId) {
       specimens: game.specimenOrder(specs.filter((x) => x.deviation === d.id), d).map((x) => specView(x, d)), // best first
       best: sp ? {
         variant: sp.variant || null, skill: sp.power, activity: sp.mood,
-        traits: [[1, sp.t1, sp.t1_level], [2, sp.t2, null], [3, sp.t3, null]].map(([slot, key, lvl]) => ({
+        traits: d.noTraits ? [] : [[1, sp.t1, sp.t1_level], [2, sp.t2, null], [3, sp.t3, null]].map(([slot, key, lvl]) => ({
           slot, name: traits.traitName(slot, key, lvl, sp.variant, d.category), effect: traits.traitEffect(slot, key, lvl, sp.variant, d.category),
         })),
       } : null,

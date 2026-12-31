@@ -1,5 +1,5 @@
-// node test/packs.js — creature packs (B 2026-12-28): the Hub switch is only there for imbon3s, only his chat changes,
-// and pack catches never touch the x/61 counts, champions, trades, fusion or the 24/7 stream.
+// node test/packs.js — creature packs: every streamer has the Hub switch, only their own chat changes, pack catches count in the
+// full collection (B 2026-12-31), and they can't be traded or fused. The 24/7 channel follows the clock.
 Object.assign(process.env, { TWITCH_CLIENT_ID: "x", TWITCH_CLIENT_SECRET: "x", ADMIN_KEY: "adminkey", DATA_DIR: "/tmp/dhtest-packs", BASE_URL: "http://127.0.0.1:3997" });
 require("fs").rmSync("/tmp/dhtest-packs", { recursive: true, force: true });
 const crypto = require("crypto"), assert = require("assert");
@@ -22,7 +22,7 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
   { const n = (k) => data.all().reduce((t, d) => t + d.variants.filter((v) => v.kind === k).length, 0), h = (await get("/hub", own)).t;
 const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("skin")} skins + ${n("variation")} variations`; assert.ok(h.includes(want) && h.includes(`>Once Human (${D + n("skin") + n("variation")})<`), want); console.log("   " + want); }
-  { const o = await get("/hub", st); assert.equal(o.s, 200); assert.ok(o.t.includes('action="/hub/pack"') && !o.t.includes("/admin/packs") && !/only you see/i.test(o.t)); } // released: every streamer
+  { const o = await get("/hub", st); assert.equal(o.s, 200); assert.ok(o.t.includes('action="/hub/pack"') && o.t.includes("/feralight") && !/only you see/i.test(o.t)); } // released: every streamer
   assert.ok((await get("/streamers", viewer)).t.includes("Feralight"));
   assert.equal(await post("/hub/pack", null, { pack: "original" }), 404); assert.equal(await post("/hub/pack", viewer, { pack: "original" }), 404); // needs a channel with the game
   assert.equal(await post("/hub/pack", st, { pack: "original" }), 303); assert.equal(packs.forChannel("2").id, "original");
@@ -32,11 +32,9 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   assert.equal(await post("/hub/pack", own, { pack: "original" }), 303); assert.equal(packs.forChannel("1").id, "original");
   assert.ok((await get("/hub", own)).t.includes('value="original" selected'));
 
-  // gallery: owner only, every creature with its number
-  { const r = await get("/admin/packs", own); assert.equal(r.s, 200); for (const c of packs.all()[0].creatures) assert.ok(r.t.includes(`<div class="n">${c.name}</div>`) && r.t.includes(`#${String(c.no).padStart(3, "0")}`), c.name);
-    assert.ok((await get("/hub", own)).t.includes("/admin/packs"));
-    for (const c of [st, viewer]) { const x = await get("/admin/packs", c); assert.equal(x.s, 404); assert.ok(!/feralight|fluffynox/i.test(x.t)); }
-    const out = await get("/admin/packs"); assert.equal(out.s, 302); assert.ok(!/feralight|fluffynox/i.test(out.t)); }
+  // public gallery: every creature with its number, for everyone
+  { const r = await get("/feralight"); assert.equal(r.s, 200); assert.ok(!/private|only you/i.test(r.t)); for (const c of packs.all()[0].creatures) assert.ok(r.t.includes(`<div class="n">${c.name}</div>`) && r.t.includes(`#${String(c.no).padStart(3, "0")}`), c.name);
+    assert.equal((await get("/admin/packs")).s, 301); assert.ok((await get("/dex")).t.includes('href="/feralight"')); }
 
   // 2. only channel 1 changes, every kind of spawn
   for (let i = 0; i < 3000; i++) { assert.ok(packs.isPackId(game.rollSpawn("1").dev.id)); assert.ok(!packs.isPackId(game.rollSpawn("2").dev.id)); }
@@ -56,7 +54,7 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   await sp.spawn("1", true, { dev: c6, variant: null }); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
   assert.ok(db.q.getPlayer.get("1").starchrom > before);
   const specs = db.q.userSpecimens.all("1"); assert.equal(specs.length, 2);
-  const sum = game.collectionSummary("1"); assert.deepEqual([sum.species, sum.variants, sum.total], [0, 0, 2]);
+  const sum = game.collectionSummary("1"); assert.deepEqual([sum.species, sum.variants, sum.total], [1, 1, 2]); // Feralight counts in the full collection
   assert.equal(game.podsUsed(db.q.getPlayer.get("1").units ? game.loadPlayer("1", "imbon3s", "imbon3s") : {}) >= 2, true);
   assert.ok(game.specimenText("1", "imbon3s", "imbon3s", "fluffynox", B, "1").includes("Fluffynox"));
   assert.equal(game.info("fluffynox", B, "2"), null); assert.ok(game.info("fluffynox", B, "1").startsWith("Fluffynox"));
@@ -73,14 +71,21 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   await sp.spawn("2", true, { dev: data.all()[0], variant: null }); sp.attempt("2", "2", "streamy", "streamy"); await sp.resolve("2");
   assert.ok(/slot|trait/i.test(game.specimenText("2", "streamy", "streamy", "", B, "2")), "Once Human keeps its traits");
 
-  // 4. pages: his Pods show it, a player without one sees nothing
-  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Feralight") && mine.includes("Fluffynox") && !mine.includes("Pyrokin")); assert.ok(!mine.includes("fusion left") && mine.includes("Skill ")); assert.ok(mine.includes(`0/${data.all().length}`));
-  game.loadPlayer("3", "viewer", "viewer"); assert.ok(!(await get("/u/viewer", own)).t.includes("Feralight"));
+  // 4. pages: everyone's Pods show Feralight, missing ones greyed out
+  const mine = (await get("/u/imbon3s", own)).t; assert.ok(mine.includes("Feralight") && mine.includes("Fluffynox") && mine.includes("Pyrokin")); assert.ok(!mine.includes("fusion left") && mine.includes("Skill ")); assert.ok(mine.includes(`<b>1/${data.collection().length}</b>`));
+  game.loadPlayer("3", "viewer", "viewer"); assert.ok((await get("/u/viewer", own)).t.includes(`<b>0/${data.collection().length}</b>`));
   const pic = await fetch(c6.img); assert.equal(pic.status, 200); assert.ok(pic.headers.get("content-type").includes("webp"));
 
-  // 5. no champion star, no trade, no fusion, nothing on the 24/7 page
-  for (let i = 0; i < 70; i++) db.q.addCatch.run("3", `original-fake${i}`, "", "base", Date.now(), "1");
-  assert.ok(!db.leaderboard(100).some((r) => r.species && r.login !== "streamy"));
+  // 5. full collection = Once Human + Feralight: the star, leaderboard, 24/7 page and panel agree; a removed creature never counts
+  { const N = data.collection().length; assert.equal(N, data.all().length + packs.all()[0].creatures.length);
+    game.loadPlayer("9", "fan", "Fan"); const add = (id) => db.q.addCatch.run("9", id, "", "base", Date.now(), "2"), row = () => db.leaderboard(100).find((r) => r.login === "fan");
+    for (const d of data.all()) add(d.id); add(packs.all()[0].removed[0].id);
+    assert.equal(row().species, data.all().length); assert.equal(game.collectionSummary("9").species, data.all().length); assert.ok(!(await get("/top")).t.includes("Collection Champion"));
+    assert.equal(JSON.parse((await get("/live/streamy/data")).t).champCount, 0);
+    for (const c of packs.all()[0].creatures) add(c.id);
+    assert.equal(row().species, N); assert.equal(game.collectionSummary("9").species, N); assert.ok((await get("/top")).t.includes("Collection Champion"));
+    const lv = JSON.parse((await get("/live/streamy/data")).t); assert.deepEqual([lv.champCount, lv.totalDevs], [1, N]);
+    assert.ok(game.dex("9", "fan", "Fan", B).includes(`${N}/${N} deviations`)); assert.ok((await get("/u/fan")).t.includes(`<b>${N}/${N}</b>`)); }
   const n = data.all()[0]; db.q.addSpecimen.run({ user_id: "3", deviation: n.id, variant: "", power: 1, mood: 1, t1: null, t1_level: null, t2: null, t3: null, caught_at: Date.now(), channel: "2" });
   const vs = db.q.userSpecimens.all("3")[0];
   assert.equal(require("../website/trade").create("3", "imbon3s", [vs.id], [specs[0].id]).error, "pack");
@@ -99,7 +104,7 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   // removed creatures: never spawn, not in the gallery, Hub count or !info; whoever caught one keeps it
   { const P = packs.all()[0]; assert.ok(P.removed.length >= 19); const gone = new Set(P.removed.map((c) => c.id));
     db.setSetting("pack:1", "original"); for (let i = 0; i < 20000; i++) assert.ok(!gone.has(game.rollSpawn("1").dev.id));
-    const g = (await get("/admin/packs", own)).t; for (const c of P.removed) assert.ok(!g.includes(c.name), c.name);
+    const g = (await get("/feralight")).t; for (const c of P.removed) assert.ok(!g.includes(c.name), c.name);
     assert.equal(game.info("mireloom", B, "1"), null); assert.ok((await get("/hub", own)).t.includes(`<b>Feralight:</b> ${P.creatures.length} deviations`));
     const had = data.get("original-mireloom"); db.raw.prepare("UPDATE players SET starchrom=9999, units='{\"standard\":5}', grenades='{\"1\":9}' WHERE user_id='1'").run(); await sp.spawn("1", true, { dev: had, variant: null }); sp.attempt("1", "1", "imbon3s", "imbon3s"); await sp.resolve("1");
     assert.ok((await get("/u/imbon3s", own)).t.includes("Mireloom")); }

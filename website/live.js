@@ -106,9 +106,9 @@ function liveData(pool, ch) {
         WHERE t.channel=? AND t.at>=? AND lower(COALESCE(p.login,'')) NOT IN (${own.map(() => "?").join(",") || "''"}) GROUP BY t.user_id ORDER BY bits DESC LIMIT 5`).all(bot || "", +(db.getSetting("bits:enabledAt") || 0), ...own);
     } catch (e) { return []; } })(),
     streams: db.topStreams(5).map((c) => ({ name: c.display_name, catches: c.catches })),
-    totalDevs: data.all().length,
+    totalDevs: data.collection().length,
     // how many players have every deviation (B 2026-12-23)
-    champCount: (() => { try { return db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches WHERE instr(deviation,'-')=0 GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(data.all().length).n; } catch { return 0; } })(),
+    champCount: (() => { try { return db.raw.prepare(`SELECT COUNT(*) n FROM (SELECT user_id FROM catches WHERE deviation NOT IN (SELECT deviation FROM pack_out) GROUP BY user_id HAVING COUNT(DISTINCT deviation) >= ?)`).get(data.collection().length).n; } catch { return 0; } })(),
     channelCount: db.listEnabledChannels().length, playerCount: db.countPlayers(), // header totals (B 2026-12-23)
     // the Shop takes a turn in the leaderboard box, with how much Starchrom has been spent in total (B 2026-10-08)
     shopSlides: shopSlides(),
@@ -222,7 +222,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     <kbd>!shop</kbd><div>units, grenades, soup &amp; gloves</div></div></div>
   <div class="card" style="flex:1;overflow:hidden"><h2 class="stencil">Recent Catches</h2><div class="rec" id="rec"></div></div>
   <div class="card"><div class="lbw" id="lbw">
-    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small><b id="chcount" class="tot"></b>⭐ = all ${data.all().length}</small></h2><div id="metas"></div></div>
+    <div class="rk" id="metav"><h2 class="stencil">Collection Champions <small><b id="chcount" class="tot"></b>⭐ = all ${data.collection().length}</small></h2><div id="metas"></div></div>
     <div class="rk off" id="mostv"><h2 class="stencil">Most Collected <small><b id="pcount" class="tot"></b>deviations caught in total</small></h2><div id="most"></div></div>
     <div class="rk off" id="streamv"><h2 class="stencil">Top Streams <small><b id="ccount" class="tot"></b>deviations secured</small></h2><div id="streams"></div></div>
     <div class="rk off" id="bitsv"><h2 class="stencil">💎 Most Bits Used <small>on this channel</small></h2><div id="bitstop"></div></div>

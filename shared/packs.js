@@ -7,7 +7,7 @@
 //   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
 //   removed: true = B took it out: never spawns, in no list or count; only a player who had already caught it still sees theirs
 //   img = file in ext/packs/<id>/ (or a full https address)
-// Ids are "<pack id>-<name slug>". Once Human ids never contain "-", so the two can't collide and db queries can tell them apart (MAIN_SQL).
+// Ids are "<pack id>-<name slug>". Once Human ids never contain "-", so the two can't collide and db queries can tell them apart.
 const fs = require("fs");
 const path = require("path");
 const cfg = require("./config");
@@ -61,8 +61,14 @@ for (const f of fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((x) => x.endsWit
   } catch (e) { console.error(`[packs] ${f} skipped: ${e.message}`); }
 }
 
+// the creatures that don't count in the full collection anymore (db.js leaderboard + COUNTED_SQL)
+try {
+  const outIds = [...PACKS.values()].flatMap((p) => p.removed.map((c) => c.id));
+  db.raw.transaction(() => { db.raw.prepare("DELETE FROM pack_out").run(); const add = db.raw.prepare("INSERT OR IGNORE INTO pack_out (deviation) VALUES (?)"); for (const id of outIds) add.run(id); }).immediate();
+} catch (e) { console.error("[packs] pack_out:", e.message); }
+
 const isPackId = (id) => String(id || "").includes("-");
-const MAIN_SQL = (col = "deviation") => `instr(${col}, '-')=0`; // only Once Human rows
+const COUNTED_SQL = (col = "deviation") => `${col} NOT IN (SELECT deviation FROM pack_out)`; // part of the full collection
 const canSwitch = (bid) => TESTERS.includes("*") || TESTERS.includes(String(db.getChannel(bid)?.login || "").toLowerCase());
 
 // The 24/7 channel follows the clock (B 2026-12-31, "for now"): Feralight 11 AM-2 PM and 7-10 PM Central, Once Human the rest of
@@ -91,4 +97,4 @@ function setForChannel(bid, id) {
 // what the Hub dropdown offers
 const options = () => [{ id: MAIN, name: MAIN_NAME }, ...[...PACKS.values()].filter((p) => p.creatures.length).map((p) => ({ id: p.id, name: p.name, count: p.creatures.length }))];
 
-module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, MAIN_SQL, canSwitch, scheduled, forChannel, setForChannel, options };
+module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, COUNTED_SQL, canSwitch, scheduled, forChannel, setForChannel, options };

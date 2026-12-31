@@ -150,7 +150,9 @@ function findWithVariant(q) {
 
 module.exports = {
   start, refresh, find, findWithVariant, parse, slug,
-  all: () => deviations, // the Once Human list (collections, leaderboards, dex)
+  all: () => deviations, // the Once Human list
+  // the full collection (B 2026-12-31): Once Human + every creature pack; what x/N, the ⭐ and the leaderboard count
+  collection: () => (deviations.length ? [...deviations, ...packs.all().flatMap((p) => p.creatures)] : []),
   forChannel: (bid) => packs.forChannel(bid)?.creatures || deviations, // what can spawn in this channel
   get: (id) => (packs.isPackId(id) ? packs.get(id) : deviations.find((d) => d.id === id)), // any creature, whichever pack
   info: () => ({ count: deviations.length, source, loadedAt }),
