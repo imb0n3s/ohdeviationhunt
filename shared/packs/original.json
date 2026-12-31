@@ -972,7 +972,7 @@
   {
    "no": 78,
    "name": "Stitchwarden",
-   "rarity": "common",
+   "rarity": "legendary",
    "category": "combat",
    "img": "078_Stitchwarden.webp",
    "element": "Spirit / Fiber",
@@ -3006,7 +3006,7 @@
   {
    "no": 240,
    "name": "Fracthalon",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "240_Fracthalon.webp",
    "element": "Astral / Space",
