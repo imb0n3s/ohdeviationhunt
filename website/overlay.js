@@ -85,7 +85,7 @@ function page(code, demo) {
 }
 
 function pageHtml(code, demoState, demoResult) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Deviation Hunt — OBS Source</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>DeviationHunt — OBS Source</title>
 <style>
 html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 #card{--s:1;position:absolute;left:50%;top:50%;width:420px;transform:translate(-50%,-50%) scale(calc(var(--s)*.6));opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1);text-align:center;color:#fff}
@@ -167,8 +167,8 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
     if(!want){ if(cd.className.indexOf("show")>=0) cd.className=""; return; }
     var t=document.getElementById("cdt"), l=document.getElementById("cdl"), m=document.getElementById("cdm");
     function word(w,lbl,msg){ t.textContent=w; t.className="big word"; l.textContent=lbl; m.innerHTML=msg; }
-    if(!next.live) word("Offline","Deviation Hunt","Deviations appear while the stream is <b>live</b>");
-    else if(!next.spawnsOn) word("Paused","Deviation Hunt","Spawns are paused right now");
+    if(!next.live) word("Offline","DeviationHunt","Deviations appear while the stream is <b>live</b>");
+    else if(!next.spawnsOn) word("Paused","DeviationHunt","Spawns are paused right now");
     else if(next.idleChat) word("Zzz","The deviations are asleep","<b>Say hi in chat</b> to wake them up!");
     else { var left=next.at?Math.max(0,next.at-(Date.now()+skew)):null, sec=left==null?null:Math.ceil(left/1000);
       l.textContent="Next deviation"; m.innerHTML="Type <b>!secure</b> when it shows up";
@@ -307,7 +307,7 @@ function mount(app, pool) {
 // Empty right after a spawn, full when the next one is due. While a deviation is loose it says so (full, pulsing).
 // Fills the whole Browser source (recommended 600 × 50). ?demo in the code ("demo") shows a 60-second sample loop.
 function barPage(code) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Deviation Hunt — Next Deviation</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>DeviationHunt — Next Deviation</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:"Segoe UI",system-ui,"Noto Sans",sans-serif}
 #bar{position:absolute;left:4px;right:4px;top:50%;height:var(--bh,42px);transform:translateY(-50%);border-radius:999px;background:rgba(10,18,28,.55);border:2px solid rgba(255,255,255,.18);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -328,7 +328,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
     var now=Date.now()+skew;
     if(st.active){ bar.className="loose"; fill.style.width="100%"; L.textContent="Deviation spotted!"; R.textContent="!secure"; return; }
     var n=st.next||{};
-    if(!n.live||!n.spawnsOn||n.idleChat){ bar.className="idle"; fill.style.width="0%"; L.textContent=!n.live?"Deviation Hunt":!n.spawnsOn?"Spawns paused":"Say hi to wake them"; R.textContent=!n.live?"offline":""; return; }
+    if(!n.live||!n.spawnsOn||n.idleChat){ bar.className="idle"; fill.style.width="0%"; L.textContent=!n.live?"DeviationHunt":!n.spawnsOn?"Spawns paused":"Say hi to wake them"; R.textContent=!n.live?"offline":""; return; }
     bar.className=""; L.textContent="Next Deviation";
     if(!n.at){ fill.style.width="0%"; R.textContent="soon"; return; }
     var from=n.from||(n.at-600000), p=Math.max(0,Math.min(1,(now-from)/Math.max(1,n.at-from))), left=Math.max(0,Math.ceil((n.at-now)/1000));

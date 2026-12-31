@@ -19,10 +19,10 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
 
   const CSS = `<style>.fz-list{border-collapse:collapse}.fz-list td,.fz-list th{padding:4px 10px;text-align:left;font-size:.9rem;border-bottom:1px solid #2c3644}</style>`;
   const rules = `<ul style="margin:0;padding-left:20px">
-<li>Share your link with a streamer who hasn't run Deviation Hunt before. They add it from your link (or type <code>!join ${"<your name>"}</code> in the bot's chat).</li>
+<li>Share your link with a streamer who hasn't run DeviationHunt before. They add it from your link (or type <code>!join ${"<your name>"}</code> in the bot's chat).</li>
 <li>When their channel reaches <b>${ref.GOAL} deviations caught</b> in their own chat, you get <b>${fmt(ref.REWARD_STARCHROM)} Starchrom</b> and <b>${ref.REWARD_LAUNCHES} Legendary Takeover hours</b>.</li>
 <li>During a Legendary Takeover, <b>every deviation that spawns in your chat is a Legendary</b> (✨ Variations, Skins, even Chaos). Use all your hours at once or one hour at a time, whenever you like — from this page or by typing <code>!legendary 1</code> (or 2, 3…) in your chat while you're live.</li>
-<li>Only channels that are new to Deviation Hunt count, and you can't refer yourself. No limit on how many streamers you bring in.</li></ul>`;
+<li>Only channels that are new to DeviationHunt count, and you can't refer yourself. No limit on how many streamers you bring in.</li></ul>`;
 
   // STREAMER HUB (B 2026-12-24): one signed-in page for streamers — Legendary Takeover hours + launch, 100-catch milestone progress,
   // referrals, OBS link. Future streamer tools go here too. /referrals redirects here.
@@ -33,7 +33,7 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
     if (!v) return res.send(page(T, `${H}<p>Your streamer tools in one place: Legendary Takeover hours, your referrals and more.</p><p><a class="btn" href="/login?next=/hub">Sign in with Twitch</a></p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
     const ch = db.getChannel(v.uid), isStreamer = !!(ch && ch.enabled);
     const msg = req.query.m ? `<div class="note ${req.query.ok ? "ok" : "err"}">${esc(String(req.query.m).slice(0, 200))}</div>` : "";
-    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page(T, `${H}${msg}<p>The Streamer Hub is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
+    if (!isStreamer) return res.set("Cache-Control", "no-store").send(page(T, `${H}${msg}<p>The Streamer Hub is for streamers who run DeviationHunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p><div class="card"><h2 style="margin-top:0">Referrals</h2>${rules}</div>`));
     const link = `${cfg.BASE_URL}/r/${v.login}`, list = ref.mine(v.uid), left = ref.launchesLeft(v.uid), mp = ref.milestoneProgress(v.uid);
     let obs = ""; try { obs = require("../shared/obslink").linkFor(v.uid); } catch {}
     const rows = list.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}</td><td>${new Date(r.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${r.qualified_at ? `✅ ${ref.GOAL}/${ref.GOAL} — rewarded` : `${Math.min(r.caught, ref.GOAL)}/${ref.GOAL}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");

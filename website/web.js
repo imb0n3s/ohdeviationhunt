@@ -44,10 +44,10 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
 const SITE_HOSTS = ["deviationhunt.com", "deviationhunt.ohwikiguide.com"]; // every address the site is served on
 function page(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title === cfg.BOT_NAME ? "Deviation Hunt — catch Once Human and Feralight deviations in Twitch chat" : `${title} · Deviation Hunt`)}</title>
-<meta name="description" content="Deviation Hunt: catch Once Human and Feralight deviations in Twitch chat with !secure. Collect every deviation, find Legendary variations and skins, climb the leaderboard, and add the free game to your own stream.">
-<meta property="og:title" content="Deviation Hunt — catch Once Human and Feralight deviations in Twitch chat"><meta property="og:type" content="website">
-<meta property="og:description" content="A free Twitch chat game: deviations appear while the stream is live, type !secure to catch them and build your collection."><meta property="og:site_name" content="Deviation Hunt">
+<title>${esc(title === cfg.BOT_NAME ? "DeviationHunt — catch Once Human and Feralight deviations in Twitch chat" : `${title} · DeviationHunt`)}</title>
+<meta name="description" content="DeviationHunt: catch Once Human and Feralight deviations in Twitch chat with !secure. Collect every deviation, find Legendary variations and skins, climb the leaderboard, and add the free game to your own stream.">
+<meta property="og:title" content="DeviationHunt — catch Once Human and Feralight deviations in Twitch chat"><meta property="og:type" content="website">
+<meta property="og:description" content="A free Twitch chat game: deviations appear while the stream is live, type !secure to catch them and build your collection."><meta property="og:site_name" content="DeviationHunt">
 <style>
 :root{--bg:#0d1319;--card:#1f2a35;--line:#2a3a4a;--accent:#0ea5e9;--text:#e6edf3;--muted:#9fb0c0;--twitch:#9146ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -269,7 +269,7 @@ ${modPart}</div>
 <div class="card"><b>🐾 New: choose what spawns in your chat.</b> Keep the Once Human deviations, or switch your channel to <b>Feralight</b>, ${require("../shared/packs").all()[0]?.creatures.length || "our"} original creatures made for ${esc(cfg.BOT_NAME)} (<a href="/dex#feralight">see them all</a>). Same commands, same Starchrom, same Pods. Switch any time in the <a href="/hub">Streamer Hub</a>.</div>
 <div class="card"><b>🎁 Refer a streamer, earn Legendaries.</b> Already running ${esc(cfg.BOT_NAME)}? Bring in a new streamer with your referral link: when their channel reaches 100 deviations caught you get <b>1,500 Starchrom</b> and <b>5 Legendary Takeover hours</b>: every deviation in your chat is a Legendary, all 5 hours at once or one hour at a time. <a href="/hub">Get your link</a></div>
 <div class="card"><b>💵 Earn a $25 gift card of your choice.</b> Refer 5 new streamers who each reach 100 captures in their own chat, and bring 10 new players into the game through your stream. Only the first 10 payouts across all streamers. Track your progress in the <a href="/hub/giftcard">Streamer Hub</a> or type <kbd>!ccreferral</kbd> in your chat.</div>
-<div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to Deviation Hunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
+<div class="card"><b>🎙️ Streamer perks: 100% catch + free Legendary hours.</b> When you throw <kbd>!secure</kbd> in your own chat you <b>always catch it</b>, Legendaries and Chaos included. And every <b>100 deviations caught</b> in your chat earns you <b>1 Legendary Takeover hour</b>: type <kbd>!legendary</kbd> while live and every deviation in your chat is a Legendary for an hour. <b>New to DeviationHunt?</b> Your first 3 hours live with it are a Legendary Takeover, as our thank-you.</div>
 
 <h2 id="setup">Setup in 5 Steps</h2>
 <div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
@@ -310,7 +310,7 @@ ${obsLinksHtml(viewer)}
 <tr><td><kbd>!hunt chatdelay 14</kbd></td><td>Seconds chat waits before posting a new deviation and the result, so your stream (which runs a few seconds behind chat) shows it first. 0–30, default ${cfg.RESULT_CHAT_DELAY_SECONDS}. Only while your OBS Source is open.</td></tr>
 </table>
 <h3 id="shop-overlay" style="margin:22px 0 6px">🛒 Shop Overlay (for your break scene)</h3>
-<p style="margin-top:0">A second OBS source that shows the <b>Deviation Hunt Shop</b>: every item with its price and <kbd>!buy</kbd> command, how much Starchrom everyone has spent so far, and the latest purchase. Perfect for a <b>Be Right Back / break scene</b> so viewers spend their Starchrom while you're away. It's the same link for every channel and updates by itself.</p>
+<p style="margin-top:0">A second OBS source that shows the <b>DeviationHunt Shop</b>: every item with its price and <kbd>!buy</kbd> command, how much Starchrom everyone has spent so far, and the latest purchase. Perfect for a <b>Be Right Back / break scene</b> so viewers spend their Starchrom while you're away. It's the same link for every channel and updates by itself.</p>
 <ol style="margin:0 0 10px;padding-left:22px;line-height:1.7">
 <li>In OBS, open your break scene and add a <b>Browser</b> source.</li>
 <li>URL: <code>${esc(cfg.BASE_URL)}/obs-shop</code> — width <b>800</b>, height <b>450</b> (any size works; it scales to fit).</li>
@@ -359,7 +359,7 @@ function landing(pool, home = {}, modPart = "") {
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>
 ${modPart}</div>
 <div class="stats"><div class="stat"><b>${fmt(db.listEnabledChannels().length)}</b>Channels</div><div class="stat"><b>${fmt(db.countPlayers())}</b>Metas</div><div class="stat"><b>${fmt(db.totalCatches())}</b>Deviations Secured</div><div class="stat"><b>${fmt(db.totalAttempts())}</b>Deviations Attempted</div><div class="stat"><b>${data.collection().length}</b>Deviations</div><div class="stat"><b>${fmt(db.starchromSpent())}</b>Starchrom spent</div></div>
-${home.youtube && /^[\w-]{11}$/.test(home.youtube) ? `<div class="homevid" style="margin:22px 0 6px">${home.title ? `<h2 style="margin-top:0">${esc(home.title)}</h2>` : ""}<div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${home.youtube}?rel=0" title="${esc(home.title || "Deviation Hunt video")}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>` : ""}
+${home.youtube && /^[\w-]{11}$/.test(home.youtube) ? `<div class="homevid" style="margin:22px 0 6px">${home.title ? `<h2 style="margin-top:0">${esc(home.title)}</h2>` : ""}<div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${home.youtube}?rel=0" title="${esc(home.title || "DeviationHunt video")}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>` : ""}
 
 ${(() => { const c = channelList(pool, { limit: 12 }); return `<h2>Where to Play <span class="sub">${c.live} live · ${c.total} channel${c.total === 1 ? "" : "s"}</span></h2>
 <p>Every Twitch channel with ${esc(cfg.BOT_NAME)}. Deviations only show up while a channel is live — your Securement Pods are the same on all of them.</p>
@@ -375,7 +375,7 @@ ${chatExamples(botName)}
 <a class="btn" href="/trade">Trades →</a></div>
 
 <h2>For Streamers</h2>
-<div class="card"><p style="margin-top:0">Want Deviation Hunt in your own chat? Setup, the OBS Source (with the spawn alert), every streamer &amp; mod command and all the settings are on one page.</p>
+<div class="card"><p style="margin-top:0">Want DeviationHunt in your own chat? Setup, the OBS Source (with the spawn alert), every streamer &amp; mod command and all the settings are on one page.</p>
 <a class="btn" href="/streamers">For Streamers →</a></div>
 <h2>How Catching Works</h2>
 <div class="card"><table><tr><th>Rarity</th><th>Spawn weight</th><th>Capture rate</th><th>Reward</th></tr>
@@ -625,7 +625,7 @@ function topPage() {
   // Top 100 (viewers only) with Top Streamers right next to it (B 2026-10-12)
   return page("Leaderboard", `<h1>Leaderboard</h1>
 <style>.lbpair{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;grid-template-areas:"h1 h2" "p1 p2" "t1 t2"}.lbpair h2,.lbpair p{margin-bottom:10px}.lbpair .card{padding:10px 12px}.lbpair th,.lbpair td{padding:8px 6px}.lbpair .split{white-space:nowrap}.lbpair>*{min-width:0}@media(max-width:560px){.lbpair .card{padding:6px 4px}.lbpair th,.lbpair td{padding:7px 3px;font-size:.82rem}.lbpair .split{font-size:.68rem}.lbpair td a{overflow-wrap:anywhere}}@media(max-width:900px){.lbpair{grid-template-columns:1fr;grid-template-areas:"h1" "p1" "t1" "h2" "p2" "t2"}}</style>
-<h2>🎥 Top Streams</h2><p><b>${fmt(db.listEnabledChannels().length)} streams</b> run Deviation Hunt. The streams where viewers have secured the most deviations.</p>${streamTable}
+<h2>🎥 Top Streams</h2><p><b>${fmt(db.listEnabledChannels().length)} streams</b> run DeviationHunt. The streams where viewers have secured the most deviations.</p>${streamTable}
 ${referrerBoard(25)}
 <div class="card"><b>Collection Champions</b><br>⭐ = has every Once Human deviation (${nOnce})<br>👑 = has the full collection, Once Human + <a href="/dex#feralight">Feralight</a> (${nDev})</div>
 <div class="lbpair"><h2 style="grid-area:h1">🏆 Metas — Top 100</h2><p style="grid-area:p1"><b>${fmt(db.countPlayers())} Metas</b> in total. Ranked by how many deviations each Meta has caught (duplicates count).</p><div style="grid-area:t1">${table(ranked("viewers"), "Meta")}</div>
@@ -1306,7 +1306,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
       if (!state || getCookie(req, "dh_state") !== req.query.state) return res.status(400).send(simple("Error", "Login expired", "Please start again."));
       const tok = await twitch.exchangeCode(req.query.code);
       const user = await twitch.getUser(tok.access_token);
-      if (require("../shared/blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use Deviation Hunt."));
+      if (require("../shared/blocklist").isBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "This Twitch account can't use DeviationHunt."));
 
       // adding the game or modding the bot also signs them in here, so the site can tell whose channel it is
       const signIn = () => res.append("Set-Cookie", sessionCookie(sign({ purpose: "session", uid: user.id, login: user.login, exp: Date.now() + SESSION_DAYS * 864e5, ts: Date.now() }), SESSION_DAYS * 86400));
@@ -1342,7 +1342,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
         await pool.leave(user.id);
         return res.send(simple("Removed", `Removed from ${user.display_name}'s channel`, "The game has left your chat. Collections are kept, so you can add it back any time."));
       }
-      if (require("../shared/blocklist").isChannelBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "Deviation Hunt isn't available for this channel."));
+      if (require("../shared/blocklist").isChannelBlocked(user.id, user.login)) return res.status(403).send(simple("Not available", "Not available", "DeviationHunt isn't available for this channel."));
       const wasNew = !db.getChannel(user.id);
       db.addChannel({ broadcaster_id: user.id, login: user.login, display_name: user.display_name, joined_via: "web" });
       try { await pool.join(user.id); }
@@ -1396,7 +1396,7 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
 // 🎁 Top referrers (B 2026-12-07): streamers who brought in the most new streamers
 function referrerBoard(n = 25) {
   const rows = require("../shared/referral").leaderboard(n);
-  return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to Deviation Hunt. <a href="/hub">Get your referral link</a></p>${rows.length
+  return `<h2>🎁 Top Referrers</h2><p>Streamers who brought the most new streamers to DeviationHunt. <a href="/hub">Get your referral link</a></p>${rows.length
     ? `<div class="card"><table><tr><th>#</th><th>Streamer</th><th>Streamers brought in</th><th>Reached 100 catches</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><a href="https://twitch.tv/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.display)}</a></td><td>${r.joined}</td><td>${r.qualified}</td></tr>`).join("")}</table></div>`
     : `<p class="muted">No referrals yet — be the first!</p>`}`;
 }

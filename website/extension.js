@@ -1,4 +1,4 @@
-// extension.js — backend for the Deviation Hunt Twitch panel extension.
+// extension.js — backend for the DeviationHunt Twitch panel extension.
 //
 // The panel sends the Twitch-signed extension JWT; we verify it with the extension
 // secret (EXT_SECRET, base64, from the Twitch developer console) and look the viewer
@@ -147,7 +147,7 @@ function mount(app) {
     .replace(/, plus a link to your collection page/, "")
     .replace(/^The leaderboard link\./, "Shows the top players.")
     .replace(/ Setup, the OBS Source and the spawn alert: see For Streamers \([^)]*\)\./, "")
-    .replace(/Type it in the bot's chat \(twitch\.tv\/deviationhunt\) to add Deviation Hunt to your channel, or use Add to my channel on [^.]+\.[a-z.]+\./, "Type it in the deviationhunt chat to add Deviation Hunt to your channel.")
+    .replace(/Type it in the bot's chat \(twitch\.tv\/deviationhunt\) to add DeviationHunt to your channel, or use Add to my channel on [^.]+\.[a-z.]+\./, "Type it in the deviationhunt chat to add DeviationHunt to your channel.")
     .replace(/\s*\(?(https?:\/\/)?[a-z0-9.-]*(ohwikiguide|deviationhunt)\.com[^\s)]*\)?/gi, "")
     // Twitch rule 6.5 (2026-11-09): no "buy/purchase/spend" wording in the panel; command names in `backticks` stay as they are
     .split("`").map((part, i) => (i % 2 ? part : part.replace(/\bBuy\b/g, "Get").replace(/\bbuy\b/g, "get").replace(/\bBought\b/g, "Got").replace(/\bspend\b/gi, "use"))).join("`");

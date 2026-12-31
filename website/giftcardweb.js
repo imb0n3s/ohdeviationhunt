@@ -30,7 +30,7 @@ module.exports = function mountGiftcards(app, { page, esc, fmt, viewerOf, isOwne
   function stateBox(s) {
     const left = gc.slotsLeft();
     if (s.state === "earned") return `<div class="gcstate win">🎉 <b>You earned the ${R.prize}!</b> (payout #${s.payout.slot}) Message Bones on <a href="${esc(cfg.DISCORD_URL)}">Discord</a> to pick your card.</div>`;
-    if (s.state === "sent") return `<div class="gcstate win">✅ <b>Your gift card was sent</b> on ${day(s.payout.sent_at)}${s.payout.card ? ` (${esc(s.payout.card)})` : ""}. Thank you for growing Deviation Hunt!</div>`;
+    if (s.state === "sent") return `<div class="gcstate win">✅ <b>Your gift card was sent</b> on ${day(s.payout.sent_at)}${s.payout.card ? ` (${esc(s.payout.card)})` : ""}. Thank you for growing DeviationHunt!</div>`;
     if (s.state === "rejected") return `<div class="gcstate no">This reward wasn't approved${s.payout.note ? `: ${esc(s.payout.note)}` : ""}. Questions? Message Bones on <a href="${esc(cfg.DISCORD_URL)}">Discord</a>.</div>`;
     if (s.state === "complete" && !left) return `<div class="gcstate no">You finished every step, but all ${gc.cap()} payouts have been claimed. If we add more payouts, you'll be first in line.</div>`;
     if (s.state === "waiting") return `<div class="gcstate">⏳ <b>All steps done!</b> 30-day check on <b>${day(s.checkAt)}</b>: if all ${R.streamers} streamers still have the game then, the reward is yours. ${left} of ${gc.cap()} payouts left.</div>`;
@@ -43,7 +43,7 @@ module.exports = function mountGiftcards(app, { page, esc, fmt, viewerOf, isOwne
     const intro = `<div class="card"><h2 style="margin-top:0">💵 Streamer Referral Rewards: ${R.prize}, from anywhere</h2>${RULES_HTML}</div>`;
     if (!v) return res.send(page(T, `${CSS}${H}<p><a class="btn" href="/login?next=/hub/giftcard">Sign in with Twitch</a> to see your progress.</p>${intro}`));
     const ch = db.getChannel(v.uid);
-    if (!ch || !ch.enabled) return res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}<p>The Streamer Hub is for streamers who run Deviation Hunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p>${intro}`));
+    if (!ch || !ch.enabled) return res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}<p>The Streamer Hub is for streamers who run DeviationHunt. <a href="/streamers">Add it to your channel</a> first, then come back here.</p>${intro}`));
     try { gc.settle(); } catch (e) { console.error("[giftcard] settle", e.message); }
     const s = gc.status(v.uid);
     const refRows = s.referred.map((r) => `<tr><td>${esc(r.display_name || r.new_login)}${r.excluded ? " <small>(not counted)</small>" : ""}</td><td>${day(r.addedAt)}</td><td>${r.caught >= R.streamerGoal ? `<span class="gcok">✅ ${fmt(r.caught)}</span>` : `${fmt(r.caught)}/${R.streamerGoal}`}</td><td>${r.enabled ? "running" : "removed"}</td></tr>`).join("");

@@ -129,7 +129,7 @@ function liveData(pool, ch) {
 
 function page(ch) {
   const obs = `/obs-source/${overlay.codeFor(ch.broadcaster_id)}`;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Deviation Hunt — Live</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>DeviationHunt — Live</title>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=block" rel="stylesheet">
 <style>
 :root{--gold:#f2c034;--cyan:#22d3ee;--text:#e6edf5;--muted:#94a3b8;--card:rgba(11,21,25,.82);--line:rgba(34,211,238,.28)}
@@ -211,7 +211,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
 </style></head><body>
 <div id="bg"></div>
 <header><img src="/panel/dh-logo.png" alt="">
-  <div><div class="t stencil">Deviation Hunt</div><div class="s"><span class="badge">24/7</span><span id="what">Catch Once Human deviations</span> right here in chat</div></div></header>
+  <div><div class="t stencil">DeviationHunt</div><div class="s"><span class="badge">24/7</span><span id="what">Catch Once Human deviations</span> right here in chat</div></div></header>
 
 <div id="stage">
   <!-- the countdown version of the OBS Source: countdown ring → deviation card → who caught it → countdown -->
@@ -250,11 +250,11 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
   // someone going live with the game: a one-shot BREAKING NEWS "NOW LIVE" pass too (B 2026-10-11), once per broadcast
   let doneLive=null; let doneNews=null;
   const liveKey=(c)=>"live:"+c.login+":"+(c.since||0);
-  const goLiveHtml=(c)=>'<span class="it bn">🔴 NOW LIVE: <b>'+esc(c.name)+'</b> just went live with Deviation Hunt'+(c.game?' <span class="v">· '+esc(c.game)+'</span>':'')+' — come catch deviations!<span class="m">twitch.tv/'+esc(c.login)+'</span></span>';
+  const goLiveHtml=(c)=>'<span class="it bn">🔴 NOW LIVE: <b>'+esc(c.name)+'</b> just went live with DeviationHunt'+(c.game?' <span class="v">· '+esc(c.game)+'</span>':'')+' — come catch deviations!<span class="m">twitch.tv/'+esc(c.login)+'</span></span>';
   const tradeHtml=(n)=>'<span class="it bn">🤝 TRADE: <b>@'+esc(n.a)+'</b> traded <span class="v">'+esc(n.gave)+'</span> to <b>@'+esc(n.b)+'</b> for <span class="v">'+esc(n.got)+'</span></span>';
   let doneTrades=null;
   let doneLH=new Set();
-  const lhHtml=()=>'<span class="it bn">🌟 LEGENDARY HOUR: until <b>7 PM Central</b> every deviation that spawns on <b>every</b> Deviation Hunt stream is a <span class="v">✨ LEGENDARY</span> — Variations, Skins and even <span class="v">🌀 Chaos</span>! Type <b>!secure</b> to catch one<span class="m">every day 6–7 PM Central through Jan 2</span></span>';
+  const lhHtml=()=>'<span class="it bn">🌟 LEGENDARY HOUR: until <b>7 PM Central</b> every deviation that spawns on <b>every</b> DeviationHunt stream is a <span class="v">✨ LEGENDARY</span> — Variations, Skins and even <span class="v">🌀 Chaos</span>! Type <b>!secure</b> to catch one<span class="m">every day 6–7 PM Central through Jan 2</span></span>';
   const buyHtml=(n)=>'<span class="it bn">🛒 <b>@'+esc(n.who)+'</b> bought <span class="v">'+esc(n.what)+'</span>'+(n.chan?'on <b>'+esc(n.chan)+'</b><span class="m">twitch.tv/'+esc(n.login)+'</span>':'<span class="m">on the website</span>')+'</span>';
   const legendHtml=(n)=>'<span class="it bn">🌟 <b>@'+esc(n.who)+'</b> secured '+(n.variant?'a LEGENDARY <span class="v">✨ '+esc(n.name)+' ('+esc(n.variant)+')</span>':'a PERFECT <span class="v">'+esc(n.name)+'</span>')+'<span class="c">'+esc(n.rating)+(n.rating==="5/5"?' ⭐':'')+'</span>on <b>'+esc(n.chan)+'</b><span class="m">twitch.tv/'+esc(n.login)+'</span></span>';
   function flash(){ const tk=document.getElementById("ticker"); tk.classList.remove("flash"); void tk.offsetWidth; tk.classList.add("flash"); }
@@ -386,7 +386,7 @@ function shopData() {
   };
 }
 function shopPage(bg) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Deviation Hunt — Shop</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>DeviationHunt — Shop</title>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:${bg ? "#05080a" : "transparent"};font-family:"Segoe UI",system-ui,"Noto Sans",sans-serif;color:#e6edf5}
@@ -402,7 +402,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:${bg ? "#05
 .it .nm{font-size:22px;font-weight:800;color:#22d3ee}.it .pr{font-size:19px;color:#fde68a;font-weight:700}.it .nt{font-size:16px;color:#94a3b8;white-space:nowrap}.it .nt b{color:#e6edf5}
 .last{margin-top:14px;padding-top:12px;border-top:1px solid rgba(34,211,238,.2);font-size:19px;color:#cbd5e1;min-height:24px}.last b{color:#f2c034}
 </style></head><body><div id="wrap"><div class="card">
-<div class="hd"><div class="stencil">🛒 Deviation Hunt Shop</div><div class="hint">type <b>!buy</b> in chat</div></div>
+<div class="hd"><div class="stencil">🛒 DeviationHunt Shop</div><div class="hint">type <b>!buy</b> in chat</div></div>
 <div class="spent">🔥 <b id="spent">0</b> Starchrom spent so far</div>
 <div class="grid" id="grid"></div>
 <div class="last" id="last"></div>
@@ -434,7 +434,7 @@ function mount(app, pool) {
   const find = require("./renamed").channelByLogin; // the 24/7 stream still opens /live/ohdeviationhunt
   app.get("/live/:login", (req, res) => {
     const ch = find(req.params.login);
-    if (!ch || !ch.enabled) return res.status(404).send("That channel isn't running Deviation Hunt.");
+    if (!ch || !ch.enabled) return res.status(404).send("That channel isn't running DeviationHunt.");
     res.set("Cache-Control", "no-store").send(page(ch));
   });
   app.get("/live/:login/data", (req, res) => {

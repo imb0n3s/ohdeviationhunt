@@ -168,7 +168,7 @@ const pendingCount = (uid) => Q.pendingIn.get(uid, now() - EXPIRE_MS).n;
 
 const ERR = {
   not_player: "You need to play first — type !secure in chat when a deviation shows up.",
-  no_such_player: "No player with that name has played Deviation Hunt yet.",
+  no_such_player: "No player with that name has played DeviationHunt yet.",
   pack: "One of those can't be traded yet.",
   self: "You can't trade with yourself.",
   empty: "Pick at least one of yours and one of theirs.",
