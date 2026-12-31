@@ -44,9 +44,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
 const SITE_HOSTS = ["deviationhunt.com", "deviationhunt.ohwikiguide.com"]; // every address the site is served on
 function page(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title === cfg.BOT_NAME ? "Deviation Hunt — the Once Human deviation-catching game for Twitch chat" : `${title} · Deviation Hunt`)}</title>
-<meta name="description" content="Deviation Hunt: catch Once Human deviations in Twitch chat with !secure. Collect every deviation, find Legendary variations and skins, climb the leaderboard, and add the free game to your own stream.">
-<meta property="og:title" content="Deviation Hunt — catch Once Human deviations in Twitch chat"><meta property="og:type" content="website">
+<title>${esc(title === cfg.BOT_NAME ? "Deviation Hunt — catch Once Human and Feralight deviations in Twitch chat" : `${title} · Deviation Hunt`)}</title>
+<meta name="description" content="Deviation Hunt: catch Once Human and Feralight deviations in Twitch chat with !secure. Collect every deviation, find Legendary variations and skins, climb the leaderboard, and add the free game to your own stream.">
+<meta property="og:title" content="Deviation Hunt — catch Once Human and Feralight deviations in Twitch chat"><meta property="og:type" content="website">
 <meta property="og:description" content="A free Twitch chat game: deviations appear while the stream is live, type !secure to catch them and build your collection."><meta property="og:site_name" content="Deviation Hunt">
 <style>
 :root{--bg:#0d1319;--card:#1f2a35;--line:#2a3a4a;--accent:#0ea5e9;--text:#e6edf3;--muted:#9fb0c0;--twitch:#9146ff}
@@ -352,8 +352,8 @@ function landing(pool, home = {}, modPart = "") {
   const bot = db.getBotAccount();
   const botName = bot?.login || "the bot";
   return page(cfg.BOT_NAME, `
-<h1>${esc(cfg.BOT_NAME)} — catch Once Human deviations in Twitch chat</h1>
-<p>While you're live, deviations show up in your chat. Viewers throw with <kbd>!secure</kbd> (10 Starchrom a throw) and house what they catch in Securement Units, earn Starchrom, and fill Securement Pods that follow them to every channel running the game. Every deviation, variation and skin comes straight from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">the OHWikiGuide Deviation page</a>, so new ones join the game as soon as they're on the wiki.</p>
+<h1>${esc(cfg.BOT_NAME)} — catch Once Human and Feralight deviations in Twitch chat</h1>
+<p>While you're live, deviations show up in your chat. Viewers throw with <kbd>!secure</kbd> (10 Starchrom a throw) and house what they catch in Securement Units, earn Starchrom, and fill Securement Pods that follow them to every channel running the game. There are ${data.collection().length} to collect in two sets, and each streamer picks which one appears in their chat: <a href="/dex">${data.all().length} <b>Once Human</b> deviations</a> with their variations and skins, straight from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">the OHWikiGuide Deviation page</a>, and <a href="/dex#feralight">${data.collection().length - data.all().length} <b>Feralight</b> creatures</a>, originals made for ${esc(cfg.BOT_NAME)}.</p>
 <div class="card">
   <a class="btn" href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to my channel</a><a class="btn secondary" href="/auth/twitch?action=remove">Remove it</a>
   <p style="margin-bottom:0">You log in with Twitch once; the bot only gets permission to read and post in your chat.${bot ? ` Prefer chat? Type <kbd>!join</kbd> in <a href="https://twitch.tv/${esc(bot.login)}">twitch.tv/${esc(bot.login)}</a>.` : ""} Then <kbd>/mod ${esc(botName)}</kbd> so it isn't rate-limited.</p>

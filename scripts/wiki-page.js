@@ -68,7 +68,7 @@ out.push(`<div style="max-width:1000px; margin:0 auto;">
 <div style="background:linear-gradient(135deg,#0d1319,#10202e); border:1px solid #1f2a35; border-radius:16px; padding:22px 24px; margin-bottom:16px;">
 <div style="color:#0ea5e9; font-weight:800; font-size:13px; letter-spacing:1px; text-transform:uppercase;">Twitch Chat Game</div>
 <div style="color:#e6edf3; font-size:28px; font-weight:800; margin:4px 0 6px;">Deviation Hunt</div>
-<div style="color:#cfd6df; line-height:1.7;">A Once Human catching game that lives in Twitch chat. While a stream is live, deviations are spotted in chat — type ${cmd("!secure")} to catch them, collect all ${devs.length} deviations with their variations and skins, and roll the best Skill Rating, Activity Rating and traits. Your Securement Pods follows you to '''every''' channel that runs the game.</div>
+<div style="color:#cfd6df; line-height:1.7;">A catching game that lives in Twitch chat, with Once Human deviations and the original Feralight creatures. While a stream is live, deviations are spotted in chat — type ${cmd("!secure")} to catch them, collect all ${devs.length} Once Human deviations with their variations and skins and all ${require("../shared/packs").all()[0].creatures.length} Feralight creatures, and roll the best Skill Rating, Activity Rating and traits. Your Securement Pods follows you to '''every''' channel that runs the game.</div>
 <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
 <span style="background:#0ea5e9; border-radius:8px; padding:6px 14px; font-weight:700;">[${URL} <span style="color:#04121c;">Add it to your channel</span>]</span>
 <span style="background:#131c27; border:1px solid #1f2a35; border-radius:8px; padding:6px 14px; font-weight:700;">[${URL}/channels <span style="color:#e6edf3;">Where to play</span>]</span>
@@ -211,7 +211,7 @@ ${table(["Rarity", "Spawn chance", "Capture rate", `${SC} reward`, "Deviations"]
 `));
 
 out.push(box("Deviations", `All ${devs.length} Deviations by Rarity`, `
-Every deviation from the [[Deviation_Main_Page|Deviation database]] can spawn: ${cats.map(([c, n]) => `${n} ${c}`).join(", ")}. Together they have ${nVar} variations and ${nSkin} skins to collect.
+On channels that play Once Human, every deviation from the [[Deviation_Main_Page|Deviation database]] can spawn: ${cats.map(([c, n]) => `${n} ${c}`).join(", ")}. Together they have ${nVar} variations and ${nSkin} skins to collect.
 ${Object.keys(TIERS).filter((k) => byTier[k]).map((k) => `\n<div style="margin-top:12px;">${tierTag(k)} <span style="color:#6b7a8c;">— ${byTier[k].length} deviations · ${pct(TIERS[k].catch)} capture</span></div>\n${chips(byTier[k])}`).join("\n")}
 `));
 
@@ -299,7 +299,7 @@ const faq = [
   ["Do better units exist?", `No — there's a single Securement Unit. Your odds depend only on the deviation's rarity and whether it's a variation or skin.`],
   ["Does my collection carry over between channels?", "Yes. It's tied to your Twitch account and shared across every channel running Deviation Hunt."],
   ["Why aren't deviations spawning?", `They only appear while the stream is live and chat has been active in the last ${cfg.ACTIVITY_WINDOW_MIN} minutes. A mod may also have used ${cmd("!hunt off")} — ${cmd("!hunt status")} shows what's going on.`],
-  ["Where do the deviations, traits and pictures come from?", "Straight from this wiki — the [[Deviation_Main_Page|Deviation database]] and [[Deviation_Trait_Page|Deviation Trait Page]]. When the wiki is updated, the game picks it up within a few hours."],
+  ["Where do the deviations, traits and pictures come from?", "The Once Human ones come straight from this wiki — the [[Deviation_Main_Page|Deviation database]] and [[Deviation_Trait_Page|Deviation Trait Page]]. When the wiki is updated, the game picks it up within a few hours. The Feralight creatures are originals made for Deviation Hunt."],
 ];
 out.push(box("FAQ", "Frequently Asked Questions", faq.map(([q, a]) => `'''Q: ${q}'''<br>A: ${a}`).join("\n\n")));
 
