@@ -54,7 +54,7 @@
   {
    "no": 5,
    "name": "Voltwing",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "005_Voltwing.webp",
    "element": "Electric / Air",
@@ -114,7 +114,7 @@
   {
    "no": 10,
    "name": "Cindercarapace",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "010_Cindercarapace.webp",
    "element": "Fire / Earth",
@@ -126,7 +126,7 @@
   {
    "no": 11,
    "name": "Lanternook",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "011_Lanternook.webp",
    "element": "Light / Spirit",
@@ -138,7 +138,7 @@
   {
    "no": 12,
    "name": "Cragglut",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "012_Cragglut.webp",
    "element": "Earth / Crystal",
@@ -150,7 +150,7 @@
   {
    "no": 13,
    "name": "Frostuffle",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "013_Frostuffle.webp",
    "element": "Ice / Air",
@@ -238,7 +238,7 @@
   {
    "no": 20,
    "name": "Quillforge",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "020_Quillforge.webp",
    "element": "Metal / Fire",
@@ -250,7 +250,7 @@
   {
    "no": 21,
    "name": "Noctilace",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "021_Noctilace.webp",
    "element": "Shadow / Air",
@@ -275,7 +275,7 @@
   {
    "no": 23,
    "name": "Inkfolio",
-   "rarity": "epic",
+   "rarity": "common",
    "category": "combat",
    "img": "023_Inkfolio.webp",
    "element": "Arcane / Spirit",
@@ -312,7 +312,7 @@
   {
    "no": 26,
    "name": "Cinderbill",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "026_Cinderbill.webp",
    "element": "Fire / Air",
@@ -324,7 +324,7 @@
   {
    "no": 27,
    "name": "Prismspindle",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "027_Prismspindle.webp",
    "element": "Crystal / Metal",
@@ -374,7 +374,7 @@
   {
    "no": 31,
    "name": "Cairnkin",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "031_Cairnkin.webp",
    "element": "Earth / Spirit",
@@ -399,7 +399,7 @@
   {
    "no": 33,
    "name": "Tidebraid",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "033_Tidebraid.webp",
    "element": "Water / Arcane",
@@ -474,7 +474,7 @@
   {
    "no": 39,
    "name": "Rivetusk",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "039_Rivetusk.webp",
    "element": "Metal / Fire",
@@ -588,7 +588,7 @@
   {
    "no": 48,
    "name": "Glasslynx",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "048_Glasslynx.webp",
    "element": "Ice / Crystal",
@@ -600,7 +600,7 @@
   {
    "no": 49,
    "name": "Drumble",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "049_Drumble.webp",
    "element": "Spirit / Metal",
@@ -625,7 +625,7 @@
   {
    "no": 51,
    "name": "Veyraven",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "051_Veyraven.webp",
    "element": "Shadow / Air",
@@ -637,7 +637,7 @@
   {
    "no": 52,
    "name": "Furnabull",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "052_Furnabull.webp",
    "element": "Fire / Earth",
@@ -649,7 +649,7 @@
   {
    "no": 53,
    "name": "Hollowhour",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "053_Hollowhour.webp",
    "element": "Time / Spirit",
@@ -763,7 +763,7 @@
   {
    "no": 62,
    "name": "Tempestbrach",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "062_Tempestbrach.webp",
    "element": "Electric / Air",
@@ -801,7 +801,7 @@
   {
    "no": 65,
    "name": "Northveil",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "065_Northveil.webp",
    "element": "Arcane / Metal",
@@ -852,7 +852,7 @@
   {
    "no": 69,
    "name": "Chromavane",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "069_Chromavane.webp",
    "element": "Nature / Light",
@@ -864,7 +864,7 @@
   {
    "no": 70,
    "name": "Hushorgan",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "070_Hushorgan.webp",
    "element": "Spirit / Sound",
@@ -915,7 +915,7 @@
   {
    "no": 74,
    "name": "Sarravex",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "074_Sarravex.webp",
    "element": "Nature / Toxin",
@@ -965,7 +965,7 @@
   {
    "no": 78,
    "name": "Stitchwarden",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "078_Stitchwarden.webp",
    "element": "Spirit / Fiber",
@@ -977,7 +977,7 @@
   {
    "no": 79,
    "name": "Obsidiscor",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "079_Obsidiscor.webp",
    "element": "Fire / Toxin",
@@ -1078,7 +1078,7 @@
   {
    "no": 87,
    "name": "Fathomspike",
-   "rarity": "legendary",
+   "rarity": "rare",
    "category": "combat",
    "img": "087_Fathomspike.webp",
    "element": "Ice / Water",
@@ -1103,7 +1103,7 @@
   {
    "no": 89,
    "name": "Bramblehusk",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "089_Bramblehusk.webp",
    "element": "Nature / Earth",
@@ -1115,7 +1115,7 @@
   {
    "no": 90,
    "name": "Quillurchin",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "090_Quillurchin.webp",
    "element": "Water / Crystal",
@@ -1153,7 +1153,7 @@
   {
    "no": 93,
    "name": "Zephram",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "093_Zephram.webp",
    "element": "Air / Nature",
@@ -1242,7 +1242,7 @@
   {
    "no": 100,
    "name": "Ashfrill",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "100_Ashfrill.webp",
    "element": "Fire / Air",
@@ -1293,7 +1293,7 @@
   {
    "no": 104,
    "name": "Murmurmill",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "104_Murmurmill.webp",
    "element": "Air / Metal",
@@ -1305,7 +1305,7 @@
   {
    "no": 105,
    "name": "Abyssalune",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "105_Abyssalune.webp",
    "element": "Water / Shadow",
@@ -1343,7 +1343,7 @@
   {
    "no": 108,
    "name": "Wavemote",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "108_Wavemote.webp",
    "element": "Water / Spirit",
@@ -1420,7 +1420,7 @@
   {
    "no": 114,
    "name": "Bronzebell",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "114_Bronzebell.webp",
    "element": "Sound / Metal",
@@ -1704,7 +1704,7 @@
   {
    "no": 136,
    "name": "Fogcoil",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "136_Fogcoil.webp",
    "element": "Air / Void",
@@ -1755,7 +1755,7 @@
   {
    "no": 140,
    "name": "Cradleflit",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "140_Cradleflit.webp",
    "element": "Nature / Air",
@@ -1884,7 +1884,7 @@
   {
    "no": 150,
    "name": "Sablefrond",
-   "rarity": "legendary",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "150_Sablefrond.webp",
    "element": "Nature / Spirit",
@@ -1896,7 +1896,7 @@
   {
    "no": 151,
    "name": "Blazekite",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "151_Blazekite.webp",
    "element": "Fire / Air",
@@ -1969,7 +1969,7 @@
   {
    "no": 157,
    "name": "Stellavelle",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "157_Stellavelle.webp",
    "element": "Light / Arcane",
@@ -2005,7 +2005,7 @@
   {
    "no": 160,
    "name": "Mantisurge",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "160_Mantisurge.webp",
    "element": "Water / Electric",
@@ -2067,7 +2067,7 @@
   {
    "no": 165,
    "name": "Sparknook",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "165_Sparknook.webp",
    "element": "Metal / Electric",
@@ -2091,7 +2091,7 @@
   {
    "no": 167,
    "name": "Cavernlamp",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "167_Cavernlamp.webp",
    "element": "Light / Water",
@@ -2103,7 +2103,7 @@
   {
    "no": 168,
    "name": "Laceweft",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "168_Laceweft.webp",
    "element": "Fiber / Spirit",
@@ -2127,7 +2127,7 @@
   {
    "no": 170,
    "name": "Hyastral",
-   "rarity": "legendary",
+   "rarity": "rare",
    "category": "combat",
    "img": "170_Hyastral.webp",
    "element": "Shadow / Crystal",
@@ -2139,7 +2139,7 @@
   {
    "no": 171,
    "name": "Flarepalm",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "171_Flarepalm.webp",
    "element": "Fire / Nature",
@@ -2177,7 +2177,7 @@
   {
    "no": 174,
    "name": "Voidlatch",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "174_Voidlatch.webp",
    "element": "Void / Spirit",
@@ -2225,7 +2225,7 @@
   {
    "no": 178,
    "name": "Chimekin",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "178_Chimekin.webp",
    "element": "Sound / Metal",
@@ -2312,7 +2312,7 @@
   {
    "no": 185,
    "name": "Somnivane",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "185_Somnivane.webp",
    "element": "Spirit / Light",
@@ -2438,7 +2438,7 @@
   {
    "no": 195,
    "name": "Verdantusk",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "195_Verdantusk.webp",
    "element": "Earth / Nature",
@@ -2549,7 +2549,7 @@
   {
    "no": 204,
    "name": "Sundroath",
-   "rarity": "uncommon",
+   "rarity": "common",
    "category": "combat",
    "img": "204_Sundroath.webp",
    "element": "Nature / Venom",
@@ -2637,7 +2637,7 @@
   {
    "no": 211,
    "name": "Gloamsnatch",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "211_Gloamsnatch.webp",
    "element": "Shadow / Spirit",
@@ -2662,7 +2662,7 @@
   {
    "no": 213,
    "name": "Embercairn",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "213_Embercairn.webp",
    "element": "Fire / Earth",
@@ -2700,7 +2700,7 @@
   {
    "no": 216,
    "name": "Updrizzle",
-   "rarity": "epic",
+   "rarity": "common",
    "category": "combat",
    "img": "216_Updrizzle.webp",
    "element": "Weather / Gravity",
@@ -2712,7 +2712,7 @@
   {
    "no": 217,
    "name": "Pocketgorge",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "217_Pocketgorge.webp",
    "element": "Void / Earth",
@@ -2724,7 +2724,7 @@
   {
    "no": 218,
    "name": "Polarmote",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "218_Polarmote.webp",
    "element": "Metal / Magnetism",
@@ -2760,7 +2760,7 @@
   {
    "no": 221,
    "name": "Peekorbit",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "221_Peekorbit.webp",
    "element": "Spirit / Sight",
@@ -2798,7 +2798,7 @@
   {
    "no": 224,
    "name": "Keplerrump",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "224_Keplerrump.webp",
    "element": "Gravity / Astral",
@@ -2835,7 +2835,7 @@
   {
    "no": 227,
    "name": "Dreadlull",
-   "rarity": "epic",
+   "rarity": "common",
    "category": "combat",
    "img": "227_Dreadlull.webp",
    "element": "Dream / Shadow",
@@ -2885,7 +2885,7 @@
   {
    "no": 231,
    "name": "Taffyhex",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "231_Taffyhex.webp",
    "element": "Spirit / Venom",
@@ -2910,7 +2910,7 @@
   {
    "no": 233,
    "name": "Rustmolt",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "233_Rustmolt.webp",
    "element": "Metal / Earth",
@@ -2935,7 +2935,7 @@
   {
    "no": 235,
    "name": "Petrilatch",
-   "rarity": "epic",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "235_Petrilatch.webp",
    "element": "Earth / Kinetic",
@@ -3011,7 +3011,7 @@
   {
    "no": 241,
    "name": "Snapgap",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "241_Snapgap.webp",
    "element": "Spirit / Space",
@@ -3023,7 +3023,7 @@
   {
    "no": 242,
    "name": "Glazeweld",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "242_Glazeweld.webp",
    "element": "Glass / Fire",
@@ -3035,7 +3035,7 @@
   {
    "no": 243,
    "name": "Cavipulse",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "243_Cavipulse.webp",
    "element": "Water / Kinetic",
@@ -3136,7 +3136,7 @@
   {
    "no": 251,
    "name": "Grimsmirth",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "category": "combat",
    "img": "251_Grimsmirth.webp",
    "element": "Spirit / Emotion",
@@ -3148,7 +3148,7 @@
   {
    "no": 252,
    "name": "Plasmarind",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "252_Plasmarind.webp",
    "element": "Lightning / Metal",
@@ -3212,7 +3212,7 @@
   {
    "no": 257,
    "name": "Gloombrag",
-   "rarity": "epic",
+   "rarity": "rare",
    "category": "combat",
    "img": "257_Gloombrag.webp",
    "element": "Shadow / Spirit",
@@ -3224,7 +3224,7 @@
   {
    "no": 258,
    "name": "Breathveil",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "258_Breathveil.webp",
    "element": "Air / Water",
@@ -3236,7 +3236,7 @@
   {
    "no": 259,
    "name": "Concordyre",
-   "rarity": "legendary",
+   "rarity": "epic",
    "category": "combat",
    "img": "259_Concordyre.webp",
    "element": "Astral / Kinetic",
