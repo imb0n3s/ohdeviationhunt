@@ -2660,7 +2660,8 @@
    "ability": "Trail Whisk",
    "habitat": "Rocky savannas and dry grass thickets",
    "role": "Herb gathering and route scouting",
-   "fn": "Nature / Air · Trail Whisk · Herb gathering and route scouting · Habitat: Rocky savannas and dry grass thickets"
+   "fn": "Nature / Air · Trail Whisk · Herb gathering and route scouting · Habitat: Rocky savannas and dry grass thickets",
+   "removed": true
   },
   {
    "no": 215,
@@ -2768,7 +2769,8 @@
    "ability": "Cleanse Pores",
    "habitat": "Mineral springs and sheltered polluted marsh pockets",
    "role": "Fluid purification and reagent preparation",
-   "fn": "Water / Venom · Cleanse Pores · Fluid purification and reagent preparation · Habitat: Mineral springs and sheltered polluted marsh pockets"
+   "fn": "Water / Venom · Cleanse Pores · Fluid purification and reagent preparation · Habitat: Mineral springs and sheltered polluted marsh pockets",
+   "removed": true
   },
   {
    "no": 224,
@@ -2804,7 +2806,8 @@
    "ability": "Light Slip",
    "habitat": "Sunlit rift edges and luminous crystalline passages",
    "role": "Optical pathfinding and exploration",
-   "fn": "Light / Space · Light Slip · Optical pathfinding and exploration · Habitat: Sunlit rift edges and luminous crystalline passages"
+   "fn": "Light / Space · Light Slip · Optical pathfinding and exploration · Habitat: Sunlit rift edges and luminous crystalline passages",
+   "removed": true
   },
   {
    "no": 227,
