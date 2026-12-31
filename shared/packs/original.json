@@ -42,7 +42,7 @@
   {
    "no": 4,
    "name": "Terrabramble",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "004_Terrabramble.webp",
    "element": "Earth / Nature",
@@ -411,7 +411,7 @@
   {
    "no": 34,
    "name": "Echolet",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "034_Echolet.webp",
    "element": "Shadow / Air",
@@ -1448,7 +1448,7 @@
   {
    "no": 117,
    "name": "Ferrilob",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "117_Ferrilob.webp",
    "element": "Metal / Crystal",
@@ -1667,7 +1667,7 @@
   {
    "no": 134,
    "name": "Knotwarden",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "134_Knotwarden.webp",
    "element": "Nature / Spirit",
@@ -1968,7 +1968,7 @@
   {
    "no": 158,
    "name": "Venomtrill",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "158_Venomtrill.webp",
    "element": "Toxin / Sound",
@@ -2284,7 +2284,7 @@
   {
    "no": 184,
    "name": "Glacislink",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "184_Glacislink.webp",
    "element": "Ice / Earth",
@@ -2407,7 +2407,7 @@
   {
    "no": 194,
    "name": "Luminastel",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "194_Luminastel.webp",
    "element": "Light / Water",
@@ -2629,7 +2629,7 @@
   {
    "no": 212,
    "name": "Mufflebuoy",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "212_Mufflebuoy.webp",
    "element": "Sound / Spirit",
@@ -2666,7 +2666,7 @@
   {
    "no": 215,
    "name": "Reboundrel",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "215_Reboundrel.webp",
    "element": "Kinetic / Earth",
@@ -2824,7 +2824,7 @@
   {
    "no": 228,
    "name": "Brinetch",
-   "rarity": "rare",
+   "rarity": "common",
    "category": "combat",
    "img": "228_Brinetch.webp",
    "element": "Salt / Water",
