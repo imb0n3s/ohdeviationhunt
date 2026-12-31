@@ -39,13 +39,13 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const caughtSinceQ = db.raw.prepare(`SELECT COALESCE(SUM(caught),0) AS n FROM spawn_log WHERE broadcaster_id=? AND ts>=?`);
 const recentQ = db.raw.prepare(`SELECT s.deviation, s.variant, s.power, s.mood, s.caught_at, p.display, c.display_name AS chan
   FROM specimens s JOIN players p ON p.user_id=s.user_id LEFT JOIN channels c ON c.broadcaster_id=s.channel
-  WHERE instr(s.deviation,'-')=0 ORDER BY s.caught_at DESC LIMIT ?`); // creature packs under test stay off the 24/7 stream (packs.js)
+  ORDER BY s.caught_at DESC LIMIT ?`);
 
 // Legendary catches (variations / skins / Chaos) on OTHER channels in the last few minutes -> BREAKING NEWS on the ticker (B 2026-10-08)
 const BREAKING_MS = 3 * 60 * 1000;
 const breakingQ = db.raw.prepare(`SELECT s.id, s.deviation, s.variant, s.power, s.mood, s.caught_at, p.display, c.display_name AS chan, c.login
   FROM specimens s JOIN players p ON p.user_id=s.user_id JOIN channels c ON c.broadcaster_id=s.channel
-  WHERE instr(s.deviation,'-')=0 AND (s.variant<>'' OR (s.power=5 AND s.mood=5)) AND s.caught_at>=? ORDER BY s.caught_at DESC LIMIT 10`);
+  WHERE (s.variant<>'' OR (s.power=5 AND s.mood=5)) AND s.caught_at>=? ORDER BY s.caught_at DESC LIMIT 10`);
 
 // accepted trades in the last few minutes -> one-shot BREAKING NEWS on the ticker (B 2026-10-12)
 let tradesQ = null;

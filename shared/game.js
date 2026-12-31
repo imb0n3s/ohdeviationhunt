@@ -236,8 +236,10 @@ function rollLegendarySpawn(bid) {
     const w = isChaos(v) ? VARIANT.chaos.chance : v.kind === "skin" ? VARIANT.skin.chance : VARIANT.variation.chance;
     opts.push({ dev, variant: v, w });
   }
-  if (!opts.length) return null;
-  return weightedPick(opts, (o) => o.w);
+  if (opts.length) return weightedPick(opts, (o) => o.w);
+  // a creature pack without variations/skins (Feralight): its Legendary-tier creatures, so Takeovers and Legendary Hour still count there
+  const top = packs.forChannel(bid)?.creatures.filter((d) => d.rarity === "legendary") || [];
+  return top.length ? { dev: top[Math.floor(Math.random() * top.length)], variant: null } : null;
 }
 
 // Legendary Hour (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin/Chaos)
@@ -314,7 +316,7 @@ function rewardFor(s) {
 function spawnAnnouncement(s, bid) {
   // surprise mode on: never says if it's a variation/skin (the result reveals it); off: says so right away
   if (isRevealed(bid, s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} (${variantLabel(s.variant)}) has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
-  return `👀 A ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
+  return `👀 A ${s.dev.pack && s.dev.rarity === "legendary" ? "🌟 LEGENDARY " : ""}${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
 }
 
 const RESTORE_GRACE_S = 60; // after a restart, a loose deviation gets at least this long again

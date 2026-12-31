@@ -1,8 +1,7 @@
 // packs.js — creature packs (B 2026-12-28): a streamer can switch their channel's whole creature list in the Streamer Hub.
 // Same mechanics, wallet, Pods and shop as Once Human; only WHAT spawns changes. "once-human" (the wiki list, data.js) is the default.
 //
-// TEST PHASE: only channels in TESTERS (env PACK_TESTERS, default imbon3s) see the switch or can use a pack. Everyone else
-// always plays Once Human, and nothing on the site mentions packs. Open it to all streamers with PACK_TESTERS=*.
+// RELEASED to every streamer 2026-12-31 (B: "we are releasing it to everyone"). Env PACK_ONLY=login,login limits the switch again.
 //
 // A pack = shared/packs/<id>.json: { id, name, traits?: false (= Skill/Activity ratings only, no trait slots), weights?: { <rarity>: spawn weight } (its own tier odds; a missing tier = rarity.js TIERS), creatures: [{ name, rarity, category?, img?, fn?, variants?: [{ name, kind, img? }] }] }
 //   rarity common|uncommon|rare|epic|legendary · category combat|crafting|territory (which traits it can roll) · kind variation|skin
@@ -17,7 +16,7 @@ const { TIERS } = require("./rarity");
 
 const DIR = path.join(__dirname, "packs");
 const MAIN = "once-human", MAIN_NAME = "Once Human";
-const TESTERS = (process.env.PACK_TESTERS || "imbon3s").toLowerCase().split(/[\s,]+/).filter(Boolean);
+const TESTERS = (process.env.PACK_ONLY || "*").toLowerCase().split(/[\s,]+/).filter(Boolean);
 const CATEGORIES = ["combat", "crafting", "territory"];
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
@@ -66,9 +65,20 @@ const isPackId = (id) => String(id || "").includes("-");
 const MAIN_SQL = (col = "deviation") => `instr(${col}, '-')=0`; // only Once Human rows
 const canSwitch = (bid) => TESTERS.includes("*") || TESTERS.includes(String(db.getChannel(bid)?.login || "").toLowerCase());
 
+// The 24/7 channel follows the clock (B 2026-12-31, "for now"): Feralight 11 AM-2 PM and 7-10 PM Central, Once Human the rest of
+// the day. Setting "packhours" = {"pack":"original","hours":[[11,14],[19,22]]} overrides it without a restart ("hours":[] = never).
+const HOURS_DEFAULT = { pack: "original", hours: [[11, 14], [19, 22]] };
+function scheduled(now = Date.now()) {
+  let c = HOURS_DEFAULT;
+  try { const x = JSON.parse(db.getSetting("packhours") || "null"); if (x && Array.isArray(x.hours)) c = x; } catch {}
+  const h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "2-digit", hourCycle: "h23" }).format(new Date(now)));
+  return c.hours.some(([from, to]) => h >= from && h < to) ? PACKS.get(c.pack) || null : null;
+}
+
 // the pack a channel plays: { id, name, creatures }, or null = Once Human
 function forChannel(bid) {
   if (!bid) return null;
+  if (String(bid) === String(db.getBotAccount()?.user_id || "")) return scheduled();
   const p = PACKS.get(db.getSetting(`pack:${bid}`) || "");
   return p && p.creatures.length && canSwitch(bid) ? p : null;
 }
@@ -81,4 +91,4 @@ function setForChannel(bid, id) {
 // what the Hub dropdown offers
 const options = () => [{ id: MAIN, name: MAIN_NAME }, ...[...PACKS.values()].filter((p) => p.creatures.length).map((p) => ({ id: p.id, name: p.name, count: p.creatures.length }))];
 
-module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, MAIN_SQL, canSwitch, forChannel, setForChannel, options };
+module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, MAIN_SQL, canSwitch, scheduled, forChannel, setForChannel, options };

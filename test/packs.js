@@ -22,17 +22,17 @@ const sess = (uid, login) => "dh_user=" + sign({ purpose: "session", uid, login,
   assert.ok((await get("/hub", own)).t.includes('action="/hub/pack"'));
   { const n = (k) => data.all().reduce((t, d) => t + d.variants.filter((v) => v.kind === k).length, 0), h = (await get("/hub", own)).t;
 const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("skin")} skins + ${n("variation")} variations`; assert.ok(h.includes(want) && h.includes(`>Once Human (${D + n("skin") + n("variation")})<`), want); console.log("   " + want); }
-  const other = await get("/hub", st); assert.equal(other.s, 200);
-  assert.ok(!/creature pack|hub\/pack|original creatures|feralight/i.test(other.t));
-  for (const p of ["/hub", "/", "/streamers", "/commands", "/dex", "/top"]) assert.ok(!/creature pack|original creatures|feralight|fluffynox|pyrokin/i.test((await get(p, viewer)).t), p);
-  assert.equal(await post("/hub/pack", st, { pack: "original" }), 404); assert.equal(await post("/hub/pack", null, { pack: "original" }), 404);
+  { const o = await get("/hub", st); assert.equal(o.s, 200); assert.ok(o.t.includes('action="/hub/pack"') && !o.t.includes("/admin/packs") && !/only you see/i.test(o.t)); } // released: every streamer
+  assert.ok((await get("/streamers", viewer)).t.includes("Feralight"));
+  assert.equal(await post("/hub/pack", null, { pack: "original" }), 404); assert.equal(await post("/hub/pack", viewer, { pack: "original" }), 404); // needs a channel with the game
+  assert.equal(await post("/hub/pack", st, { pack: "original" }), 303); assert.equal(packs.forChannel("2").id, "original");
+  await post("/hub/pack", st, { pack: "once-human" }); assert.equal(packs.forChannel("2"), null);
   assert.equal(await post("/hub/pack", own, { pack: "original" }, "https://evil.example"), 403);
-  db.setSetting("pack:2", "original"); assert.equal(packs.forChannel("2"), null, "a setting alone must not unlock it"); db.setSetting("pack:2", "");
   await post("/hub/pack", own, { pack: "nope" }); assert.equal(packs.forChannel("1"), null);
   assert.equal(await post("/hub/pack", own, { pack: "original" }), 303); assert.equal(packs.forChannel("1").id, "original");
   assert.ok((await get("/hub", own)).t.includes('value="original" selected'));
 
-  // private gallery: owner only, every creature with its number
+  // gallery: owner only, every creature with its number
   { const r = await get("/admin/packs", own); assert.equal(r.s, 200); for (const c of packs.all()[0].creatures) assert.ok(r.t.includes(`<div class="n">${c.name}</div>`) && r.t.includes(`#${String(c.no).padStart(3, "0")}`), c.name);
     assert.ok((await get("/hub", own)).t.includes("/admin/packs"));
     for (const c of [st, viewer]) { const x = await get("/admin/packs", c); assert.equal(x.s, 404); assert.ok(!/feralight|fluffynox/i.test(x.t)); }
@@ -86,7 +86,7 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   assert.equal(require("../website/trade").create("3", "imbon3s", [vs.id], [specs[0].id]).error, "pack");
   assert.ok(!(await get("/trade/new?with=imbon3s", viewer)).t.includes("Fluffynox"));
   assert.equal(require("../website/fusion").mySpecimens("1").length, 0); assert.ok(require("../website/fusion").whyNot(specs[0], []));
-  const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(!liveSrc.t.includes("Fluffynox"));
+  const liveSrc = await get("/live/streamy/data"); assert.equal(liveSrc.s, 200); assert.ok(liveSrc.t.includes("Fluffynox")); // released: catches show on the 24/7 page
 
   // 6. scrap an extra, then switch back
   assert.ok(game.destroySpecimen("1", specs[0].id).ok); for (const x of db.q.userSpecimens.all("1").slice(1)) assert.ok(game.destroySpecimen("1", x.id).ok); assert.equal(game.destroySpecimen("1", db.q.userSpecimens.all("1")[0].id).error, "last_one");
@@ -109,6 +109,20 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
     db.setSetting("pack:1", "original"); const f = pct("1"); assert.ok(f > 0.016 && f < 0.024, `Feralight Legendary ${f}`);
     const T = require("../shared/rarity").TIERS; assert.equal(T.legendary.weight, 4); assert.equal(T.common.weight, 40);
     assert.throws(() => packs.build({ id: "x", name: "X", weights: { shiny: 2 }, creatures: [] }), /weights/); }
+
+  // the 24/7 channel follows the clock: 11-14 and 19-22 Central = Feralight
+  { const at = (h, m = 0) => packs.scheduled(Date.parse(`2026-12-31T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00-06:00`))?.id || null;
+    for (let h = 0; h < 24; h++) assert.equal(at(h), (h >= 11 && h < 14) || (h >= 19 && h < 22) ? "original" : null, String(h));
+    assert.deepEqual([at(10, 59), at(13, 59), at(18, 59), at(21, 59)], [null, "original", null, "original"]);
+    assert.equal(packs.scheduled(Date.parse("2027-07-01T16:30:00Z")).id, "original"); // 11:30 in summer time
+    const bot = db.getBotAccount; db.getBotAccount = () => ({ user_id: "77", login: "deviationhunt" });
+    db.setSetting("packhours", JSON.stringify({ pack: "original", hours: [[0, 24]] })); assert.equal(packs.forChannel("77").id, "original"); assert.ok(packs.isPackId(game.rollSpawn("77").dev.id));
+    db.setSetting("packhours", JSON.stringify({ pack: "original", hours: [] })); assert.equal(packs.forChannel("77"), null); assert.ok(!packs.isPackId(game.rollSpawn("77").dev.id));
+    db.setSetting("packhours", ""); db.getBotAccount = bot; }
+  // Legendary Takeover on Feralight = only its Legendary creatures
+  { const F = data.get("original-fluffynox"), keep = F.variants.splice(0); db.setSetting("pack:1", "original");
+    const seen = new Set(); for (let i = 0; i < 2000; i++) { const p = game.rollLegendarySpawn("1"); assert.equal(p.dev.rarity, "legendary"); assert.ok(packs.isPackId(p.dev.id)); seen.add(p.dev.id); }
+    assert.equal(seen.size, 12); assert.ok(game.rollLegendarySpawn("2").variant); F.variants.push(...keep); }
 
   // 7. bad pack files are refused with a reason; 259 creatures load
   assert.throws(() => packs.build({ id: "x", name: "X", creatures: [{ name: "A", rarity: "shiny" }] }), /rarity/);
