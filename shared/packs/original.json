@@ -2613,6 +2613,126 @@
    "habitat": "Remote thunder peaks and high atmospheric rifts",
    "role": "Legendary guardian and protective lightning support",
    "fn": "Astral / Lightning · Heavenbreak · Legendary guardian and protective lightning support · Habitat: Remote thunder peaks and high atmospheric rifts"
+  },
+  {
+   "no": 211,
+   "name": "Gloamsnatch",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "211_Gloamsnatch.webp",
+   "element": "Shadow / Spirit",
+   "ability": "Shadow Nibble",
+   "habitat": "Twilight alleys and moonless forest clearings",
+   "role": "Mischievous close-range shadow disruption",
+   "fn": "Shadow / Spirit · Shadow Nibble · Mischievous close-range shadow disruption · Habitat: Twilight alleys and moonless forest clearings"
+  },
+  {
+   "no": 212,
+   "name": "Mufflebuoy",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "212_Mufflebuoy.webp",
+   "element": "Sound / Spirit",
+   "ability": "Silence Pocket",
+   "habitat": "Silent cave chambers and abandoned echoing corridors",
+   "role": "Noise dampening and resonance refinement",
+   "fn": "Sound / Spirit · Silence Pocket · Noise dampening and resonance refinement · Habitat: Silent cave chambers and abandoned echoing corridors"
+  },
+  {
+   "no": 213,
+   "name": "Embercairn",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "213_Embercairn.webp",
+   "element": "Fire / Earth",
+   "ability": "Hearthguard",
+   "habitat": "Tropical hardwood forests and geothermal foothills",
+   "role": "Heavy close-range guardian and heat defense",
+   "fn": "Fire / Earth · Hearthguard · Heavy close-range guardian and heat defense · Habitat: Tropical hardwood forests and geothermal foothills"
+  },
+  {
+   "no": 214,
+   "name": "Pipstryx",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "214_Pipstryx.webp",
+   "element": "Nature / Air",
+   "ability": "Trail Whisk",
+   "habitat": "Rocky savannas and dry grass thickets",
+   "role": "Herb gathering and route scouting",
+   "fn": "Nature / Air · Trail Whisk · Herb gathering and route scouting · Habitat: Rocky savannas and dry grass thickets"
+  },
+  {
+   "no": 215,
+   "name": "Reboundrel",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "215_Reboundrel.webp",
+   "element": "Kinetic / Earth",
+   "ability": "Recoil Vault",
+   "habitat": "Rugged rift fields and springy mineral beds",
+   "role": "Impact absorption and rapid counterforce",
+   "fn": "Kinetic / Earth · Recoil Vault · Impact absorption and rapid counterforce · Habitat: Rugged rift fields and springy mineral beds"
+  },
+  {
+   "no": 216,
+   "name": "Updrizzle",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "216_Updrizzle.webp",
+   "element": "Weather / Gravity",
+   "ability": "Reverse Rain",
+   "habitat": "Rain-soaked dimensional clearings and misty organic caverns",
+   "role": "Water collection and weather control",
+   "fn": "Weather / Gravity · Reverse Rain · Water collection and weather control · Habitat: Rain-soaked dimensional clearings and misty organic caverns"
+  },
+  {
+   "no": 217,
+   "name": "Pocketgorge",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "217_Pocketgorge.webp",
+   "element": "Void / Earth",
+   "ability": "Pocket Maw",
+   "habitat": "Old rift passages and sheltered mineral hollows",
+   "role": "Compact resource storage and hauling",
+   "fn": "Void / Earth · Pocket Maw · Compact resource storage and hauling · Habitat: Old rift passages and sheltered mineral hollows"
+  },
+  {
+   "no": 218,
+   "name": "Polarmote",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "218_Polarmote.webp",
+   "element": "Metal / Magnetism",
+   "ability": "Magnet Bind",
+   "habitat": "Magnetic ore seams and fractured metallic caverns",
+   "role": "Magnetic material alignment and fabrication",
+   "fn": "Metal / Magnetism · Magnet Bind · Magnetic material alignment and fabrication · Habitat: Magnetic ore seams and fractured metallic caverns"
+  },
+  {
+   "no": 219,
+   "name": "Knotmourn",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "219_Knotmourn.webp",
+   "element": "Spirit / Fortune",
+   "ability": "Misfortune Knot",
+   "habitat": "Abandoned sewing rooms and quiet threshold shrines",
+   "role": "Crafting assistance and mishap protection",
+   "fn": "Spirit / Fortune · Misfortune Knot · Crafting assistance and mishap protection · Habitat: Abandoned sewing rooms and quiet threshold shrines"
+  },
+  {
+   "no": 220,
+   "name": "Auregriph",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "220_Auregriph.webp",
+   "element": "Astral / Light",
+   "ability": "Dawnward",
+   "habitat": "Celestial mountain sanctuaries and luminous high-altitude ruins",
+   "role": "Legendary aerial and ground defense",
+   "fn": "Astral / Light · Dawnward · Legendary aerial and ground defense · Habitat: Celestial mountain sanctuaries and luminous high-altitude ruins"
   }
  ]
 }

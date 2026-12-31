@@ -94,6 +94,8 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
 
   for (const c of packs.all()[0].creatures) assert.equal((await fetch(c.img)).status, 200, c.name);
 
+  // numbers shown run 1..N with no gaps, in Encyclopedia order
+  { const l = packs.all()[0].creatures.slice().sort((a, b) => a.no - b.no); l.forEach((c, i) => { assert.equal(c.no, i + 1); if (i) assert.ok(c.srcNo > l[i - 1].srcNo); }); }
   // removed creatures: never spawn, not in the gallery, Hub count or !info; whoever caught one keeps it
   { const P = packs.all()[0]; assert.ok(P.removed.length >= 19); const gone = new Set(P.removed.map((c) => c.id));
     db.setSetting("pack:1", "original"); for (let i = 0; i < 20000; i++) assert.ok(!gone.has(game.rollSpawn("1").dev.id));

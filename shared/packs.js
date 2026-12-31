@@ -43,7 +43,12 @@ function build(raw) {
     return { id: `${id}-${s}`, pack: id, no: c.no || 0, element: c.element || "", name: c.name, category: c.category || "combat", rarity: c.rarity, img: img(c.img), fn: c.fn || "", drops: [], variants, noTraits: raw.traits === false, removed: !!c.removed };
   });
   creatures.sort((a, b) => a.name.localeCompare(b.name));
-  return { id, name: raw.name, creatures: creatures.filter((c) => !c.removed), removed: creatures.filter((c) => c.removed) };
+  // The number shown (B 2026-12-30: no gaps) = the place among the creatures still in, in the order of the JSON's "no".
+  // The JSON's "no" stays the number in B's Encyclopedia and picture names (srcNo here); a removal closes the gap by itself.
+  const live = creatures.filter((c) => !c.removed);
+  creatures.forEach((c) => { c.srcNo = c.no; c.no = 0; });
+  live.slice().sort((a, b) => a.srcNo - b.srcNo).forEach((c, i) => { c.no = i + 1; });
+  return { id, name: raw.name, creatures: live, removed: creatures.filter((c) => c.removed) };
 }
 
 // a broken pack file is skipped (logged), never stops the bot or the website
