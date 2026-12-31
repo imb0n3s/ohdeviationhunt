@@ -570,7 +570,8 @@
    "ability": "Paper Passage",
    "habitat": "Abandoned workshops and paper-filled archive halls",
    "role": "Reconnaissance and courier duties",
-   "fn": "Air / Arcane · Paper Passage · Reconnaissance and courier duties · Habitat: Abandoned workshops and paper-filled archive halls"
+   "fn": "Air / Arcane · Paper Passage · Reconnaissance and courier duties · Habitat: Abandoned workshops and paper-filled archive halls",
+   "removed": true
   },
   {
    "no": 47,
@@ -756,7 +757,8 @@
    "ability": "Glacier Break",
    "habitat": "Arctic beaches and drifting glacier fields",
    "role": "Ice traversal and heavy rescue transport",
-   "fn": "Ice / Water · Glacier Break · Ice traversal and heavy rescue transport · Habitat: Arctic beaches and drifting glacier fields"
+   "fn": "Ice / Water · Glacier Break · Ice traversal and heavy rescue transport · Habitat: Arctic beaches and drifting glacier fields",
+   "removed": true
   },
   {
    "no": 62,
@@ -780,7 +782,8 @@
    "ability": "Current Veil",
    "habitat": "Open ocean shelves and mist-filled coastal caves",
    "role": "Aquatic navigation and escort",
-   "fn": "Water / Air · Current Veil · Aquatic navigation and escort · Habitat: Open ocean shelves and mist-filled coastal caves"
+   "fn": "Water / Air · Current Veil · Aquatic navigation and escort · Habitat: Open ocean shelves and mist-filled coastal caves",
+   "removed": true
   },
   {
    "no": 64,
@@ -817,7 +820,8 @@
    "ability": "Verdant Trail",
    "habitat": "Damp stone walls and shaded fern gardens",
    "role": "Soil enrichment and garden care",
-   "fn": "Nature / Earth · Verdant Trail · Soil enrichment and garden care · Habitat: Damp stone walls and shaded fern gardens"
+   "fn": "Nature / Earth · Verdant Trail · Soil enrichment and garden care · Habitat: Damp stone walls and shaded fern gardens",
+   "removed": true
   },
   {
    "no": 67,
@@ -842,7 +846,8 @@
    "ability": "Shell Stow",
    "habitat": "Rocky tide pools and abandoned harbor docks",
    "role": "Coastal gathering and small-item transport",
-   "fn": "Water / Metal · Shell Stow · Coastal gathering and small-item transport · Habitat: Rocky tide pools and abandoned harbor docks"
+   "fn": "Water / Metal · Shell Stow · Coastal gathering and small-item transport · Habitat: Rocky tide pools and abandoned harbor docks",
+   "removed": true
   },
   {
    "no": 69,
@@ -904,7 +909,8 @@
    "ability": "Breakwater Shell",
    "habitat": "Outer coral reefs and submerged limestone terraces",
    "role": "Aquatic shelter and defensive escort",
-   "fn": "Water / Crystal · Breakwater Shell · Aquatic shelter and defensive escort · Habitat: Outer coral reefs and submerged limestone terraces"
+   "fn": "Water / Crystal · Breakwater Shell · Aquatic shelter and defensive escort · Habitat: Outer coral reefs and submerged limestone terraces",
+   "removed": true
   },
   {
    "no": 74,
@@ -1192,7 +1198,8 @@
    "ability": "Nacre Refine",
    "habitat": "Oyster beds and luminous submerged crystal caves",
    "role": "Water filtration and mineral processing",
-   "fn": "Water / Crystal · Nacre Refine · Water filtration and mineral processing · Habitat: Oyster beds and luminous submerged crystal caves"
+   "fn": "Water / Crystal · Nacre Refine · Water filtration and mineral processing · Habitat: Oyster beds and luminous submerged crystal caves",
+   "removed": true
   },
   {
    "no": 97,
@@ -1204,7 +1211,8 @@
    "ability": "Snow Rampart",
    "habitat": "Snowbound tundra and frozen mountain valleys",
    "role": "Heavy hauling and weather protection",
-   "fn": "Ice / Earth · Snow Rampart · Heavy hauling and weather protection · Habitat: Snowbound tundra and frozen mountain valleys"
+   "fn": "Ice / Earth · Snow Rampart · Heavy hauling and weather protection · Habitat: Snowbound tundra and frozen mountain valleys",
+   "removed": true
   },
   {
    "no": 98,
@@ -1266,7 +1274,8 @@
    "ability": "Ember Plow",
    "habitat": "Geothermal scrublands and volcanic oak forests",
    "role": "Land cultivation and heavy obstacle clearing",
-   "fn": "Fire / Earth · Ember Plow · Land cultivation and heavy obstacle clearing · Habitat: Geothermal scrublands and volcanic oak forests"
+   "fn": "Fire / Earth · Ember Plow · Land cultivation and heavy obstacle clearing · Habitat: Geothermal scrublands and volcanic oak forests",
+   "removed": true
   },
   {
    "no": 103,
@@ -1430,7 +1439,8 @@
    "ability": "Current Charge",
    "habitat": "Deep reef crevices and underwater mineral tunnels",
    "role": "Aquatic power generation and ore detection",
-   "fn": "Water / Electric · Current Charge · Aquatic power generation and ore detection · Habitat: Deep reef crevices and underwater mineral tunnels"
+   "fn": "Water / Electric · Current Charge · Aquatic power generation and ore detection · Habitat: Deep reef crevices and underwater mineral tunnels",
+   "removed": true
   },
   {
    "no": 116,
@@ -1455,7 +1465,8 @@
    "ability": "Ore Clasp",
    "habitat": "Rocky submarine caverns and iron-rich coastal cliffs",
    "role": "Mining and mineral sorting",
-   "fn": "Metal / Crystal · Ore Clasp · Mining and mineral sorting · Habitat: Rocky submarine caverns and iron-rich coastal cliffs"
+   "fn": "Metal / Crystal · Ore Clasp · Mining and mineral sorting · Habitat: Rocky submarine caverns and iron-rich coastal cliffs",
+   "removed": true
   },
   {
    "no": 118,
@@ -1571,7 +1582,8 @@
    "ability": "Soil Reclaim",
    "habitat": "Ancient damp forests and abandoned compost chambers",
    "role": "Organic recycling and soil restoration",
-   "fn": "Nature / Toxin · Soil Reclaim · Organic recycling and soil restoration · Habitat: Ancient damp forests and abandoned compost chambers"
+   "fn": "Nature / Toxin · Soil Reclaim · Organic recycling and soil restoration · Habitat: Ancient damp forests and abandoned compost chambers",
+   "removed": true
   },
   {
    "no": 127,
@@ -1939,7 +1951,8 @@
    "ability": "Rime Leap",
    "habitat": "Glacial caves and snowy alpine crevices",
    "role": "Cold-terrain mobility and scouting",
-   "fn": "Ice / Insect · Rime Leap · Cold-terrain mobility and scouting · Habitat: Glacial caves and snowy alpine crevices"
+   "fn": "Ice / Insect · Rime Leap · Cold-terrain mobility and scouting · Habitat: Glacial caves and snowy alpine crevices",
+   "removed": true
   },
   {
    "no": 156,
@@ -2158,7 +2171,8 @@
    "ability": "Current Filament",
    "habitat": "Deep clear river basins and submerged crystal springs",
    "role": "Electrical support for aquatic crafting",
-   "fn": "Water / Electric · Current Filament · Electrical support for aquatic crafting · Habitat: Deep clear river basins and submerged crystal springs"
+   "fn": "Water / Electric · Current Filament · Electrical support for aquatic crafting · Habitat: Deep clear river basins and submerged crystal springs",
+   "removed": true
   },
   {
    "no": 174,
@@ -2255,7 +2269,8 @@
    "ability": "Ember Furrow",
    "habitat": "Hot scrublands and red sandstone gullies",
    "role": "Close-range protection and terrain control",
-   "fn": "Fire / Earth · Ember Furrow · Close-range protection and terrain control · Habitat: Hot scrublands and red sandstone gullies"
+   "fn": "Fire / Earth · Ember Furrow · Close-range protection and terrain control · Habitat: Hot scrublands and red sandstone gullies",
+   "removed": true
   },
   {
    "no": 182,
@@ -2291,7 +2306,8 @@
    "ability": "Ice Channel",
    "habitat": "Glaciated limestone cracks and alpine stone beds",
    "role": "Terrain traversal and interruption",
-   "fn": "Ice / Earth · Ice Channel · Terrain traversal and interruption · Habitat: Glaciated limestone cracks and alpine stone beds"
+   "fn": "Ice / Earth · Ice Channel · Terrain traversal and interruption · Habitat: Glaciated limestone cracks and alpine stone beds",
+   "removed": true
   },
   {
    "no": 185,
@@ -2353,7 +2369,8 @@
    "ability": "Fossil Press",
    "habitat": "Ancient fossil beds and underground mineral terraces",
    "role": "Mineral compression and crafting support",
-   "fn": "Mineral / Metal · Fossil Press · Mineral compression and crafting support · Habitat: Ancient fossil beds and underground mineral terraces"
+   "fn": "Mineral / Metal · Fossil Press · Mineral compression and crafting support · Habitat: Ancient fossil beds and underground mineral terraces",
+   "removed": true
   },
   {
    "no": 190,
@@ -2377,7 +2394,8 @@
    "ability": "Solar Pounce",
    "habitat": "Dry grasslands and sun-baked rock terraces",
    "role": "Fast melee interception and radiant defense",
-   "fn": "Fire / Light · Solar Pounce · Fast melee interception and radiant defense · Habitat: Dry grasslands and sun-baked rock terraces"
+   "fn": "Fire / Light · Solar Pounce · Fast melee interception and radiant defense · Habitat: Dry grasslands and sun-baked rock terraces",
+   "removed": true
   },
   {
    "no": 192,
@@ -2414,7 +2432,8 @@
    "ability": "Prism Weave",
    "habitat": "Bioluminescent reef caves and sheltered tidal chambers",
    "role": "Light-fiber refinement and illumination support",
-   "fn": "Light / Water · Prism Weave · Light-fiber refinement and illumination support · Habitat: Bioluminescent reef caves and sheltered tidal chambers"
+   "fn": "Light / Water · Prism Weave · Light-fiber refinement and illumination support · Habitat: Bioluminescent reef caves and sheltered tidal chambers",
+   "removed": true
   },
   {
    "no": 195,
@@ -2524,7 +2543,8 @@
    "ability": "Crown Dive",
    "habitat": "Rocky tropical ridges and geothermal cliffs",
    "role": "Aerial disruption and heat-based defense",
-   "fn": "Air / Fire · Crown Dive · Aerial disruption and heat-based defense · Habitat: Rocky tropical ridges and geothermal cliffs"
+   "fn": "Air / Fire · Crown Dive · Aerial disruption and heat-based defense · Habitat: Rocky tropical ridges and geothermal cliffs",
+   "removed": true
   },
   {
    "no": 204,
@@ -2636,7 +2656,8 @@
    "ability": "Silence Pocket",
    "habitat": "Silent cave chambers and abandoned echoing corridors",
    "role": "Noise dampening and resonance refinement",
-   "fn": "Sound / Spirit · Silence Pocket · Noise dampening and resonance refinement · Habitat: Silent cave chambers and abandoned echoing corridors"
+   "fn": "Sound / Spirit · Silence Pocket · Noise dampening and resonance refinement · Habitat: Silent cave chambers and abandoned echoing corridors",
+   "removed": true
   },
   {
    "no": 213,
@@ -2673,7 +2694,8 @@
    "ability": "Recoil Vault",
    "habitat": "Rugged rift fields and springy mineral beds",
    "role": "Impact absorption and rapid counterforce",
-   "fn": "Kinetic / Earth · Recoil Vault · Impact absorption and rapid counterforce · Habitat: Rugged rift fields and springy mineral beds"
+   "fn": "Kinetic / Earth · Recoil Vault · Impact absorption and rapid counterforce · Habitat: Rugged rift fields and springy mineral beds",
+   "removed": true
   },
   {
    "no": 216,
@@ -2757,7 +2779,8 @@
    "ability": "Plane Slip",
    "habitat": "Narrow dimensional fissures and folded cavern passages",
    "role": "Evasion and close-range displacement",
-   "fn": "Space / Kinetic · Plane Slip · Evasion and close-range displacement · Habitat: Narrow dimensional fissures and folded cavern passages"
+   "fn": "Space / Kinetic · Plane Slip · Evasion and close-range displacement · Habitat: Narrow dimensional fissures and folded cavern passages",
+   "removed": true
   },
   {
    "no": 223,
@@ -2831,7 +2854,8 @@
    "ability": "Salt Bloom",
    "habitat": "Brine pools and ancient salt flats",
    "role": "Salt extraction and reagent preparation",
-   "fn": "Salt / Water · Salt Bloom · Salt extraction and reagent preparation · Habitat: Brine pools and ancient salt flats"
+   "fn": "Salt / Water · Salt Bloom · Salt extraction and reagent preparation · Habitat: Brine pools and ancient salt flats",
+   "removed": true
   },
   {
    "no": 229,
@@ -2843,7 +2867,8 @@
    "ability": "Delay Step",
    "habitat": "Stuttering temporal rifts and quiet fractured corridors",
    "role": "Timing disruption and evasive combat",
-   "fn": "Time / Spirit · Delay Step · Timing disruption and evasive combat · Habitat: Stuttering temporal rifts and quiet fractured corridors"
+   "fn": "Time / Spirit · Delay Step · Timing disruption and evasive combat · Habitat: Stuttering temporal rifts and quiet fractured corridors",
+   "removed": true
   },
   {
    "no": 230,
@@ -2879,7 +2904,8 @@
    "ability": "Heat Exchange",
    "habitat": "Temperature-shifting rifts and frost-lined geothermal chambers",
    "role": "Thermal protection and close-range temperature control",
-   "fn": "Ice / Fire · Heat Exchange · Thermal protection and close-range temperature control · Habitat: Temperature-shifting rifts and frost-lined geothermal chambers"
+   "fn": "Ice / Fire · Heat Exchange · Thermal protection and close-range temperature control · Habitat: Temperature-shifting rifts and frost-lined geothermal chambers",
+   "removed": true
   },
   {
    "no": 233,
@@ -2903,7 +2929,8 @@
    "ability": "Float Lift",
    "habitat": "Flooded rift passages and calm marsh channels",
    "role": "Buoyant cargo transport and traversal assistance",
-   "fn": "Air / Water · Float Lift · Buoyant cargo transport and traversal assistance · Habitat: Flooded rift passages and calm marsh channels"
+   "fn": "Air / Water · Float Lift · Buoyant cargo transport and traversal assistance · Habitat: Flooded rift passages and calm marsh channels",
+   "removed": true
   },
   {
    "no": 235,
@@ -2927,7 +2954,8 @@
    "ability": "Fracture Mend",
    "habitat": "Ancient fractured masonry chambers and clay-rich rifts",
    "role": "Material repair and component restoration",
-   "fn": "Spirit / Earth · Fracture Mend · Material repair and component restoration · Habitat: Ancient fractured masonry chambers and clay-rich rifts"
+   "fn": "Spirit / Earth · Fracture Mend · Material repair and component restoration · Habitat: Ancient fractured masonry chambers and clay-rich rifts",
+   "removed": true
   },
   {
    "no": 237,
@@ -2939,7 +2967,8 @@
    "ability": "Inner Sight",
    "habitat": "Dim mineral labyrinths and underground rift passages",
    "role": "Subsurface exploration and resource detection",
-   "fn": "Sight / Spirit · Inner Sight · Subsurface exploration and resource detection · Habitat: Dim mineral labyrinths and underground rift passages"
+   "fn": "Sight / Spirit · Inner Sight · Subsurface exploration and resource detection · Habitat: Dim mineral labyrinths and underground rift passages",
+   "removed": true
   },
   {
    "no": 238,
@@ -2951,7 +2980,8 @@
    "ability": "Stasis Coat",
    "habitat": "Slow-time rifts and resin-rich anomalous groves",
    "role": "Ingredient preservation and process stability",
-   "fn": "Time / Resin · Stasis Coat · Ingredient preservation and process stability · Habitat: Slow-time rifts and resin-rich anomalous groves"
+   "fn": "Time / Resin · Stasis Coat · Ingredient preservation and process stability · Habitat: Slow-time rifts and resin-rich anomalous groves",
+   "removed": true
   },
   {
    "no": 239,
@@ -2963,7 +2993,8 @@
    "ability": "Pressure Sense",
    "habitat": "High misty ridges and shifting atmospheric pockets",
    "role": "Weather warning and safe expedition routing",
-   "fn": "Weather / Air · Pressure Sense · Weather warning and safe expedition routing · Habitat: High misty ridges and shifting atmospheric pockets"
+   "fn": "Weather / Air · Pressure Sense · Weather warning and safe expedition routing · Habitat: High misty ridges and shifting atmospheric pockets",
+   "removed": true
   },
   {
    "no": 240,
@@ -3023,7 +3054,8 @@
    "ability": "Rapid Germination",
    "habitat": "Overgrown rift clearings and fertile mossy terraces",
    "role": "Seed preparation and cultivation assistance",
-   "fn": "Nature / Time · Rapid Germination · Seed preparation and cultivation assistance · Habitat: Overgrown rift clearings and fertile mossy terraces"
+   "fn": "Nature / Time · Rapid Germination · Seed preparation and cultivation assistance · Habitat: Overgrown rift clearings and fertile mossy terraces",
+   "removed": true
   },
   {
    "no": 245,
@@ -3047,7 +3079,8 @@
    "ability": "Culture Rise",
    "habitat": "Warm organic caverns and nutrient-rich anomalous groves",
    "role": "Ingredient fermentation and culture preparation",
-   "fn": "Nature / Arcane · Culture Rise · Ingredient fermentation and culture preparation · Habitat: Warm organic caverns and nutrient-rich anomalous groves"
+   "fn": "Nature / Arcane · Culture Rise · Ingredient fermentation and culture preparation · Habitat: Warm organic caverns and nutrient-rich anomalous groves",
+   "removed": true
   },
   {
    "no": 247,
@@ -3059,7 +3092,8 @@
    "ability": "Vapor Brace",
    "habitat": "Dense fog rifts and high-pressure vapor passages",
    "role": "Mist solidification and defensive interception",
-   "fn": "Air / Kinetic · Vapor Brace · Mist solidification and defensive interception · Habitat: Dense fog rifts and high-pressure vapor passages"
+   "fn": "Air / Kinetic · Vapor Brace · Mist solidification and defensive interception · Habitat: Dense fog rifts and high-pressure vapor passages",
+   "removed": true
   },
   {
    "no": 248,
@@ -3071,7 +3105,8 @@
    "ability": "Pure Pigment",
    "habitat": "Pigment-rich mineral pools and iridescent rift banks",
    "role": "Dye preparation and pigment refinement",
-   "fn": "Water / Color · Pure Pigment · Dye preparation and pigment refinement · Habitat: Pigment-rich mineral pools and iridescent rift banks"
+   "fn": "Water / Color · Pure Pigment · Dye preparation and pigment refinement · Habitat: Pigment-rich mineral pools and iridescent rift banks",
+   "removed": true
   },
   {
    "no": 249,
@@ -3083,7 +3118,8 @@
    "ability": "Terrain Imprint",
    "habitat": "Fractured ravines and irregular mineral plains",
    "role": "Terrain mapping and route planning",
-   "fn": "Earth / Sight · Terrain Imprint · Terrain mapping and route planning · Habitat: Fractured ravines and irregular mineral plains"
+   "fn": "Earth / Sight · Terrain Imprint · Terrain mapping and route planning · Habitat: Fractured ravines and irregular mineral plains",
+   "removed": true
   },
   {
    "no": 250,
@@ -3131,7 +3167,8 @@
    "ability": "Maturity Rush",
    "habitat": "Rapid-aging rifts and ancient decomposing groves",
    "role": "Organic compost preparation and material maturation",
-   "fn": "Time / Nature · Maturity Rush · Organic compost preparation and material maturation · Habitat: Rapid-aging rifts and ancient decomposing groves"
+   "fn": "Time / Nature · Maturity Rush · Organic compost preparation and material maturation · Habitat: Rapid-aging rifts and ancient decomposing groves",
+   "removed": true
   },
   {
    "no": 254,
@@ -3143,7 +3180,8 @@
    "ability": "Sleepwatch",
    "habitat": "Quiet dream hollows and resting sanctuaries",
    "role": "Night watch and rest protection",
-   "fn": "Dream / Sight · Sleepwatch · Night watch and rest protection · Habitat: Quiet dream hollows and resting sanctuaries"
+   "fn": "Dream / Sight · Sleepwatch · Night watch and rest protection · Habitat: Quiet dream hollows and resting sanctuaries",
+   "removed": true
   },
   {
    "no": 255,
@@ -3155,7 +3193,8 @@
    "ability": "Friction Veil",
    "habitat": "Smooth mineral corridors and harsh gravel rifts",
    "role": "Low-friction cargo movement and traversal assistance",
-   "fn": "Kinetic / Water · Friction Veil · Low-friction cargo movement and traversal assistance · Habitat: Smooth mineral corridors and harsh gravel rifts"
+   "fn": "Kinetic / Water · Friction Veil · Low-friction cargo movement and traversal assistance · Habitat: Smooth mineral corridors and harsh gravel rifts",
+   "removed": true
   },
   {
    "no": 256,
@@ -3167,7 +3206,8 @@
    "ability": "Carbon Mesh",
    "habitat": "Soot-filled rifts and deep carbon-rich mineral chambers",
    "role": "Lightweight carbon composite preparation",
-   "fn": "Air / Carbon · Carbon Mesh · Lightweight carbon composite preparation · Habitat: Soot-filled rifts and deep carbon-rich mineral chambers"
+   "fn": "Air / Carbon · Carbon Mesh · Lightweight carbon composite preparation · Habitat: Soot-filled rifts and deep carbon-rich mineral chambers",
+   "removed": true
   },
   {
    "no": 257,
