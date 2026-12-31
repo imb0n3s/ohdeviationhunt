@@ -2973,6 +2973,126 @@
    "habitat": "Fractal rifts and luminous geometric sanctuaries",
    "role": "Legendary multidirectional protection and defensive support",
    "fn": "Astral / Space · Branchward · Legendary multidirectional protection and defensive support · Habitat: Fractal rifts and luminous geometric sanctuaries"
+  },
+  {
+   "no": 241,
+   "name": "Snapgap",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "241_Snapgap.webp",
+   "element": "Spirit / Space",
+   "ability": "Rift Hop",
+   "habitat": "Broken spatial corridors and shadowed passages between rifts",
+   "role": "Mischievous evasive movement",
+   "fn": "Spirit / Space · Rift Hop · Mischievous evasive movement · Habitat: Broken spatial corridors and shadowed passages between rifts"
+  },
+  {
+   "no": 242,
+   "name": "Glazeweld",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "242_Glazeweld.webp",
+   "element": "Glass / Fire",
+   "ability": "Soft Glaze",
+   "habitat": "Warm silica-rich cavern seams and glazed rift chambers",
+   "role": "Glass shaping and controlled cooling",
+   "fn": "Glass / Fire · Soft Glaze · Glass shaping and controlled cooling · Habitat: Warm silica-rich cavern seams and glazed rift chambers"
+  },
+  {
+   "no": 243,
+   "name": "Cavipulse",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "243_Cavipulse.webp",
+   "element": "Water / Kinetic",
+   "ability": "Cavitation Burst",
+   "habitat": "Deep pressure rifts and turbulent submerged caverns",
+   "role": "Pressure-based close-range interruption",
+   "fn": "Water / Kinetic · Cavitation Burst · Pressure-based close-range interruption · Habitat: Deep pressure rifts and turbulent submerged caverns"
+  },
+  {
+   "no": 244,
+   "name": "Sproutwake",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "244_Sproutwake.webp",
+   "element": "Nature / Time",
+   "ability": "Rapid Germination",
+   "habitat": "Overgrown rift clearings and fertile mossy terraces",
+   "role": "Seed preparation and cultivation assistance",
+   "fn": "Nature / Time · Rapid Germination · Seed preparation and cultivation assistance · Habitat: Overgrown rift clearings and fertile mossy terraces"
+  },
+  {
+   "no": 245,
+   "name": "Tetherrue",
+   "rarity": "uncommon",
+   "category": "combat",
+   "img": "245_Tetherrue.webp",
+   "element": "Spirit / Guidance",
+   "ability": "Home Thread",
+   "habitat": "Quiet threshold shrines and abandoned waystations",
+   "role": "Return-route marking and lost-companion guidance",
+   "fn": "Spirit / Guidance · Home Thread · Return-route marking and lost-companion guidance · Habitat: Quiet threshold shrines and abandoned waystations"
+  },
+  {
+   "no": 246,
+   "name": "Fermaw",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "246_Fermaw.webp",
+   "element": "Nature / Arcane",
+   "ability": "Culture Rise",
+   "habitat": "Warm organic caverns and nutrient-rich anomalous groves",
+   "role": "Ingredient fermentation and culture preparation",
+   "fn": "Nature / Arcane · Culture Rise · Ingredient fermentation and culture preparation · Habitat: Warm organic caverns and nutrient-rich anomalous groves"
+  },
+  {
+   "no": 247,
+   "name": "Vaporknoll",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "247_Vaporknoll.webp",
+   "element": "Air / Kinetic",
+   "ability": "Vapor Brace",
+   "habitat": "Dense fog rifts and high-pressure vapor passages",
+   "role": "Mist solidification and defensive interception",
+   "fn": "Air / Kinetic · Vapor Brace · Mist solidification and defensive interception · Habitat: Dense fog rifts and high-pressure vapor passages"
+  },
+  {
+   "no": 248,
+   "name": "Tintmire",
+   "rarity": "rare",
+   "category": "combat",
+   "img": "248_Tintmire.webp",
+   "element": "Water / Color",
+   "ability": "Pure Pigment",
+   "habitat": "Pigment-rich mineral pools and iridescent rift banks",
+   "role": "Dye preparation and pigment refinement",
+   "fn": "Water / Color · Pure Pigment · Dye preparation and pigment refinement · Habitat: Pigment-rich mineral pools and iridescent rift banks"
+  },
+  {
+   "no": 249,
+   "name": "Reliefrove",
+   "rarity": "epic",
+   "category": "combat",
+   "img": "249_Reliefrove.webp",
+   "element": "Earth / Sight",
+   "ability": "Terrain Imprint",
+   "habitat": "Fractured ravines and irregular mineral plains",
+   "role": "Terrain mapping and route planning",
+   "fn": "Earth / Sight · Terrain Imprint · Terrain mapping and route planning · Habitat: Fractured ravines and irregular mineral plains"
+  },
+  {
+   "no": 250,
+   "name": "Mobiarch",
+   "rarity": "legendary",
+   "category": "combat",
+   "img": "250_Mobiarch.webp",
+   "element": "Space / Astral",
+   "ability": "Loop Return",
+   "habitat": "Ancient impossible-space rifts and distorted celestial sanctuaries",
+   "role": "Legendary trajectory redirection and protective support",
+   "fn": "Space / Astral · Loop Return · Legendary trajectory redirection and protective support · Habitat: Ancient impossible-space rifts and distorted celestial sanctuaries"
   }
  ]
 }
