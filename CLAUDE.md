@@ -314,3 +314,5 @@
 - NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31). Done on the whole website (server.js sets cfg.BOT_NAME; texts in website/). Still two words: chat messages (bot/, shared/ + BOT_NAME in shared/config.js;
   change them the next time the bot restarts anyway, then drop the server.js line), the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
 - LEGENDARY POOL FOR FERALIGHT (B 2026-12-31): !donate / the pool also open for pack Legendaries (dev.pack && rarity "legendary", e.g. Zenithram), not only Variations/Skins (game.js poolOpen / packLegendary); their spawn message carries the same 💰 pool line.
+- CATCH TICKER (B 2026-12-31): website/ticker.js, a bar at the top of every website page: latest 15 catches from every stream scroll by; a new catch flashes green (Legendary: gold) and crosses once.
+  GET /ticker.json polled every 10s; catches are held 20s so the site never beats the chat result. Website only. Test: node test/ticker.js.
