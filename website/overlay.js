@@ -59,6 +59,7 @@ function stateFor(pool, code, opts = {}) {
 // demo: true (OBS positioning sample) or "base" | "variation" | "skin" (homepage preview)
 function page(code, demo) {
   if (demo === "countdown") return pageHtml(code, JSON.stringify("countdown"), "null");
+  if (demo === "pill") return pageHtml(code, JSON.stringify("pill"), "null");
   const all = data.all();
   const sample = !demo ? null
     : demo === "base" ? all.find((d) => d.id === "lonewolfwhisper") || all[0]
@@ -139,12 +140,24 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
 #cd .big.word{font-size:58px}
 #cd .cdm{display:inline-block;margin-top:14px;background:rgba(13,19,25,.85);border:2px solid #22d3ee;border-radius:12px;padding:6px 16px;font-size:21px;font-weight:800;text-shadow:0 2px 4px #000}
 #cd .cdm b{color:#7dd3fc}
+/* ---- pill version (?pill=1, B 2027-01-01): between spawns ONLY the "Type !secure when it shows up" pill shows, filling up like a
+   timer until the next deviation; the deviation (and who caught it) appears in the space above it; while it's loose the pill drains with the catch time */
+#pill{display:none}
+.pill #cd{display:none!important}
+.pill #card .cta:not(.dcta),.pill #card .bar,.pill #card .count{display:none}
+.pill #pill{--ph:60px;display:flex;align-items:center;justify-content:center;position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);width:min(94vw,calc(var(--ph)*8.5));height:var(--ph);box-sizing:border-box;border:3px solid #22d3ee;border-radius:calc(var(--ph)*.3);background:rgba(13,19,25,.88);overflow:hidden;color:#fff;box-shadow:0 0 24px rgba(34,211,238,.25)}
+.pill #pill .f{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(14,165,233,.55),rgba(125,211,252,.8));transition:width .6s linear}
+.pill #pill.live{border-color:#fbbf24}.pill #pill.live .f{background:linear-gradient(90deg,rgba(245,158,11,.6),rgba(253,230,138,.85));transition:width .15s linear}
+.pill #pill.low .f{background:linear-gradient(90deg,rgba(239,68,68,.65),rgba(252,165,165,.85))}
+.pill #pill .t{position:relative;font-size:calc(var(--ph)*.4);font-weight:800;white-space:nowrap;text-shadow:0 2px 4px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
+.pill #pill .t b{color:#7dd3fc}.pill #pill.live .t b{color:#fde68a}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
-<script>if(/[?&]lite=1/.test(location.search))document.documentElement.className="lite";</script>
+<script>if(/[?&]lite=1/.test(location.search))document.documentElement.className="lite";if(/[?&]pill=1/.test(location.search)||/[?&]demo=pill/.test(location.search))document.documentElement.className+=" pill";</script>
 <style>/* ?lite=1 (the 24/7 stream box has no GPU): no continuous blur/shadow/spin animations */
 .lite .glow:before,.lite .glow img,.lite #cd .ring,.lite #cd .ring>div{animation:none!important}.lite .glow:before{filter:none}</style></head><body>
 <div id="cd"><div class="ring"><div><div class="lbl" id="cdl">Next deviation</div><div class="big" id="cdt">—</div></div></div><div class="cdm" id="cdm">Type <b>!secure</b> when it shows up</div></div>
+<div id="pill"><i class="f" id="pf"></i><span class="t" id="pt">Type <b>!secure</b> when it shows up</span></div>
 <div id="card"><div class="tag">Spotted in chat</div>
 <div class="glow"><img id="img" alt=""></div>
 <div class="name" id="name"></div><div class="variant" id="variant"></div>
@@ -227,7 +240,11 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
   }
   function hide(){current=null;card.className=(card.className||"").replace("show","").trim();}
   // scale a card so it fills the whole Browser Source (e.g. 600x600), whatever its content height
-  function fit(el){ var w=el.offsetWidth, h=el.offsetHeight; if(!w||!h)return; el.style.setProperty("--s", Math.min(innerWidth*.97/w, innerHeight*.97/h)); }
+  var pillOn=document.documentElement.className.indexOf("pill")>=0, pill=document.getElementById("pill");
+  function pillH(){ return Math.round(Math.max(28, Math.min(innerHeight*.12, innerWidth/9))); }
+  function fit(el){ var w=el.offsetWidth, h=el.offsetHeight; if(!w||!h)return;
+    if(pillOn){ var ph=pillH(), room=innerHeight-ph-innerHeight*.05; pill.style.setProperty("--ph",ph+"px"); el.style.top=(room/2)+"px"; el.style.setProperty("--s", Math.min(innerWidth*.97/w, room*.97/h)); return; }
+    el.style.setProperty("--s", Math.min(innerWidth*.97/w, innerHeight*.97/h)); }
   addEventListener("resize",function(){fit(card);fit(res);fit(cd);});
   function txt(id,t){document.getElementById(id).textContent=t;}
   // "who caught it" card, shown for a few seconds after the deviation is gone
@@ -262,8 +279,24 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
       firstPoll=false;
     }).catch(function(){}).then(function(){setTimeout(poll,1500);});
   }
-  setInterval(tick,100); setInterval(cdTick,500);
-  if(demo==="countdown"){cdOn=true;next={live:true,spawnsOn:true,idleChat:false,at:Date.now()+272000};cdTick();}
+  function pillTick(){
+    if(!pillOn)return;
+    pill.style.setProperty("--ph",pillH()+"px");
+    var f=document.getElementById("pf"), t=document.getElementById("pt"), now=Date.now()+skew, pct=0, txt="Type <b>!secure</b> when it shows up", cls="";
+    if(current){ var left=current.demo?(${cfg.SPAWN_WINDOW_SECONDS}*1000-(Date.now()%(${cfg.SPAWN_WINDOW_SECONDS}*1000))):current.endsAt-now, sec=Math.max(0,Math.ceil(left/1000));
+      pct=Math.max(0,Math.min(1,left/(current.windowMs||${cfg.SPAWN_WINDOW_SECONDS}*1000)))*100; cls="live"+(sec<=10?" low":"");
+      txt="Type <b>!secure</b> to catch it · "+Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
+    else if(next){
+      if(!next.live) txt="Deviations appear while the stream is <b>live</b>";
+      else if(!next.spawnsOn) txt="Spawns are paused right now";
+      else if(next.idleChat) txt="<b>Say hi in chat</b> to wake the deviations up!";
+      else if(next.at){ var from=next.from||(next.at-7*60000); pct=Math.max(0,Math.min(1,(now-from)/Math.max(1,next.at-from)))*100; }
+    }
+    f.style.width=pct.toFixed(1)+"%"; pill.className=cls; if(t.innerHTML!==txt)t.innerHTML=txt;
+  }
+  setInterval(tick,100); setInterval(cdTick,500); setInterval(pillTick,250);
+  if(demo==="pill"){next={live:true,spawnsOn:true,idleChat:false,from:Date.now()-150000,at:Date.now()+270000};pillTick();}
+  else if(demo==="countdown"){cdOn=true;next={live:true,spawnsOn:true,idleChat:false,at:Date.now()+272000};cdTick();}
   else if(demoResult)showResult(demoResult);else if(demo)show(demo);else poll();
 })();
 </script></body></html>`;
@@ -299,7 +332,7 @@ function mount(app, pool) {
     res.set("Cache-Control", "no-store");
     // ?demo=1 sample card · ?demo=base = normal spawn + alert · ?demo=variation / skin = Legendary spawn + alert · ?demo=result
     const d = req.query.demo;
-    res.send(page(code, d === "result" ? "result" : d === "base" || d === "variation" || d === "skin" || d === "countdown" ? d : d === "1"));
+    res.send(page(code, d === "result" ? "result" : d === "base" || d === "variation" || d === "skin" || d === "countdown" || d === "pill" ? d : d === "1"));
   });
 }
 

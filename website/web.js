@@ -247,12 +247,14 @@ function obsLinksHtml(viewer) {
   return `<div id="obs-links">${who}
 ${group("Deviation only", "hidden until a deviation appears · 600 × 600", sounds(base, "?"))}
 ${group("Countdown version", "ring counting down between spawns · 600 × 600", sounds(base + "?countdown=1", "&"))}
+${group("Timer pill version", "between spawns only the &quot;Type !secure&quot; pill shows, filling up until the next deviation; the deviation appears above it · 600 × 600", sounds(base + "?pill=1", "&"))}
 ${group("Progress bar", "see-through bar that fills until the next deviation · 600 × 50", row("🔇 Never plays sound", base + "/bar"))}
 ${group("Shop overlay", "for your break scene · same for everyone · 800 × 450", row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop", "see-through background") + row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop?bg=1", "dark box behind it"))}
 <details class="cpg"><summary><b>🧪 Test links</b> <span>to position the source and set your volume. Swap your real link back in when you're done.</span></summary>
 ${row("Hear the normal alert", base + "?demo=base", "shows a sample deviation")}
 ${row("Hear the Legendary alert", base + "?demo=variation", "shows a sample Variation")}
 ${row("See the countdown", base + "?demo=countdown", "no sound")}
+${row("See the timer pill", base + "?demo=pill", "no sound")}
 ${row("See who caught it", base + "?demo=result", "no sound")}
 </details>
 </div>

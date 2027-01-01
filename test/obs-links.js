@@ -5,7 +5,7 @@ const crypto = require("crypto"), assert = require("assert"), real = globalThis.
 globalThis.fetch = async (u, o) => (String(u).startsWith(B) ? real(u, o) : new Response("", { status: 500 })); // no outside calls
 const web = require("../website/web"), db = require("../shared/db"), { linkFor } = require("../shared/obslink");
 const sign = (d) => { const b = Buffer.from(JSON.stringify(d)).toString("base64url"); return `${b}.${crypto.createHmac("sha256", "adminkey").update(b).digest("base64url")}`; };
-const OPTS = ["", "?volume=40", "?sound=0", "?countdown=1", "?countdown=1&volume=40", "?countdown=1&sound=0", "/bar", null, null, "?demo=base", "?demo=variation", "?demo=countdown", "?demo=result"];
+const OPTS = ["", "?volume=40", "?sound=0", "?countdown=1", "?countdown=1&volume=40", "?countdown=1&sound=0", "?pill=1", "?pill=1&volume=40", "?pill=1&sound=0", "/bar", null, null, "?demo=base", "?demo=variation", "?demo=countdown", "?demo=pill", "?demo=result"];
 (async () => {
   await require("../shared/data").refresh(); // falls back to the saved copy
   web.createApp({ spawns: { live: new Set(), streamInfo: new Map(), active: new Map(), spawnTimes: new Map() }, channelCount: 0, refreshLive() {} }).listen(3993);
@@ -13,7 +13,7 @@ const OPTS = ["", "?volume=40", "?sound=0", "?countdown=1", "?countdown=1&volume
   db.addChannel({ broadcaster_id: "20", login: "streamy", display_name: "Streamy", joined_via: "test" });
   const get = async (c = "") => (await real(B + "/streamers", { headers: { Cookie: c } })).text();
   const urls = (t) => [...t.matchAll(/data-url="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
-  const want = (base) => OPTS.map((o, i) => (o === null ? B + (i === 7 ? "/obs-shop" : "/obs-shop?bg=1") : base + o));
+  const want = (base) => OPTS.map((o, i) => (o === null ? B + (i === 10 ? "/obs-shop" : "/obs-shop?bg=1") : base + o));
   assert.deepEqual(urls(await get()), want(B + "/obs-source/YOURCODE"));
   const mine = await get("dh_user=" + sign({ purpose: "session", uid: "20", login: "streamy", exp: Date.now() + 1e8, ts: Date.now() }));
   assert.deepEqual(urls(mine), want(linkFor("20"))); assert.doesNotMatch(mine, /YOURCODE/);
