@@ -317,3 +317,5 @@
 - CATCH TICKER (B 2026-12-31): website/ticker.js, a bar at the top of every website page: latest 15 catches from every stream scroll by; a new catch flashes green (Legendary: gold) and crosses once.
   GET /ticker.json polled every 10s; catches are held 20s so the site never beats the chat result. Website only. Test: node test/ticker.js.
 - ALL DEVIATIONS OPTION (B 2027-01-01): the Hub creature list also offers "All Deviations" (packs.ALL = "all", setting pack:<bid>=all): Once Human + every pack creature, Once Human tier odds; listed FIRST but Once Human stays the default. Takeovers/Legendary Hour there roll Once Human Legendaries (variants exist); the owner's forced next spawn skips it like any pack.
+- FERALIGHT TRACKING (B 2027-01-01): every creature-list switch on /hub is logged in table pack_switches (website/referralweb.js; setting packlog:since = when logging began). GET /report/feralight.json?key=<same key as activity.json> (web.js).
+  scripts/feralight-report.py <key> <out.pdf> makes B's daily 6 AM PDF "Feralight Tracking": who switched to Feralight or All Deviations, when they went back and how long they stayed. Website only.

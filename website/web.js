@@ -1246,6 +1246,17 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     try { const st = require("./stripe").subStats(); subs = { fusion: { active: st.active, cancelling: st.cancelling, monthlyUSD: st.monthlyUSD, ever: R.prepare(`SELECT COUNT(*) n FROM fusion_subs`).get().n } }; } catch {}
     res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), bot: db.getBotAccount()?.user_id || null, owners: cfg.OWNER_LOGINS, catches, players, channels, dailies, spawns, throws, bits, panels, stripeSales, subs });
   });
+  // Feralight Tracking (B 2027-01-01), same key: who switched to the new creatures, when they went back. scripts/feralight-report.py makes the PDF.
+  app.get("/report/feralight.json", (req, res) => {
+    const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");
+    if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(ACTIVITY_HASH))) return res.status(404).send("not found");
+    const R = db.raw, since = Date.parse("2026-12-29T00:00:00-06:00");
+    const channels = R.prepare(`SELECT c.broadcaster_id id, c.login, c.display_name, c.enabled, c.removed_at, s.value pack FROM channels c LEFT JOIN settings s ON s.key='pack:'||c.broadcaster_id`).all();
+    const switches = R.prepare(`SELECT channel c, at t, from_pack "from", to_pack "to" FROM pack_switches ORDER BY at, id`).all();
+    // f = 1: a Feralight creature, 0: Once Human. Only channels that ever had one.
+    const spawns = R.prepare(`SELECT ts t, broadcaster_id c, (instr(deviation,'-')>0) f, attempts a, caught n FROM spawn_log WHERE ts>=? AND broadcaster_id IN (SELECT broadcaster_id FROM spawn_log WHERE ts>=? AND instr(deviation,'-')>0) ORDER BY ts`).all(since, since);
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").json({ at: Date.now(), logSince: Number(db.getSetting("packlog:since")) || null, bot: db.getBotAccount()?.user_id || null, channels, switches, spawns });
+  });
   // Last nightly mod check (B 2026-12-24), same key as the activity report
   app.get("/report/mods.json", (req, res) => {
     const h = crypto.createHash("sha256").update(String(req.query.key || "")).digest("hex");

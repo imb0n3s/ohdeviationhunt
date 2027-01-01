@@ -31,6 +31,10 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
   await post("/hub/pack", own, { pack: "nope" }); assert.equal(packs.forChannel("1"), null);
   assert.equal(await post("/hub/pack", own, { pack: "original" }), 303); assert.equal(packs.forChannel("1").id, "original");
   assert.ok((await get("/hub", own)).t.includes('value="original" selected'));
+  // every real switch is logged once, in order (B 2027-01-01); saving the same list again or a bad one logs nothing
+  await post("/hub/pack", own, { pack: "original" });
+  assert.deepEqual(db.raw.prepare(`SELECT channel, from_pack f, to_pack t FROM pack_switches ORDER BY id`).all().map((r) => `${r.channel}:${r.f}>${r.t}`), ["2:once-human>original", "2:original>once-human", "1:once-human>original"]);
+  assert.equal((await get("/report/feralight.json?key=wrong")).s, 404);
 
   // public gallery: every creature with its number, for everyone
   { const r = await get("/dex"); assert.equal(r.s, 200); assert.ok(!/private|only you/i.test(r.t)); for (const c of packs.all()[0].creatures) assert.ok(r.t.includes(`<div class="n">${c.name}</div>`) && r.t.includes(`#${String(c.no).padStart(3, "0")}`), c.name);

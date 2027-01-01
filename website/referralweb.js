@@ -9,6 +9,11 @@ module.exports = function mountReferrals(app, { page, esc, fmt, viewerOf, isOwne
   const news = require("./hubnews")(app, { page, esc, viewerOf, isOwner, cfg, express }); // the Hub's News tab
   require("./giftcardweb")(app, { page, esc, fmt, viewerOf, isOwner, cfg, express, tabs: news.tabs }); // the Hub's Gift Card tab (B 2026-12-26)
   const packs = require("../shared/packs"); // creature packs: the switch only exists for channels allowed to test it
+  // every creature-list switch, for the daily "Feralight Tracking" PDF (B 2027-01-01); read by /report/feralight.json
+  try {
+    db.raw.exec(`CREATE TABLE IF NOT EXISTS pack_switches (id INTEGER PRIMARY KEY, channel TEXT NOT NULL, at INTEGER NOT NULL, from_pack TEXT NOT NULL, to_pack TEXT NOT NULL)`);
+    db.raw.prepare(`INSERT OR IGNORE INTO settings (key, value) VALUES ('packlog:since', ?)`).run(String(Date.now()));
+  } catch (e) { console.error("[hub] pack_switches table:", e.message); }
   const modbot = require("./modbot")({ esc }); // "Make the bot a mod" card (B 2026-12-27)
   // the referral link
   app.get("/r/:login([A-Za-z0-9_]{1,40})", (req, res) => {
@@ -69,7 +74,10 @@ ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p
     if (o && !o.startsWith(cfg.BASE_URL)) return res.status(403).send("forbidden");
     const v = viewerOf(req), ch = v && db.getChannel(v.uid);
     if (!ch || !ch.enabled || !packs.canSwitch(v.uid)) return next(); // same as a page that doesn't exist
+    const from = db.getSetting(`pack:${v.uid}`) || packs.MAIN;
     const ok = packs.setForChannel(v.uid, String(req.body.pack || ""));
+    const to = db.getSetting(`pack:${v.uid}`) || packs.MAIN;
+    if (ok && from !== to) try { db.raw.prepare(`INSERT INTO pack_switches (channel, at, from_pack, to_pack) VALUES (?, ?, ?, ?)`).run(String(v.uid), Date.now(), from, to); } catch (e) { console.error("[hub] pack_switches:", e.message); }
     const name = packs.forChannel(v.uid)?.name || packs.MAIN_NAME;
     if (ok) console.log(`[hub] ${ch.login} switched creature pack to ${name}`);
     res.redirect(303, `/hub?${ok ? "ok=1&" : ""}m=${encodeURIComponent(ok ? `Creature pack saved: ${name}, starting from the next spawn.` : "That pack isn't available.")}`);
