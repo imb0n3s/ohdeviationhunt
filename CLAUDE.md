@@ -313,3 +313,4 @@
 - ONCE HUMAN | FERALIGHT TABS (B 2026-12-31): /dex and every Securement Pods page (/u/<login>) show them as two tabs (web.js dexTabs): #feralight opens that tab, #d-<id> opens the tab that has the card (used after scrapping).
 - NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31). Done on the whole website (server.js sets cfg.BOT_NAME; texts in website/). Still two words: chat messages (bot/, shared/ + BOT_NAME in shared/config.js;
   change them the next time the bot restarts anyway, then drop the server.js line), the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
+- LEGENDARY POOL FOR FERALIGHT (B 2026-12-31): !donate / the pool also open for pack Legendaries (dev.pack && rarity "legendary", e.g. Zenithram), not only Variations/Skins (game.js poolOpen / packLegendary); their spawn message carries the same 💰 pool line.
