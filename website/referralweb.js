@@ -55,7 +55,7 @@ ${obs ? `<div class="card"><h2 style="margin-top:0">📺 Your OBS overlay</h2><p
 
   // dropdown: "Once Human (243)" = deviations + skins + variations, with the breakdown under it (B 2026-12-29); counted live from the lists
   const sizeOf = (id) => {
-    const list = id === packs.MAIN ? require("../shared/data").all() : packs.all().find((p) => p.id === id)?.creatures || [];
+    const list = id === packs.MAIN ? require("../shared/data").all() : id === packs.ALL ? packs.allPack().creatures : packs.all().find((p) => p.id === id)?.creatures || [];
     const n = (kind) => list.reduce((t, d) => t + d.variants.filter((v) => v.kind === kind).length, 0);
     const parts = [[list.length, "deviation"], [n("skin"), "skin"], [n("variation"), "variation"]];
     return { total: parts.reduce((t, [c]) => t + c, 0), text: parts.map(([c, w]) => `${c} ${w}${c === 1 ? "" : "s"}`).join(" + ") };

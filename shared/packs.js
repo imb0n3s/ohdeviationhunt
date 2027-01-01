@@ -85,16 +85,24 @@ function scheduled(now = Date.now()) {
 function forChannel(bid) {
   if (!bid) return null;
   if (String(bid) === String(db.getBotAccount()?.user_id || "")) return scheduled();
-  const p = PACKS.get(db.getSetting(`pack:${bid}`) || "");
+  const set = db.getSetting(`pack:${bid}`) || "";
+  if (set === ALL && canSwitch(bid)) return allPack();
+  const p = PACKS.get(set);
   return p && p.creatures.length && canSwitch(bid) ? p : null;
+}
+// "All Deviations" (B 2027-01-01): Once Human + every pack's creatures in one list, Once Human's tier odds. Top of the Hub list, not the default.
+const ALL = "all", ALL_NAME = "All Deviations";
+function allPack() {
+  const creatures = [...require("./data").all(), ...[...PACKS.values()].flatMap((p) => p.creatures)];
+  return { id: ALL, name: ALL_NAME, creatures, weights: {} };
 }
 function setForChannel(bid, id) {
   if (!canSwitch(bid)) return false;
-  if (id !== MAIN && !PACKS.get(id)?.creatures.length) return false;
+  if (id !== MAIN && id !== ALL && !PACKS.get(id)?.creatures.length) return false;
   db.setSetting(`pack:${bid}`, id === MAIN ? "" : id);
   return true;
 }
 // what the Hub dropdown offers
-const options = () => [{ id: MAIN, name: MAIN_NAME }, ...[...PACKS.values()].filter((p) => p.creatures.length).map((p) => ({ id: p.id, name: p.name, count: p.creatures.length }))];
+const options = () => [{ id: ALL, name: ALL_NAME }, { id: MAIN, name: MAIN_NAME }, ...[...PACKS.values()].filter((p) => p.creatures.length).map((p) => ({ id: p.id, name: p.name, count: p.creatures.length }))];
 
-module.exports = { MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, COUNTED_SQL, canSwitch, scheduled, forChannel, setForChannel, options };
+module.exports = { ALL, ALL_NAME, allPack, MAIN, MAIN_NAME, build, all: () => [...PACKS.values()], get: (id) => byId.get(id), isPackId, COUNTED_SQL, canSwitch, scheduled, forChannel, setForChannel, options };
