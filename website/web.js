@@ -75,7 +75,10 @@ code,kbd{background:#0b1016;padding:2px 7px;border-radius:5px;color:#c9e7ff;font
 .stats{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1 1 130px;min-width:min-content;background:var(--card);border-radius:12px;padding:14px;text-align:center;color:var(--muted)}
 .stat b{display:block;white-space:nowrap;font-size:1.9rem;color:var(--accent)}
 .chat{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#dfe8f0;overflow-wrap:anywhere;background:#0e0e10;border-radius:8px;padding:.6em .8em}.obsprev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}@media(max-width:800px){.obsprev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:801px){.obsprev.five{grid-template-columns:repeat(5,minmax(0,1fr))}.five figcaption b{font-size:.9rem}}
 .obsprev figure{margin:0;text-align:center}.obsprev figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;font-weight:600}
+.obsprev figcaption b,.ovc b{color:var(--text);font-size:1rem}.obsprev figcaption small,.ovc small{display:block;font-weight:400;font-size:.8rem;line-height:1.35;margin:2px 0 4px}.ovc{text-align:center;font-size:.85rem;font-weight:600;color:var(--muted);margin-top:8px}
+.ovl{display:flex;flex-direction:column}.ovl figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ovl figcaption a{margin-top:auto}
 .obsframe{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2b3a4a,#0b1016 70%),#0b1016;box-shadow:inset 0 0 0 1px var(--line)}
 .obsframe iframe{position:absolute;top:0;left:0;width:600px;height:600px;border:0;transform-origin:0 0;background:transparent}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.howto h3{margin:.2em 0 .4em;font-size:1rem;color:var(--text)}.howto ol{margin:0;padding-left:1.2em;color:var(--muted)}.howto li{margin:.3em 0}
@@ -239,17 +242,17 @@ function obsLinksHtml(viewer) {
   const base = ch && ch.enabled ? require("../shared/obslink").linkFor(ch.broadcaster_id) : `${cfg.BASE_URL}/obs-source/YOURCODE`;
   const row = (label, url, note) => `<div class="cpy"><div class="cpl"><b>${label}</b>${note ? `<span>${note}</span>` : ""}</div><div class="cpr"><code>${esc(url)}</code><button type="button" class="cpb" data-url="${esc(url)}">📋 Copy</button></div></div>`;
   // every version with and without sound, so nobody has to put link options together (B 2026-12-30)
-  const group = (title, note, rows) => `<div class="cpg"><div><b>${title}</b> <span>${note}</span></div>${rows}</div>`;
+  const group = (id, title, note, rows) => `<div class="cpg" id="${id}" style="scroll-margin-top:60px"><div><b>${title}</b> <span>${note}</span></div>${rows}</div>`;
   const sounds = (url, sep) => row("🔊 With sound", url, "full volume") + row("🔉 Quieter", `${url}${sep}volume=40`, "40% volume") + row("🔇 No sound", `${url}${sep}sound=0`);
   const who = ch && ch.enabled
     ? `<p class="cpn ok">✅ These are <b>your</b> links, ${esc(ch.display_name)} — copy and paste them straight into OBS.</p>`
     : `<p class="cpn">Replace <b>YOURCODE</b> with your channel's code: type <kbd>!hunt obs</kbd> in your chat and the bot replies with your link. Or <a href="/login?next=%2Fstreamers">sign in with Twitch</a> on this page to see your own links ready to copy.</p>`;
   return `<div id="obs-links">${who}
-${group("Deviation only", "hidden until a deviation appears · 600 × 600", sounds(base, "?"))}
-${group("Countdown version", "ring counting down between spawns · 600 × 600", sounds(base + "?countdown=1", "&"))}
-${group("Timer pill version", "between spawns only the &quot;Type !secure&quot; pill shows, filling up until the next deviation; the deviation appears above it · 600 × 600", sounds(base + "?pill=1", "&"))}
-${group("Progress bar", "see-through bar that fills until the next deviation · 600 × 50", row("🔇 Never plays sound", base + "/bar"))}
-${group("Shop overlay", "for your break scene · same for everyone · 800 × 450", row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop", "see-through background") + row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop?bg=1", "dark box behind it"))}
+${group("ov-deviation", "Deviation only", "hidden until a deviation appears · 600 × 600", sounds(base, "?"))}
+${group("ov-countdown", "Countdown", "ring counting down between spawns · 600 × 600", sounds(base + "?countdown=1", "&"))}
+${group("ov-pill", "Timer pill", "between spawns only the &quot;Type !secure&quot; pill shows, filling up until the next deviation; the deviation appears above it · 600 × 600", sounds(base + "?pill=1", "&"))}
+${group("ov-bar", "Progress bar", "see-through bar that fills until the next deviation · 600 × 50", row("🔇 Never plays sound", base + "/bar"))}
+${group("ov-shop", "Shop overlay", "for your break scene · same for everyone · 800 × 450", row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop", "see-through background") + row("🔇 Never plays sound", cfg.BASE_URL + "/obs-shop?bg=1", "dark box behind it"))}
 <details class="cpg"><summary><b>🧪 Test links</b> <span>to position the source and set your volume. Swap your real link back in when you're done.</span></summary>
 ${row("Hear the normal alert", base + "?demo=base", "shows a sample deviation")}
 ${row("Hear the Legendary alert", base + "?demo=variation", "shows a sample Variation")}
@@ -297,22 +300,32 @@ ${modPart}</div>
 
 <h2 id="obs">OBS Source</h2>
 <div class="card"><p style="margin-top:0">Show the deviation on your stream while it can be caught: its picture, name, Variation or Skin (unless you turn on surprise mode, below — it hides it in chat too), and a countdown. It appears when one is spotted and disappears when it's secured or gets away.</p>
-<p>This is what your viewers see on stream when a deviation shows up (live previews, with the real countdown), and for 12 seconds after it's gone: who secured it (gold for Legendary catches):</p>
-<div class="obsprev">${[["base", "A spawn"], ["variation", "A Variation spawns (Legendary)"], ["result", "After: who caught it"], ["resultlegend", "Caught a Legendary"], ["countdown", "Countdown version, between spawns"], ["pill", "Timer pill version, between spawns"], ["pillspawn", "Timer pill version, a spawn"]].map(([k, l]) => `<figure><div class="obsframe"><iframe src="/obs-preview?kind=${k}" title="OBS Source preview: ${l}" loading="lazy" scrolling="no"></iframe></div><figcaption>${l}</figcaption></figure>`).join("")}</div>
-<script>(function(){function fit(){document.querySelectorAll(".obsframe").forEach(function(f){var i=f.querySelector("iframe");i.style.transform="scale("+(f.clientWidth/600)+")";});}fit();addEventListener("resize",fit);})();</script>
+<h3 style="margin:18px 0 6px">Pick your overlay</h3>
+<p style="margin-top:0">There are five. The name is under each one; tap <b>Get the link</b> for that overlay.</p>
+<div class="obsprev">${[
+    ["/obs-preview?kind=base", "Deviation only", "Hidden until a deviation shows up, then hides again", "ov-deviation"],
+    ["/obs-preview?kind=countdown", "Countdown", "A ring counts down to the next deviation", "ov-countdown"],
+    ["/obs-preview?kind=pill", "Timer pill", "Just a pill that fills up until the next deviation", "ov-pill", "NEW"],
+    ["/obs-shop?bg=1", "Shop overlay", "Items and prices for your break scene", "ov-shop"],
+  ].map(([src, name, what, id, tag]) => `<figure class="ovl"><div class="obsframe"><iframe src="${src}" title="${name} overlay preview" loading="lazy" scrolling="no"></iframe></div><figcaption><div><b>${name}</b>${tag ? ` <span class="lv" style="background:#16a34a">${tag}</span>` : ""}</div><small>${what}</small><a href="#${id}">Get the link ↓</a></figcaption></figure>`).join("")}</div>
 <div style="margin:10px 0 14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#2c3e2d,#1d2b38);max-width:640px">
 <iframe src="/obs-source/demo/bar" title="Progress bar demo" loading="lazy" scrolling="no" style="display:block;width:100%;height:50px;border:0;background:transparent" allowtransparency="true"></iframe>
-<div style="font-size:.8rem;color:var(--muted);margin-top:6px"><b>Progress bar</b> (live demo on a sample background): it fills for 50 seconds, then a deviation is "spotted" for 10.</div></div>
+<div class="ovc"><b>Progress bar</b><small>A see-through bar that fills up until the next deviation, then turns gold (sped-up live demo)</small><a href="#ov-bar">Get the link ↓</a></div></div>
+<h3 style="margin:18px 0 6px">When a deviation shows up</h3>
+<p style="margin-top:0"><b>Deviation only</b>, <b>Countdown</b> and <b>Timer pill</b> all show it on stream while it can be caught, then who secured it for 12 seconds (gold for Legendary catches). On the Timer pill, the time left to catch it is in the pill.</p>
+<div class="obsprev five">${[["base", "A spawn", "Deviation only, Countdown"], ["pillspawn", "A spawn", "Timer pill"], ["variation", "A Legendary spawn", "Variation or Skin"], ["result", "Who caught it", "all three"], ["resultlegend", "Caught a Legendary", "all three"]].map(([k, l, on]) => `<figure><div class="obsframe"><iframe src="/obs-preview?kind=${k}" title="OBS Source preview: ${l}, ${on}" loading="lazy" scrolling="no"></iframe></div><figcaption><b>${l}</b><small>${on}</small></figcaption></figure>`).join("")}</div>
+<script>(function(){function fit(){document.querySelectorAll(".obsframe").forEach(function(f){var i=f.querySelector("iframe");i.style.transform="scale("+(f.clientWidth/600)+")";});}fit();addEventListener("resize",fit);})();</script>
 <p>Type <kbd>!hunt obs</kbd> in your chat (broadcaster or mods) and the bot replies with your channel's link. In OBS add a <b>Browser</b> source with that link, size <b>600 × 600</b>. Every link is below, with and without sound. To see it while you position it, use one of the <b>Test links</b>.</p>
 <p><b>⏱️ Your OBS links</b> — add each one as a <b>Browser</b> source (pick the version you like, then with or without sound; you can mix them in different scenes):</p>
 ${obsLinksHtml(viewer)}
 <ul style="margin-top:6px;line-height:1.7">
 <li><b>Deviation only</b> stays <b>hidden until a deviation appears</b>, shows just the deviation while it can be caught (and who caught it), then hides again. No countdown to the next one.</li>
-<li><b>Countdown version</b>: between spawns a ring counts down to the next deviation.</li>
+<li><b>Countdown</b>: between spawns a ring counts down to the next deviation.</li>
+<li><b>Timer pill</b>: between spawns only the "Type !secure" pill shows, filling up until the next deviation. The deviation appears above it, and the pill turns gold and counts down the time left to catch it.</li>
 <li><b>Progress bar</b>: a simple <b>see-through bar</b> that starts empty and fills up as the next deviation gets closer (with the time left) — it's <b>one bar</b>: when a deviation appears, that same bar turns gold and says <b>"Deviation spotted! !secure"</b> until it's gone, then empties and fills up again.</li>
 </ul>
 
-<p>More about the <b>countdown version</b>: between spawns it shows a ring counting down to the next deviation (or "Zzz — say hi in chat" when chat has been quiet), then the deviation, then who caught it, then back to the countdown.</p>
+<p>More about the <b>Countdown</b> overlay: between spawns it shows a ring counting down to the next deviation (or "Zzz — say hi in chat" when chat has been quiet), then the deviation, then who caught it, then back to the countdown.</p>
 <p><b>🔊 Spawn alert:</b> when a deviation appears, the OBS Source plays a scanner ping and a voice says <i>"A Deviation has been located."</i> Variations and Skins get a golden sparkle and <i>"A Legendary Deviation has been located."</i> (with surprise mode on, every spawn gets the normal alert so nothing is given away). In the Browser source's properties tick <b>Control audio via OBS</b>: the alert then goes to your <b>stream only</b> — your viewers hear it, you don't (OBS doesn't play it to your speakers unless you turn on monitoring) — and it gets its own volume slider in your Audio Mixer. <b>Want it quieter or silent?</b> Copy the <b>🔉 Quieter</b> or <b>🔇 No sound</b> link above. For another volume, change the 40 in the Quieter link to any number from 0 to 100. The <b>Test links</b> play each alert so you can set the level.</p>
 <h3 style="margin:18px 0 6px">Your OBS Source options</h3>
 <p style="margin-top:0">Type these in your chat (broadcaster or mods). They only change your channel.</p>

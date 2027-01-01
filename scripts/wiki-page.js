@@ -283,6 +283,8 @@ out.push(box("Streamers", "Add Deviation Hunt to Your Channel", `
 
 '''Countdown version:''' add ${code("?countdown=1")} to the link and, between spawns, the OBS Source shows a ring counting down to the next deviation (or "Zzz — say hi in chat" when chat has been quiet), then the deviation, who caught it, and back to the countdown. Without it, the OBS Source stays hidden until a deviation appears.
 
+'''Timer pill version:''' add ${code("?pill=1")} to the link and, between spawns, only a "Type !secure when it shows up" pill shows, filling up until the next deviation. The deviation appears above it, and the pill counts down the time left to catch it.
+
 '''Spawn alert:''' when a deviation appears the OBS Source plays a scanner ping and a voice: ''"A Deviation has been located."'' Variations and skins get a golden sparkle and ''"A Legendary Deviation has been located."'' (with surprise mode on, every spawn gets the normal alert). Tick '''Control audio via OBS''' on the Browser source: the alert then goes to the '''stream only''' (viewers hear it, the streamer doesn't) and gets its own volume slider in the Audio Mixer. Ready-to-copy links with sound, quieter and with no sound are on the website's For Streamers page. Link options: ${code("?volume=40")} (0–100, default 100) or ${code("?sound=0")} for no sound; ${code("?demo=base")} / ${code("?demo=variation")} play the normal / Legendary alert for testing.
 '''Shop overlay (break scene):''' add a second Browser source with ${code("<nowiki>"+URL+"/obs-shop</nowiki>")} (800×450) to show the Shop, every item's price and ${cmd("!buy")} command, the total Starchrom spent and the latest purchase. Same link for every channel; ${code("?bg=1")} adds a dark background.
 

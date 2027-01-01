@@ -17,6 +17,9 @@ const OPTS = ["", "?volume=40", "?sound=0", "?countdown=1", "?countdown=1&volume
   assert.deepEqual(urls(await get()), want(B + "/obs-source/YOURCODE"));
   const mine = await get("dh_user=" + sign({ purpose: "session", uid: "20", login: "streamy", exp: Date.now() + 1e8, ts: Date.now() }));
   assert.deepEqual(urls(mine), want(linkFor("20"))); assert.doesNotMatch(mine, /YOURCODE/);
+  // the gallery names every overlay under its preview and links to that overlay's links (B 2027-01-01)
+  for (const [n, id] of [["Deviation only", "ov-deviation"], ["Countdown", "ov-countdown"], ["Timer pill", "ov-pill"], ["Progress bar", "ov-bar"], ["Shop overlay", "ov-shop"]]) assert.ok(mine.includes(`<b>${n}</b>`) && mine.includes(`href="#${id}"`) && mine.includes(`id="${id}"`), n);
+  for (const u of [...mine.matchAll(/<iframe src="([^"]+)"/g)].map((m) => B + m[1].replace(/&amp;/g, "&"))) { const r = await real(u); assert.ok(r.status === 200 && !(await r.text()).includes("Unknown"), u); }
   for (const u of urls(mine)) assert.equal((await real(u)).status, 200, u);
   if (process.env.KEEP) { require("fs").writeFileSync("/tmp/obs.json", JSON.stringify({ urls: urls(mine) })); require("fs").writeFileSync("/tmp/obs.html", mine); console.log("obs links checks passed"); return; }
   console.log("obs links checks passed"); process.exit(0);
