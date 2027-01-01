@@ -16,7 +16,7 @@ const assert = require("assert");
   // --- normal spawn: pool closed
   await sp.spawn("CH", true, { dev, variant: null });
   give("1", 5000);
-  assert.match(sp.donate("CH", "1", "u1", "U1", "100"), /only opens when a Legendary/);
+  assert.match(sp.donate("CH", "1", "u1", "U1", "100"), /only opens when a 🌟 Legendary/);
   await sp.resolve("CH");
   // --- Legendary that fills: 14 donors × 750 = 10,500 > 10,000 (last one capped)
   await sp.spawn("CH", true, { dev, variant });
