@@ -290,7 +290,8 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
       if(!next.live) txt="Deviations appear while the stream is <b>live</b>";
       else if(!next.spawnsOn) txt="Spawns are paused right now";
       else if(next.idleChat) txt="<b>Say hi in chat</b> to wake the deviations up!";
-      else if(next.at){ var from=next.from||(next.at-7*60000); pct=Math.max(0,Math.min(1,(now-from)/Math.max(1,next.at-from)))*100; }
+      else if(next.at){ var from=next.from||(next.at-7*60000), ws=Math.max(0,Math.ceil((next.at-now)/1000)); pct=Math.max(0,Math.min(1,(now-from)/Math.max(1,next.at-from)))*100;
+        txt="Type <b>!secure</b> when it shows up · "+(ws>0?Math.floor(ws/60)+":"+("0"+(ws%60)).slice(-2):"any second"); }
     }
     f.style.width=pct.toFixed(1)+"%"; pill.className=cls; if(t.innerHTML!==txt)t.innerHTML=txt;
   }
