@@ -282,6 +282,9 @@ const ratingTag = (sp) => `${sp.power}/${sp.mood}${sp.power === 5 && sp.mood ===
 // a variation/skin is named in chat from the start unless the channel turned on "!hunt surprise on"
 // (then chat AND the OBS Source show the normal deviation until the result) — B 2026-10-05
 const isRevealed = (bid, s) => !!s.variant && db.getSetting(`surprise:${bid}`) !== "on";
+// B 2026-12-31: the Legendary pool (!donate) also opens for Legendary creatures from a pack (Feralight, e.g. Zenithram), not only Variations/Skins
+const packLegendary = (s) => !!(s.dev && s.dev.pack && s.dev.rarity === "legendary");
+const poolOpen = (bid, s) => isRevealed(bid, s) || packLegendary(s);
 function spawnName(s, bid) { return bid !== undefined && isRevealed(bid, s) ? `${s.dev.name} (${variantLabel(s.variant)})` : s.dev.name; }
 const logName = (s) => (s.variant ? `${s.dev.name} — ${s.variant.name}` : s.dev.name);
 
@@ -318,7 +321,8 @@ function rewardFor(s) {
 function spawnAnnouncement(s, bid) {
   // surprise mode on: never says if it's a variation/skin (the result reveals it); off: says so right away
   if (isRevealed(bid, s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} (${variantLabel(s.variant)}) has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
-  return `👀 A ${s.dev.pack && s.dev.rarity === "legendary" ? "🌟 LEGENDARY " : ""}${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
+  if (packLegendary(s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
+  return `👀 A ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
 }
 
 const RESTORE_GRACE_S = 60; // after a restart, a loose deviation gets at least this long again
@@ -481,7 +485,7 @@ class Spawns {
   poolBonus(s) { return (s.pool ? s.pool.size : 0) * ECONOMY.legendaryPoolPerDonor; }
   poolState(bid) {
     const s = this.active.get(bid);
-    if (!s || !isRevealed(bid, s)) return null;
+    if (!s || !poolOpen(bid, s)) return null;
     return { total: this.poolTotal(s), goal: ECONOMY.legendaryPoolGoal, donors: (s.pool || new Map()).size, full: this.poolFull(s), bonus: this.poolBonus(s) };
   }
   // !donate <amount|max> while a Legendary is loose. Returns a reply (or null).
@@ -489,7 +493,7 @@ class Spawns {
     const s = this.active.get(bid);
     if (!s) return null;
     const warn = (msg) => { const k = `pool:${userId}:${msg.slice(0, 20)}`; if (s.warned.has(k)) return null; s.warned.add(k); return msg; };
-    if (!isRevealed(bid, s)) return warn(`@${display} the Legendary pool only opens when a Legendary deviation (a Variation or Skin) is spotted.`);
+    if (!poolOpen(bid, s)) return warn(`@${display} the Legendary pool only opens when a 🌟 Legendary is spotted.`);
     const goal = ECONOMY.legendaryPoolGoal, max = ECONOMY.legendaryPoolMax;
     const total = this.poolTotal(s);
     if (total >= goal) return warn(`@${display} the pool is already full! Donors who throw !secure catch the ${spawnName(s, bid)} for sure.`);

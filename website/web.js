@@ -42,6 +42,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const fmt = (n) => Number(n).toLocaleString("en-US");
 
 const SITE_HOSTS = ["deviationhunt.com", "deviationhunt.ohwikiguide.com"]; // every address the site is served on
+const ticker = require("./ticker"); // latest catches, top of every page (B 2026-12-31)
 function page(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title === cfg.BOT_NAME ? "DeviationHunt — catch Once Human and Feralight deviations in Twitch chat" : `${title} · DeviationHunt`)}</title>
@@ -128,8 +129,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.9em}footer a{color:var(--mu
 nav{display:flex;gap:18px;margin-bottom:24px;flex-wrap:wrap}nav a.me{color:var(--accent);font-weight:700}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--text)}
 nav a.hubnew,nav a.hubnew:hover{background:#dc2626;color:#fff;border-radius:8px;padding:2px 10px;margin:-2px 0;box-shadow:0 0 12px rgba(239,68,68,.75)}
 .tradebar{margin:.2em 0 1em}.tbtn{display:inline-block;padding:9px 16px;border-radius:10px;background:#0ea5e9;color:#04121c;font-weight:800;text-decoration:none}.tbtn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-</style></head><body><main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/channels">Where to Play</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/shop">Shop</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
-<footer>Deviation data from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">ohwikiguide.com</a> · <a href="${esc(cfg.TERMS_URL)}">Terms</a> · <a href="${esc(cfg.PRIVACY_URL)}">Privacy</a>${cfg.DISCORD_URL ? ` · <a href="${esc(cfg.DISCORD_URL)}">Discord</a>` : ""} · Fan-made, not affiliated with Starry Studio / NetEase.</footer></main></body></html>`;
+${ticker.CSS}</style></head><body>${ticker.HTML}<main><nav><a href="/">${esc(cfg.BOT_NAME)}</a><a href="/channels">Where to Play</a><a href="/streamers">For Streamers</a><a href="/hub">Streamer Hub</a><a href="/commands">Commands</a><a href="/dex">All Deviations</a><a href="/top">Leaderboard</a><a href="/trade">Trades</a><a href="/fusion">Fusion</a><a href="/shop">Shop</a><a href="/me" class="me">My Securement Pods</a><a href="${esc(cfg.WIKI_BASE)}">OHWikiGuide</a><a href="https://discord.gg/FZtkXeGeUA" target="_blank" rel="noopener">Discord</a></nav>${body}
+<footer>Deviation data from <a href="${esc(cfg.WIKI_BASE)}/Deviation_Main_Page">ohwikiguide.com</a> · <a href="${esc(cfg.TERMS_URL)}">Terms</a> · <a href="${esc(cfg.PRIVACY_URL)}">Privacy</a>${cfg.DISCORD_URL ? ` · <a href="${esc(cfg.DISCORD_URL)}">Discord</a>` : ""} · Fan-made, not affiliated with Starry Studio / NetEase.</footer></main>${ticker.JS}</body></html>`;
 }
 const simple = (title, heading, text, extra = "") => page(title, `<h1>${esc(heading)}</h1><p>${text}</p>${extra}<p><a href="/">&larr; Back</a></p>`);
 const CAT_LABEL = { combat: "Combat", crafting: "Crafting", territory: "Territory" };
@@ -820,6 +821,7 @@ function createApp(pool) {
   app.get("/streamers", async (req, res) => { const v = viewerOf(req); res.set("Cache-Control", "no-store").send(streamersPage(v, await modUnderAdd(v))); });
   app.get("/top", (req, res) => res.send(topPage()));
   app.get("/u", (req, res) => res.redirect(`/u/${encodeURIComponent(String(req.query.login || "").trim().replace(/^@/, "").toLowerCase())}`));
+  ticker.mount(app);
   app.get("/shop", (req, res) => {
     const code = String(req.query.shop || "");
     let msg = null;
