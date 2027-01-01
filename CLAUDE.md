@@ -296,7 +296,7 @@
 
 - CREATURE PACKS (RELEASED to every streamer by B 2026-12-31; was an imbon3s-only test from 12-28): shared/packs.js + shared/packs/<id>.json (format in the file header), pictures in ext/packs/<id>/. A channel's whole
   creature list can be switched on /hub (POST /hub/pack, setting pack:<bid>); same mechanics, wallet and Pods. Default = Once Human; every streamer picks for their own channel. Env PACK_ONLY=<logins> limits it again.
-  24/7 CHANNEL ("for now", B 2026-12-31): Feralight only 11:00-14:00 and 19:00-22:00 Central, Once Human the rest (packs.js scheduled; setting "packhours" overrides).
+  24/7 CHANNEL (B 2027-01-01): All Deviations (Once Human + Feralight mixed; was Feralight only) 11:00-14:00 and 19:00-22:00 Central, Once Human the rest (packs.js scheduled; setting "packhours" overrides).
   Takeovers + Legendary Hour on a Feralight channel spawn its 12 Legendary creatures (game.rollLegendarySpawn). Announced on For Streamers + the wiki.
   Pack ids contain "-", Once Human ids never do (packs.isPackId / MAIN_SQL). CHAMPION MARKS (B 2026-12-31): ⭐ = every Once Human deviation, 🐾 = every Feralight creature (website/champ.js + game.champMark), 👑 = the full collection with Feralight (game.champMark; the 👑 replaces the ⭐), in chat, on /top (with a key + Once Human / Feralight split) and in the 24/7 box; older notes that say "⭐ = all" mean this. FULL COLLECTION (B 2026-12-31 "make the Feralight included in the full collection"): data.collection() = Once Human + every pack creature (187 now); x/N, the ⭐, /top, the 24/7 page, /u and the Twitch panel all use it (removed creatures don't count: table pack_out, filled by packs.js). Pack creatures
   are left out of trades and fusion; /u/<login> shows them all, missing ones greyed out.

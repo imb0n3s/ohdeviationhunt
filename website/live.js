@@ -353,7 +353,7 @@ footer{position:absolute;left:48px;right:48px;bottom:20px;height:0}
     // Collection Champions: how many of the deviations they have (x/61); a ⭐ once they have them all (B 2026-10-09)
     document.getElementById("metas").innerHTML=st.metas.map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+(m.mark?m.mark+' ':'')+esc(m.name)+'</b><span class="a">'+m.species+'/'+st.totalDevs+'</span></div>').join("");
     document.getElementById("most").innerHTML=(st.most||[]).map((m,i)=>'<div class="rr s"><span class="n">'+(i+1)+'.</span><b>'+esc(m.name)+'</b><span class="a">'+Number(m.total).toLocaleString()+'</span></div>').join("")||'<div class="rr s"><span class="n"></span><b>—</b></div>';
-    document.getElementById("what").textContent=st.pack?"Catch "+st.pack+" creatures":"Catch Once Human deviations";
+    document.getElementById("what").textContent=st.pack==="All Deviations"?"Catch Once Human + Feralight deviations":st.pack?"Catch "+st.pack+" creatures":"Catch Once Human deviations";
     document.getElementById("chcount").textContent=Number(st.champCount||0).toLocaleString()+" ⭐ · "+Number(st.pawCount||0).toLocaleString()+" 🐾 · "+Number(st.crownCount||0).toLocaleString()+" 👑";
     document.getElementById("pcount").textContent=st.playerCount?Number(st.playerCount).toLocaleString()+" players · ":"";
     document.getElementById("ccount").textContent=st.channelCount?Number(st.channelCount).toLocaleString()+" streams total · ":"";

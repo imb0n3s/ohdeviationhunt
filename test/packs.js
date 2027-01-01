@@ -120,13 +120,15 @@ const D = data.all().length, want = `<b>Once Human:</b> ${D} deviations + ${n("s
     const T = require("../shared/rarity").TIERS; assert.equal(T.legendary.weight, 4); assert.equal(T.common.weight, 40);
     assert.throws(() => packs.build({ id: "x", name: "X", weights: { shiny: 2 }, creatures: [] }), /weights/); }
 
-  // the 24/7 channel follows the clock: 11-14 and 19-22 Central = Feralight
+  // the 24/7 channel follows the clock: 11-14 and 19-22 Central = All Deviations (both mixed)
   { const at = (h, m = 0) => packs.scheduled(Date.parse(`2026-12-31T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00-06:00`))?.id || null;
-    for (let h = 0; h < 24; h++) assert.equal(at(h), (h >= 11 && h < 14) || (h >= 19 && h < 22) ? "original" : null, String(h));
-    assert.deepEqual([at(10, 59), at(13, 59), at(18, 59), at(21, 59)], [null, "original", null, "original"]);
-    assert.equal(packs.scheduled(Date.parse("2027-07-01T16:30:00Z")).id, "original"); // 11:30 in summer time
+    for (let h = 0; h < 24; h++) assert.equal(at(h), (h >= 11 && h < 14) || (h >= 19 && h < 22) ? "all" : null, String(h));
+    assert.deepEqual([at(10, 59), at(13, 59), at(18, 59), at(21, 59)], [null, "all", null, "all"]);
+    assert.equal(packs.scheduled(Date.parse("2027-07-01T16:30:00Z")).id, "all"); // 11:30 in summer time
     const bot = db.getBotAccount; db.getBotAccount = () => ({ user_id: "77", login: "deviationhunt" });
     db.setSetting("packhours", JSON.stringify({ pack: "original", hours: [[0, 24]] })); assert.equal(packs.forChannel("77").id, "original"); assert.ok(packs.isPackId(game.rollSpawn("77").dev.id));
+    db.setSetting("packhours", JSON.stringify({ pack: "all", hours: [[0, 24]] })); assert.equal(packs.forChannel("77").id, "all");
+    { let f = 0; for (let i = 0; i < 4000; i++) if (packs.isPackId(game.rollSpawn("77").dev.id)) f++; console.log("24/7 mix: Feralight share", f / 4000); assert.ok(f > 400 && f < 3600); }
     db.setSetting("packhours", JSON.stringify({ pack: "original", hours: [] })); assert.equal(packs.forChannel("77"), null); assert.ok(!packs.isPackId(game.rollSpawn("77").dev.id));
     db.setSetting("packhours", ""); db.getBotAccount = bot; }
   // Legendary Takeover on Feralight = only its Legendary creatures

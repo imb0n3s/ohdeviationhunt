@@ -71,14 +71,14 @@ const isPackId = (id) => String(id || "").includes("-");
 const COUNTED_SQL = (col = "deviation") => `${col} NOT IN (SELECT deviation FROM pack_out)`; // part of the full collection
 const canSwitch = (bid) => TESTERS.includes("*") || TESTERS.includes(String(db.getChannel(bid)?.login || "").toLowerCase());
 
-// The 24/7 channel follows the clock (B 2026-12-31, "for now"): Feralight 11 AM-2 PM and 7-10 PM Central, Once Human the rest of
-// the day. Setting "packhours" = {"pack":"original","hours":[[11,14],[19,22]]} overrides it without a restart ("hours":[] = never).
-const HOURS_DEFAULT = { pack: "original", hours: [[11, 14], [19, 22]] };
+// The 24/7 channel follows the clock: All Deviations (Once Human + Feralight mixed, B 2027-01-01; was Feralight only) 11 AM-2 PM and 7-10 PM Central, Once Human the rest of
+// the day. Setting "packhours" = {"pack":"all","hours":[[11,14],[19,22]]} overrides it without a restart ("hours":[] = never).
+const HOURS_DEFAULT = { pack: "all", hours: [[11, 14], [19, 22]] };
 function scheduled(now = Date.now()) {
   let c = HOURS_DEFAULT;
   try { const x = JSON.parse(db.getSetting("packhours") || "null"); if (x && Array.isArray(x.hours)) c = x; } catch {}
   const h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "2-digit", hourCycle: "h23" }).format(new Date(now)));
-  return c.hours.some(([from, to]) => h >= from && h < to) ? PACKS.get(c.pack) || null : null;
+  return c.hours.some(([from, to]) => h >= from && h < to) ? (c.pack === ALL ? allPack() : PACKS.get(c.pack) || null) : null;
 }
 
 // the pack a channel plays: { id, name, creatures }, or null = Once Human
