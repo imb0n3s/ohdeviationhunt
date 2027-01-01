@@ -39,7 +39,7 @@ def stints(c, spawns, switches, log, at):
     for s in spawns:
         if s["t"] >= (log or 0): break
         if s["f"]:
-            if not cur: cur = dict(start=s["t"], est_s=True, end=None, est_e=False, sets=["original"], how=None)
+            if not cur: cur = dict(start=s["t"], est_s=True, end=None, est_e=False, sets=["original" if s["t"] < ALL_OUT or not isnew(opening) else opening], how=None)
             backat = None
         elif cur:
             if s["t"] < ALL_OUT: close(s["t"], True)
