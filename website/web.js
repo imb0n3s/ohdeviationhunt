@@ -105,6 +105,7 @@ code,kbd{background:#0b1016;padding:2px 7px;border-radius:5px;color:#c9e7ff;font
 .chan:hover{border-color:var(--accent)}.chan.live{border-color:#ef4444;box-shadow:0 0 0 1px rgba(239,68,68,.35)}
 .chan img{width:44px;height:44px;border-radius:50%;flex:none;background:var(--line)}.chan.live img{box-shadow:0 0 0 2px #ef4444}
 .ci{min-width:0}.cn{font-weight:700}.cs{color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw{font-size:.8rem;font-weight:700;line-height:1.35;color:var(--muted)}.chan.live .cw .oh{color:#7dd3fc}.chan.live .cw .fl{color:#86efac}
 .lv{background:#ef4444;color:#fff;font-size:.65rem;font-weight:800;border-radius:4px;padding:1px 5px;vertical-align:middle;margin-left:4px}
 .vw{color:#fca5a5;font-size:.75rem;font-weight:700;vertical-align:middle;margin-left:4px;white-space:nowrap}
 h2 .sub{font-size:.8rem;color:var(--muted);font-weight:600;margin-left:6px}
@@ -197,6 +198,13 @@ async function refreshAvatars() {
 }
 
 const FEATURED = String(process.env.FEATURED_CHANNEL || "imbon3s").toLowerCase();
+// what spawns on a channel at this moment (B 2027-01-01): its Hub choice, or the clock on the 24/7 channel. Spawns off = nothing.
+function spawnsHere(c) {
+  if (!c.spawns_on) return "";
+  const packs = require("../shared/packs"), pack = packs.forChannel(c.broadcaster_id);
+  const main = `<span class="oh">${esc(packs.MAIN_NAME)}</span>`, other = (names) => `<span class="fl">🐾 ${esc(names)}</span>`;
+  return `<div class="cw">${!pack ? main : pack.id === packs.ALL ? `${main} + ${other(packs.all().filter((p) => p.creatures.length).map((p) => p.name).join(" + "))}` : other(pack.name)}</div>`;
+}
 function channelList(pool, { limit } = {}) {
   const bot = db.getBotAccount();
   const live = pool?.spawns?.live || new Set(), info = pool?.spawns?.streamInfo || new Map();
@@ -210,7 +218,7 @@ function channelList(pool, { limit } = {}) {
   const html = `<div class="chans">${shown.map((c) => `<a class="chan${c.isLive ? " live" : ""}" href="https://twitch.tv/${esc(c.login)}" target="_blank" rel="noopener">
 <img src="${esc(avatars.get(c.broadcaster_id) || "")}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
 <div class="ci"><div class="cn">${esc(c.display_name)}${c.isLive ? ` <span class="lv">LIVE</span>${c.info && c.info.viewers != null ? ` <span class="vw" title="watching now">👁 ${fmt(c.info.viewers)}</span>` : ""}` : ""}${c.isBot ? ` <span class="lv" style="background:#0e7490">24/7</span>` : ""}</div>
-<div class="cs">${fmt(c.catches)} Deviation${c.catches === 1 ? "" : "s"} Secured here</div></div></a>`).join("")}</div>`;
+${spawnsHere(c)}<div class="cs">${fmt(c.catches)} Deviation${c.catches === 1 ? "" : "s"} Secured here</div></div></a>`).join("")}</div>`;
   return { html, total: list.length, live: list.filter((c) => c.isLive).length };
 }
 
@@ -219,6 +227,7 @@ function channelsPage(pool) {
   return page("Channels", `<h1>Where to Play</h1>
 <p>Streamer? <a href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to your channel</a>.</p>
 <p>Every Twitch channel running ${esc(cfg.BOT_NAME)} — ${c.total} channel${c.total === 1 ? "" : "s"}, ${c.live} live right now. Deviations only show up while a channel is live. Your Securement Pods are the same on all of them.</p>
+<p>Under each name: the deviations spawning there, <b>Once Human</b>, <b>🐾 Feralight</b> or both. For a channel that isn't live, it's what will spawn when it goes live.</p>
 ${c.html}
 <p style="margin-top:24px">Streamer? <a href="/auth/twitch?action=add">Add ${esc(cfg.BOT_NAME)} to your channel</a>.</p>`);
 }
