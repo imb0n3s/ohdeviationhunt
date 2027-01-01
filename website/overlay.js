@@ -153,7 +153,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
 .pill #pill .t b{color:#7dd3fc}.pill #pill.live .t b{color:#fde68a}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
-<script>if(/[?&]lite=1/.test(location.search))document.documentElement.className="lite";if(/[?&]pill=1/.test(location.search)||/[?&]demo=pill/.test(location.search))document.documentElement.className+=" pill";</script>
+<script>if(/[?&]lite=1/.test(location.search))document.documentElement.className="lite";if(/[?&](pill=1|demo=pill|kind=pill)/.test(location.search))document.documentElement.className+=" pill";</script>
 <style>/* ?lite=1 (the 24/7 stream box has no GPU): no continuous blur/shadow/spin animations */
 .lite .glow:before,.lite .glow img,.lite #cd .ring,.lite #cd .ring>div{animation:none!important}.lite .glow:before{filter:none}</style></head><body>
 <div id="cd"><div class="ring"><div><div class="lbl" id="cdl">Next deviation</div><div class="big" id="cdt">—</div></div></div><div class="cdm" id="cdm">Type <b>!secure</b> when it shows up</div></div>
@@ -316,9 +316,9 @@ function mount(app, pool) {
   });
   // public preview for the homepage: /obs-preview?kind=base|variation|skin
   app.get("/obs-preview", (req, res) => {
-    const kind = ["base", "variation", "skin", "result", "resultlegend", "resultmiss", "countdown"].includes(req.query.kind) ? req.query.kind : "base";
+    const kind = ["base", "variation", "skin", "result", "resultlegend", "resultmiss", "countdown", "pill", "pillspawn"].includes(req.query.kind) ? req.query.kind : "base";
     res.set("Cache-Control", "public, max-age=300");
-    res.send(page("preview", kind));
+    res.send(page("preview", kind === "pillspawn" ? "base" : kind));
   });
   // Progress bar (B 2026-10-10): /obs-source/<code>/bar — a see-through bar that fills up until the next deviation.
   app.get("/obs-source/:code/bar", (req, res) => {
