@@ -311,8 +311,8 @@
   dh_<sku>_web and the SAME amount as shown, or checkout refuses. New Deviation Hunt Stripe products all have metadata app=deviationhunt (count them in the investor report;
   the feed's stripeSales already does). STRIPE_AUTOMATIC_TAX is off in Railway and Stripe Tax isn't set up (no head office / registrations): no sales tax is collected. Website only: never link or mention the Store in the Twitch panel. Test: node test/store-cart.js.
 - ONCE HUMAN | FERALIGHT TABS (B 2026-12-31): /dex and every Securement Pods page (/u/<login>) show them as two tabs (web.js dexTabs): #feralight opens that tab, #d-<id> opens the tab that has the card (used after scrapping).
-- NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31). Done on the whole website (server.js sets cfg.BOT_NAME; texts in website/). Still two words: chat messages (bot/, shared/ + BOT_NAME in shared/config.js;
-  change them the next time the bot restarts anyway, then drop the server.js line), the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
+- NAME IS ONE WORD: "DeviationHunt" (B 2026-12-31), website and chat (BOT_NAME in shared/config.js). Still two words: the wiki page (its title is Deviation_Hunt), the Twitch panel zip and Stripe's payment descriptions.
+- BOT RESTARTS (B 2026-12-31): push bot/ or shared/ changes only at a moment when no deviation is out on any channel and none is due for ~50s (GET /live/<login>/data: active, nextAt; the restart comes 10-45s after the push). Streamers may be live.
 - LEGENDARY POOL FOR FERALIGHT (B 2026-12-31): !donate / the pool also open for pack Legendaries (dev.pack && rarity "legendary", e.g. Zenithram), not only Variations/Skins (game.js poolOpen / packLegendary); their spawn message carries the same 💰 pool line.
 - CATCH TICKER (B 2026-12-31): website/ticker.js, a bar at the top of every website page: latest 15 catches from every stream scroll by; a new catch flashes green (Legendary: gold) and crosses once.
   GET /ticker.json polled every 10s; catches are held 20s so the site never beats the chat result. Website only. Test: node test/ticker.js.
