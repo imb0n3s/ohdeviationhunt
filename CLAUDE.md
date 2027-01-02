@@ -175,8 +175,8 @@
   /trade/admin (Twitch logins in env OWNER_LOGINS, default imbon3s) that can Reverse an accepted trade while every
   specimen is still with whoever received it.
 - Homepage video (B 2026-11-12): YouTube embed between the stats and Where to Play = docs/site/home.json {youtube: <11-char id>, title}
-  (read from GitHub raw, 2-min cache; empty youtube = hidden). Change it with a docs-only push, no deploy. Current (B 2026-12-25): "Deviation Hunt: A Free Once Human
-  Game for Your Twitch Chat" https://youtu.be/xIsV9vW65hs. Before: Bits showcase https://youtu.be/Z9S4FLG1Pak.
+  (read from GitHub raw, 2-min cache; empty youtube = hidden). Change it with a docs-only push, no deploy. Current (B 2027-01-01): "125 New Creatures to Catch in Twitch Chat"
+  https://youtu.be/PrWgcnq3AEM. Before: "A Free Once Human Game for Your Twitch Chat" https://youtu.be/xIsV9vW65hs, Bits showcase https://youtu.be/Z9S4FLG1Pak.
   (website/web.js homeCache holds the same id as a fallback if GitHub can't be read.)
 - Stripe (B 2026-11-25), WEBSITE ONLY — never in the Twitch panel (the panel only takes Bits): stripe.js. "Artisan's Touch ×3" for $2.99
   (Stripe live product prod_Vh9fcgCZvQp27c, price lookup key artisan3_web) on the owner's Securement Pods shop (/u/<login>): Buy ->

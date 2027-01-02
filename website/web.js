@@ -824,7 +824,7 @@ function createApp(pool) {
   require("./overlay").mount(app, pool);
   require("./live").mount(app, pool);
   // homepage video (B 2026-11-12): docs/site/home.json {youtube, title}, read from GitHub raw (2-min cache) — change it with a docs-only push
-  let homeCache = { at: 0, data: { youtube: "xIsV9vW65hs", title: "" } };
+  let homeCache = { at: 0, data: { youtube: "PrWgcnq3AEM", title: "" } };
   async function homeData() {
     if (Date.now() - homeCache.at < 120000) return homeCache.data;
     try {
