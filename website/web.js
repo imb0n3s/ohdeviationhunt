@@ -1188,10 +1188,10 @@ ${Object.keys(bySku).length ? `<p>${Object.entries(bySku).sort((a, b) => b[1].bi
     for (const it of list) { const r = got.get(it.key); it.owners = r ? r.owners : 0; it.n = r ? r.n : 0; it.who = r ? String(r.who || "").split(",") : []; }
     list.sort((a, b) => (order.indexOf(a.tier) - order.indexOf(b.tier)) || (a.owners - b.owners) || a.name.localeCompare(b.name));
     const nobody = list.filter((x) => !x.owners).length;
-    const tr = list.map((x) => `<tr data-s="${esc((x.name + " " + x.who.join(" ")).toLowerCase())}"><td>${esc(x.name)}${x.pack ? " 🐾" : ""}</td><td style="color:${TIERS[x.tier]?.color || "inherit"}">${esc(x.kind || TIERS[x.tier]?.label || x.tier)}</td><td><b>${x.owners}</b></td><td>${x.n}</td><td class="muted">${x.owners && x.owners <= 10 ? esc(x.who.join(", ")) : x.owners ? "…" : "nobody yet"}</td></tr>`).join("");
+    const tr = list.map((x) => `<tr data-s="${esc((x.name + " " + x.who.join(" ")).toLowerCase())}"><td>${esc(x.name)}${x.pack ? " 🐾" : ""}</td><td style="color:${TIERS[x.tier]?.color || "inherit"}">${esc(x.kind || TIERS[x.tier]?.label || x.tier)}</td><td><b>${x.owners}</b></td><td class="muted">${x.owners && x.owners <= 10 ? esc(x.who.join(", ")) : x.owners ? "…" : "nobody yet"}</td></tr>`).join("");
     res.set("Cache-Control", "no-store").send(page("Who owns what", `<h1>Who owns what</h1><div class="card"><p>Every creature, Variation and Skin, rarest first, with how many players hold one <b>right now</b> (scrapped or fused-away ones don't count). Names show when 10 or fewer own it. 🐾 = Feralight. ${nobody} of ${list.length} are owned by nobody yet.</p>
 <p><input id="q" placeholder="Search a creature or player…" style="width:100%;max-width:420px;padding:8px"></p>
-<div style="overflow-x:auto"><table class="tbl"><tr><th>Creature</th><th>Tier</th><th>Players</th><th>Specimens</th><th>Who</th></tr>${tr}</table></div></div>
+<div style="overflow-x:auto"><table class="tbl"><tr><th>Creature</th><th>Tier</th><th>Players</th><th>Who</th></tr>${tr}</table></div></div>
 <script>document.getElementById("q").addEventListener("input",function(){var q=this.value.toLowerCase();document.querySelectorAll("tr[data-s]").forEach(function(r){r.style.display=r.dataset.s.indexOf(q)>=0?"":"none";});});</script>`));
   });
 
