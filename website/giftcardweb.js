@@ -1,6 +1,7 @@
 // giftcardweb.js — website side of the Streamer Gift Card Rewards (B 2026-12-26; rules + logic in shared/giftcard.js):
 //   /hub/giftcard            the streamer's own tracker (Streamer Hub tab)
-//   /giftcards               owner: everything on one compact page (one line per streamer, tap to open); streamers land on their own tracker
+//   /giftcards               Streamer Hub tab "Everyone's progress" (B 2027-01-02): one line per streamer, tap to open. Every streamer with the game sees it;
+//                            payout states, excluded referrals and the owner links are only in the owner's copy. Others land on /hub/giftcard
 //   /admin/giftcards         owner page: everyone's status, payouts (mark sent / reject / reopen), raise the payout limit
 //   /admin/giftcards/:login  owner detail: their referred streamers + new players (Twitch account age), exclude/include
 const db = require("../shared/db");
@@ -51,6 +52,7 @@ module.exports = function mountGiftcards(app, { page, esc, fmt, viewerOf, isOwne
     const np = s.newPlayers.map((p) => `<li>✅ ${esc(nameOf(p.user_id).display)}: first catch ${day(p.firstAt)} · ${p.catches} catches on ${p.days} different days in the first ${R.windowDays} days</li>`).join("");
     const pend = s.pending.map((p) => `<li>${esc(nameOf(p.user_id).display)}: ${p.catches}/${R.playerCatches} catches, ${p.days}/${R.playerDays} days — until ${day(p.endsAt)}</li>`).join("");
     res.set("Cache-Control", "no-store").send(page(T, `${CSS}${H}${tabs(v.uid, "giftcard")}<h2 style="margin-top:0">💵 ${R.prize[0].toUpperCase() + R.prize.slice(1)}</h2>${stateBox(s)}
+<p><a href="/giftcards">See everyone's progress →</a></p>
 <div class="card">
 <div class="gcstep"><h3>1. Streamers referred: ${s.steps.streamers}/${R.streamers} ${s.steps.streamers >= R.streamers ? "✅" : ""}</h3>${bar(s.steps.streamers, R.streamers)}<small class="muted">Your link: <code>${esc(cfg.BASE_URL)}/r/${esc(v.login)}</code> (or they type <code>!join ${esc(v.login)}</code> in the bot's chat)</small></div>
 <div class="gcstep"><h3>2. Referred streamers at ${R.streamerGoal} catches: ${s.steps.at100}/${R.streamers} ${s.steps.at100 >= R.streamers ? "✅" : ""}</h3>${bar(s.steps.at100, R.streamers)}<small class="muted">Only streamers who still have the game count here.</small></div>
@@ -81,11 +83,15 @@ ${intro}`));
   app.get("/giftcards", (req, res) => {
     const v = viewerOf(req);
     if (!v) return res.redirect("/login?next=/giftcards");
-    if (!isOwner(v)) return res.redirect("/hub/giftcard");
+    const own = isOwner(v);
+    if (!own && !db.getChannel(v.uid)?.enabled) return res.redirect("/hub/giftcard");
     try { gc.settle(); } catch (e) { console.error("[giftcard] settle", e.message); }
     const pct = (s) => Math.round((s.steps.streamers / R.streamers + s.steps.at100 / R.streamers + s.steps.players / R.players) / 3 * 100);
     const ORDER = { earned: 0, waiting: 1, complete: 2, progress: 3, sent: 4, rejected: 5 };
-    const list = allProgress().sort((a, b) => ORDER[a.state] - ORDER[b.state] || pct(b) - pct(a) || b.counted.length - a.counted.length || b.pending.length - a.pending.length);
+    // streamers see progress only: whether a card was earned, sent, refused or not available is between that streamer and B
+    const pub = (s) => (own ? s : { ...s, payout: null, state: s.allButWait && Date.now() < s.checkAt ? "waiting" : s.allButWait ? "done" : "progress", referred: s.referred.filter((x) => !x.excluded) });
+    ORDER.done = 0;
+    const list = allProgress().map(pub).sort((a, b) => ORDER[a.state] - ORDER[b.state] || pct(b) - pct(a) || b.counted.length - a.counted.length || b.pending.length - a.pending.length);
     const n = (st) => list.filter((s) => s.state === st).length;
     const short = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric" });
     const cell = (label, x, of, more = "") => `<span class="gtn${x >= of ? " done" : ""}"><b>${x}/${of}</b> <small>${label}${more}</small></span>`;
@@ -93,20 +99,20 @@ ${intro}`));
     const chip = (cls, name, info) => `<span class="${cls}">${esc(name)} <small>${info}</small></span>`;
     const rows = list.map((s) => {
       const who = nameOf(s.uid);
-      const tag = { earned: "Send card", waiting: `Check ${short(s.checkAt || 0)}`, complete: "No payout left", sent: "Sent", rejected: "Rejected", progress: `${pct(s)}%` }[s.state];
+      const tag = { earned: "Send card", waiting: `Check ${short(s.checkAt || 0)}`, complete: "No payout left", sent: "Sent", rejected: "Rejected", done: "All steps done", progress: `${pct(s)}%` }[s.state];
       const refs = s.referred.map((r) => chip(r.excluded || !r.enabled ? "off" : r.caught >= R.streamerGoal ? "ok" : "", r.display_name || r.new_login, r.excluded ? "not counted" : !r.enabled ? "removed the game" : r.caught >= R.streamerGoal ? `✓ ${fmt(r.caught)}` : `${fmt(r.caught)}/${R.streamerGoal}`));
       const pl = [...s.newPlayers.map((x) => chip("ok", nameOf(x.user_id).display, "✓")), ...s.pending.map((x) => chip("", nameOf(x.user_id).display, `${x.catches}/${R.playerCatches} catches, ${x.days}/${R.playerDays} days, until ${short(x.endsAt)}`))];
-      return `<details class="gt ${s.state}"><summary><span class="gtw">${esc(who.display)}</span><span class="gts">${tag}</span><span class="gtx">${cell("referred", s.steps.streamers, R.streamers)}${cell(`at ${R.streamerGoal}`, s.steps.at100, R.streamers)}${cell("new players", s.steps.players, R.players, s.pending.length ? ` <i>+${s.pending.length} on the way</i>` : "")}</span></summary>
-<div class="gtd"><b>Referred streamers</b>${chips(refs)}<b>New players</b>${chips(pl)}<b>${R.holdDays}-day check</b><div>${s.checkAt ? (Date.now() >= s.checkAt ? "Passed" : short(s.checkAt)) : "Not started"}</div><a href="/admin/giftcards/${encodeURIComponent(who.login)}">Check for alts or exclude someone</a></div></details>`;
+      return `<details class="gt ${s.state}"><summary><span class="gtw">${esc(who.display)}${s.uid === String(v.uid) ? ` <small class="gty">you</small>` : ""}</span><span class="gts">${tag}</span><span class="gtx">${cell("referred", s.steps.streamers, R.streamers)}${cell(`at ${R.streamerGoal}`, s.steps.at100, R.streamers)}${cell("new players", s.steps.players, R.players, s.pending.length ? ` <i>+${s.pending.length} on the way</i>` : "")}</span></summary>
+<div class="gtd"><b>Referred streamers</b>${chips(refs)}<b>New players</b>${chips(pl)}<b>${R.holdDays}-day check</b><div>${s.checkAt ? (Date.now() >= s.checkAt ? "Passed" : short(s.checkAt)) : "Not started"}</div>${own ? `<a href="/admin/giftcards/${encodeURIComponent(who.login)}">Check for alts or exclude someone</a>` : ""}</div></details>`;
     }).join("");
-    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").send(page("Gift card tracker", `<style>
-.gtsum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px}.gt{background:#1f2933;border-radius:10px;margin:0 0 8px;border-left:4px solid #3a4757}.gt.earned{border-color:#22c55e;background:#17352a}.gt.waiting{border-color:#fbbf24}.gt.sent,.gt.rejected{opacity:.65}
+    res.set("Cache-Control", "no-store").set("X-Robots-Tag", "noindex").send(page("Gift Card Progress — Streamer Hub", `<style>
+.gtsum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px}.gt{background:#1f2933;border-radius:10px;margin:0 0 8px;border-left:4px solid #3a4757}.gt.earned{border-color:#22c55e;background:#17352a}.gt.waiting{border-color:#fbbf24}.gt.done{border-color:#22c55e}.gt.done .gts{color:#22c55e}.gty{background:#9147ff;color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:700}.gt.sent,.gt.rejected{opacity:.65}
 .gt summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px;cursor:pointer;list-style:none}.gt summary::-webkit-details-marker{display:none}.gtw{font-weight:700;flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.gts{order:3;min-width:84px;text-align:right;font-weight:600;color:#fbbf24}.gt.earned .gts,.gt.sent .gts{color:#22c55e}
 .gtx{order:2;display:flex;gap:16px}.gtn{white-space:nowrap}.gtn i{color:#fbbf24;font-style:normal}.gtn.done b{color:#22c55e}.gtd{padding:4px 14px 14px;display:grid;gap:6px}.gtc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.gtc span{background:#0f151c;border:1px solid #3a4757;border-radius:999px;padding:2px 10px;overflow-wrap:anywhere}.gtc .ok{border-color:#22c55e}.gtc .off{opacity:.55}
 @media(max-width:640px){.gts{order:2}.gtx{order:3;width:100%;flex-wrap:wrap;gap:2px 16px}}</style>
-<h1>💵 Gift Card Tracker</h1><div class="gtsum"><span><b>${gc.slotsUsed()}/${gc.cap()}</b> payouts used</span><span><b>${n("earned")}</b> to send</span><span><b>${n("waiting")}</b> in ${R.holdDays}-day check</span><span><b>${n("progress")}</b> in progress</span><a href="/admin/giftcards">Manage payouts</a></div>
+<h1>🎙️ Streamer Hub</h1>${tabs(v.uid, "giftall")}<h2 style="margin-top:0">💵 Gift card: everyone's progress</h2><div class="gtsum">${own ? `<span><b>${gc.slotsUsed()}/${gc.cap()}</b> payouts used</span><span><b>${n("earned")}</b> to send</span>` : ""}<span><b>${n("waiting")}</b> in ${R.holdDays}-day check</span><span><b>${n("progress")}</b> in progress</span>${own ? `<a href="/admin/giftcards">Manage payouts</a>` : `<a href="/hub/giftcard">Your progress and the rules</a>`}</div>
 ${rows || `<p class="muted">Nobody has any progress yet.</p>`}
-<p class="muted">Tap a streamer to see who counts. Only you can open this page; it refreshes every 2 minutes.</p>
+<p class="muted">Tap a streamer to see who counts. This page refreshes every 2 minutes.${own ? " Streamers see this list too, without the payouts, the exclude links or anyone you excluded; those are only in your copy." : ""}</p>
 <script>setInterval(function(){if(!document.hidden&&!document.querySelector("details[open]"))location.reload()},120000)</script>`));
   });
 

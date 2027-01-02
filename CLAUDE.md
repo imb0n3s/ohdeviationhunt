@@ -277,7 +277,7 @@
   Streamer: Hub tab /hub/giftcard (website/giftcardweb.js; lists each counted new player with first catch + catches + different days as proof of rule 4) + summary card on /hub + "!ccreferral" in chat (bot/commands.js; no "payouts left" in chat, B 12-26). Owner tracker:
   /admin/giftcards (mark sent with card/note, reject, reopen, raise limit) and /admin/giftcards/<login> (referred streamers, new players with
   Twitch account age — "new account" = made <7 days before first catch — and Exclude/Count again; setting giftcard:excluded). On For Streamers, wiki, cmdlist.
-  COMPACT TRACKER (B 2026-12-26): /giftcards — owner only, one line per streamer, tap for referrals / new players / check date (others are sent to /hub/giftcard).
+  COMPACT TRACKER (B 2026-12-26): /giftcards — one line per streamer, tap for referrals / new players / check date. Since B 2027-01-02 it is the Hub tab "Everyone's Progress" for every streamer with the game (others are sent to /hub/giftcard); payout states/counts, excluded referrals and /admin links show ONLY to the owner, and /admin/giftcards stays owner only. Test: node test/giftcard-tracker.js.
   Streamers with NO referrals are listed too as soon as they have a new player, counted or still on the way (website allProgress; B 2026-12-26).
 - THROW LOG (B 2026-12-28: weekly active player = 5+ !secure throws in the week, not 1 catch): table throw_log (at = throw time, user_id,
   channel, caught 1/0), one row per throw, written when the spawn resolves (game.js resolve). activity.json "throws" = [{u,c,t,k}] (last 70 days;

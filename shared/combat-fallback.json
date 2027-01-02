@@ -1392,7 +1392,8 @@
    {
     "name": "Aberrant Progeny",
     "kind": "variation",
-    "img": "https://ohwikiguide.com/images/c/c2/Deviation_Rebecca_-_Aberrant_Progeny.png"
+    "img": "https://ohwikiguide.com/images/c/c2/Deviation_Rebecca_-_Aberrant_Progeny.png",
+    "epic": true
    },
    {
     "name": "Chaos",

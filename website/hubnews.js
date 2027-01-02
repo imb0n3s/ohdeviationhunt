@@ -23,7 +23,7 @@ function unread(uid) {
 }
 
 module.exports = function hubNews(app, { page, esc, viewerOf, isOwner, cfg, express }) {
-  const CSS = `<style>.hubtabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid #2c3644}.hubtabs a{padding:10px 16px;border-radius:8px 8px 0 0;text-decoration:none;font-weight:600;color:#9fb0c0}
+  const CSS = `<style>.hubtabs{display:flex;flex-wrap:wrap;gap:0 8px;margin:0 0 18px;border-bottom:1px solid #2c3644}.hubtabs a{padding:10px 16px;border-radius:8px 8px 0 0;text-decoration:none;font-weight:600;color:#9fb0c0}
 .hubtabs a.on{background:#1f2933;color:#fff;box-shadow:inset 0 -3px 0 #9147ff}.newtag{display:inline-block;background:#ef4444;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.75rem;font-weight:700;vertical-align:middle}
 .hubalert{display:block;background:#3b1d1d;border:1px solid #ef4444;border-radius:10px;padding:12px 16px;margin:0 0 18px;color:#fff;text-decoration:none;overflow-wrap:anywhere}.hubalert u{color:#fca5a5}
 .newsbody{white-space:pre-wrap;overflow-wrap:anywhere}.newsform input[type=text],.newsform textarea{display:block;box-sizing:border-box;width:100%;margin:4px 0 12px;padding:10px;border-radius:8px;border:1px solid #3a4757;background:#0f151c;color:inherit;font:inherit}
@@ -41,7 +41,7 @@ module.exports = function hubNews(app, { page, esc, viewerOf, isOwner, cfg, expr
   // the two tabs, plus the alert on the first one
   const tabs = (uid, on) => {
     const u = unread(uid);
-    return `${CSS}<div class="hubtabs"><a href="/hub"${on === "tools" ? ` class="on" aria-current="page"` : ""}>Tools</a><a href="/hub/news"${on === "news" ? ` class="on" aria-current="page"` : ""}>📰 News${on === "news" ? "" : count(u.length)}</a><a href="/hub/giftcard"${on === "giftcard" ? ` class="on" aria-current="page"` : ""}>💵 Gift Card</a></div>
+    return `${CSS}<div class="hubtabs"><a href="/hub"${on === "tools" ? ` class="on" aria-current="page"` : ""}>Tools</a><a href="/hub/news"${on === "news" ? ` class="on" aria-current="page"` : ""}>📰 News${on === "news" ? "" : count(u.length)}</a><a href="/hub/giftcard"${on === "giftcard" ? ` class="on" aria-current="page"` : ""}>💵 Gift Card</a><a href="/giftcards"${on === "giftall" ? ` class="on" aria-current="page"` : ""}>👥 Everyone's Progress</a></div>
 ${on === "tools" && u.length ? `<a class="hubalert" href="/hub/news">🔔 <b>${u.length === 1 ? "New update" : `${u.length} new updates`}:</b> ${esc(u[0].title)} <u>Read it</u></a>` : ""}`;
   };
 
