@@ -26,12 +26,20 @@ const DAY = 864e5, R = gc.RULES;
   assert.match(row("winner"), /earned[\s\S]*Send card/); assert.match(row("waiter"), /waiting[\s\S]*Check /); assert.match(row("starter&lt;b&gt;"), /42\/100[\s\S]*1\/5 catches, 1\/2 days/);
   assert.match(row("norefs"), /0\/5[\s\S]*0\/10[\s\S]*\+1 on the way[\s\S]*1\/5 catches/); assert.doesNotMatch(t, /gtw">nothing/);
   assert.match(t, /<b>1\/10<\/b> payouts used/); assert.ok(t.indexOf('gtw">winner') < t.indexOf('gtw">waiter') && t.indexOf('gtw">waiter') < t.indexOf('gtw">starter'));
+  // places 1-10: more % = higher; the 11th and later are under the line without a number; a rise in % moves a streamer up
+  for (let i = 0; i < 9; i++) { ch("60" + i, "more" + i); catchIt("m" + i, "60" + i, Math.max(gc.PLAYERS_FROM, Date.now() - 1000)); }
+  const places = async () => { const h = (await get(sess("20", "starter"))).t, cut = h.indexOf('class="gtcut"'); return { l: [...h.matchAll(/class="gtr[^>]*>([^<]+)<\/span><span class="gtw">([^<]+)/g)].map((m) => [m[1], m[2].trim(), m.index > cut]), cut }; };
+  await new Promise((r) => { gc.setExcluded("players", "none", true); gc.setExcluded("players", "none", false); r(); }); // drops the 1-min cache
+  let pl = await places(); assert.deepEqual(pl.l.slice(0, 10).map((x) => x[0]), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]); assert.ok(pl.cut > 0 && pl.l.slice(0, 10).every((x) => !x[2]) && pl.l.slice(10).length === 3 && pl.l.slice(10).every((x) => x[0] === "–" && x[2]));
+  assert.deepEqual(pl.l.slice(0, 3).map((x) => x[1]), ["winner", "waiter", "starter&lt;b&gt;"]);
+  const last = "more8"; assert.ok(pl.l.slice(10).some((x) => x[1] === last)); for (let i = 0; i < 2; i++) refer("608", last, "70" + i, "up" + i, 10, 1); // 2 referred > starter's 1
+  pl = await places(); assert.equal(pl.l[2][1], last); assert.equal(pl.l[3][1], "starter&lt;b&gt;");
   // streamers: same progress, nothing about payouts, for every payout state
   gc.setExcluded("channels", "210", true);
   const words = /payouts? used|to send|Send card|No payout left|>Sent<|Rejected|Check for alts|\/admin\/|not counted|only in your copy|Manage payouts|SECRET/;
   for (const st of ["earned", "sent", "rejected"]) {
     gc.setPayout("10", { status: st, card: "SECRETCARD", note: "SECRETNOTE", sent_at: Date.now() });
-    const p = (await get(sess("20", "starter"))).t; assert.doesNotMatch(p, words); assert.match(p, /gt done"><summary><span class="gtw">winner[\s\S]*?All steps done/);
+    const p = (await get(sess("20", "starter"))).t; assert.doesNotMatch(p, words); if (st === "rejected") { assert.doesNotMatch(p, /gtw">winner/); assert.match(p, /gtr" title="Place 1 of 10">1<\/span><span class="gtw">waiter/); } else assert.match(p, /gt done"><summary><span class="gtr" title="Place 1 of 10">1<\/span><span class="gtw">winner[\s\S]*?All steps done/);
     assert.match(p, /gtw">waiter[\s\S]*Check /); assert.match(p, /gtw">starter&lt;b&gt; <small class="gty">you/); assert.match(p, /href="\/giftcards" class="on"/); assert.doesNotMatch(p, /newbie/);
   }
   { const o = (await get(sess("1", "imbon3s"))).t; assert.match(o, /Rejected/); assert.match(o, /newbie <small>not counted/); assert.match(o, /Manage payouts/); } gc.setPayout("10", { status: "earned" }); gc.setExcluded("channels", "210", false);
