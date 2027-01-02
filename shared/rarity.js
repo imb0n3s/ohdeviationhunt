@@ -9,8 +9,8 @@ const TIERS = {
   rare:      { label: "Rare",      weight: 18, catch: 0.40, reward: 40,  color: "#38bdf8" },
   epic:      { label: "Epic",      weight: 10, catch: 0.25, reward: 80,  color: "#c084fc" },
   legendary: { label: "Legendary", weight: 4,  catch: 0.12, reward: 200, color: "#fbbf24" },
-  // Epic Legendary (B 2027-01-01, Shatterveil): never in the normal tier roll (weight 0); ONE spawn somewhere every 3 months (game.js EPIC_LEGEND)
-  epiclegendary: { label: "Epic Legendary", weight: 0, catch: 0.05, reward: 1000, color: "#f472b6" },
+  // Epic Legendary (B 2027-01-01, Shatterveil; catch below Chaos's 2.5%): never in the normal tier roll (weight 0); ONE spawn somewhere every 3 months (game.js EPIC_LEGEND)
+  epiclegendary: { label: "Epic Legendary", weight: 0, catch: 0.015, reward: 1000, color: "#f472b6" },
 };
 
 const ASSIGN = {
@@ -59,10 +59,14 @@ const VARIANT = {
   skin:      { chance: 1 / 75, catch: 0.09, rarity: "legendary", rewardMult: 1, label: "Skin" },
   // the Chaos variation (Mini Wonder, Mr. Wish, Snowsprite, Zeno-Purifier): 1 in 750 of ALL spawns, 2.5% capture
   chaos:     { chance: 1 / 750, catch: 0.025, rarity: "legendary", rewardMult: 1, label: "Chaos Variation", names: ["Chaos"] },
+  // Epic Legendary variation (B 2027-01-01: Rebecca's Aberrant Progeny): never rolled like the others; one spawn every 3 months (game.js rollEpicLegend)
+  epic:      { chance: 0, catch: 0.015, rarity: "epiclegendary", rewardMult: 1, label: "Epic Legendary Variation", only: ["rebecca:aberrantprogeny"] }, // <deviation id>:<variation name slug>; data.js marks them (v.epic)
 };
 // which rule a spawned/caught variant follows
 const isChaos = (v) => !!v && VARIANT.chaos.names.some((n) => n.toLowerCase() === String(v.name || v).toLowerCase());
-const variantRule = (v) => (!v ? null : isChaos(v) ? VARIANT.chaos : VARIANT[v.kind] || null);
+const isEpicVariant = (v) => !!(v && v.epic === true);
+const markEpic = (dev) => { for (const v of dev.variants || []) { if (VARIANT.epic.only.includes(`${dev.id}:${String(v.name).toLowerCase().replace(/[^a-z0-9]/g, "")}`)) v.epic = true; else delete v.epic; } return dev; };
+const variantRule = (v) => (!v ? null : isEpicVariant(v) ? VARIANT.epic : isChaos(v) ? VARIANT.chaos : VARIANT[v.kind] || null);
 
 // One kind of Securement Unit (the "ball"), bought with Starchrom.
 const UNITS = {
@@ -171,4 +175,4 @@ const BITS_PACKS = [
   { sku: "artisan250",    bits: 250, repair: true, name: "Artisan's Touch", icon: "artisan.png" },
 ];
 
-module.exports = { setBitsLive, isBitsLive, GRENADES, GRENADE_PACK, TIERS, ASSIGN, VARIANT, isChaos, variantRule, UNITS, ECONOMY, GLOVES, SOUP, BITS_PACKS, rarityOf, unitKey };
+module.exports = { setBitsLive, isBitsLive, GRENADES, GRENADE_PACK, TIERS, ASSIGN, VARIANT, isChaos, isEpicVariant, markEpic, variantRule, UNITS, ECONOMY, GLOVES, SOUP, BITS_PACKS, rarityOf, unitKey };

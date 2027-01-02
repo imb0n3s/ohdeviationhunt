@@ -53,7 +53,7 @@ function stateFor(pool, code, opts = {}) {
       : { variant: null, img: s.dev.img }),
     endsAt: s.shownEndsAt || s.endsAt, now: Date.now(), windowMs: cfg.SPAWN_WINDOW_SECONDS * 1000,
     pool: pool?.spawns?.poolState?.(bid) || null,   // Legendary pool bar (only for a shown Legendary)
-    epic: s.dev.rarity === "epiclegendary",          // Epic Legendary (once every 3 months): named on the card
+    epic: s.dev.rarity === "epiclegendary" || require("../shared/rarity").isEpicVariant(s.variant),          // Epic Legendary (once every 3 months): named on the card
   };
 }
 
@@ -236,7 +236,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
     if(!quiet)alertSound(!!s.variant||!!s.epic);
     document.getElementById("img").src=s.img;
     document.getElementById("name").textContent=s.name;
-    document.getElementById("variant").textContent=s.variant?("\\u2728 "+(s.variant.kind==="skin"?"Skin":"Variation")+": "+s.variant.name):s.epic?"\\ud83d\\udc8e Epic Legendary":"";
+    document.getElementById("variant").textContent=s.variant&&s.epic?"\\ud83d\\udc8e Epic Legendary Variation: "+s.variant.name:s.variant?("\\u2728 "+(s.variant.kind==="skin"?"Skin":"Variation")+": "+s.variant.name):s.epic?"\\ud83d\\udc8e Epic Legendary":"";
     card.className=(s.variant?s.variant.kind:""); fit(card); card.offsetWidth; card.className+=" show";
   }
   function hide(){current=null;card.className=(card.className||"").replace("show","").trim();}

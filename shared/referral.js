@@ -77,7 +77,7 @@ function checkAll(notify) {
 // a random ✨ Variation or Skin (never Chaos)
 function randomLegendary() {
   const pool = [];
-  for (const d of data.all()) for (const v of d.variants || []) if (!isChaos(v)) pool.push({ dev: d, variant: v });
+  for (const d of data.all()) for (const v of d.variants || []) if (!isChaos(v) && !require("./rarity").isEpicVariant(v)) pool.push({ dev: d, variant: v });
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 

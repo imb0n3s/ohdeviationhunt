@@ -9,7 +9,7 @@ let champQ = null;
 const champMark = (once, species) => { const o = data.all().length, all = data.collection().length; return !o ? "" : once >= o && species >= all ? "👑" : once >= o ? "⭐" : all > o && species - once >= all - o ? "🐾" : ""; };
 const champStar = (userId) => { try { champQ = champQ || require("./db").raw.prepare(`SELECT COUNT(DISTINCT deviation) n, COUNT(DISTINCT CASE WHEN instr(deviation,'-')=0 THEN deviation END) once FROM catches WHERE user_id=? AND ${packs.COUNTED_SQL()}`); const r = champQ.get(String(userId)), m = champMark(r.once, r.n); return m && ` ${m}`; } catch { return ""; } };
 const traits = require("./traits");
-const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, variantRule } = require("./rarity");
+const { TIERS, VARIANT, UNITS, ECONOMY, GLOVES, SOUP, GRENADES, GRENADE_PACK, unitKey, isChaos, isEpicVariant, variantRule } = require("./rarity");
 // Binding Grenades helpers
 const grenadeCount = (p, lvl) => Math.max(0, Number((p.grenades || {})[lvl]) || 0);
 const grenadeTotal = (p) => GRENADES.reduce((n, g) => n + grenadeCount(p, g.level), 0);
@@ -181,28 +181,40 @@ function weightedPick(items, weightOf) {
 }
 
 // Pick a deviation: first a rarity tier by weight, then a deviation in it, then maybe a variant
-// Epic Legendary (B 2027-01-01: "Change Shatterveil to Epic Legendary. Those only show up once every 3 months"):
-// ONE spawn across the whole game every ~3 months. Setting "epiclegend:next" = epoch ms when the next one is due (first one: a random
-// moment in the next 90 days); from then each spawn on a channel that has an Epic Legendary creature gets a 1-in-25 chance, and the
-// first hit claims it (inside a db transaction, so two channels can't both get it) and moves "next" 90 days on. Log: "epiclegend:last".
+// Epic Legendary (B 2027-01-01: "Change Shatterveil to Epic Legendary. Those only show up once every 3 months" + "Also change Rebecca -
+// Aberrant Progeny to same chance"): each Epic Legendary (a pack creature with rarity "epiclegendary", or an Epic Legendary variation,
+// rarity.js VARIANT.epic) spawns ONCE across the whole game every ~3 months, on its own clock. Setting "epiclegend:next:<key>" = epoch
+// ms when it is due (first time: a random moment in the next 90 days); from then each spawn on a channel that has it gets a 1-in-25
+// chance, and the first hit claims it (db transaction, so two channels can't both get it) and moves its "next" 90 days on.
+// Log: "epiclegend:last:<key>" = {bid, at}.
 const EPIC_LEGEND = { tier: "epiclegendary", everyMs: 90 * 86400e3, chance: 1 / 25 };
-function epicLegendNext() {
-  let n = parseInt(db.getSetting("epiclegend:next") || "", 10);
-  if (!(n > 0)) { n = Date.now() + Math.floor(Math.random() * EPIC_LEGEND.everyMs); db.setSetting("epiclegend:next", String(n)); }
+const epicKey = (o) => (o.variant ? `${o.dev.id}:${o.variant.name}` : o.dev.id);
+function epicLegendNext(key) {
+  let n = parseInt(db.getSetting(`epiclegend:next:${key}`) || "", 10);
+  if (!(n > 0)) { n = Date.now() + Math.floor(Math.random() * EPIC_LEGEND.everyMs); db.setSetting(`epiclegend:next:${key}`, String(n)); }
   return n;
 }
+function epicLegends(all) {
+  const out = [];
+  for (const dev of all) {
+    if (dev.rarity === EPIC_LEGEND.tier) out.push({ dev, variant: null });
+    for (const v of dev.variants || []) if (isEpicVariant(v)) out.push({ dev, variant: v });
+  }
+  return out;
+}
 function rollEpicLegend(bid, all) {
-  const pool = all.filter((d) => d.rarity === EPIC_LEGEND.tier);
-  if (!pool.length || Date.now() < epicLegendNext() || Math.random() >= EPIC_LEGEND.chance) return null;
-  const dev = pool[Math.floor(Math.random() * pool.length)];
-  const won = db.tx(() => {
-    if (Date.now() < parseInt(db.getSetting("epiclegend:next") || "0", 10)) return false;
-    db.setSetting("epiclegend:next", String(Date.now() + EPIC_LEGEND.everyMs));
-    db.setSetting("epiclegend:last", JSON.stringify({ id: dev.id, bid: String(bid), at: Date.now() }));
-    return true;
-  })();
-  if (won) console.log(`[epiclegend] ${dev.name} spawns on ${bid}`);
-  return won ? { dev, variant: null } : null;
+  for (const o of epicLegends(all)) {
+    const key = epicKey(o);
+    if (Date.now() < epicLegendNext(key) || Math.random() >= EPIC_LEGEND.chance) continue;
+    const won = db.tx(() => {
+      if (Date.now() < parseInt(db.getSetting(`epiclegend:next:${key}`) || "0", 10)) return false;
+      db.setSetting(`epiclegend:next:${key}`, String(Date.now() + EPIC_LEGEND.everyMs));
+      db.setSetting(`epiclegend:last:${key}`, JSON.stringify({ bid: String(bid), at: Date.now() }));
+      return true;
+    })();
+    if (won) { console.log(`[epiclegend] ${key} spawns on ${bid}`); return o; }
+  }
+  return null;
 }
 
 function rollSpawn(bid) {
@@ -223,7 +235,7 @@ function rollSpawn(bid) {
   const dev = pool[Math.floor(Math.random() * pool.length)];
   let variant = null;
   const skins = dev.variants.filter((v) => v.kind === "skin");
-  const vars = dev.variants.filter((v) => v.kind === "variation" && !isChaos(v)); // Chaos only comes from its own roll
+  const vars = dev.variants.filter((v) => v.kind === "variation" && !isChaos(v) && !isEpicVariant(v)); // Chaos and Epic Legendary only come from their own rolls
   const r = Math.random();
   if (skins.length && r < VARIANT.skin.chance) variant = skins[Math.floor(Math.random() * skins.length)];
   else if (vars.length && r < VARIANT.skin.chance + VARIANT.variation.chance) variant = vars[Math.floor(Math.random() * vars.length)];
@@ -261,6 +273,7 @@ function takeForcedNext(bid) {
 function rollLegendarySpawn(bid) {
   const opts = [];
   for (const dev of data.forChannel(bid)) for (const v of dev.variants) {
+    if (isEpicVariant(v)) continue; // Epic Legendary: only its own once-every-3-months roll, never in Takeovers or Legendary Hour
     const w = isChaos(v) ? VARIANT.chaos.chance : v.kind === "skin" ? VARIANT.skin.chance : VARIANT.variation.chance;
     opts.push({ dev, variant: v, w });
   }
@@ -299,7 +312,7 @@ function legendaryHourOn(now = Date.now()) {
   return day <= c.until && hour >= c.from && hour < c.to;
 }
 
-const variantLabel = (v) => (isChaos(v) ? "🌀 Chaos Variation" : `✨ ${v.kind === "skin" ? "Skin" : "Variation"}: ${v.name}`);
+const variantLabel = (v) => (isEpicVariant(v) ? `💎 Epic Legendary Variation: ${v.name}` : isChaos(v) ? "🌀 Chaos Variation" : `✨ ${v.kind === "skin" ? "Skin" : "Variation"}: ${v.name}`);
 
 // "P4·M2", with a star for a perfect 5/5
 const ratingTag = (sp) => `${sp.power}/${sp.mood}${sp.power === 5 && sp.mood === 5 ? " ⭐" : ""}`;
@@ -309,7 +322,7 @@ const ratingTag = (sp) => `${sp.power}/${sp.mood}${sp.power === 5 && sp.mood ===
 // (then chat AND the OBS Source show the normal deviation until the result) — B 2026-10-05
 const isRevealed = (bid, s) => !!s.variant && db.getSetting(`surprise:${bid}`) !== "on";
 // B 2026-12-31: the Legendary pool (!donate) also opens for Legendary creatures from a pack (Feralight, e.g. Zenithram), not only Variations/Skins
-const isEpicLegend = (s) => !!(s && s.dev && s.dev.rarity === "epiclegendary");
+const isEpicLegend = (s) => !!(s && s.dev && (s.dev.rarity === "epiclegendary" || isEpicVariant(s.variant)));
 const packLegendary = (s) => !!(s.dev && s.dev.pack && (s.dev.rarity === "legendary" || isEpicLegend(s)));
 const poolOpen = (bid, s) => isRevealed(bid, s) || packLegendary(s);
 function spawnName(s, bid) { return bid !== undefined && isRevealed(bid, s) ? `${s.dev.name} (${variantLabel(s.variant)})` : s.dev.name; }
@@ -347,8 +360,8 @@ function rewardFor(s) {
 
 function spawnAnnouncement(s, bid) {
   // surprise mode on: never says if it's a variation/skin (the result reveals it); off: says so right away
+  if (isEpicLegend(s) && (!s.variant || isRevealed(bid, s))) return `🚨💎 AN EPIC LEGENDARY ${s.variant ? `${s.dev.name} (${variantLabel(s.variant)})` : s.dev.name} has been spotted in chat! These only show up once every 3 months. Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
   if (isRevealed(bid, s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} (${variantLabel(s.variant)}) has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
-  if (isEpicLegend(s)) return `🚨💎 AN EPIC LEGENDARY ${s.dev.name} has been spotted in chat! These only show up once every 3 months. Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
   if (packLegendary(s)) return `👀 A 🌟 LEGENDARY ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it. 💰 To add to the ${fmt(ECONOMY.legendaryPoolGoal)} ${SC} pool for a 100% catch rate, donate up to ${fmt(ECONOMY.legendaryPoolMax)} ${SC} using !donate <amount>`;
   return `👀 A ${s.dev.name} has been spotted in chat! Type !secure within ${cfg.SPAWN_WINDOW_SECONDS}s to catch it.`;
 }
@@ -395,7 +408,7 @@ class Spawns {
   persist(bid) {
     const s = this.active.get(bid);
     if (!s) return db.q.deleteActive.run(bid);
-    db.q.saveActive.run(bid, JSON.stringify({ dev: s.dev.id, variant: s.variant ? { name: s.variant.name, kind: s.variant.kind } : null, endsAt: s.endsAt, attempts: [...s.attempts], warned: [...s.warned], legendary: s.legendary || null, pool: s.pool ? [...s.pool] : [] }));
+    db.q.saveActive.run(bid, JSON.stringify({ dev: s.dev.id, variant: s.variant ? { name: s.variant.name, kind: s.variant.kind, ...(s.variant.epic ? { epic: true } : {}) } : null, endsAt: s.endsAt, attempts: [...s.attempts], warned: [...s.warned], legendary: s.legendary || null, pool: s.pool ? [...s.pool] : [] }));
   }
 
   // called once at startup: bring back loose deviations and finish any that ran out while we were down
@@ -691,11 +704,11 @@ class Spawns {
       const legend = legendWins.length > 0 || isEpicLegend(s);
       const stars = isEpicLegend(s) ? "💎".repeat(5) : legend ? "🌟".repeat(5) : "⭐";
       const pay = `+${legendWins.length ? legendReward : reward} ${SC} each`;
-      msg = `${stars} ${isEpicLegend(s) ? "EPIC LEGENDARY " : legend ? "LEGENDARY " : ""}SECURED! ${stars} ${name}${s.variant && !isRevealed(bid, s) ? ` — it was a ${variantLabel(s.variant)} (Legendary)!` : ""} — ${list(caught, 7)}! 🔒 ${pay}.`;
+      msg = `${stars} ${isEpicLegend(s) ? "EPIC LEGENDARY " : legend ? "LEGENDARY " : ""}SECURED! ${stars} ${name}${s.variant && !isRevealed(bid, s) ? ` — it was a ${variantLabel(s.variant)}${isEpicLegend(s) ? "" : " (Legendary)"}!` : ""} — ${list(caught, 7)}! 🔒 ${pay}.`;
       if (firsts.length) msg += ` 📖 New entry for ${list(firsts, 8)} (+${ECONOMY.newSpeciesBonus}).`;
       if (escaped.length) msg += ` It broke free from ${list(escaped, 6)}.`;
     } else {
-      msg = `💥 ${name} got away from ${list(escaped, 8)}!${s.variant && !isRevealed(bid, s) ? ` It was a ${variantLabel(s.variant)} (Legendary)!` : ""} Better luck next time.`;
+      msg = `💥 ${name} got away from ${list(escaped, 8)}!${s.variant && !isRevealed(bid, s) ? ` It was a ${variantLabel(s.variant)}${isEpicLegend(s) ? "" : " (Legendary)"}!` : ""} Better luck next time.`;
     }
     msg += poolNote;
     if (wornOut.length) msg += ` 🧤 ${list(wornOut, 6)} wore out — !buy a new pair.`;
@@ -709,7 +722,7 @@ class Spawns {
     this.lastResult.set(bid, {
       id: `${s.dev.id}:${s.endsAt}:done`, at: Date.now(),
       name: s.dev.name, img: (s.variant && s.variant.img) || s.dev.img, // revealed now
-      tier: s.variant ? "legendary" : tier, tierLabel: TIERS[s.variant ? "legendary" : tier].label,
+      tier: isEpicLegend(s) ? "epiclegendary" : s.variant ? "legendary" : tier, tierLabel: TIERS[isEpicLegend(s) ? "epiclegendary" : s.variant ? "legendary" : tier].label,
       variant: s.variant ? variantLabel(s.variant) : null,
       stars: legend ? 5 : 1, legend,
       winners, escaped, reward, tried: s.attempts.size,

@@ -85,7 +85,7 @@ async function refresh() {
       if (!r) break;
       title = r[1].trim().replace(/ /g, "_");
     }
-    deviations = parse(text);
+    deviations = parse(text).map(require("./rarity").markEpic);
     source = "wiki";
     loadedAt = Date.now();
     try { const tmp = `${FALLBACK}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify(deviations, null, 1)); fs.renameSync(tmp, FALLBACK); } catch {}
@@ -93,7 +93,7 @@ async function refresh() {
   } catch (e) {
     console.error("[data] wiki load failed:", e.message);
     if (!deviations.length) {
-      deviations = JSON.parse(fs.readFileSync(FALLBACK, "utf8")).map((d) => ({ ...d, rarity: rarityOf(d.name) }));
+      deviations = JSON.parse(fs.readFileSync(FALLBACK, "utf8")).map((d) => require("./rarity").markEpic({ ...d, rarity: rarityOf(d.name) }));
       source = "snapshot";
       loadedAt = Date.now();
       console.log(`[data] using snapshot: ${deviations.length} deviations`);
