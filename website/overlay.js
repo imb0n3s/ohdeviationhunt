@@ -53,6 +53,7 @@ function stateFor(pool, code, opts = {}) {
       : { variant: null, img: s.dev.img }),
     endsAt: s.shownEndsAt || s.endsAt, now: Date.now(), windowMs: cfg.SPAWN_WINDOW_SECONDS * 1000,
     pool: pool?.spawns?.poolState?.(bid) || null,   // Legendary pool bar (only for a shown Legendary)
+    epic: s.dev.rarity === "epiclegendary",          // Epic Legendary (once every 3 months): named on the card
   };
 }
 
@@ -232,10 +233,10 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
     setPool(s.pool||null);
     if(current&&current.id===s.id){current=s;return;}
     current=s;
-    if(!quiet)alertSound(!!s.variant);
+    if(!quiet)alertSound(!!s.variant||!!s.epic);
     document.getElementById("img").src=s.img;
     document.getElementById("name").textContent=s.name;
-    document.getElementById("variant").textContent=s.variant?("\\u2728 "+(s.variant.kind==="skin"?"Skin":"Variation")+": "+s.variant.name):"";
+    document.getElementById("variant").textContent=s.variant?("\\u2728 "+(s.variant.kind==="skin"?"Skin":"Variation")+": "+s.variant.name):s.epic?"\\ud83d\\udc8e Epic Legendary":"";
     card.className=(s.variant?s.variant.kind:""); fit(card); card.offsetWidth; card.className+=" show";
   }
   function hide(){current=null;card.className=(card.className||"").replace("show","").trim();}
@@ -252,7 +253,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
     if(shownResult===r.id)return; shownResult=r.id; hide();
     var won=r.winners&&r.winners.length, legend=r.legend!=null?r.legend:!!r.variant;
     var star=legend?"\ud83c\udf1f":"\u2b50", stars=new Array(r.stars+1).join(star);
-    txt("rt", won?(legend?star+" LEGENDARY SECURED! "+star:stars+" SECURED! "+stars):(r.tried?"\ud83d\udca5 GOT AWAY!":"\ud83d\udca8 SLIPPED AWAY"));
+    txt("rt", won?(r.tier==="epiclegendary"?"\\ud83d\\udc8e EPIC LEGENDARY SECURED! \\ud83d\\udc8e":legend?star+" LEGENDARY SECURED! "+star:stars+" SECURED! "+stars):(r.tried?"\ud83d\udca5 GOT AWAY!":"\ud83d\udca8 SLIPPED AWAY"));
     document.getElementById("rimg").src=r.img; txt("rn",r.name); txt("rr",(r.variant?r.variant+" \u00b7 ":"")+r.tierLabel+" \u00b7 +"+r.reward);
     var list=document.getElementById("rlist"); list.innerHTML="";
     (r.winners||[]).slice(0,4).forEach(function(w){var d=document.createElement("div");d.className="row"+(w.variant?" lg":"");var lc=document.createElement("div");lc.className="who";var nb=document.createElement("b");nb.textContent="@"+w.name;lc.appendChild(nb);if(w.variant){var vv=document.createElement("i");vv.textContent=w.variant;lc.appendChild(vv);}d.appendChild(lc);var sp=document.createElement("span");sp.textContent=w.rating;d.appendChild(sp);list.appendChild(d);});

@@ -9,6 +9,8 @@ const TIERS = {
   rare:      { label: "Rare",      weight: 18, catch: 0.40, reward: 40,  color: "#38bdf8" },
   epic:      { label: "Epic",      weight: 10, catch: 0.25, reward: 80,  color: "#c084fc" },
   legendary: { label: "Legendary", weight: 4,  catch: 0.12, reward: 200, color: "#fbbf24" },
+  // Epic Legendary (B 2027-01-01, Shatterveil): never in the normal tier roll (weight 0); ONE spawn somewhere every 3 months (game.js EPIC_LEGEND)
+  epiclegendary: { label: "Epic Legendary", weight: 0, catch: 0.05, reward: 1000, color: "#f472b6" },
 };
 
 const ASSIGN = {

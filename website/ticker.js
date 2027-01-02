@@ -9,7 +9,7 @@ function latest(now = Date.now()) {
   return q.all(now - HOLD_MS).map((r) => {
     const d = data.get(r.deviation), v = r.variant ? d?.variants?.find((x) => x.name === r.variant) : null;
     return { id: r.id, at: r.caught_at, who: r.display, login: r.login, name: d?.name || r.deviation, variant: r.variant || "", kind: r.variant ? (v?.kind === "skin" ? "Skin" : "Variation") : "",
-      legend: !!r.variant || d?.rarity === "legendary", perfect: r.power === 5 && r.mood === 5, chan: r.chan, chlogin: r.chlogin };
+      legend: !!r.variant || (d?.rarity === "legendary" || d?.rarity === "epiclegendary"), perfect: r.power === 5 && r.mood === 5, chan: r.chan, chlogin: r.chlogin };
   });
 }
 function mount(app) {
