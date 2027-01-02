@@ -26,6 +26,20 @@ async function main() {
   srv.keepAliveTimeout = 65000;
   srv.on("error", (e) => { console.error("[web]", e.message); process.exit(1); });
 
+  // Legendary Hour extended to the end of January (B 2027-01-01 "Extend Legendary Hour till the end of Jan"): written once into the
+  // "legendhour" setting the bot reads on every spawn, so no bot restart is needed. Keeps the 6-7 PM Central hour.
+  try {
+    const db = require("../shared/db");
+    db.tx(() => {
+      if (db.getSetting("legendhour:seed") === "2027-01-31") return;
+      let c = { from: 18, to: 19 };
+      try { const x = JSON.parse(db.getSetting("legendhour") || "null"); if (x && x.from != null) c = { from: x.from, to: x.to }; } catch {}
+      db.setSetting("legendhour", JSON.stringify({ ...c, until: "2027-01-31" }));
+      db.setSetting("legendhour:seed", "2027-01-31");
+      console.log("[legendhour] extended through 2027-01-31");
+    })();
+  } catch (e) { console.error("[legendhour]", e.message); }
+
   require("./wikisync").scheduleWikiSync(); // publish the player guide to ohwikiguide.com if it changed (needs WIKI_BOT_* env)
 
   // a newer version took over: finish the pages being sent, then stop

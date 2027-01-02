@@ -198,7 +198,7 @@
   was 5 single launches — old balances carried over 1:1). Spend 1..all at once on their own live channel (takeover:<bid>, extends a running one):
   /referrals hours picker or "!legendary <hours>" (broadcaster only, default 1). Owner: /admin/referrals.
 - LEGENDARY HOUR (B 2026-12-10): every spawn on ALL channels is a Legendary (variation/skin, Chaos included at its natural weight via
-  game.rollLegendarySpawn) daily 18:00-19:00 Central through 2027-01-02 (game.legendaryHourOn; setting "legendhour" {from,to,until}
+  game.rollLegendarySpawn) daily 18:00-19:00 Central through 2027-01-31 (B 2027-01-01 "Extend Legendary Hour till the end of Jan": website/server.js writes setting legendhour once, key legendhour:seed; the code default still says 2027-01-02; game.legendaryHourOn; setting "legendhour" {from,to,until}
   overrides the default, e.g. until:"" to stop early). Forced next spawn (/admin/nextspawn) still wins. 24/7 ticker: one-shot BREAKING NEWS "LEGENDARY HOUR" pass at the start and every 15 min while on (live.js legendHour).
 - ACTIVITY REPORT (B 2026-12-12, for investors): GET /report/activity.json?key=<token> (web.js, sha256 ACTIVITY_HASH; 404 without it) = raw
   catches/spawns/dailies of the last 70 days (was 35 until 2026-12-24; 70 so the monthly report can compare with the month before) + players/channels (channels[].lang = Twitch broadcast language via Helix, cached 6h — the market signal; Twitch gives no location). scripts/weekly-report.py <key> prints the Markdown report. Scheduled
