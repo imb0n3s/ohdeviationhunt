@@ -102,7 +102,7 @@ const ECONOMY = {
   // and every 7th day in a row +1 Lv.3 Binding Grenade. Miss a day (midnight Central) = back to day 1.
   streak: { perDay: 50, max: 300, every7Grenade3: 1 },
   newSpeciesBonus: 100,   // first time you secure a deviation (or a new variant of it)
-  unitCap: 250,           // most Securement Pods a player can fill (+ players.extra_cap from Bits) — B 2026-10-10 (was 100)
+  unitCap: 500,           // most Securement Pods a player can fill (+ players.extra_cap from Bits) — B 2027-01-01 (was 250; 100 before 2026-10-10)
   freeUnitCap: 75,        // free Securement Units (hourly, !daily) only while you use fewer than this many Pods; past it, buy units with Starchrom
   throwCost: 10,          // Starchrom per !secure throw. A Securement Unit is only used to HOUSE a caught deviation;
                           // a throw that misses costs just the Starchrom.
