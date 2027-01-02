@@ -201,6 +201,7 @@ Each spawn first rolls a rarity, then a deviation of that rarity. Everyone who t
 ${table(["Rarity", "Spawn chance", "Capture rate", `${SC} reward`, "Deviations"], rarityRows)}
 
 * '''${tierTag("epiclegendary")}''' is the rarest of all: Rebecca's Aberrant Progeny variation and the Feralight creature Shatterveil. Each one shows up '''only once every 3 months''' across every stream, never during a Legendary Takeover or Legendary Hour. Capture rate '''${pct(TIERS.epiclegendary.catch)}''' (lower than Chaos), worth ${fmt(TIERS.epiclegendary.reward)} ${SC}, always caught at '''4/4 or better''' (Skill and Activity), and the ${cmd("!donate")} pool opens for it.
+* '''Every Legendary''' (Variations, Skins, Chaos and Legendary Feralight creatures) is caught at '''3/3 or better''' (Skill and Activity); an Epic Legendary at 4/4 or better.
 * '''Every Variation and Skin is ${tierTag("legendary")}''', no matter the rarity of the deviation it belongs to — a Common deviation's variations and skins are Legendary too.
 * '''Variations and skins are announced as they appear.''' Chat and the streamer's OBS Source name the variation or skin right away — unless the streamer turned on surprise mode (!hunt surprise on); then both show the normal deviation and the result reveals it.
 * '''Variations''' are about ${pct(VARIANT.variation.chance)} of spawns (on deviations that have them), with a flat '''${pct(VARIANT.variation.catch)}''' capture rate and ${TIERS[VARIANT.variation.rarity].reward * VARIANT.variation.rewardMult} ${SC}.

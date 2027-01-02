@@ -675,6 +675,7 @@ class Spawns {
           const sp = traits.rollSpecimen(s.dev.name, variant, s.dev.variants.map((x) => x.name), s.dev.category, s.legendary);
           if (s.dev.noTraits) Object.assign(sp, { t1: null, t1_level: null, t2: null, t3: null }); // this pack has ratings only
           if (isEpicLegend(s)) { sp.power = 4 + (Math.random() < 0.5 ? 1 : 0); sp.mood = 4 + (Math.random() < 0.5 ? 1 : 0); } // B 2027-01-01: an Epic Legendary is always 4/4 or better
+          else if (s.variant || packLegendary(s)) { if (sp.power < 3) sp.power = 3 + Math.floor(Math.random() * 3); if (sp.mood < 3) sp.mood = 3 + Math.floor(Math.random() * 3); } // B 2027-01-02: a Legendary (Variation, Skin, Chaos, pack Legendary) is always 3/3 or better
           db.q.addSpecimen.run({ user_id: userId, deviation: s.dev.id, variant, ...sp, caught_at: Date.now(), channel: bid });
           p.starchrom += got + (had ? 0 : ECONOMY.newSpeciesBonus);
           if (!had) firsts.push(a.display);
